@@ -1,0 +1,41 @@
+### P01.1 B1 golden set run
+### utc: 2026-11-05T23:50:03Z
+### host: Linux 6.6.87.2-microsoft-standard-WSL2 x86_64 | rustc 1.99.1 (58cf8f9c3 2026-10-13)
+### generator: python3 3.12.3
+
+### 1. reproducibility: re-run generator (seed 42), bytes must not change
+before 7220682b93df666159085e4fdf5f0777d09cfa5ba203f947df6a776656c20fa2 tests/golden_set.json
+before 53be70dd990c29f5f67538eb01c899c7e86a5c845cc8d6b8be364541f9fbcf54 tests/golden_set_summary.md
+generator exit=0
+after  7220682b93df666159085e4fdf5f0777d09cfa5ba203f947df6a776656c20fa2 tests/golden_set.json
+after  53be70dd990c29f5f67538eb01c899c7e86a5c845cc8d6b8be364541f9fbcf54 tests/golden_set_summary.md
+
+### 2. cargo test -- --nocapture
+running 7 tests
+test types::tests::source_seq_must_be_positive ... ok
+test types::tests::status_alias_map ... ok
+test types::tests::idem_key_bounds ... ok
+test types::tests::timestamp_parsing ... ok
+test types::tests::commitments_are_strict_hex64 ... ok
+test types::tests::record_deserialises_and_rejects_invalid ... ok
+test types::tests::domain_patterns ... ok
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+running 2 tests
+test golden_set_header_is_final ... ok
+golden_set: pairs=100 eq=50 negative=35 abstain=15 mismatches=0
+test golden_set_verdicts_match ... ok
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+running 8 tests
+test negative_controls_never_collapse ... ok
+test invalid_records_are_rejected_by_the_parser ... ok
+test m7_bill_period_is_enforced ... ok
+test abstain_conditions_are_covered ... ok
+test single_field_mutation_is_never_eq ... ok
+test cli_exit_codes_follow_the_contract ... ok
+test reflexivity_holds_for_complete_records ... ok
+test symmetry_holds ... ok
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.49s
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

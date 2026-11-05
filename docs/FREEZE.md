@@ -14,8 +14,8 @@ Agents must never edit this table (AGENTS.md R1) and must never invent a hash (A
 | `protocol_sha` | `docs/EXPERIMENT_PROTOCOL.md` | pending | — | pending |
 | `golden_v1_sha` | `vectors/golden_v1.json` | `0785c6cc0ea35eaa63aca595493a76aad8de9565c91783c3d042490f9d0b876f` | P00.4 | frozen @P00.4 (CR-0004 method: 170 OS-anchored + 30 manifest-anchored; supersedes the interim `61b551d6…` build; **co-signed by the Lead**, `docs/SIGNOFFS.md`, P00.4 review 2026-11-05) |
 | `corpus_sha` | `raw/` (corpus seal) | pending | — | pending |
-| `pins_digests_sha` | `pins/DIGESTS.json` | pending | — | pending |
-| `ssot_commit_sha` | git commit containing the frozen SSOT | pending | — | pending |
+| `pins_digests_sha` | `pins/DIGESTS.json` | `b7d6124fc1dd26ad8ef04dbaa3d475f0c1f987e0efad5b358aaeb9452a71e7f4` | P00 close-out | frozen at P00 close-out (Lead decision A; `sha256sum pins/DIGESTS.json`) |
+| `ssot_commit_sha` | git commit containing the frozen SSOT | `5e2b1bf4cf6ab25c28bf2b818977a25b4fe8bf3c` | P00 close-out | frozen at P00 close-out → `5e2b1bf` (last P00 content commit; this FREEZE edit is its child, per Lead decision A) |
 
 ## Freeze discipline
 

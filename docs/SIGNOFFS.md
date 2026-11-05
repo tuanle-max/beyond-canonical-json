@@ -68,7 +68,7 @@ Signed by: **Experiment Lead**, 2026-11-05.
 
 | item | owner | state |
 |---|---|---|
-| `docs/FREEZE.md` | **Lead** | `golden_v1_sha` = `0785c6cc…` **co-signed** at P00.4; the other five (`manuscript_tex_sha`, `protocol_sha`, `corpus_sha`, `pins_digests_sha`, `ssot_commit_sha`) remain `pending`, frozen only at the P00 close-out signature |
+| `docs/FREEZE.md` | **Lead** | **three frozen, three pending**: frozen = `golden_v1_sha` (P00.4, co-signed), `pins_digests_sha` + `ssot_commit_sha` (P00 close-out); pending = `manuscript_tex_sha` @P05, `protocol_sha` + `corpus_sha` @P02 |
 | P00.5 — Go leg re-run on Linux, must match `a7654a53…89985` | agent, next phase | hooks in `TASK_REPORT_P00_2.md` §11 |
 | Manuscript pin wording (CR-0001 closing line) | Lead | “amended at results-fill stage; agent must not edit tex/” |
 | `schema/*` (P00.3) and `vectors/golden_v1.json` (P00.4) | done | `schema/*` signed in P00.3; `vectors/golden_v1.json` frozen **and signed** in P00.4 (`0785c6cc…`) |
@@ -82,8 +82,8 @@ All five P00 tasks are signed: **P00.1 PASS · P00.2 PASS · P00.3 PASS · P00.4
 | item | state |
 |---|---|
 | `golden_v1_sha` (`vectors/golden_v1.json`) | frozen + Lead-co-signed — `0785c6cc0ea35eaa63aca595493a76aad8de9565c91783c3d042490f9d0b876f` |
-| `pins_digests_sha` (`pins/DIGESTS.json`) | **pending** — to be frozen at close-out (waiting for the Lead's close-out command) |
-| `ssot_commit_sha` | **pending** — to be frozen at close-out (waiting for the Lead's close-out command) |
+| `pins_digests_sha` (`pins/DIGESTS.json`) | **frozen** at close-out — `b7d6124fc1dd26ad8ef04dbaa3d475f0c1f987e0efad5b358aaeb9452a71e7f4` |
+| `ssot_commit_sha` | **frozen** at close-out — `5e2b1bf` (`5e2b1bf4cf6ab25c28bf2b818977a25b4fe8bf3c`; last P00 content commit, the FREEZE edit is its child) |
 | `manuscript_tex_sha` | pending **@P05** (per Lead) |
 | `protocol_sha`, `corpus_sha` | pending **@P02** (per Lead) |
 | TeX PDF | builds clean (exit 0) but **14 pages > 12** — A2 warning, Lead decides what to cut |
@@ -97,9 +97,7 @@ Consequently:
 
 1. the P00.5 row above is transcribed from the surrounding instructions (review table content was
    lost) — correct freely if the wording differs;
-2. the **close-out command was not executed**: no `docs/FREEZE.md` edit and **no git tag** were made,
-   because both are consequential/irreversible and their exact form is unknown. Re-send the command
-   and it will be run verbatim.
+2. the close-out was executed after the Lead re-sent the decision (**option A**): `pins_digests_sha` and `ssot_commit_sha` frozen in `docs/FREEZE.md`, committed as `chore(close-out): freeze pins_digests_sha + ssot_commit_sha`, and tagged **`p00-close`** on that commit.
 
 P00.6 gate status: OPEN → P01.3 blocked
 P01.1 gate status: OPEN → P01.3 blocked

@@ -1,7 +1,30 @@
 {
-  "python": {},
-  "node": {},
-  "go": {},
-  "rust": {},
-  "container": {}
+  "pinned_at_utc": "2026-11-05T15:35:12Z",
+  "pinned_by": "agent-P00.2",
+  "python": {
+    "package": "rfc8785",
+    "version": "0.1.3",
+    "wheel": "rfc8785-0.1.3-py3-none-any.whl",
+    "sha256": "6116062831c62e7ac5d027973a1fe07b601ccd854bca4a2b401938a00a20b0c0"
+  },
+  "js": {
+    "repo": "github.com/cyberphone/json-canonicalization",
+    "commit": "32a48195b9b20fe67b1795e39e4509f14d860b45",
+    "vendored_file": "pins/js/canonicalize.js",
+    "upstream_path": "node-es6/canonicalize.js",
+    "wrapper": "scripts/smoke_js.js",
+    "sha256_vendored": "f9f498b55c99eefe348c99018ddcfe08efa6f7ff96b9ba9dce4b7090b33c4438",
+    "sha256_wrapper": "41219bba94944715bd0d24764082785b89fbb79c17a1f4854cff63ef4b1c21f5"
+  },
+  "go": {
+    "repo": "github.com/cyberphone/json-canonicalization",
+    "module_path": "webpki.org/jsoncanonicalizer",
+    "pseudo_version": "v0.0.0-20261011152517-32a48195b9b2",
+    "go_sum_h1": "h1:kiKRqubtsqSxZQKODeKebT0Im5VtsHkLnmVHNSTIgrk="
+  },
+  "rust": {
+    "toolchain": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+    "cargo_toml_sha256": "f8fcb0a95b2b7382c7bc72278b83120d918cc479e1b13f25f0f5f4811ee5990d"
+  },
+  "container": "n/a-host-pinned"
 }

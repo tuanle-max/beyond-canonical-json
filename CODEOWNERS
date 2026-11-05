@@ -1,0 +1,7 @@
+# canon-drift — review ownership (P00.1)
+# Crypto/protocol code and frozen artifacts require Lead review before merge (AGENTS.md R5, R6).
+
+crates/boo/src/* @lead
+py/canon/hashing* @lead
+vectors/* @lead
+schema/* @lead

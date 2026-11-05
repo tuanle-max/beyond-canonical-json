@@ -1,0 +1,8 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://canon-drift.local/schema/e9_extended.json",
+  "title": "E9 extended commitment object (stub)",
+  "description": "STUB ONLY — no schema content yet. Owned by Lead; agents must not fill it.",
+  "type": "object",
+  "status": "TO FILL @P00.3"
+}

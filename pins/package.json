@@ -1,0 +1,9 @@
+{
+  "name": "canon-drift-pins",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Dependency pins for the canon-drift experiment campaign (AGENTS.md R7).",
+  "dependencies": {
+    "cyberphone/json-canonicalization": "1.0.4"
+  }
+}

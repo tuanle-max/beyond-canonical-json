@@ -1,0 +1,5 @@
+MISSING: llncs.cls + splncs04.b4
+
+Lead phải đặt llncs.cls + splncs04.b4 vào đây (tex/); cấm tải mạng.
+(Springer LNNS class files are supplied by the Lead; agents must not download them.)
+Cho đến khi có 2 file này, `make build-tex` sẽ fail — đây KHÔNG phải blocking cho P00.1.

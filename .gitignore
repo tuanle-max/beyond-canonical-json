@@ -1,0 +1,13 @@
+.venv/
+node_modules/
+pins/node_modules/
+tex/build/
+target/
+__pycache__/
+*.pyc
+raw/*
+!raw/.gitkeep
+logs/*
+!logs/.gitkeep
+derived/*
+!derived/.gitkeep

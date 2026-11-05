@@ -1,0 +1,5 @@
+module canondrift/jcs
+
+go 1.22
+
+require github.com/cyberphone/json-canonicalization/go v0.0.0-<COMMIT_PIN_TBD@P00.2>

@@ -137,3 +137,87 @@ Implementation note (agent, evidence-based, no semantic change):
      which encodes commit 32a48195b9b20fe67b1795e39e4509f14d860b45.
 ```
 
+---
+
+## CR-0003 — P00.3 blocked: inputs absent and source/spec mismatch
+
+```
+ID:            CR-0003
+Ngày:          2026-11-05
+Người báo:     implementation agent, task P00.3
+Mục spec:      P00.3 "INPUT FILES" (3 inputs), BƯỚC 1.1–1.3 (extraction + S1/S2/S3),
+               BƯỚC 2.3 (jsonschema), BƯỚC 4 (100 sample records), ACCEPTANCE A3/A6
+
+Mô tả mơ hồ: task dừng ở BƯỚC 1. Năm blocker độc lập, mỗi cái đủ để STOP:
+
+  B-1  Ba input được khai báo "đã đặt trong repo" KHÔNG tồn tại (S1/S2 theo nguyên văn):
+         Test-Path docs/DR-TEA_IEEE_Access_2026.pdf        -> False
+         Test-Path docs/Patent_Application_2026.pdf        -> False
+         Test-Path docs/DR-TEA_artifact_samples.json       -> False
+       `git log --all --name-only` không có mục nào khớp 'pdf|samples|DR-TEA|Patent';
+       `git stash list` rỗng; docs/ chỉ có 6 file .md (business_rules, CHANGE_REQUEST,
+       EXPERIMENT_PROTOCOL, FREEZE, SCHEMA_TRACE, SIGNOFFS).
+
+  B-2  §VII-A + Table 14 (bản dò trong máy, xem "Nguồn dò" dưới) KHÔNG chứa schema:
+         §VII-A = \subsection{Workloads} (L358) -> mô tả W1 (K-12 SSC, 100.000 events) và
+         W2 (secondary-domain, 50.000 events); không liệt kê field nào.
+         Table 14 = \label{tab:domain} "Domain transferability (E9)" (L669) có các cột
+         Domain | Events | Schema | T_verify,e2e | Throughput; dòng thứ hai chỉ ghi
+         "+6 fields" mà KHÔNG nêu tên 6 field.
+       => Không thể trích "7 core fields" và "13 fields" từ §VII-A/Table 14 như BƯỚC 1.1 yêu cầu.
+
+  B-3  Sáu tên field miền (semester, faculty_code, university_id, meter_id, bill_period,
+       utility_type) KHÔNG xuất hiện ở bất kỳ đâu trong nguồn bài báo: grep cả 6 tên trên
+       toàn bộ .tex (75.922 byte) -> 0 hit (các hit "faculty/payer/obligation" là tên tác giả,
+       một bullet SLA và header bảng, không liên quan).
+       => 6 field này (nếu có thật) phải đến từ artifact repo, không phải từ paper.
+
+  B-4  S3 có khả năng cao đã xảy ra (paper ≠ claim 3):
+       Claim 3 (patent) liệt kê data structure của canonical evidence record gồm:
+         global event identifier · source sequence number · beneficiary identifier ·
+         obligation data structure identifier · entity identity cryptographic commitment ·
+         transaction … (còn tiếp)
+       Trong khi bảng M1–M10 của spec giả định các field: timestamp · obligation_ref ·
+       amount · status · amount (string form) · amount + metadata.
+       Hai tập tên KHÔNG trùng nhau.
+       Claim 13 cũng KHÔNG nói về "dữ liệu nhạy cảm biểu diễn dưới dạng cam kết từng field";
+       claim 13 nói về việc phát hiện state event có source sequence number trong range của
+       pre-commit receipt nhưng không dựng được Merkle proof tới final settlement commitment
+       (tức là logic omission detection, không phải field-level commitment của dữ liệu nhạy cảm).
+       => Đối chiếu 1.3 sẽ FAIL; không được tự "hoà giải" hai nguồn.
+
+  B-5  BƯỚC 4 không thể chạy: không có file 100 sample records ở BẤT KỲ đâu trên máy
+       (quét đệ quy Downloads/Documents/OneDrive + toàn repo: chỉ có package.json/tsconfig
+       của npm, không có artifact samples). Không được tự sinh 100 record rồi tự validate
+       (R2: đó là tạo bằng chứng, không phải kiểm chứng).
+
+  B-6  Dependency: BƯỚC 2.3 yêu cầu dùng `jsonschema.validate`.
+         .venv: `pip show jsonschema` -> "Package(s) not found"; `import jsonschema` ->
+         ModuleNotFoundError.
+         pins/requirements.in chỉ có: rfc8785==0.1.3 / pytest / hypothesis.
+         AGENTS.md R7 cấm thêm dependency chưa duyệt, và `pins/*` nằm trong danh sách CẤM
+         của P00.3 => cần Lead quyết định (a) cho phép thêm jsonschema vào pins/, hoặc
+         (b) cho phép validator không-dependency (tự cài đặt subset draft-07 cần dùng).
+
+Nguồn dò (chỉ đọc, KHÔNG nằm trong repo, không dùng làm nguồn trích xuất):
+  C:\Users\lemin\Downloads\01. IEEE Access - Omission-Aware DR-TEA.pdf   (bản PDF hợp lệ)
+  C:\Users\lemin\Downloads\01. IEEE Access - Omission-Aware DR-TEA.tex   (75.922 byte; L358, L669)
+  C:\Users\lemin\Downloads\03.USPTO_Patent_Application.md                (20.860 byte; claim 3 @L101)
+  Không tìm thấy bản DR-TEA_artifact_samples.json tương ứng.
+
+Đề xuất:
+  (a) Lead đặt đúng 3 file vào docs/ (đúng tên như spec) — cách duy nhất để BƯỚC 1–4 chạy
+      đúng nguyên văn. Nếu paper thật sự không liệt kê field trong §VII-A/Table 14, Lead cần
+      chỉ định section/table thay thế hoặc cung cấp danh sách field chuẩn (SSOT).
+  (b) Lead cấp danh sách 10 field + 6 field miền dưới dạng một nguồn chuẩn (ví dụ
+      docs/SCHEMA_SOURCE.md do Lead viết, hoặc field list trong artifact repo) và cho phép
+      agent ghi vào docs/SCHEMA_TRACE.md với trích dẫn tới nguồn đó thay cho PDF.
+  (c) Lead cho phép dùng bản .tex/.md trong Downloads làm nguồn trích xuất (thay cho PDF)
+      + cung cấp 100 sample records (hoặc cho phép tạo fixture synthetic, ghi rõ là synthetic).
+  (d) Tạm hoãn BƯỚC 4: chỉ làm schema + validator + trace khi có nguồn field, đánh dấu
+      A3/A6 "deferred".
+  Kèm theo mọi phương án: quyết định B-6 (jsonschema pin hay validator không-dependency).
+
+Quyết định Lead: PENDING
+```
+

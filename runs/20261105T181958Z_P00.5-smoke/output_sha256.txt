@@ -1,0 +1,7 @@
+# canon-drift — payload digest of the P00.5 Linux smoke re-run
+# run:           20261105T181958Z_P00.5-smoke  (host: Ubuntu 24.04 container, Linux)
+# subject:       canonical output of the 20 fixture documents, one line per document
+# property:      all three legs byte-identical (py == js == go)
+# compare with:  runs/20261105T153607Z_P00.2-smoke/output_sha256.txt (Windows 15:36Z)
+#
+a7654a536e791c761bb43ccabce3e5a735f66c6c192ff7bb9623586759589985

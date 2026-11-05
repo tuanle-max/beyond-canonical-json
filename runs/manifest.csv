@@ -1,3 +1,4 @@
 run_id,timestamp_utc,task_id,command,seed,config_sha256,output_sha256
 20261105T153607Z_P00.2-smoke,2026-11-05T15:36:07Z,P00.2-smoke,"make smoke","","","e0922d7c0bf2f91b0ede7b4293ea4e1bc19bb91e6827b7d22462370f7c173de0"
 20261105T153621Z_P00.2-test,2026-11-05T15:36:22Z,P00.2-test,"make test","","","0e2a444a9101da9c8cac9c536912d6a4687efa5bfc5c37bbb48fbb4938e9a2eb"
+20261105T181958Z_P00.5-smoke,2026-11-05T18:19:58Z,P00.5-smoke,"make smoke VENV_BIN=/tmp/venv/bin","","","94fe40c45cc1aed1f476365a806293965bbfa108a3b44e3f1e58f2547d0c8993"

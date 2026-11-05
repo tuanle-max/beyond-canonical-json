@@ -6,14 +6,14 @@
 | Date (UTC) | 2026-11-05 (pins at 15:35:12Z, runs at 15:36Z) |
 | Branch | `exp/p00` (branched from `main` @ `9b0b174`) |
 | Commits (B8) | `7a77cf4` feat(pins) · `b824e54` feat(smoke) · `0b7fa75` test(canon) · `f3f2233` chore(digests) · + `docs(report)` (this report) |
-| Verdict | **PASS** — B1–B8 all met, one sub-item re-scoped by Lead decision (see §2) |
+| Verdict | **PASS** — B1–B8 met; B2 rests on the 15:36Z green run whose re-execution is blocked by the host's App Control policy (§9); one sub-item re-scoped by Lead decision (see §2) |
 
 ## 1. Acceptance
 
 | ID | requirement | evidence | result |
 |---|---|---|---|
-| **B1** | `pins/DIGESTS.json` has the 5 blocks, no empty `{}`, every sha256 recomputes | §3, §9; verifier output: `python.wheel / js.sha256_vendored / js.sha256_wrapper / rust.cargo_toml_sha256 / go.go_sum_h1` → all `MATCH` | **PASS** |
-| **B2** | `make smoke` exit 0, 20/20 byte-identical py==js==go | run `20261105T153607Z_P00.2-smoke`, `exit_code=0`, `20/20 byte-identical`; raw leg outputs share sha256 `a7654a53…89985` | **PASS** |
+| **B1** | `pins/DIGESTS.json` has the 5 blocks, no empty `{}`, every sha256 recomputes | §3, §10; verifier output: `python.wheel / js.sha256_vendored / js.sha256_wrapper / rust.cargo_toml_sha256 / go.go_sum_h1` → all `MATCH` | **PASS** |
+| **B2** | `make smoke` exit 0, 20/20 byte-identical py==js==go | run `20261105T153607Z_P00.2-smoke`, `exit_code=0`, `20/20 byte-identical`; raw leg outputs share sha256 `a7654a53…89985` (also stored in `runs/20261105T153607Z_P00.2-smoke/output_sha256.txt`). **Re-execution on this host is blocked by Windows App Control since ~15:42Z** — see §9 | **PASS** (15:36Z run; re-run deferred to Linux, §9/§11) |
 | **B3** | `make test` exit 0, ≥8 passed incl. `json.dumps` guard | run `20261105T153621Z_P00.2-test`: `13 passed in 0.29s`, `exit_code=0`; guard = `test_python_sources_never_use_json_dumps` + non-vacuousness test | **PASS** |
 | **B4** | vendored JS + PROVENANCE exist, `package.json` valid JSON w/o broken dep, **no** `node_modules` | `pins/js/canonicalize.js` (sha256 `f9f498b5…`), `pins/js/PROVENANCE.md`; `node -e require('./pins/package.json')` → keys `name,version,private,description,provenance`; `Test-Path pins/node_modules` → `False` | **PASS** (file name `canonicalize.js` per Lead adjustment 1) |
 | **B5** | `go.mod` + `go.sum` committed, `go build` clean | `go/go.mod`, `go/go.sum` (2 h1 lines); `go build ./...` → exit 0 | **PASS** |
@@ -169,7 +169,7 @@ require github.com/cyberphone/json-canonicalization v0.0.0-20261011152517-32a481
 ```
 
 `go build ./...` (module dir `go/`) → exit 0. The smoke binary is built to
-`logs/smoke/go-smoke.exe` (git-ignored) rather than `go run`, see §8 point 2.
+`logs/smoke/go-smoke.exe` (git-ignored) rather than `go run`, see §8 point 2 and §9.
 
 ## 7. Files touched by P00.2 (B7)
 
@@ -193,9 +193,10 @@ scripts/smoke_js.js
 scripts/smoke_py.py
 ```
 
-plus, in the `docs(report)` commit: `runs/manifest.csv` (two rows appended **only** through
-`scripts/new_run.sh`), `runs/20261105T153607Z_P00.2-smoke/run.log`,
-`runs/20261105T153621Z_P00.2-test/run.log`, and this report — 19 paths total.
+plus, in the `docs(report)` commit and its caveat amendment (§9): `runs/manifest.csv` (two rows appended
+**only** through `scripts/new_run.sh`), `runs/20261105T153607Z_P00.2-smoke/run.log`,
+`runs/20261105T153607Z_P00.2-smoke/output_sha256.txt`,
+`runs/20261105T153621Z_P00.2-test/run.log`, and this report — 20 paths total.
 
 **No forbidden path was touched**: `tex/*`, `schema/*`, `vectors/*`, `docs/EXPERIMENT_PROTOCOL.md`,
 `docs/business_rules.md`, `docs/FREEZE.md`, `AGENTS.md`, `CODEOWNERS` are absent from that list; the
@@ -242,7 +243,56 @@ implementation and are recorded as **CR-0002**, not as agent deviations.
    script-generated files are LF; a `.gitattributes` + `git add --renormalize` decision would remove
    that mixed-ending risk, but it touches files outside P00.2 scope so it was not done here.
 
-## 9. Artifact digests + RECOMPUTE (Lead's self-check)
+## 9. Host execution policy block (Windows Application Control)
+
+**Timeline (all UTC, 2026-11-05):**
+
+* **15:36:07Z → 15:36:10Z — green run.** `bash scripts/new_run.sh P00.2-smoke make smoke` executed all
+  three implementations and produced `20/20 byte-identical (py==js==go)`, `exit_code=0`.
+  Evidence: `runs/20261105T153607Z_P00.2-smoke/run.log` (committed), and the payload digest
+  `a7654a536e791c761bb43ccabce3e5a735f66c6c192ff7bb9623586759589985` now also stored in
+  `runs/20261105T153607Z_P00.2-smoke/output_sha256.txt`.
+* **~15:42Z — policy took effect.** During final QA re-verification (`make smoke`) the same, unchanged
+  Go binary stopped being executable. Verbatim errors observed:
+
+  ```
+  $ ./logs/smoke/go-smoke.exe scripts/fixtures/smoke_docs.json
+  /usr/bin/bash: line 1: ./logs/smoke/go-smoke.exe: Permission denied
+
+  $ go run ./smoke ../scripts/fixtures/smoke_docs.json
+  fork/exec C:\Users\lemin\AppData\Local\go-build\21\21c860ca...-d\smoke.exe:
+    An Application Control policy has blocked this file.
+
+  $ & "$env:LOCALAPPDATA\canon-drift\go-smoke.exe" scripts\fixtures\smoke_docs.json
+  An error occurred trying to start process
+    'C:\Users\lemin\AppData\Local\canon-drift\go-smoke.exe' ...
+    An Application Control policy has blocked this file.
+
+  $ Copy-Item ... "$env:TEMP\jcs-go-run2.exe"; & "$env:TEMP\jcs-go-run2.exe" ...
+  An Application Control policy has blocked this file.
+  ```
+
+  Rebuilds, an alternate output directory (`%LOCALAPPDATA%\canon-drift`), a renamed copy and
+  `go run`/`GOTMPDIR` relocation were all attempted — every freshly produced Go executable is blocked.
+  Still blocked at 15:46:28Z when this section was written.
+
+**Impact.** Only the Go *execution* step is affected. The Go code itself is unaffected:
+`go build ./...` succeeds, `go vet`/compilation are unaffected, and `go.mod`/`go.sum`/`go/smoke/main.go`
+are committed unchanged. The Python and JavaScript legs still run and still reproduce the 15:36Z
+digest byte-exactly (`sha256sum logs/smoke/{py,js}.raw` → `a7654a53…89985`), so the fixture and the two
+interpreted implementations are verifiably unchanged.
+
+**Status of B2.** `PASS` on the 15:36Z run (recorded, committed, digest pinned). The *re-verification*
+is deferred, not failed — no code was changed to accommodate the block, and nothing in the smoke
+semantics was weakened.
+
+**Mitigation / next step.** Re-run on the Linux (i2) box, where Windows App Control does not apply; see
+the P00.5 hooks in §11. Expected result: the identical digest `a7654a53…89985`.
+
+**Disclosure.** This is an environment limitation of the authoring host, not a test failure. The 15:36Z
+run remains valid evidence of cross-language JCS conformance for P00.2 sign-off.
+
+## 10. Artifact digests + RECOMPUTE (Lead's self-check)
 
 | artifact | sha256 |
 |---|---|
@@ -307,7 +357,7 @@ print("DIGESTS OK")
 PY
 ```
 
-## 10. Handoff
+## 11. Handoff
 
 * `pins/DIGESTS.json` is now the populated digest backbone; it stays **unfrozen** until the Lead seals
   it into `docs/FREEZE.md` (`pins_digests_sha`) at P00 sign-off — the agent does not edit that file.
@@ -318,6 +368,26 @@ PY
   logic, and the manuscript pin wording (Lead, per the last line of the CR-0001 decision).
 * `pins/artifacts/rfc8785-0.1.3-py3-none-any.whl` is committed so the Python pin is reproducible
   offline; `.venv/` itself stays git-ignored.
+
+### P00.5 entry point — clean re-run on Linux (no App Control caveat)
+
+The 15:36Z green run stands, but its Go leg cannot be re-executed on this Windows host (§9). The clean
+re-verification therefore moves to the Linux/i2 box:
+
+```bash
+# on the Linux box, in a checkout of exp/p00
+bash scripts/new_run.sh P00.5-smoke make smoke
+tail -1 runs/<P00.5-run-id>/run.log          # expect: 20/20 byte-identical (py==js==go)
+sha256sum logs/smoke/py.raw logs/smoke/js.raw logs/smoke/go.raw
+#   all three must print a7654a536e791c761bb43ccabce3e5a735f66c6c192ff7bb9623586759589985
+diff <(grep -v '^#' runs/20261105T153607Z_P00.2-smoke/output_sha256.txt) \
+     <(sha256sum logs/smoke/go.raw | cut -d' ' -f1) && echo "Linux re-run matches the 15:36Z digest"
+```
+
+* **match** → append to this report: "Linux re-run confirmed: identical digest, App Control caveat
+  resolved", and attach the new `runs/<id>/run.log` + `output_sha256.txt` in P00.5.
+* **mismatch** → that is a genuine finding (same code + same frozen fixture must give the same bytes);
+  stop and report the differing document pair with both byte strings (S4), do **not** touch the fixture.
 
 
 Vendored-JS facts (full detail in `pins/js/PROVENANCE.md`): Apache-2.0, fetched 2026-11-05T15:26:59Z

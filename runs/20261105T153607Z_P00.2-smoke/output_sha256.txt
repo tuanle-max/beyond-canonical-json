@@ -1,0 +1,13 @@
+# canon-drift — payload digest of the P00.2 cross-language smoke gate
+#
+# run:           20261105T153607Z_P00.2-smoke  (started 2026-11-05T15:36:07Z, exit_code=0)
+# subject:       canonical output of the 20 fixture documents, concatenated as one line per document
+# property:      the three legs were byte-identical (py == js == go), so this single value is the
+#                digest of each leg's output as well
+# recompute:     make smoke  &&  sha256sum logs/smoke/py.raw logs/smoke/js.raw logs/smoke/go.raw
+#                (all three must print the value below)
+# note:          on this Windows host the Go leg cannot be re-executed after ~15:42Z because Windows
+#                Application Control blocks freshly built binaries — see TASK_REPORT_P00_2.md §9.
+#                The Python and JavaScript legs still reproduce this digest byte-exactly.
+#
+a7654a536e791c761bb43ccabce3e5a735f66c6c192ff7bb9623586759589985

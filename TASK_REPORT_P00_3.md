@@ -212,7 +212,7 @@ Directory seals (`bash scripts/seal.sh <dir>`) as of this commit:
 | dir | P00.1 report | current |
 |---|---|---|
 | `vectors/` | `b48aff93…` | `b48aff936ebd6da1753293041d458bb161551a3472ff62a4578cc05fd02e48bf` (unchanged) |
-| `docs/` | `9300811e…` | `6657ac6bfa230879c8cba6549fbe156a68e40c5f4da5495fbd3384a4360f3887` (+3 files: synthetic fixtures; 2 modified) |
+| `docs/` | `9300811e…` | `3fb1acaa335ef4a8e373debb84c5a45bcb47916fbd77e4f734a510c67c0c28c6` (+3 files: synthetic fixtures; modified: `SCHEMA_TRACE.md`, `CHANGE_REQUEST.md`, `SIGNOFFS.md`) |
 | `scripts/` | `d28bc160…` | `625096a9fabda0db8c76d4a6ef9fcf8b3d2f0cd2d23f110b1b3fd89700be0fea` (+`gen_synthetic_samples.py`) |
 
 `vectors/` is untouched (P00.3 does not touch vectors), so its seal still matches the P00.1 value —

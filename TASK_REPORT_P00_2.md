@@ -399,3 +399,5 @@ diff <(grep -v '^#' runs/20261105T153607Z_P00.2-smoke/output_sha256.txt) \
 Vendored-JS facts (full detail in `pins/js/PROVENANCE.md`): Apache-2.0, fetched 2026-11-05T15:26:59Z
 by `agent-P00.2`, 2230 bytes, upstream sha256 == vendored sha256, export style **CommonJS**
 (`module.exports = canonicalize;`) so the P00.2 wrapper is a plain `require('../pins/js/canonicalize.js')`.
+
+> **Post-P00.3 note:** `docs/CHANGE_REQUEST.md`, `docs/SCHEMA_TRACE.md`, `pins/requirements.in`, `pins/DIGESTS.json`, `schema/k12_core.json`, `schema/e9_extended.json` (and the `docs/` + `scripts/` directory seals) changed in P00.3. The values above describe this task's own sign-off state; current values and the old -> new mapping are in `TASK_REPORT_P00_3.md` §11.

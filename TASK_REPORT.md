@@ -272,3 +272,5 @@ Directory seals produced by `bash scripts/seal.sh <dir>` (determinism smoke test
 * P00.2 entry points: resolve the py/node/go/rust duplicate-implementation pins, populate
   `pins/DIGESTS.json`, implement `make smoke`, and switch `make test` from "no tests" to a real
   test suite.
+
+> **Post-P00.3 note:** `docs/CHANGE_REQUEST.md`, `docs/SCHEMA_TRACE.md`, `pins/requirements.in`, `pins/DIGESTS.json`, `schema/k12_core.json`, `schema/e9_extended.json` (and the `docs/` + `scripts/` directory seals) changed in P00.3. The values above describe this task's own sign-off state; current values and the old -> new mapping are in `TASK_REPORT_P00_3.md` §11.

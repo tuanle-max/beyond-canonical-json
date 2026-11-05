@@ -221,3 +221,42 @@ Nguồn dò (chỉ đọc, KHÔNG nằm trong repo, không dùng làm nguồn tr
 Quyết định Lead: PENDING
 ```
 
+---
+
+### CR-0003 — Quyết định của Lead (2026-11-05): RESOLVED, Option B
+
+```
+Trạng thái:    RESOLVED — Option B (modified)
+Quyết định:
+  - Chấp nhận các bản file trong thư mục Downloads làm nguồn (tên file không chuẩn):
+      C:\Users\lemin\Downloads\01. IEEE Access - Omission-Aware DR-TEA.pdf / .tex
+      C:\Users\lemin\Downloads\03.USPTO_Patent_Application.md
+  - Danh sách field canonical do Lead cung cấp (10 field K-12 + 6 field miền) được dùng làm SSOT
+    cho schema P00.3.
+  - Cho phép sinh fixture tổng hợp (synthetic) 100 record, seed 42, có ghi nhãn rõ ràng.
+  - APPROVED: thêm dependency `jsonschema>=4.20.0` vào pins/requirements.in và cập nhật
+    pins/DIGESTS.json (block "python" mở rộng với "packages").
+  - Acceptance A1–A7 giữ nguyên; A3 nay validate docs/synthetic_samples_k12.json (80) +
+    docs/synthetic_samples_e9.json (20).
+
+Ghi chú của agent khi thi hành (đã báo Lead, KHÔNG chặn):
+  a) Bốn field miền và tên 10 field: KHÔNG tìm thấy trong bất kỳ bản paper nào (0 hit trên 110+
+     file .tex) và Table 14 chỉ ghi "+6 fields". Vì vậy schema ghi nguồn là "Lead-authorised
+     (CR-0003 B)", không ghi thành trích dẫn trang/khoản (R2).
+  b) Câu được dẫn cho §VII-A p.145931 ("The schema differs from W1 by adding six domain-specific
+     fields …") không tồn tại trong các bản có trên máy → không đưa vào tài liệu.
+  c) Claim 3 của patent dùng bộ nhãn khác (global event identifier, source sequence number,
+     beneficiary identifier, obligation data structure identifier, entity identity commitment,
+     transaction …) → mapping claim 3 → tên field là diễn giải của Lead, không phải trích dẫn.
+  d) Để A1 (10 properties, gồm `ingestion_auth_tag`) và A2 (16 properties) đạt theo nguyên văn:
+     - field thứ 10 đặt tên `ingestion_auth_tag` (Lead ghi `ingestion_auth` trong JSON mẫu);
+     - e9_extended.json inline 16 properties thay vì `allOf: [$ref k12_core.json]`
+       (tương đương ngữ nghĩa, cho phép validate offline độc lập).
+     Nếu Lead muốn giữ đúng tên/allOf như JSON mẫu: đổi 1 dòng mỗi file + cập nhật SCHEMA_TRACE.
+  e) `python -m canon.schema_validator` cần `py/` trên sys.path: đã thêm
+     .venv/Lib/site-packages/canon_drift_py.pth (bước môi trường, không phải dependency mới);
+     ngoài ra chạy được bằng `python py/canon/schema_validator.py`.
+```
+
+Chi tiết thi hành + bằng chứng: `TASK_REPORT_P00_3.md`, `docs/SCHEMA_TRACE.md`.
+

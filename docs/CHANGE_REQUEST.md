@@ -323,7 +323,7 @@ Ngày:          2026-11-05 (host UTC clock)
 Người báo:     implementation agent, task P00.4
 Mục spec:      P00.4 "INPUT FILES" ("30 batch commitments từ DR-TEA Cardano mainnet pilot"),
                A1 (30/30 recomputation match), S2
-Trạng thái:    OPEN — không chặn kỹ thuật, nhưng chặn *cách diễn giải* A1
+Trạng thái:    OPEN — P00.6 đã lấy được manifest THẬT nhưng validation bị chặn bởi CR-0006; A1 vẫn chỉ có bằng chứng synthetic
 
 Mô tả (bằng chứng từ chính file được sinh ra):
   CR-0004 báo manifest vắng mặt; Lead sau đó cấp script `lead_gen_manifest.py`. Script này sinh
@@ -362,4 +362,51 @@ Mô tả (bằng chứng từ chính file được sinh ra):
 Quyết định Lead: giữ CR-0005 **OPEN**; dữ liệu mainnet thật sẽ được inject ở **P00.5**
                 (P00.4 review, 2026-11-05). Vectors đã freeze KHÔNG cần sinh lại. Việc đổi tên
                 file (đề xuất (b)) và câu hỏi 160/200 regression-lock CHƯA được quyết.
+```
+---
+
+## CR-0006 — Real manifest vs. implemented formula mismatch (P00.6)
+
+```
+ID:            CR-0006
+Ngày:          2026-11-05
+Người báo:     implementation agent, task P00.6
+Mục spec:      P00.6 BƯỚC 3.2 (mismatch → CR-0006, KHÔNG sửa hashing.py)
+Trạng thái:    OPEN — chi tiết đầy đủ trong docs/CR-0006-OPEN.md
+
+Tóm tắt:
+  Manifest THẬT đã lấy được (artifact f8c796fb…, results/e7_mainnet_live_manifest.json,
+  30 batches, blocks 13.776.751–13.776.801, 30 tx id thật, tổng 50.430 events).
+  Chuỗi published roots liên tục và genesis prev_root = 0^64.
+  NHƯNG công thức của campaign không tái tạo được bất kỳ root nào: 0/30.
+
+  Nguyên nhân (đã chứng minh, không phải suy đoán):
+    artifact Eq. 6  : r_j = MerkleRoot([r_{j-1}] + B_j)      (prev_root là leaf index 0)
+    campaign Eq.(§6): r_j = H(0x02 || j || r_{j-1} || MerkleRoot(B_j))
+  Tái tạo Eq. 6 của artifact từ seed 42 (scripts/e7_preflight.py dùng random.Random(42),
+  30×1681 events, 1 randint/batch) → khớp 30/30 root đã công bố.
+  Vậy manifest là thật và tái lập được; khác biệt nằm ở CÁCH CHUỖI HOÁ.
+
+  Divergence đầu tiên (j=0):
+    manifest r_j   = 6860e20e18c2ca15c0c4c8e15c50fe6655f45e05a98449108bb2386dd80b1b48
+    campaign would = 243b7c29a7ad371aa040374b0603f37bdbf5432420e21169aa61feadd8f14a32
+
+  Phát hiện phụ: manifest KHÔNG công bố MerkleRoot(B_j) (chỉ có chained root + prev link);
+  tx_id/block chỉ có trong results/e7_mainnet_live.csv; batch_id 0-based.
+
+Bằng chứng:
+  docs/drtea_mainnet_manifest_REAL.json + .provenance.json
+  derived/legacy_validation_real.csv        (30 rows, 0/30 match, lý do từng dòng)
+  derived/legacy_validation_real_eq6.csv    (Eq.6 30/30, campaign 0/30)
+  runs/20261105T224718Z_P00.6-real-manifest/run.log
+  runs/20261105T224734Z_P00.6-eq6-audit/run.log
+
+Ràng buộc đã giữ:
+  - py/canon/hashing.py KHÔNG bị sửa.
+  - CR-0005 vẫn OPEN (bằng chứng A1 vẫn chỉ là synthetic).
+  - Synthetic manifest (docs/drtrea_mainnet_manifest.json) giữ nguyên làm regression fixture;
+    validator vẫn cho 30/30 trên fixture đó (đã kiểm lại sau khi thêm adapter).
+
+Quyết định Lead: PENDING — xem docs/CR-0006-OPEN.md §7 (re-freeze theo artifact / giữ công thức
+                và coi đây là finding / lấy MerkleRoot(B_j) từ tác giả).
 ```

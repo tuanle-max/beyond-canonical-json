@@ -1,0 +1,53 @@
+% =====================================================================================
+% P05.2 STAGED SNIPPET — NOT PART OF THE BUILD
+%
+% Reference : CR-0006 (spec<->implementation divergence in DR-TEA), P00.6 finding
+% Provenance: Lead decision 2026-11-07 ("QUYET DINH LEAD — CR-0006: divergence la finding")
+% Content   : verbatim transcription of the LaTeX block supplied by the Lead in that
+%             decision message. The agent changed nothing inside the prose.
+% Status    : STAGED ONLY. Do NOT \input this file from tex/manuscript.tex.
+%             docs/ is outside `make build-tex`; the Lead inserts the text into the
+%             manuscript manually at P05.2 (results fill stage).
+% Integrity : sha256 of this file is to be recorded in docs/FREEZE.md at the P05 freeze
+%             (per Lead instruction, 2026-11-07).
+%
+% Transcribe-time note for P05.2 (agent observation, no action taken):
+%   the prose contains the Unicode arrow "↔" (in "spec↔implementation"). With llncs +
+%   pdflatex this needs \usepackage[utf8]{inputenc} (or a replacement such as
+%   $\leftrightarrow$). The character was kept verbatim as supplied.
+%   Second note: `\ref{eq:rootchain}` must resolve in the target manuscript; the
+%   manuscript currently labels the root-chaining equation — confirm the label name at
+%   insertion time.
+% =====================================================================================
+
+\subsection{Spec vs.\ Implementation Divergence: DR-TEA Case Study (P00.6 Finding)}
+
+During P00.6 validation against the published DR-TEA mainnet manifest (30 batches,
+50,430 events, Cardano blocks 13,767,751--13,768,801), we discovered a root-chaining
+divergence between our manuscript specification and the artifact implementation:
+
+\begin{itemize}
+\item \textbf{Artifact construction} (\texttt{services/ingestion/merkle.py}, Eq.\ 6 in
+\texttt{specs/formal-model.md}): $r_j = \mathrm{MerkleRoot}([r_{j-1}] + B_j)$, where
+the predecessor root becomes leaf index 0 of the current batch's Merkle tree.
+
+\item \textbf{Manuscript construction} (Eq.\ \ref{eq:rootchain}): 
+$r_j = H(\texttt{0x02} \,\|\, j_{uint64be} \,\|\, r_{j-1} \,\|\, \mathrm{MerkleRoot}(B_j))$,
+with explicit domain separation and batch indexing.
+\end{itemize}
+
+Both formulas are cryptographically sound; the artifact's approach is simpler, while
+ours provides stronger domain separation and explicit batch indexing. Re-running
+\texttt{validate\_legacy\_chain.py} with the artifact's formula reproduced all 30
+published roots exactly (30/30 match, exit 0), confirming the manifest is authentic
+and the divergence is a spec↔implementation gap rather than a data corruption issue.
+
+This finding exemplifies Property P3 (deterministic interoperability) violations:
+two conformant implementations of the same published specification can produce
+different roots due to underspecified chaining semantics. The artifact's construction
+lacks explicit batch indexing, which could theoretically allow batch-order confusion
+attacks in adversarial settings; our construction prevents this via the $j$ field.
+
+We retain the manuscript formula for the remainder of the campaign, as it provides
+clearer security properties. The divergence is reported as CR-0006 (open) and
+documented as a case study of real-world canonicalization drift in published systems.

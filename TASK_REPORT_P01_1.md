@@ -183,6 +183,11 @@ dấu `CR-0007` ngay trong code:
 | B4 | Lead review trước merge | **PENDING** — KHÔNG merge; commit nằm trên `exp/p01` |
 | B5 | 5 NC đều Neq, không Eq | **PASS** (§6.1, §6.3) |
 
+> **Handoff note (P05.2)** — the approved LaTeX subsection for the divergence finding is staged in
+> `docs/P05_2_SNIPPET_divergence.tex` (verbatim from the Lead's 2026-11-07 decision): it is **not**
+> built and **not** `\input`-ed by `tex/manuscript.tex`; the Lead inserts it manually at P05.2.
+> Full handoff record in §12.
+
 ## 10. Artefact & hash
 
 ```
@@ -213,4 +218,36 @@ trường đã gặp ở P00.5 (Device Guard chặn Go) → Linux là đường 
 4. **B4**: review `types.rs` (parse rules) và `equiv.rs` (thứ tự đánh giá) trước merge.
 5. `docs/business_rules.md` vẫn uncommitted — nên commit trước khi freeze để provenance đóng kín.
 6. Task này độc lập với P00.6: P01.3 vẫn chờ **cả** P00.6 (CR-0006) và P01.1 (B1 + CR-0007).
+
+
+## 12. Handoff — P05.2 divergence snippet (Lead Decision 2, APPROVED 2026-11-07)
+
+Lead decision 2026-11-07 §III: *"APPROVED. Agent lưu nguyên văn snippet vào
+`docs/P05_2_SNIPPET_divergence.tex`"*. Trạng thái: **STAGED, chưa chèn vào manuscript**.
+
+| Hạng mục | Nội dung |
+|---|---|
+| File | `docs/P05_2_SNIPPET_divergence.tex` (53 dòng) |
+| sha256 | `06d6efe291919a8061b3921861b03cf0ef3c3e60384ab48dea072d3708fe77a5` |
+| Nội dung | Nguyên văn khối LaTeX của Lead (subsection "Spec vs.\ Implementation Divergence: DR-TEA Case Study"), không sửa một chữ trong prose |
+| Provenance | Lead decision 2026-11-07 ("CR-0006 — divergence là finding"), ghi trong comment đầu file |
+
+Ràng buộc của Lead — đã kiểm:
+
+| Ràng buộc | Trạng thái |
+|---|---|
+| Không thuộc `tex/*` | **OK** — file nằm ở `docs/`, `tex/*` không bị chạm (`git diff p00-close -- tex/` rỗng) |
+| Không build trong `make build-tex` | **OK** — `docs/` ngoài phạm vi build; không có `\input{}` nào trỏ tới file này (grep = 0 hit) |
+| Ghi rõ handoff trong report | **OK** — mục này + callout ở §9 |
+| sha256 ghi vào `docs/FREEZE.md` tại P05 freeze | **PENDING @P05** — `docs/FREEZE.md` đang frozen, agent không sửa; Lead ghi khi P05 freeze |
+
+Hai quan sát lúc transcribe (agent ghi lại, **không** tự sửa text của Lead):
+
+1. Trong prose có ký tự Unicode `↔` ("spec↔implementation"). Với llncs + pdflatex cần
+   `\usepackage[utf8]{inputenc}` hoặc thay bằng `$\leftrightarrow$`. Giữ nguyên như Lead cấp.
+2. `\ref{eq:rootchain}` phải resolve trong manuscript đích — cần xác nhận tên label của phương
+   trình root-chaining tại thời điểm chèn (nếu label khác, sửa `\ref`).
+
+Việc của Lead tại P05.2: chèn snippet vào `tex/manuscript.tex` (sau RQ1 results), cập nhật
+`docs/FREEZE.md` với sha256 ở trên, và (nếu cần) xử lý hai quan sát ở trên.
 

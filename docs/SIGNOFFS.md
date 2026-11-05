@@ -11,6 +11,7 @@ ROLE / R1). `docs/FREEZE.md` remains the SSOT for artifact hashes and is not tou
 | **P00.1** | 2026-11-05 | **PASS** | `TASK_REPORT.md`, `logs/env_versions.txt`, commit `9b0b174` | Skeleton + environment. A3 node sub-item was blocked (npm pin unresolvable) and escalated as CR-0001; resolved in P00.2. `tex/llncs.cls` (S3) supplied by the Lead after this task. |
 | **P00.2** | 2026-11-05 | **PASS** | `TASK_REPORT_P00_2.md`, `pins/DIGESTS.json`, `runs/20261105T153607Z_P00.2-smoke/`, `runs/20261105T153621Z_P00.2-test/`, commits `7a77cf4…4c515a9` | B1–B8 all met. B2 is signed on the 15:36Z green run (20/20 byte-identical, digest `a7654a53…89985`); re-execution on the authoring host is blocked by Windows App Control and was accepted as an environmental limitation (decision **B**), with the clean re-run deferred to P00.5 on the Linux box. |
 | **P00.3** | 2026-11-05 | **PASS** | `TASK_REPORT_P00_3.md`, `schema/k12_core.json`, `schema/e9_extended.json`, `py/canon/schema_validator.py`, `docs/SCHEMA_TRACE.md`, `derived/schema_validation_{k12,e9}.csv`, commits `5bf7aa6…18aa56a` | A1–A7 met: 10/16 properties, 100/100 synthetic records valid, negative control fails as expected, 0 orphan mutators, `make test` still 13 passed. Task first stopped at BƯỚC 1 (CR-0003: inputs absent from `docs/`; §VII-A/Table 14 carry no field list) and was executed under **decision B** with the Lead-supplied field list. Provenance caveat recorded (report §6): the paper/patent citations supplied with decision B could not be verified and were **not** quoted. |
+| **P00.4** | 2026-11-05 | **PASS** | `TASK_REPORT_P00_4.md`, `py/canon/hashing.py`, `vectors/golden_v1.json` (`0785c6cc…`), `derived/legacy_validation.csv`, `derived/os_hash_evidence.log`, `docs/FREEZE.md`, commits `a9ab5b9…3d0f418` | A1–A6 met under **CR-0004 Option 3**: 170/200 vectors OS-anchored (`Get-FileHash`, `certutil` cross-check, 170-row evidence log) + 30/200 manifest-anchored; 30/30 root-chain match is implementation↔generator agreement because the manifest is synthetic (**CR-0005 kept OPEN for the P00.5 mainnet injection**). Interim build `61b551d6…` superseded by `0785c6cc…` before co-sign, so R6 holds. `golden_v1_sha` now co-signed. |
 
 Signed by: **Experiment Lead**, 2026-11-05.
 
@@ -50,15 +51,26 @@ Signed by: **Experiment Lead**, 2026-11-05.
    are **Lead-authorised**, not paper/patent quotations. Before the manuscript pin wording is fixed,
    the Lead should supply the exact section (or a Lead-authored SSOT document) so the citation can be
    made truthfully.
+10. **CR-0004 — Option 3 accepted (P00.4)**: `expected_output` for the non-`root_chain` vectors must
+    be produced by an **OS-level** hash tool, breaking the self-referential loop. Execution: 170
+    vectors via `Get-FileHash -Algorithm SHA256` over the raw pre-image files (batched invocation),
+    cross-checked with `certutil -hashfile`, plus a 170-row evidence log; 30 `root_chain` vectors stay
+    anchored on the manifest's `r_curr`.
+11. **`hashing.py` pre-image API accepted**: the six `*_pre_image()` builders are the sanctioned way to
+    give the OS tool exactly the bytes the formulas hash — no duplicated formula logic. Behaviour
+    unchanged (the interim vector build still recomputed 200/200 after the refactor).
+12. **Supersession before co-sign accepted**: the interim vector build `61b551d6…` was replaced by
+    `0785c6cc…` *before* the Lead co-signed, so R6 is intact; the old bytes stay in git history
+    (`f05ab55`). `golden_v1_sha` is now co-signed in `docs/FREEZE.md`.
 
 ## Still open (not part of these sign-offs)
 
 | item | owner | state |
 |---|---|---|
-| `docs/FREEZE.md` — six hashes (`manuscript_tex_sha`, `protocol_sha`, `golden_v1_sha`, `corpus_sha`, `pins_digests_sha`, `ssot_commit_sha`) | Lead | all `pending`; frozen only at the P00 close-out signature |
+| `docs/FREEZE.md` | **Lead** | `golden_v1_sha` = `0785c6cc…` **co-signed** at P00.4; the other five (`manuscript_tex_sha`, `protocol_sha`, `corpus_sha`, `pins_digests_sha`, `ssot_commit_sha`) remain `pending`, frozen only at the P00 close-out signature |
 | P00.5 — Go leg re-run on Linux, must match `a7654a53…89985` | agent, next phase | hooks in `TASK_REPORT_P00_2.md` §11 |
 | Manuscript pin wording (CR-0001 closing line) | Lead | “amended at results-fill stage; agent must not edit tex/” |
-| `schema/*` (P00.3) and `vectors/golden_v1.json` (P00.4) | next tasks | `schema/*` delivered and signed in P00.3; `vectors/` still untouched (seal `b48aff93…`) |
-| **P00.4 input** — `docs/drtrea_mainnet_manifest.json` (30 batch commitments) | **Lead** | **NOT PRESENT** as of 2026-11-05 (`Test-Path` → `False`); P00.4 must stop at **S1** until the Lead places the file |
+| `schema/*` (P00.3) and `vectors/golden_v1.json` (P00.4) | done | `schema/*` signed in P00.3; `vectors/golden_v1.json` frozen **and signed** in P00.4 (`0785c6cc…`) |
+| **CR-0005** — `docs/drtrea_mainnet_manifest.json` is **synthetic** (`tx_synthetic_*`, `synthetic_merkle_*`), so A1 is implementation↔generator agreement | **Lead** | **OPEN**, per Lead decision: mainnet injection deferred to **P00.5**; frozen vectors do not need to change |
 | Provenance of schema field names (CR-0003 §9 above) | **Lead** | open; needed before the manuscript pin wording is fixed |
 

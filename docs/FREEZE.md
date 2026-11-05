@@ -12,7 +12,7 @@ Agents must never edit this table (AGENTS.md R1) and must never invent a hash (A
 |---|---|---|---|---|
 | `manuscript_tex_sha` | `tex/manuscript.tex` | pending | — | pending |
 | `protocol_sha` | `docs/EXPERIMENT_PROTOCOL.md` | pending | — | pending |
-| `golden_v1_sha` | `vectors/golden_v1.json` | `0785c6cc0ea35eaa63aca595493a76aad8de9565c91783c3d042490f9d0b876f` | P00.4 | frozen @P00.4 (CR-0004 method: 170 OS-anchored + 30 manifest-anchored; supersedes the interim `61b551d6…` build; Lead co-sign pending) |
+| `golden_v1_sha` | `vectors/golden_v1.json` | `0785c6cc0ea35eaa63aca595493a76aad8de9565c91783c3d042490f9d0b876f` | P00.4 | frozen @P00.4 (CR-0004 method: 170 OS-anchored + 30 manifest-anchored; supersedes the interim `61b551d6…` build; **co-signed by the Lead**, `docs/SIGNOFFS.md`, P00.4 review 2026-11-05) |
 | `corpus_sha` | `raw/` (corpus seal) | pending | — | pending |
 | `pins_digests_sha` | `pins/DIGESTS.json` | pending | — | pending |
 | `ssot_commit_sha` | git commit containing the frozen SSOT | pending | — | pending |

@@ -359,5 +359,7 @@ Mô tả (bằng chứng từ chính file được sinh ra):
   Kèm theo: xác nhận 160/200 vector là regression lock (câu hỏi thiết kế ở CR-0004), hoặc cấp
   fixture độc lập cho leaf_legacy / internal_node / leaf_v2 / s2_leaf_v1 / s2_leaf_v2.
 
-Quyết định Lead: PENDING
+Quyết định Lead: giữ CR-0005 **OPEN**; dữ liệu mainnet thật sẽ được inject ở **P00.5**
+                (P00.4 review, 2026-11-05). Vectors đã freeze KHÔNG cần sinh lại. Việc đổi tên
+                file (đề xuất (b)) và câu hỏi 160/200 regression-lock CHƯA được quyết.
 ```

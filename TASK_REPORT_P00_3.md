@@ -207,7 +207,7 @@ them. (This is also why a re-run of the P00.1/P00.2 `RECOMPUTE` blocks now diffe
 | `schema/k12_core.json` | `TASK_REPORT.md` §6 | `3113675be82ba844f584799289e2a458e9cca5ac02ffcb11b7031e499331dc06` (§1) |
 | `schema/e9_extended.json` | `TASK_REPORT.md` §6 | `938c99d43bed43df164274cf6a7c693e89f0c22512b05455bf93856462562b9f` (§1) |
 
-Directory seals (`bash scripts/seal.sh <dir>`) as of this commit:
+Directory seals (`bash scripts/seal.sh <dir>`) **as of commit `18aa56a`** (point-in-time: any later change under `docs/` or `scripts/` shifts them, e.g. CR-0004; the live command is authoritative):
 
 | dir | P00.1 report | current |
 |---|---|---|

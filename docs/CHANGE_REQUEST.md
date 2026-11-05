@@ -260,3 +260,55 @@ Ghi chú của agent khi thi hành (đã báo Lead, KHÔNG chặn):
 
 Chi tiết thi hành + bằng chứng: `TASK_REPORT_P00_3.md`, `docs/SCHEMA_TRACE.md`.
 
+---
+
+## CR-0004 — P00.4 blocked at S1: mainnet manifest absent
+
+```
+ID:            CR-0004
+Ngày:          2026-11-05 (host UTC clock)
+Người báo:     implementation agent, task P00.4
+Mục spec:      P00.4 "INPUT FILES" + BƯỚC 2 (legacy root-chain validation) + S1
+Trạng thái:    OPEN — BLOCKING (task dừng trước BƯỚC 1)
+
+Mô tả:
+  docs/drtrea_mainnet_manifest.json KHÔNG tồn tại. Bằng chứng (chạy trên host này):
+    Test-Path docs/drtrea_mainnet_manifest.json   -> False
+    docs/*.json hiện chỉ có: synthetic_samples_k12.json, synthetic_samples_e9.json (P00.3)
+    Quét tên file (manifest|mainnet|batch|cardano|drtrea) trên Downloads/Desktop/Documents/
+      OneDrive (depth 3) -> chỉ có manifest của project TREX (trex-experiments/...), không liên quan.
+    Quét nội dung 276 file .json/.csv/.txt trong trex-experiments cho 'r_prev'|'merkle_root'|'r_curr'
+      -> 0 hit.
+    Quét 6 file .json trong Downloads cho đồng thời 'r_prev' và 'merkle_root' -> 0 hit.
+  => Không có bản manifest nào trên máy, không chỉ thiếu ở docs/.
+
+  Ghi chú: Lead đã nói trước ở sign-off P00.3 rằng nếu thiếu file này thì agent trigger S1 và
+  dừng — đó chính là hành vi đang thực hiện.
+
+Vì sao agent KHÔNG làm trước BƯỚC 1/3/4 (dù chúng không cần manifest):
+  a) S1 quy định dừng task; và
+  b) về mặt khoa học, BƯỚC 4 freeze 200 golden vectors là bất khả nghịch (R6). Freeze trước khi
+     đối chiếu công thức với 30 root-chain thật sẽ đóng băng vĩnh viễn một công thức *chưa được
+     kiểm chứng* — đúng loại lỗi mà chính chiến dịch này nghiên cứu. Thứ tự đúng là:
+     validate trên dữ liệu thật (BƯỚC 2) -> rồi mới freeze (BƯỚC 3–4).
+
+Câu hỏi thiết kế kèm theo (không chặn, nhưng cần Lead trả lời trước khi freeze):
+  Manifest chỉ chứa dữ liệu cấp *root-chain* (j, r_prev, merkle_root, r_curr). Nó KHÔNG kiểm chứng
+  được leaf_legacy / internal_node / leaf_v2 / s2_leaf_v1 / s2_leaf_v2 — tức 160/200 vector sẽ do
+  chính implementation sinh ra và đối chiếu với chính nó (self-referential: khóa regression, không
+  phải bằng chứng độc lập). Nếu muốn golden vectors có giá trị conformance, cần thêm ít nhất một
+  vector mồi độc lập cho mỗi công thức (ví dụ một leaf + một internal node có giá trị công bố trong
+  artifact repo của pilot DR-TEA), hoặc chấp nhận ghi rõ trong report rằng vectors là regression lock.
+
+Đề xuất (chọn 1):
+  (a) Lead đặt docs/drtrea_mainnet_manifest.json (30 batch, đúng 6 field) -> agent chạy P00.4
+      nguyên văn (BƯỚC 1–5), freeze sau khi 30/30 khớp.
+  (b) Lead cấp thêm fixture độc lập cho 5 công thức leaf/internal/s2 (tối thiểu 1 mỗi loại) ->
+      vectors có giá trị conformance thực sự; vẫn cần (a) cho root_chain.
+  (c) Lead cho phép làm trước BƯỚC 1 + sinh vectors nhưng KHÔNG freeze (không sửa FREEZE.md,
+      không chmod 444) cho tới khi có manifest; đánh dấu A1/A3/A4 "deferred".
+  (d) Hoãn P00.4.
+
+Quyết định Lead: PENDING
+```
+

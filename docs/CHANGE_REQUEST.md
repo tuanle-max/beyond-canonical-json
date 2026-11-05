@@ -312,3 +312,52 @@ Câu hỏi thiết kế kèm theo (không chặn, nhưng cần Lead trả lời 
 Quyết định Lead: PENDING
 ```
 
+
+---
+
+## CR-0005 — P00.4 manifest is synthetic, not the Cardano mainnet pilot
+
+```
+ID:            CR-0005
+Ngày:          2026-11-05 (host UTC clock)
+Người báo:     implementation agent, task P00.4
+Mục spec:      P00.4 "INPUT FILES" ("30 batch commitments từ DR-TEA Cardano mainnet pilot"),
+               A1 (30/30 recomputation match), S2
+Trạng thái:    OPEN — không chặn kỹ thuật, nhưng chặn *cách diễn giải* A1
+
+Mô tả (bằng chứng từ chính file được sinh ra):
+  CR-0004 báo manifest vắng mặt; Lead sau đó cấp script `lead_gen_manifest.py`. Script này sinh
+  dữ liệu TỔNG HỢP, không phải dữ liệu pilot:
+    merkle_root  = sha256("synthetic_merkle_<j>")              <- tiền tố literal "synthetic_merkle_"
+    tx_id        = "tx_synthetic_<%04d>"
+    block        = 13776751 + (j - 1)                          <- đánh số liên tục, không kiểm chứng được
+    r_curr       = H(0x02 || j_be8 || r_prev || merkle_root)   <- ĐÚNG công thức root_chain BƯỚC 1.1
+
+  Hệ quả khoa học: vì r_curr được sinh bằng chính công thức đang được kiểm tra, phép so sánh
+  30/30 là **kiểm tra nhất quán giữa implementation và generator**, không phải bằng chứng khớp với
+  chuỗi DR-TEA Cardano mainnet. Nếu report/manuscript ghi "validated against 30 mainnet batches" thì
+  đó là tuyên bố SAI về provenance (R2) — đúng loại lỗi mà chính bài báo nghiên cứu.
+
+  Rủi ro trình bày: tên file `docs/drtrea_mainnet_manifest.json` hàm ý dữ liệu mainnet trong khi nội
+  dung tự nhận synthetic (tx_synthetic_…). Người đọc không kiểm tra kỹ sẽ trích dẫn sai.
+
+Đã làm (không chặn tiến độ, và không nói sai):
+  - Chạy script Lead nguyên văn; commit cả script (scripts/lead_gen_manifest.py, giữ verbatim) để
+    nguồn gốc synthetic là kiểm toán được.
+  - derived/legacy_validation.csv: 30/30 match, đúng 5 cột spec (j, tx_id, block, r_curr, match);
+    tx_id tự nó ghi "tx_synthetic_".
+  - 200 golden vectors đã freeze (sha256 61b551d6…); report ghi rõ chúng là **regression lock**:
+    chỉ root_chain có kiểm tra ngoài, và kiểm tra đó cũng chạy trên manifest synthetic.
+
+Đề xuất (chọn 1; (b) là khuyến nghị của agent):
+  (a) Giữ tên file hiện tại + nhãn provenance như report này; trước khi viết manuscript thay bằng
+      dữ liệu mainnet thật rồi chạy lại BƯỚC 2. Golden vectors KHÔNG cần sinh lại (R6).
+  (b) Đổi tên thành docs/drtrea_manifest_synthetic.json (+ sửa script và tham chiếu) để tên phản
+      ánh đúng nội dung; khi có dữ liệu thật thì thêm file mainnet riêng, không ghi đè.
+  (c) Cấp dữ liệu mainnet thật (30 batch: tx_id, block, merkle_root, r_prev, r_curr) -> agent chạy
+      lại validation; nếu lệch thì dừng theo S2, báo cặp lệch, KHÔNG sửa công thức.
+  Kèm theo: xác nhận 160/200 vector là regression lock (câu hỏi thiết kế ở CR-0004), hoặc cấp
+  fixture độc lập cho leaf_legacy / internal_node / leaf_v2 / s2_leaf_v1 / s2_leaf_v2.
+
+Quyết định Lead: PENDING
+```

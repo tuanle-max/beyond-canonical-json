@@ -188,3 +188,48 @@ make test                                                        # 13 passed
 * Nothing in `vectors/`, `pins/`, `schema/`, `tex/`, `docs/FREEZE.md` or `py/canon/hashing.py` was
   touched by this task.
 
+
+## 10. Lead Decision (2026-11-07)
+
+> Transcribed verbatim from the Lead's 2026-11-07 decision message ("QUYẾT ĐỊNH LEAD: CR-0006 —
+> DIVERGENCE LÀ FINDING, KHÔNG PHẢI BUG"). The decision text is the Lead's; the agent only appended
+> it here and made no change to any frozen artefact.
+
+**Status**: P00.6 closed as "divergence finding"
+
+**Rationale**:
+
+- The divergence between manuscript formula (Eq. `\ref{eq:rootchain}`) and artifact formula
+  (Eq. 6 in `specs/formal-model.md`) is a real spec↔implementation gap
+- This exemplifies Property P3 violations: two implementations of the same spec produce different
+  roots
+- The artifact's formula is simpler but lacks explicit batch indexing
+- Our manuscript formula provides stronger domain separation and batch indexing
+- Re-running with artifact's formula reproduced 30/30 roots, confirming manifest authenticity and
+  ruling out data corruption
+- Agent correctly followed R8 (stop, don't modify `hashing.py` to force match)
+
+**Decision**:
+
+- Retain manuscript formula for remainder of campaign
+- Report divergence as CR-0006 (open) and document as case study
+- Unblock P01.3 (P00.6 closed as finding)
+- CR-0005 remains open (synthetic manifest still valid for regression testing)
+
+**Scientific value**:
+
+This finding demonstrates that even published, peer-reviewed systems can suffer from silent
+canonicalization drift when chaining semantics are underspecified. The divergence is not a bug in
+either implementation; it is a spec gap that survived conformance testing and mainnet deployment.
+
+**Consequences for the campaign (agent's reading, for confirmation)**:
+
+| Item | Before | After |
+|---|---|---|
+| `py/canon/hashing.py` | manuscript formula, frozen | **unchanged** — manuscript formula retained (R8 respected, no v2) |
+| `vectors/golden_v1.json` | frozen `0785c6cc…` | **unchanged** — no `golden_v2.json` is created |
+| `docs/CR-0006-OPEN.md` | OPEN | **unchanged** (already correct) — CR-0006 stays OPEN as the documented divergence |
+| `docs/FREEZE.md` | frozen rows | **unchanged** |
+| P00.6 gate | OPEN → P01.3 blocked | **CLOSED as finding** → P00.6 no longer blocks P01.3 |
+| Manuscript | Eq. `\ref{eq:rootchain}` | retained; the divergence becomes a new subsection at **P05.2** (Lead's text supplied verbatim in the 2026-11-07 message; `tex/*` remains Lead-owned and untouched by the agent) |
+

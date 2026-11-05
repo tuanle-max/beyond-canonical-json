@@ -99,12 +99,28 @@ Consequently:
    lost) — correct freely if the wording differs;
 2. the close-out was executed after the Lead re-sent the decision (**option A**): `pins_digests_sha` and `ssot_commit_sha` frozen in `docs/FREEZE.md`, committed as `chore(close-out): freeze pins_digests_sha + ssot_commit_sha`, and tagged **`p00-close`** on that commit.
 
-P00.6 gate status: OPEN → P01.3 blocked
-P01.1 gate status: IMPLEMENTED, REVIEW PENDING -> P01.3 blocked
-  commit `feat(boo): specification-level business object oracle` on `exp/p01`
-  B2 (dependency isolation) PASS - B3 (abstain coverage) PASS - B5 (5 NC) PASS
-  B1 (50+50 Lead-authored pairs) OPEN - golden set is a 5+5 agent placeholder; `golden_set_is_complete` is `#[ignore]`d
-  B4 (Lead review, no merge) OPEN - CR-0007 (6 under-specified rules) OPEN
-  evidence: `runs/20261105T232704Z_P01.1-boo/run.log` - `libboo.rlib` c95ad04a... - 16/16 tests, 0 warnings
-  caveat: build host is the Linux container (p005); the Windows host has no MSVC `link.exe`
-P01.3 can start when BOTH P00.6=CLOSED and P01.1=merge-approved
+## P00.6 Sign-off (Lead, 2026-11-07)
+
+- **Status**: CLOSED as "divergence finding"
+- **Verdict**: Agent correctly identified spec<->implementation divergence (CR-0006)
+- **Artifact**: Authentic (30/30 match with artifact's own formula from seed 42)
+- **Manuscript formula**: Retained (stronger cryptographic design)
+- **Decision**: Divergence reported as finding, not fixed
+- **CR-0005**: Remains OPEN (synthetic manifest still valid for regression testing)
+- **CR-0006**: OPEN - documented spec<->implementation divergence in DR-TEA
+- **Gate P01.3**: UNBLOCKED (P00.6 closed as finding)
+
+## Gate Status Update (2026-11-07)
+
+- **P00.6**: CLOSED as "divergence finding" (CR-0006 documented). No longer blocks P01.3.
+- **P01.1**: IMPLEMENTED, REVIEW PENDING - commit `feat(boo): specification-level business object
+  oracle` on `exp/p01`; B2 (dependency isolation) / B3 (abstain coverage) / B5 (5 NC) PASS;
+  B1 (50+50 Lead-authored pairs) and B4 (Lead review) OPEN; CR-0007 OPEN (6 under-specified rules).
+  - Note from the agent: the Lead's 2026-11-07 note says "waiting for Lead to write
+    business_rules.md", but `docs/business_rules.md` **v1.0 (signed)** was already present and
+    read-only for the agent (sha256 `286e82ccf59c83ec907ee92b5ed128576edacd264be5c2aa33e01bc81701225b`),
+    and P01.1 was executed against it. If the Lead issues a different `business_rules.md`, P01.1
+    must be re-run and CR-0007 superseded.
+- **P01.3**: UNBLOCKED with respect to P00.6; still waits for P01.1 = merge-approved.
+- **Ledger unchanged**: `py/canon/hashing.py` and `vectors/golden_v1.json` (`0785c6cc...`) untouched;
+  no `golden_v2.json` created; `docs/FREEZE.md` untouched.

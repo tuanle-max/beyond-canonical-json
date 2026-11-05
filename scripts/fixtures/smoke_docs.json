@@ -1,0 +1,22 @@
+[
+  {"a": 2, "b": 1},
+  {"m": "middle", "a": "first", "z": "last"},
+  {"arr": [3, 2, 1], "outer": {"a": 1, "b": 2}},
+  {"list": [1, "two", true, null, {"k": "v"}, []]},
+  {},
+  [],
+  {"esc": "a\"b\\c\nd\te\u0001f"},
+  {"unicode": "éàüñÇ日本語😀", "combining_checked": "éàüñÇ日本語😀"},
+  {"nums": [1000.0, 0.5, -2.25]},
+  {"big": 1000.0, "exp": 1e3, "half": 0.5, "neg": -2.25, "int": 9007199254740991},
+  {"a": {"nested": {"deep": {"deeper": [1, 2, {"x": "y"}]}}}},
+  {"chave": "valor", "ключ": "значение"},
+  [{"a": 1, "b": 2}, {"c": 3, "d": 4}],
+  {"empty_obj": {}, "empty_arr": [], "filled": [1]},
+  {"strings": ["", "a", "ab", "  spaces  "]},
+  {"bools": [true, false, null], "num": 0},
+  {"mixed": {"arr": [{"z": 1, "a": 2}, {"y": [3]}]}},
+  {"ctrl": "\u0000\u001f"},
+  {"2": "two", "1": "one", "10": "ten"},
+  {"empty": {}, "order": [3, 1, 2], "n": 42, "max_safe_int": 9007199254740991, "labels": {"α": "alpha", "β": "beta"}}
+]

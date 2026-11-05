@@ -34,11 +34,24 @@ npm-pins:
 rust-init:
 	cd crates/boo && cargo build
 
-smoke:
-	@echo "implemented @P00.2"
+# ---- smoke: cross-language JCS gate (P00.2) -------------------------------------------
+# Three independent implementations — Python rfc8785, the vendored ES6 JavaScript reference
+# implementation (pins/js/canonicalize.js) and the pinned Go module — must agree byte-for-byte
+# on the 20 frozen documents of scripts/fixtures/smoke_docs.json.
+SMOKE_FIXTURE ?= scripts/fixtures/smoke_docs.json
+SMOKE_TMP     ?= logs/smoke
 
+smoke:
+	@test -d $(SMOKE_TMP) || mkdir -p $(SMOKE_TMP)
+	@$(VENV_BIN)/python scripts/smoke_py.py $(SMOKE_FIXTURE) > $(SMOKE_TMP)/py.raw
+	@node scripts/smoke_js.js $(SMOKE_FIXTURE) > $(SMOKE_TMP)/js.raw
+	@cd go && go build -o ../$(SMOKE_TMP)/go-smoke.exe ./smoke
+	@./$(SMOKE_TMP)/go-smoke.exe $(SMOKE_FIXTURE) > $(SMOKE_TMP)/go.raw
+	@paste -d '|' $(SMOKE_TMP)/py.raw $(SMOKE_TMP)/js.raw $(SMOKE_TMP)/go.raw | awk -F'|' 'BEGIN { printf "%-3s %-5s %s\n", "#", "SMOKE", "canonical bytes (python leg)" } { n++; ok = ($$1 == $$2 && $$2 == $$3); if (ok) { printf "%-3d %-5s %s\n", n, "PASS", substr($$1, 1, 84) } else { bad++; printf "%-3d %-5s %s\n", n, "FAIL", substr($$1, 1, 84); printf "       py: %s\n       js: %s\n       go: %s\n", $$1, $$2, $$3 } } END { printf "----\n%d/%d byte-identical (py==js==go)\n", n - bad, n; exit (bad > 0) }'
+
+# ---- test: unit + json.dumps guard suite (P00.2) ---------------------------------------
 test:
-	pytest -q py/
+	$(VENV_BIN)/pytest -q py/
 
 build-tex:
 	pdflatex -halt-on-error -output-directory tex/build tex/manuscript.tex

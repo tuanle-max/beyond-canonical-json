@@ -469,3 +469,37 @@ Tóm tắt: sáu điểm dưới đây không suy ra được duy nhất từ v1
 Ghi chú thêm (không phải CR): §3 nói source_seq đảo lộn là "REJECT ở tầng mutator, không phải BOO"
 → BOO KHÔNG kiểm tra tính đơn điệu của source_seq. Đây là chủ ý của spec, agent giữ nguyên.
 ```
+
+---
+
+### CR-0007 — Quyết định của Lead (2026-11-07): RESOLVED
+
+```
+Trạng thái:    RESOLVED — 7 điểm, 2 AMEND tường minh + 5 xác nhận qua policy B1
+Căn cứ:        Lead prompt "P01.1 COMPLETION" (2026-11-07) = policy B1 + 2 AMEND (BƯỚC 1.1, 1.2)
+Thi hành:      commits on exp/p01
+                 30d3c47 fix(boo): apply CR-0007 amendments (strict hex64, 1000ms tolerance)
+                 c9f76de feat(boo): generate 100 golden pairs per Lead-approved policy
+                 1df7b9b test(boo): golden set 100/100 verdict match
+               kết quả: golden_set: pairs=100 eq=50 negative=35 abstain=15 mismatches=0
+
+Giải quyết từng điểm:
+  (1) status alias map      -> dùng alias hiện tại (PAID/paid/Paid/pAiD -> COUNTERSIGNED) cho 10 pair
+                               Eq; KHÔNG cấp alias mới ⇒ hiểu là "không có alias khác" (theo phạm vi).
+  (2) mandatory vs optional -> xác nhận cách chia của agent: 9 mandatory + obligation_ref optional
+                               + 6 E9 bắt buộc khi schema=e9 (18 Neq + 10 Eq + 3 Abstain minh hoạ).
+  (3) vị trí metadata       -> per-record {"unit","tz","schema_version"} như đã implement (9 pair).
+  (4) dung sai timestamp    -> AMEND tường minh: TIMESTAMP_TOLERANCE_MS = 1000 (|Δ| > 1000 → Neq).
+  (5) reason code           -> giữ INSUFFICIENT_METADATA + tên field; KHÔNG tạo vocabulary mới.
+  (6) M8 unit scaling       -> không có phép quy đổi; policy đã BỎ ví dụ "amount minor-unit string
+                               -> int" ⇒ chỉ dùng normalization có căn cứ §2.
+  (7) 0x prefix (agent bổ sung) -> AMEND tường minh: strict hex64, reject "0x"/"0X".
+
+Ghi chú liêm chính của agent:
+  - Nội dung trả lời của Lead cho CR-0007 chỉ được mã hoá VẬN HÀNH trong prompt (2 AMEND +
+    phân bổ pair), không có văn bản trả lời riêng cho từng điểm. Vì vậy (4) và (7) được ghi là
+    "tường minh"; (2)(3)(5)(6) là "xác nhận gián tiếp qua policy"; (1) là "theo phạm vi".
+  - Nếu ý Lead khác ở (1)(2)(3)(5)(6): chỉ cần sửa policy + regenerate golden set, KHÔNG phải
+    sửa code (trừ (2) nếu obligation_ref thành mandatory, khi đó compare_core phải đổi).
+```
+

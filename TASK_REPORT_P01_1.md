@@ -17,13 +17,13 @@ Trạng thái:  IMPLEMENTED — PASS hết test hiện có; B1 (100 pair) và CR
 | Typed structs §2 | 16 field (10 K-12 + 6 E9), reject conditions ở parse | `crates/boo/src/types.rs` |
 | `equivalent()` / `equivalent_extended()` | Eq / Neq / Abstain đúng §6 | `crates/boo/src/equiv.rs` |
 | CLI `boo check` | output JSON + exit 0/1/2/3 | `crates/boo/src/main.rs` |
-| Golden set (placeholder 5+5) | 10/10 verdict khớp, CLI cũng 10/10 | §6 dưới đây |
+| Golden set B1 (100 pairs, seed 42) | **100/100 verdict + reason khớp** | §13 |
 | proptest | reflexivity 256 case, symmetry 256 case, single-field mutation 256 case — PASS | §6 |
 | Negative controls §4 (NC1–NC5) | 5/5 Neq, không collapse | §6 |
 | Abstain coverage §5 | unit / tz / schema_version / missing mandatory / missing E9 domain | §6 |
 | B2 dependency isolation | `cargo tree` 0 hit mutator, grep 0 hit | §7 |
 | Warnings | 0 | run log §6 |
-| Test suite | 16 pass, 0 fail, 1 ignored (B1 gate) | `runs/20261105T232704Z_P01.1-boo/run.log` |
+| Test suite | 17 pass, 0 fail (7 lib + 2 golden-set + 8 proptests) | `runs/20261105T235057Z_P01.1-golden-set/run.log` |
 
 ## 2. Provenance của input
 
@@ -77,8 +77,8 @@ không định nghĩa phép quy đổi nào → xem CR-0007 (6).
 
 ## 5. Lỗi thật phát hiện trong quá trình validate (không phải workaround)
 
-Test tự viết đã bắt được 3 defect thật của agent + 1 điểm lỏng của test. Ghi lại để Lead audit chất
-lượng validation (R2, R8):
+Test tự viết đã bắt được 4 defect thật của agent + 1 điểm lỏng của test (D5 lộ ra ở bước B1). Ghi
+lại để Lead audit chất lượng validation (R2, R8):
 
 | # | Triệu chứng | Nguyên nhân | Sửa |
 |---|---|---|---|
@@ -86,6 +86,7 @@ lượng validation (R2, R8):
 | D2 | `if z >= 0 { z } else { z - 146_096 } / 146_097` — nhánh else "nuốt" phép chia | quy tắc parse Rust: block sau `else` là expression nên `/ 146_097` gắn vào else-block | thêm ngoặc: `(if … { … } else { … }) / 146_097` (2 chỗ) |
 | D3 | proptest panic "attempt to subtract with overflow" | `left.epoch_ms() - right.epoch_ms()` tràn i64 khi timestamp = `i64::MAX` | `saturating_sub(..).unsigned_abs()` |
 | D4 | `{"semester": "2026-3"}` được `Record` chấp nhận | khi parse bằng `Record`, field E9 là unknown field nên serde bỏ qua | test tách đúng schema (E9 field phải parse bằng `ExtendedRecord`); hành vi lib là đúng vì k12 không có field đó |
+| D5 | `golden_set.json` có hash khác nhau giữa Windows và Linux (ecaf6280… vs 7220682b…) | `Path.write_text` dịch `\n` → `\r\n` trên Windows, nên generator không tái lập theo byte | buộc `newline="\n"` ở cả hai chỗ ghi; re-run cho **byte-identical** (7220682b…), đã chứng minh trong run log §13.3 |
 
 Không defect nào bị che bằng cách nới rule; D1–D3 là bug thuần tuý của implementation.
 
@@ -161,6 +162,10 @@ jsoncanonicalizer). Đây là điều kiện để oracle có giá trị độc 
 
 ## 8. Diễn giải chờ Lead — CR-0007
 
+> **CR-0007 đã RESOLVED ngày 2026-11-07** (Lead): (4) dung sai 1000 ms, (7) strict hex64 — hai điểm
+> này đã AMEND vào code (§13.1); (2)(3)(5)(6) được policy B1 xác nhận gián tiếp; (1) dùng alias map
+> hiện tại. Chi tiết đối chiếu từng điểm ở §13.4.
+
 S1 buộc phải mở CR thay vì tự suy diễn. Sáu điểm đã ghi `docs/CHANGE_REQUEST.md` (CR-0007) và đánh
 dấu `CR-0007` ngay trong code:
 
@@ -177,7 +182,7 @@ dấu `CR-0007` ngay trong code:
 
 | Mã | Nội dung | Trạng thái |
 |---|---|---|
-| B1 | Golden set 100/100 (50 Eq + 50 Neq/Abstain) | **PENDING** — agent mới có 5+5 placeholder; test `golden_set_is_complete` đã viết và `#[ignore]`, chạy `cargo test -- --ignored` sau khi Lead điền |
+| B1 | Golden set 100/100 (50 Eq + 50 Neq/Abstain) | **PASS** — 100 pair (seed 42), **100/100** verdict + reason khớp (§13.2) |
 | B2 | Không dependency chung với mutator | **PASS** (§7) |
 | B3 | Mọi Abstain condition của §5 có ≥1 test | **PASS** — `abstain_conditions_are_covered`: unit / tz / schema_version / missing mandatory / missing E9 domain |
 | B4 | Lead review trước merge | **PENDING** — KHÔNG merge; commit nằm trên `exp/p01` |
@@ -250,4 +255,132 @@ Hai quan sát lúc transcribe (agent ghi lại, **không** tự sửa text của
 
 Việc của Lead tại P05.2: chèn snippet vào `tex/manuscript.tex` (sau RQ1 results), cập nhật
 `docs/FREEZE.md` với sha256 ở trên, và (nếu cần) xử lý hai quan sát ở trên.
+
+
+## 13. B1 — golden set completion (2026-11-07)
+
+### 13.1 Hai AMEND của CR-0007 đã apply
+
+| CR-0007 | Thay đổi code | Commit |
+|---|---|---|
+| (7) strict hex64 | `Commitment::from_hex` **bỏ** `strip_prefix("0x")`; chỉ 64 ký tự lowercase hex. Unit test `commitments_are_strict_hex64` cover: accept 64 hex, reject `0x`+64, reject `0X`+64, reject 62 ký tự, reject uppercase, reject non-hex | `30d3c47` |
+| (4) dung sai 1000 ms | `TIMESTAMP_TOLERANCE_MS = 1000` đặt trong `equiv.rs` (một định nghĩa duy nhất, `lib.rs` re-export); `|Δ| <= 1000` → Eq, `> 1000` → Neq | `30d3c47` |
+
+`cargo test` sau AMEND: vẫn 16 pass (chưa có golden set mới) — không regression.
+
+### 13.2 Phân bổ 100 pair (Lead policy 2026-11-07) và kết quả
+
+| category | kỳ vọng | số pair | cơ sở rule |
+|---|---|---:|---|
+| `eq_status_alias` | Eq | 10 | §2 alias map (CR-0007(1)) |
+| `eq_timestamp_format` | Eq | 10 | §2 timestamp: epoch ms ↔ RFC 3339 cùng instant |
+| `eq_optional_absent` | Eq | 10 | §6 + M3: `obligation_ref` vắng cả hai bên |
+| `eq_identity_k12` | Eq | 10 | §6 reflexivity (k12) |
+| `eq_identity_e9` | Eq | 10 | §6 reflexivity (e9) |
+| `neq_mandatory` | Neq | 18 | §6: 9 mandatory field × 2 |
+| `neq_cross_field` | Neq | 2 | §3 M7 (bill_period ngoài cửa sổ) |
+| `abstain_metadata` | Abstain | 9 | §5/§3 M8: unit / tz / schema_version × 3 |
+| `abstain_e9_domain` | Abstain | 3 | §2: E9 domain field thiếu |
+| `abstain_mandatory` | Abstain | 3 | §2: mandatory field thiếu (CR-0007(5)) |
+| `negative_control` | Neq | 5 | §4 NC1–NC5 |
+| `neq_e9_field` | Neq | 5 | §2/§6 E9 domain khác canonical |
+| `neq_e9_cross_field` | Neq | 5 | §3 M7 vi phạm cả hai bên |
+| **tổng** |  | **100** | **50 Eq / 50 negative** (35 Neq + 15 Abstain) |
+
+Kết quả chạy (nguyên văn run log):
+
+```
+### 2. cargo test -- --nocapture
+running 7 tests   ... test result: ok. 7 passed; 0 failed
+running 2 tests
+test golden_set_header_is_final ... ok
+golden_set: pairs=100 eq=50 negative=35 abstain=15 mismatches=0
+test golden_set_verdicts_match ... ok
+test result: ok. 2 passed; 0 failed
+running 8 tests   ... test result: ok. 8 passed; 0 failed
+```
+
+→ **A2 PASS** (đúng 100 pair, JSON hợp lệ, `status: final`, `seed: 42`), **A4 PASS** (100/100 khớp
+verdict **và** reason), **A1 PASS** (17 test, 0 fail), **A3 PASS** (`tests/golden_set_summary.md` có
+bảng phân bổ + 10 sample pair full JSON).
+
+### 13.3 Tái lập theo byte (defect D5)
+
+Lần chạy đầu cho thấy hash khác nhau giữa Windows (`ecaf6280…`) và Linux (`7220682b…`) vì
+`Path.write_text` dịch `\n`→`\r\n` trên Windows. Đã sửa (buộc `newline="\n"`), và run log chứng minh
+re-run **không đổi byte**:
+
+```
+before 7220682b93df666159085e4fdf5f0777d09cfa5ba203f947df6a776656c20fa2 tests/golden_set.json
+before 53be70dd990c29f5f67538eb01c899c7e86a5c845cc8d6b8be364541f9fbcf54 tests/golden_set_summary.md
+generator exit=0
+after  7220682b93df666159085e4fdf5f0777d09cfa5ba203f947df6a776656c20fa2 tests/golden_set.json
+after  53be70dd990c29f5f67538eb01c899c7e86a5c845cc8d6b8be364541f9fbcf54 tests/golden_set_summary.md
+```
+
+Host Windows và container Linux cho **cùng hash** ⇒ pin được theo R4.
+
+
+### 13.4 CR-0007 — đối chiếu từng điểm (RESOLVED 2026-11-07)
+
+| # | Nội dung | Cách giải quyết | Trạng thái |
+|---|---|---|---|
+| (1) | alias map `status` chưa đầy đủ | Policy dùng đúng alias hiện tại (`PAID/paid/Paid/pAiD` → COUNTERSIGNED) cho 10 pair Eq. **Không có alias mới nào được cấp** → hiểu là "không có alias khác" cho phạm vi campaign | RESOLVED (theo phạm vi) |
+| (2) | mandatory vs optional | Policy dùng đúng cách chia của agent: 9 mandatory (18 pair Neq + 3 pair Abstain) + `obligation_ref` optional (10 pair Eq) + 6 E9 bắt buộc | RESOLVED (gián tiếp) |
+| (3) | vị trí metadata | Policy dùng `metadata` per-record với 3 khoá `unit/tz/schema_version` (9 pair Abstain) | RESOLVED (gián tiếp) |
+| (4) | dung sai timestamp | **AMEND tường minh**: 1000 ms (`|Δ| > 1000` → Neq) | RESOLVED (tường minh) |
+| (5) | reason code khi thiếu field | Policy dùng `Abstain` cho cả missing mandatory và missing E9 domain → giữ `INSUFFICIENT_METADATA` + tên field, không tạo vocabulary mới | RESOLVED (gián tiếp) |
+| (6) | M8 "unit scaling" | Policy **bỏ** ví dụ "amount minor-unit string → int"; chỉ dùng normalization có căn cứ §2 ⇒ không có phép quy đổi nào | RESOLVED (tường minh qua C2) |
+| (7) | `0x` prefix (agent bổ sung) | **AMEND tường minh**: strict hex64, reject `0x` | RESOLVED (tường minh) |
+
+Ghi chú liêm chính: prompt xác nhận "CR-0007 đã được Lead trả lời (7 điểm + 4 điểm policy C1–C4)"
+nhưng nội dung trả lời chỉ được mã hoá **vận hành** trong BƯỚC 1/2 (2 AMEND + phân bổ pair). Vì vậy
+(4) và (7) được ghi là tường minh; (2)(3)(5)(6) là "xác nhận gián tiếp qua policy"; (1) là "theo
+phạm vi" — nếu ý Lead khác, chỉ cần sửa dòng này + regenerate, không phải sửa code.
+
+### 13.5 Hash & lệnh RECOMPUTE (Lead tự verify)
+
+```
+tests/golden_set.json          sha256 7220682b93df666159085e4fdf5f0777d09cfa5ba203f947df6a776656c20fa2
+tests/golden_set_summary.md    sha256 53be70dd990c29f5f67538eb01c899c7e86a5c845cc8d6b8be364541f9fbcf54
+scripts/gen_boo_golden.py      sha256 f72e340da509cff87c490d5cd11a934c166ee4556fedb84c204261aa44763964
+crates/boo/tests/golden_set_test.rs   (test harness, §13.2)
+```
+
+Cả ba hash trên là hash của **blob đã commit** (LF), đã kiểm bằng
+`git cat-file -p HEAD:<path> | sha256sum` và trùng với working tree sau khi chuẩn hoá LF — nên
+`sha256sum` trên một clone mới sẽ cho đúng các giá trị này (R4).
+
+```bash
+# 1. sinh lại golden set (seed 42) — phải ra đúng hash trên
+.venv/Scripts/python.exe scripts/gen_boo_golden.py
+sha256sum crates/boo/tests/golden_set.json          # 7220682b…
+
+# 2. chạy toàn bộ test (host Windows không có link.exe → dùng container như P00.5)
+docker exec p005 bash -c 'export PATH=/root/.cargo/bin:$PATH; cd /repo/crates/boo && cargo test --color never -- --nocapture'
+# kỳ vọng: 7 lib + 2 golden_set_test + 8 proptests = 17 pass; dòng "golden_set: pairs=100 … mismatches=0"
+
+# 3. chỉ chạy golden set
+docker exec p005 bash -c 'export PATH=/root/.cargo/bin:$PATH; cd /repo/crates/boo && cargo test --color never --test golden_set_test -- --nocapture'
+
+# 4. AMEND kiểm chứng
+docker exec p005 bash -c 'export PATH=/root/.cargo/bin:$PATH; cd /repo/crates/boo && cargo test --color never commitments_are_strict_hex64'
+grep -n "strip_prefix(\"0x\")" crates/boo/src/types.rs    # kỳ vọng: không còn dòng nào
+grep -n "TIMESTAMP_TOLERANCE_MS" crates/boo/src/equiv.rs  # kỳ vọng: const = 1_000
+
+# 5. bất biến
+git diff p00-close -- py/canon/hashing.py | wc -l          # 0
+sha256sum vectors/golden_v1.json                            # 0785c6cc…
+git status --short                                          # chỉ còn file của Lead (tex/, business_rules.md)
+```
+
+### 13.6 Artefact của bước B1
+
+| File | Vai trò |
+|---|---|
+| `scripts/gen_boo_golden.py` | generator (seed 42, self-check phân bổ/hex64/schema, LF bắt buộc) |
+| `crates/boo/tests/golden_set.json` | 100 pair, `status: final` |
+| `crates/boo/tests/golden_set_summary.md` | bảng phân bổ + 10 sample pair full JSON (A3) |
+| `crates/boo/tests/golden_set_test.rs` | harness 100 pair (thay `golden_set.rs`) |
+| `runs/20261105T235057Z_P01.1-golden-set/run.log` | bằng chứng: tái lập byte + toàn bộ test |
 

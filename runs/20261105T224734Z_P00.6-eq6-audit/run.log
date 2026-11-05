@@ -1,0 +1,15 @@
+# run_id: 20261105T224734Z_P00.6-eq6-audit
+# task_id: P00.6-eq6-audit
+# command: ./.venv/Scripts/python.exe scripts/drtea_eq6_repro.py --manifest docs/drtea_mainnet_manifest_REAL.json --live-csv /c/Users/lemin/AppData/Local/Temp/drtea-artifact/results/e7_mainnet_live.csv --csv derived/legacy_validation_real_eq6.csv
+# cwd: /c/Users/lemin/OneDrive/Desktop/Research/SCI-2027
+# started_utc: 2026-11-05T22:47:34Z
+# seed: 
+# --- output ---
+batches                     : 30
+artifact Eq. 6 reproduced   : 30/30
+campaign Eq. (0x02 frame)   : 0/30
+first campaign divergence  : j=0
+  manifest r_j    = 6860e20e18c2ca15c0c4c8e15c50fe6655f45e05a98449108bb2386dd80b1b48
+  campaign would  = 243b7c29a7ad371aa040374b0603f37bdbf5432420e21169aa61feadd8f14a32
+# --- end: exit_code=0 ---
+# finished_utc: 2026-11-05T22:47:34Z

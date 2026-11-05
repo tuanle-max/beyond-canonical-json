@@ -22,3 +22,7 @@ runs/** -text
 *.pdf binary
 *.png binary
 *.jpg binary
+
+# Verbatim third-party artifact copies: never normalise their bytes, the provenance sha256 in
+# docs/drtea_mainnet_manifest_REAL.provenance.json must hold after checkout.
+docs/drtea_mainnet_manifest_REAL.json -text

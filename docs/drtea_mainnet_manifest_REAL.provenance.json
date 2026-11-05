@@ -1,0 +1,39 @@
+{
+  "repo_url": "https://github.com/leminhtuan/DR-TEA",
+  "commit_sha": "f8c796fb30a92e395bfe14cbbbbffc6f120523f8",
+  "path_in_repo": "results/e7_mainnet_live_manifest.json",
+  "retrieved_utc": "2026-11-05T22:44:21Z",
+  "block_span": {
+    "first": 13776751,
+    "last": 13776801
+  },
+  "batch_count_expected": 30,
+  "batch_count_found": 30,
+  "retrieved_by": "agent-P00.6",
+  "original_filename_sha256": "f5dbc2fe037db808885d35648c4e2dd84df32e684c3e98b9056a41da181e9e3b",
+  "local_copy_sha256": "f5dbc2fe037db808885d35648c4e2dd84df32e684c3e98b9056a41da181e9e3b",
+  "byte_identical_to_original": true,
+  "clone_command": "git clone --depth=1 https://github.com/leminhtuan/DR-TEA %TEMP%/drtea-artifact",
+  "companion_files": {
+    "results/e7_mainnet_live.csv": "30 rows; columns batch_id,tx_id,fee_ada,tx_size_bytes,submit_ts_utc,inclusion_ts_utc,included_block_no,included_block_hash — this is where tx_id and block numbers live; the manifest itself has none",
+    "results/e7_mainnet_live_summary.csv": "n_batches=30, batch_size=1681, mode=mainnet-live, total_fee_ada=5.26687, total_cost_usd=1.0489, n_reorgs=0",
+    "results/e7_mainnet_live_preflight.csv": "check 6: '30 chained Merkle roots verified (Eq. 6), genesis prev_root=0^32, inclusion proofs pass'",
+    "specs/formal-model.md": "defines Eq. 6 as r_j = MerkleRoot(r_{j-1} || B_j)",
+    "services/ingestion/merkle.py": "reference implementation: leaves = [prev_root] + event_hashes; leaf H(0x00||d); node H(0x01||L||R); odd leaf duplicated"
+  },
+  "structure_notes": [
+    "Manifest is an object with keys 'summary' and 'batches' (list of 30), NOT a bare array.",
+    "batch_id is 0-based (0..29); the campaign's j is 1-based.",
+    "Per-batch keys: batch_id, n_events, prev_root_hex, root_hex, metadata_payload, metadata_canonical_hash, estimated_tx_size_bytes, estimated_fee_lovelace, estimated_fee_ada, sample_proof_verified.",
+    "ABSENT from the manifest: any per-batch events Merkle root (MerkleRoot(B_j)), any tx_id, any block number. root_hex is the CHAINED root r_j, not MerkleRoot(B_j).",
+    "No normalisation or content change was applied to the copied file; it is byte-identical to the artifact."
+  ],
+  "key_adapter_used": {
+    "batch_index": "batch_id",
+    "previous_root": "prev_root_hex",
+    "current_root": "root_hex",
+    "merkle_root": "<absent — no per-batch events root is published>",
+    "tx_id": "<absent in manifest; joined from results/e7_mainnet_live.csv by batch_id>",
+    "block": "<absent in manifest; joined from results/e7_mainnet_live.csv as included_block_no>"
+  }
+}

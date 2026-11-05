@@ -1,0 +1,19 @@
+# run_id: 20261105T224718Z_P00.6-real-manifest
+# task_id: P00.6-real-manifest
+# command: ./.venv/Scripts/python.exe scripts/validate_legacy_chain.py --manifest docs/drtea_mainnet_manifest_REAL.json --csv derived/legacy_validation_real.csv --columns extended --live-csv /c/Users/lemin/AppData/Local/Temp/drtea-artifact/results/e7_mainnet_live.csv
+# cwd: /c/Users/lemin/OneDrive/Desktop/Research/SCI-2027
+# started_utc: 2026-11-05T22:47:18Z
+# seed: 
+# --- output ---
+NOT RECOMPUTABLE: 30 batch(es) - missing MerkleRoot(B_j)
+  j=0 tx_id=16578034c2a4fae02e8eaf2c877df966cf1581818e179c8cad10b5ab19257c2d; j=1 tx_id=7cc8c7556658bb6af23d89e41b1bfc471d673e75106ef8a7d8ed0a1c52264679; j=2 tx_id=ff6a27762f10718d44f290d73a21905ff92a966c0246166cf9365829ad3514c7 …
+manifest : drtea_mainnet_manifest_REAL.json (30 batches)
+  adapter j           <- batch_id
+  adapter r_prev      <- prev_root_hex
+  adapter merkle_root <- <none>
+  adapter r_curr      <- root_hex
+  adapter tx_id       <- <none>
+  adapter block       <- <none>
+0/30 root-chain recomputations match
+# --- end: exit_code=1 ---
+# finished_utc: 2026-11-05T22:47:19Z

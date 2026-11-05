@@ -1,0 +1,32 @@
+# run_id: 20261105T153607Z_P00.2-smoke
+# task_id: P00.2-smoke
+# command: make smoke
+# cwd: /c/Users/lemin/OneDrive/Desktop/Research/SCI-2027
+# started_utc: 2026-11-05T15:36:07Z
+# seed: 
+# --- output ---
+#   SMOKE canonical bytes (python leg)
+1   PASS  {"a":2,"b":1}
+2   PASS  {"a":"first","m":"middle","z":"last"}
+3   PASS  {"arr":[3,2,1],"outer":{"a":1,"b":2}}
+4   PASS  {"list":[1,"two",true,null,{"k":"v"},[]]}
+5   PASS  {}
+6   PASS  []
+7   PASS  {"esc":"a\"b\\c\nd\te\u0001f"}
+8   PASS  {"combining_checked":"éàüñÇ日本語😀","unicode":"éàüñÇ日本語😀"}
+9   PASS  {"nums":[1000,0.5,-2.25]}
+10  PASS  {"big":1000,"exp":1000,"half":0.5,"int":9007199254740991,"neg":-2.25}
+11  PASS  {"a":{"nested":{"deep":{"deeper":[1,2,{"x":"y"}]}}}}
+12  PASS  {"chave":"valor","ключ":"значение"}
+13  PASS  [{"a":1,"b":2},{"c":3,"d":4}]
+14  PASS  {"empty_arr":[],"empty_obj":{},"filled":[1]}
+15  PASS  {"strings":["","a","ab","  spaces  "]}
+16  PASS  {"bools":[true,false,null],"num":0}
+17  PASS  {"mixed":{"arr":[{"a":2,"z":1},{"y":[3]}]}}
+18  PASS  {"ctrl":"\u0000\u001f"}
+19  PASS  {"1":"one","10":"ten","2":"two"}
+20  PASS  {"empty":{},"labels":{"α":"alpha","β":"beta"},"max_safe_int":9007199254740991,"n":42
+----
+20/20 byte-identical (py==js==go)
+# --- end: exit_code=0 ---
+# finished_utc: 2026-11-05T15:36:10Z

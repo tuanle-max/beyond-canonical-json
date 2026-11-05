@@ -1,0 +1,24 @@
+# canon-drift — line-ending policy (Lead decision at P00.2 sign-off)
+#
+# Text files are stored with LF in the repository so that
+#   * `make`, `scripts/*.sh` and the Python runners behave identically on Windows and Linux,
+#   * the sha256 digests in pins/DIGESTS.json and TASK_REPORT*.md are host-independent.
+#
+* text=auto eol=lf
+
+# ---------------------------------------------------------------------------------------------
+# Exceptions
+# ---------------------------------------------------------------------------------------------
+
+# Recorded run payloads must never be re-encoded: their sha256 are quoted verbatim in
+# runs/manifest.csv (AGENTS.md R4) and in the task reports. Normalising them would silently
+# invalidate the manifest's hash chain.
+runs/** -text
+
+# Binary artifacts must never be filtered: a filtered wheel would break its pinned sha256 in
+# pins/DIGESTS.json (python.sha256).
+*.whl binary
+*.zip binary
+*.pdf binary
+*.png binary
+*.jpg binary

@@ -59,7 +59,7 @@ A PIN = (source, commit/version, consumed file, sha256 of that file).
 |---|---|---|---|---|
 | **python** | PyPI `rfc8785` | `0.1.3` | `pins/artifacts/rfc8785-0.1.3-py3-none-any.whl` | `6116062831c62e7ac5d027973a1fe07b601ccd854bca4a2b401938a00a20b0c0` |
 | **js** | github.com/cyberphone/json-canonicalization | `32a48195b9b20fe67b1795e39e4509f14d860b45` | `pins/js/canonicalize.js` (upstream `node-es6/canonicalize.js`, byte-identical) | `f9f498b55c99eefe348c99018ddcfe08efa6f7ff96b9ba9dce4b7090b33c4438` |
-| **js wrapper** | repo-local shim `scripts/smoke_js.js` | — | `scripts/smoke_js.js` | `41219bba94944715bd0d24764082785b89fbb79c17a1f4854cff63ef4b1c21f5` |
+| **js wrapper** | repo-local shim `scripts/smoke_js.js` | — | `scripts/smoke_js.js` | `ebf671579c72f86ce202090777cfa0f8f146476ebd16d2c73ada949c81fd1cbc` |
 | **go** | github.com/cyberphone/json-canonicalization (module root) | `v0.0.0-20261011152517-32a48195b9b2` (= commit `32a48195…`) | `go/go.sum` h1 | `h1:kiKRqubtsqSxZQKODeKebT0Im5VtsHkLnmVHNSTIgrk=` |
 | **rust** | host toolchain (no third-party crate) | `rustc 1.99.1 (58cf8f9c3 2026-10-13)` | `crates/boo/Cargo.toml` | `f8fcb0a95b2b7382c7bc72278b83120d918cc479e1b13f25f0f5f4811ee5990d` |
 
@@ -235,13 +235,19 @@ implementation and are recorded as **CR-0002**, not as agent deviations.
    `jsoncanonicalizer.Transform(...)` — same package, same call site. Details: CR-0002 note (b).
 5. **Console encoding only.** PowerShell may render UTF-8 payloads (rows 8, 12, 20) as mojibake in the
    terminal; the log file and the three leg outputs are raw UTF-8 and compare equal byte-for-byte.
-6. **Makefile line endings restored to LF.** The authoring tool wrote the edited Makefile with CRLF,
-   which would make `make` fail on a POSIX host (GNU make keeps the `\r` inside recipe lines). The
-   committed Makefile is LF, byte-consistent with `main`'s version, and `make env-check | smoke | test`
-   were re-run green afterwards. *Repo-wide observation for the Lead:* every file written by this
-   authoring tool since P00.1 is CRLF (AGENTS.md, docs/*.md, scripts/*.sh, schema/*.json …) while
-   script-generated files are LF; a `.gitattributes` + `git add --renormalize` decision would remove
-   that mixed-ending risk, but it touches files outside P00.2 scope so it was not done here.
+6. **Line endings — resolved repo-wide by Lead decision (P00.2 sign-off).** The authoring tool wrote
+   edited files with CRLF (the edited Makefile too), and a CRLF Makefile breaks `make` on a POSIX host
+   because GNU make keeps the `\r` inside recipe lines. The Lead therefore enforced LF repository-wide:
+   `.gitattributes` with `* text=auto eol=lf`, the 26 affected text files renormalised, and the commit
+   `chore: enforce LF line endings via .gitattributes`. Two documented exceptions keep recorded evidence
+   byte-stable: `runs/**` (its sha256 are quoted in `runs/manifest.csv`, AGENTS.md R4) and binary
+   artifacts (`*.whl`, …; a filtered wheel would break `pins/DIGESTS.json`). Consequences recorded here:
+   every sha256 in this report and in `TASK_REPORT.md` is the LF hash, and
+   `pins/DIGESTS.json → js.sha256_wrapper` was updated to
+   `ebf671579c72f86ce202090777cfa0f8f146476ebd16d2c73ada949c81fd1cbc` (the LF bytes of
+   `scripts/smoke_js.js`). All other pinned digests are unchanged — `pins/js/canonicalize.js` was already
+   LF, the wheel is binary, and `crates/boo/Cargo.toml` was already LF. `make env-check | test` and both
+   interpreted smoke legs were re-run green after the renormalisation.
 
 ## 9. Host execution policy block (Windows Application Control)
 
@@ -298,17 +304,17 @@ run remains valid evidence of cross-language JCS conformance for P00.2 sign-off.
 |---|---|
 | `pins/artifacts/rfc8785-0.1.3-py3-none-any.whl` | `6116062831c62e7ac5d027973a1fe07b601ccd854bca4a2b401938a00a20b0c0` |
 | `pins/js/canonicalize.js` | `f9f498b55c99eefe348c99018ddcfe08efa6f7ff96b9ba9dce4b7090b33c4438` |
-| `pins/js/PROVENANCE.md` | `6b67b7f9b97920b27f6c9bcd54c83d3659b90b1ecad548b5305478159234b0c2` |
-| `pins/package.json` | `9c5f9d1845a201ea529ae463f27c714089291fca638bd20b474b49ce9d1b51ec` |
-| `pins/DIGESTS.json` | `d1a13e9ce3d58051481a8e50b64e07e089e76ea8f88d430eceb4a5fa569df264` |
+| `pins/js/PROVENANCE.md` | `1e9ef0ac27d7d223909b991edff5b76eeaf43ff9386c97a64297a8e020430d76` |
+| `pins/package.json` | `169bfbc1bf4f4bbccc8b4b960e490fc0f1e2c86b2df755910172072f9f2d150f` |
+| `pins/DIGESTS.json` | `a813591ed47ee972cd9788fbdec4bfacc020000b732ebcd913370d7c78082a57` |
 | `go/go.mod` | `57768f7915610af54e4108b8135315cf57511cbb5134c85f5d2af1cc2d5fbd01` |
 | `go/go.sum` | `58730b20987bf6b84b27522506a03686cce87600a04f742c66e64f1f71e36de3` |
-| `go/smoke/main.go` | `2336d90ee44d7b32f25647cd84867f6f1eee43cf796ff99be5845d1db4d0ed45` |
-| `scripts/gen_smoke_docs.py` | `df3297b1efb208d77ba9462d99597974445a8aebc86f3294450c983c772db2f1` |
+| `go/smoke/main.go` | `fcd46ae1c22c06f7aeccad84a231bf11013b020651912808b96660059162cdb1` |
+| `scripts/gen_smoke_docs.py` | `5effbd63e5a5fb94e95b206d95517e07251dcd690456a820dc106eaa8ad04cf5` |
 | `scripts/fixtures/smoke_docs.json` | `9a09add4f0baccebb7bdd91deb25f832a905adeec67a451aaa794a4fd14bc11c` |
-| `scripts/smoke_py.py` | `ef68e3c3ec6cdd636872090c2325439a04d3183aac08936a54999bdeb3a02786` |
-| `scripts/smoke_js.js` | `41219bba94944715bd0d24764082785b89fbb79c17a1f4854cff63ef4b1c21f5` |
-| `py/canon/tests/test_jcs_guard.py` | `be6713e9f49fbe042948188339c4eca8de5db2ee9f920c097ab570562c74f2dc` |
+| `scripts/smoke_py.py` | `ff30df1d7ffda24bb7130bc72c77979e7ea2ec60c4ec84356ff6a864867e73e8` |
+| `scripts/smoke_js.js` | `ebf671579c72f86ce202090777cfa0f8f146476ebd16d2c73ada949c81fd1cbc` |
+| `py/canon/tests/test_jcs_guard.py` | `2ce8a3c06f13aa2465b4f083d94239a06c8e3a5da75f956884c63286271cc7eb` |
 | `Makefile` | `6f6607d1a265bccf42cdc087f02b8b63b6700e5160455841d88cf7f8abbd3e2c` |
 | `runs/manifest.csv` | `07a2d253d5df1d95e139b30084850c9c11a626affc56f04d15ff993f03a068cc` |
 

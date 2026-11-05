@@ -157,37 +157,43 @@ py/canon/__init__.py
 
 ## 6. sha256 manifest (produced with `sha256sum` / `Get-FileHash -Algorithm SHA256`)
 
+> **Line-ending note (Lead decision, P00.2 sign-off):** `.gitattributes` now enforces LF
+> (`* text=auto eol=lf`), so every hash in this report and in `TASK_REPORT_P00_2.md` is the hash of
+> the LF content that git stores and that any Linux checkout reproduces. Only `runs/**` (recorded
+> evidence quoted in `runs/manifest.csv`) and binary artifacts such as `*.whl` are exempt and keep
+> their original bytes.
+
 Required by the task:
 
 | file | sha256 |
 |---|---|
-| `AGENTS.md` | `77a810a2333763222a4cb618c3b9001798a556cf06579686256845523fcb2e9d` |
-| `docs/EXPERIMENT_PROTOCOL.md` | `fa6af79fa4477bafb0efbc5d12b28dc49de3c3a136a06394e7e86bb047bca8d3` |
-| `Makefile` | `d9e29e6e3bcf702016b6e9704b8c42039094614e7aec233af007d0d4b674e6e6` |
+| `AGENTS.md` | `22741907802d78da9c06963f00dbfbda8483307299744c7dc4753d03c559d445` |
+| `docs/EXPERIMENT_PROTOCOL.md` | `153a25d5d2f25b9b7d4e41139896d14017fe991ba2c5efd4dbd012499c416f3d` |
+| `Makefile` | `6f6607d1a265bccf42cdc087f02b8b63b6700e5160455841d88cf7f8abbd3e2c` |
 
 Full skeleton (informational — nothing here is *frozen*; see `docs/FREEZE.md`):
 
 | file | sha256 |
 |---|---|
-| `README.md` | `ac17df9a8d4cd1f0f509ce4afcb1d5d8f44cb591fa2beb740d4ebfeeec8f5832` |
-| `.gitignore` | `10580ad56ad1dd0c40d5f0cb25d2d950970d109301810e12ca60da4a945cf814` |
-| `CODEOWNERS` | `ca57641c264ba9c09fde812eab7ed09e82d24d166d13d6e05283d9cf9dbf2dfe` |
-| `docs/FREEZE.md` | `6a05537d5afd1f329e8118539033e6024aa938300561658649090b41ec677cad` |
-| `docs/CHANGE_REQUEST.md` | `b0f295af693483cc57e4240f20e10531ced17f261d7e27bab55891e01d497aa6` |
-| `docs/SCHEMA_TRACE.md` | `aca900c6cfdd1ad3dd84b97fcddbe570ac080d84ae7bfeace2140a133f0eea07` |
-| `docs/business_rules.md` | `ae1b14701f6228b74349e156d0a6b614bb8591133affc77344692938ea3a0c97` |
-| `pins/requirements.in` | `402fe07c4130d6721a555ca8a792e2e7a4fe68df37bcba4b19083863976687cc` |
-| `pins/package.json` | `d651fda98b166cbc46d840b744fd0bb4cf9d688f6301cf811d9eae58ab27f11a` |
-| `pins/go.mod.template` | `a1a5e7d0a8d72c456d703b0442b173657d0477525999dcf44f6dec87bc803206` |
-| `pins/DIGESTS.json` | `7518bd4ca94d6124556abbd19abc541734d96f06d12f9483f1b78077edb0872f` |
-| `runs/manifest.csv` | `c7b0b1e02d5ea347d933851a9c7291aaa539b04118b6f7f27a4e48c17e232b87` |
-| `tex/manuscript.tex` | `71e1b32f94581db322eb8a49fd3687a75b27f34e5f5ad98eca1237392f8cd711` |
+| `README.md` | `bca7da56851127c1a3d6b2073978a7ab71c8b510e90126d1722bb15cd388e228` |
+| `.gitignore` | `cb3b36319f171f73121427c4c786ac3fe3aa543f471d46e460551e5e5ad3b32b` |
+| `CODEOWNERS` | `6337f38f3e1acdfec087b8bde1fcd1c80714c79c13bcd40b8f536647321757f9` |
+| `docs/FREEZE.md` | `15541523a43c63314c9e915d142a764c0b522c316f6e09574ac43c65d4a18aee` |
+| `docs/CHANGE_REQUEST.md` | `54d63d4d535a6fc0e64b40abe236d560a3383c721b9d21ad5ed195e26f698174` |
+| `docs/SCHEMA_TRACE.md` | `e30f3932408454bc0d0d6a50bbd918cacb5cbd0e6b74865425d6b2c60558e364` |
+| `docs/business_rules.md` | `0d2a674d1fa871151021582a917ce4697f8f7b392eba78ae4a9e11c0ade07169` |
+| `pins/requirements.in` | `75c2e7eb15fc8ccd1b08a230912ee85d320f54427d81d03f5a40a0411f0f4382` |
+| `pins/package.json` | `169bfbc1bf4f4bbccc8b4b960e490fc0f1e2c86b2df755910172072f9f2d150f` |
+| `pins/go.mod.template` | `e31b10577ef683d62770493df5f5b323fb5524d87751fc383572b478d757fcf1` |
+| `pins/DIGESTS.json` | `a813591ed47ee972cd9788fbdec4bfacc020000b732ebcd913370d7c78082a57` |
+| `runs/manifest.csv` | `07a2d253d5df1d95e139b30084850c9c11a626affc56f04d15ff993f03a068cc` |
+| `tex/manuscript.tex` | `09dc016d432e7ed7ae2bca43949e3566309752e273b6a2daf6a02ab32c47b41c` |
 | `tex/MISSING_CLS.txt` | `8473eeade0b14a20c9bf62f7895f0fd5efdf4b8be69c5aef75c1766802af4bee` |
-| `schema/k12_core.json` | `09136fd9b313f7c2e100f5569ba6c415ea7efc25d64f550c2b45907454dff2c5` |
-| `schema/e9_extended.json` | `2bc81783ae42593f326431d91af50315a611035bed292a7a7afc4898749da99d` |
-| `scripts/env_check.sh` | `43c10a353209699fcaba3eb7c5af8754d9eff0330ba0b99312c4e03eb3186cba` |
-| `scripts/new_run.sh` | `c82399a3ed7a727121be5fe44b3835b1f808732a9327db2f4679173d6df949bf` |
-| `scripts/seal.sh` | `57289ede275f0cf6801ab61ea4b9df97fe2e3b492c9c53e77d03c5c0c9c970af` |
+| `schema/k12_core.json` | `afb1dac14964cd0c133b73dd67e48a9d564d69eea2d42278872fa43f5cb9e56f` |
+| `schema/e9_extended.json` | `dbc8719a66b982f4851b23e216f5673ab467f37f68545551d21bd1d83254c150` |
+| `scripts/env_check.sh` | `eb8a9ebc5a56c1e46a70af7856b5a7f1b0e5890729c1b2df5f1dabd00648e344` |
+| `scripts/new_run.sh` | `823aa26240c031714a2a15efdaf383f85f13bcd1010667a2aeb8ce40a6bd161d` |
+| `scripts/seal.sh` | `f48b967d25417b78ed01d304ff83df58fe1fd5868bbedfe9c85b6df79b63e1f7` |
 | `crates/boo/Cargo.toml` | `f8fcb0a95b2b7382c7bc72278b83120d918cc479e1b13f25f0f5f4811ee5990d` |
 | `crates/boo/src/lib.rs` | `c04c976b49d9540ebad87db788a0887ce2806ffef3f1ea64736bb845e6c7568b` |
 
@@ -196,8 +202,8 @@ Directory seals produced by `bash scripts/seal.sh <dir>` (determinism smoke test
 | dir | seal |
 |---|---|
 | `vectors/` | `b48aff936ebd6da1753293041d458bb161551a3472ff62a4578cc05fd02e48bf` |
-| `docs/` | `19d0f7a27c120907dcd53ce93a56f98706527ada3a3bcccbf0a02f4020e43e85` |
-| `scripts/` | `16eeaa0bc814a61d8c49eee5cd169081dabc7cbae0f545e28ed82d3d886ed41e` |
+| `docs/` | `c02d875d5b396e5c08263e0594e9b700b80f35af3e7f399971818f17bb3ae564` |
+| `scripts/` | `d28bc16070d4bcfdb41e8bc25c23faf0f8ea7b5487d961cc83ddd3e3a50d92cf` |
 
 ## 7. Deviations from the P00.1 spec
 

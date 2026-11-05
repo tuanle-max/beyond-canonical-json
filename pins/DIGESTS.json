@@ -14,7 +14,7 @@
     "upstream_path": "node-es6/canonicalize.js",
     "wrapper": "scripts/smoke_js.js",
     "sha256_vendored": "f9f498b55c99eefe348c99018ddcfe08efa6f7ff96b9ba9dce4b7090b33c4438",
-    "sha256_wrapper": "41219bba94944715bd0d24764082785b89fbb79c17a1f4854cff63ef4b1c21f5"
+    "sha256_wrapper": "ebf671579c72f86ce202090777cfa0f8f146476ebd16d2c73ada949c81fd1cbc"
   },
   "go": {
     "repo": "github.com/cyberphone/json-canonicalization",

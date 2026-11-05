@@ -13,7 +13,11 @@
 //! tolerance implied by NC5 (§4); the status alias table (`paid` → `COUNTERSIGNED`,
 //! case-insensitive); treating `unit`/`tz`/`schema_version` as the only business metadata.
 
-use crate::types::{BillPeriod, ExtendedRecord, Record, Timestamp, TIMESTAMP_TOLERANCE_MS};
+use crate::types::{BillPeriod, ExtendedRecord, Record, Timestamp};
+
+/// CR-0007(4), Lead decision 2026-11-07: two timestamps at most this far apart are equal (§4 NC5).
+/// A difference strictly greater than the tolerance is a `Neq` on `timestamp`.
+pub const TIMESTAMP_TOLERANCE_MS: i64 = 1_000;
 
 /// Why two records are not equivalent.
 #[derive(Debug, Clone, PartialEq, Eq)]

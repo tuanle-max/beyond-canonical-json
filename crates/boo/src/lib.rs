@@ -10,9 +10,11 @@
 pub mod equiv;
 pub mod types;
 
-pub use equiv::{equivalent, equivalent_extended, AbstainReason, NeqReason, Verdict};
+pub use equiv::{
+    equivalent, equivalent_extended, AbstainReason, NeqReason, Verdict, TIMESTAMP_TOLERANCE_MS,
+};
 pub use types::{
     BeneficiaryCode, BillPeriod, Channel, Commitment, ExtendedRecord, FacultyCode, IdemKey, Metadata,
     MeterId, ObligationRef, Record, RejectReason, Semester, SourceSeq, Status, Timestamp,
-    UniversityId, UtilityType, HEX64_LEN, MAX_IDEM_KEY_LEN, TIMESTAMP_TOLERANCE_MS,
+    UniversityId, UtilityType, HEX64_LEN, MAX_IDEM_KEY_LEN,
 };

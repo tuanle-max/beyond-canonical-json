@@ -17,8 +17,6 @@ use serde::{Deserialize, Deserializer};
 pub const MAX_IDEM_KEY_LEN: usize = 256;
 /// §2 `h_payer` / `h_amount` / `ingestion_auth_tag`: 64 hex characters (SHA-256).
 pub const HEX64_LEN: usize = 64;
-/// §4 NC5: "timestamp khác > 1 giây" implies a one-second equality tolerance (CR-0007).
-pub const TIMESTAMP_TOLERANCE_MS: i64 = 1_000;
 
 /// Every way a *present* value can violate §2 / §3. Missing values are handled as ABSTAIN.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -176,13 +174,13 @@ pub struct Commitment([u8; 32]);
 
 impl Commitment {
     pub fn from_hex(field: &'static str, raw: &str) -> Result<Self, RejectReason> {
-        let trimmed = raw.strip_prefix("0x").unwrap_or(raw);
-        if trimmed.len() != HEX64_LEN || !re_hex64().is_match(trimmed) {
+        // CR-0007(7), Lead 2026-11-07: strict — exactly 64 lowercase hex characters, no `0x` prefix.
+        if raw.len() != HEX64_LEN || !re_hex64().is_match(raw) {
             return Err(RejectReason::CommitmentMalformed { field, raw: raw.to_string() });
         }
         let mut out = [0u8; 32];
         for (i, byte) in out.iter_mut().enumerate() {
-            *byte = u8::from_str_radix(&trimmed[i * 2..i * 2 + 2], 16)
+            *byte = u8::from_str_radix(&raw[i * 2..i * 2 + 2], 16)
                 .expect("validated by the hex64 regex");
         }
         Ok(Commitment(out))
@@ -684,10 +682,14 @@ mod tests {
     #[test]
     fn commitments_are_strict_hex64() {
         let ok = "0123456789abcdef".repeat(4);
-        assert!(Commitment::from_hex("h_payer", &ok).is_ok());
+        // 64 lowercase hex is the only accepted form.
+        assert_eq!(Commitment::from_hex("h_payer", &ok).unwrap().to_hex(), ok);
         assert!(Commitment::from_hex("h_payer", &ok[..62]).is_err());
         assert!(Commitment::from_hex("h_payer", &ok.to_uppercase()).is_err());
         assert!(Commitment::from_hex("h_payer", &"g".repeat(64)).is_err());
+        // CR-0007(7), Lead 2026-11-07: the `0x` prefix is REJECTed (strict hex64, no leniency).
+        assert!(Commitment::from_hex("h_payer", &format!("0x{ok}")).is_err());
+        assert!(Commitment::from_hex("h_payer", &format!("0X{ok}")).is_err());
     }
 
     #[test]

@@ -1,0 +1,429 @@
+{
+  "version": "0.1.0",
+  "status": "placeholder",
+  "owner": "Lead",
+  "rules_version": "docs/business_rules.md v1.0",
+  "note": "P01.1 \u00a74.1 acceptance B1 requires 50 Eq + 50 Neq/Abstain pairs authored by the Lead. The five positive and five negative pairs here are agent placeholders that only exercise the documented rules (each label cites business_rules.md); they must be replaced, not extended silently.",
+  "pairs": [
+    {
+      "id": "E01",
+      "schema": "k12",
+      "expect": "Eq",
+      "labels": [
+        "identical"
+      ],
+      "a": {
+        "idem_key": "evt-2026-0001",
+        "source_seq": 1,
+        "beneficiary_code": "SSC-HN-001",
+        "obligation_ref": "INV-2026-0007",
+        "h_payer": "47ba0dad7ed75400b11892a4b465d38ec4e75220e4cfc64873e37756f12deddb",
+        "h_amount": "9a2a9a9ace0df8aa703ef7fdd10be994128ceb90a71da7b32cddd0a10f224ad1",
+        "channel": "bank_api",
+        "timestamp": 1778751067000,
+        "status": "COUNTERSIGNED",
+        "ingestion_auth_tag": "6234b237a33619abe715c26c13a3802707f627bd25f5381e80fd83ced5aa13ca",
+        "metadata": {
+          "unit": "minor_units",
+          "tz": "UTC",
+          "schema_version": "1.0"
+        }
+      },
+      "b": {
+        "idem_key": "evt-2026-0001",
+        "source_seq": 1,
+        "beneficiary_code": "SSC-HN-001",
+        "obligation_ref": "INV-2026-0007",
+        "h_payer": "47ba0dad7ed75400b11892a4b465d38ec4e75220e4cfc64873e37756f12deddb",
+        "h_amount": "9a2a9a9ace0df8aa703ef7fdd10be994128ceb90a71da7b32cddd0a10f224ad1",
+        "channel": "bank_api",
+        "timestamp": 1778751067000,
+        "status": "COUNTERSIGNED",
+        "ingestion_auth_tag": "6234b237a33619abe715c26c13a3802707f627bd25f5381e80fd83ced5aa13ca",
+        "metadata": {
+          "unit": "minor_units",
+          "tz": "UTC",
+          "schema_version": "1.0"
+        }
+      }
+    },
+    {
+      "id": "E02",
+      "schema": "k12",
+      "expect": "Eq",
+      "labels": [
+        "\u00a72 status alias map: PAID -> COUNTERSIGNED"
+      ],
+      "a": {
+        "idem_key": "evt-2026-0001",
+        "source_seq": 1,
+        "beneficiary_code": "SSC-HN-001",
+        "obligation_ref": "INV-2026-0007",
+        "h_payer": "47ba0dad7ed75400b11892a4b465d38ec4e75220e4cfc64873e37756f12deddb",
+        "h_amount": "9a2a9a9ace0df8aa703ef7fdd10be994128ceb90a71da7b32cddd0a10f224ad1",
+        "channel": "bank_api",
+        "timestamp": 1778751067000,
+        "status": "COUNTERSIGNED",
+        "ingestion_auth_tag": "6234b237a33619abe715c26c13a3802707f627bd25f5381e80fd83ced5aa13ca",
+        "metadata": {
+          "unit": "minor_units",
+          "tz": "UTC",
+          "schema_version": "1.0"
+        }
+      },
+      "b": {
+        "idem_key": "evt-2026-0001",
+        "source_seq": 1,
+        "beneficiary_code": "SSC-HN-001",
+        "obligation_ref": "INV-2026-0007",
+        "h_payer": "47ba0dad7ed75400b11892a4b465d38ec4e75220e4cfc64873e37756f12deddb",
+        "h_amount": "9a2a9a9ace0df8aa703ef7fdd10be994128ceb90a71da7b32cddd0a10f224ad1",
+        "channel": "bank_api",
+        "timestamp": 1778751067000,
+        "status": "PAID",
+        "ingestion_auth_tag": "6234b237a33619abe715c26c13a3802707f627bd25f5381e80fd83ced5aa13ca",
+        "metadata": {
+          "unit": "minor_units",
+          "tz": "UTC",
+          "schema_version": "1.0"
+        }
+      }
+    },
+    {
+      "id": "E03",
+      "schema": "k12",
+      "expect": "Eq",
+      "labels": [
+        "\u00a72 timestamp: epoch ms vs RFC 3339 Z instant"
+      ],
+      "a": {
+        "idem_key": "evt-2026-0001",
+        "source_seq": 1,
+        "beneficiary_code": "SSC-HN-001",
+        "obligation_ref": "INV-2026-0007",
+        "h_payer": "47ba0dad7ed75400b11892a4b465d38ec4e75220e4cfc64873e37756f12deddb",
+        "h_amount": "9a2a9a9ace0df8aa703ef7fdd10be994128ceb90a71da7b32cddd0a10f224ad1",
+        "channel": "bank_api",
+        "timestamp": 1778751067000,
+        "status": "COUNTERSIGNED",
+        "ingestion_auth_tag": "6234b237a33619abe715c26c13a3802707f627bd25f5381e80fd83ced5aa13ca",
+        "metadata": {
+          "unit": "minor_units",
+          "tz": "UTC",
+          "schema_version": "1.0"
+        }
+      },
+      "b": {
+        "idem_key": "evt-2026-0001",
+        "source_seq": 1,
+        "beneficiary_code": "SSC-HN-001",
+        "obligation_ref": "INV-2026-0007",
+        "h_payer": "47ba0dad7ed75400b11892a4b465d38ec4e75220e4cfc64873e37756f12deddb",
+        "h_amount": "9a2a9a9ace0df8aa703ef7fdd10be994128ceb90a71da7b32cddd0a10f224ad1",
+        "channel": "bank_api",
+        "timestamp": "2026-05-14T09:31:07Z",
+        "status": "COUNTERSIGNED",
+        "ingestion_auth_tag": "6234b237a33619abe715c26c13a3802707f627bd25f5381e80fd83ced5aa13ca",
+        "metadata": {
+          "unit": "minor_units",
+          "tz": "UTC",
+          "schema_version": "1.0"
+        }
+      }
+    },
+    {
+      "id": "E04",
+      "schema": "k12",
+      "expect": "Eq",
+      "labels": [
+        "\u00a76 optional field: obligation_ref absent on both sides (M3)"
+      ],
+      "a": {
+        "idem_key": "evt-2026-0001",
+        "source_seq": 1,
+        "beneficiary_code": "SSC-HN-001",
+        "obligation_ref": null,
+        "h_payer": "47ba0dad7ed75400b11892a4b465d38ec4e75220e4cfc64873e37756f12deddb",
+        "h_amount": "9a2a9a9ace0df8aa703ef7fdd10be994128ceb90a71da7b32cddd0a10f224ad1",
+        "channel": "bank_api",
+        "timestamp": 1778751067000,
+        "status": "COUNTERSIGNED",
+        "ingestion_auth_tag": "6234b237a33619abe715c26c13a3802707f627bd25f5381e80fd83ced5aa13ca",
+        "metadata": {
+          "unit": "minor_units",
+          "tz": "UTC",
+          "schema_version": "1.0"
+        }
+      },
+      "b": {
+        "idem_key": "evt-2026-0001",
+        "source_seq": 1,
+        "beneficiary_code": "SSC-HN-001",
+        "obligation_ref": null,
+        "h_payer": "47ba0dad7ed75400b11892a4b465d38ec4e75220e4cfc64873e37756f12deddb",
+        "h_amount": "9a2a9a9ace0df8aa703ef7fdd10be994128ceb90a71da7b32cddd0a10f224ad1",
+        "channel": "bank_api",
+        "timestamp": 1778751067000,
+        "status": "COUNTERSIGNED",
+        "ingestion_auth_tag": "6234b237a33619abe715c26c13a3802707f627bd25f5381e80fd83ced5aa13ca",
+        "metadata": {
+          "unit": "minor_units",
+          "tz": "UTC",
+          "schema_version": "1.0"
+        }
+      }
+    },
+    {
+      "id": "E05",
+      "schema": "k12",
+      "expect": "Eq",
+      "labels": [
+        "\u00a74 NC5 tolerance: timestamps 1000 ms apart"
+      ],
+      "a": {
+        "idem_key": "evt-2026-0001",
+        "source_seq": 1,
+        "beneficiary_code": "SSC-HN-001",
+        "obligation_ref": "INV-2026-0007",
+        "h_payer": "47ba0dad7ed75400b11892a4b465d38ec4e75220e4cfc64873e37756f12deddb",
+        "h_amount": "9a2a9a9ace0df8aa703ef7fdd10be994128ceb90a71da7b32cddd0a10f224ad1",
+        "channel": "bank_api",
+        "timestamp": 1778751067000,
+        "status": "COUNTERSIGNED",
+        "ingestion_auth_tag": "6234b237a33619abe715c26c13a3802707f627bd25f5381e80fd83ced5aa13ca",
+        "metadata": {
+          "unit": "minor_units",
+          "tz": "UTC",
+          "schema_version": "1.0"
+        }
+      },
+      "b": {
+        "idem_key": "evt-2026-0001",
+        "source_seq": 1,
+        "beneficiary_code": "SSC-HN-001",
+        "obligation_ref": "INV-2026-0007",
+        "h_payer": "47ba0dad7ed75400b11892a4b465d38ec4e75220e4cfc64873e37756f12deddb",
+        "h_amount": "9a2a9a9ace0df8aa703ef7fdd10be994128ceb90a71da7b32cddd0a10f224ad1",
+        "channel": "bank_api",
+        "timestamp": 1778751068000,
+        "status": "COUNTERSIGNED",
+        "ingestion_auth_tag": "6234b237a33619abe715c26c13a3802707f627bd25f5381e80fd83ced5aa13ca",
+        "metadata": {
+          "unit": "minor_units",
+          "tz": "UTC",
+          "schema_version": "1.0"
+        }
+      }
+    },
+    {
+      "id": "N01",
+      "schema": "k12",
+      "expect": "Neq",
+      "labels": [
+        "NC3 (\u00a74): different beneficiary_code"
+      ],
+      "a": {
+        "idem_key": "evt-2026-0001",
+        "source_seq": 1,
+        "beneficiary_code": "SSC-HN-001",
+        "obligation_ref": "INV-2026-0007",
+        "h_payer": "47ba0dad7ed75400b11892a4b465d38ec4e75220e4cfc64873e37756f12deddb",
+        "h_amount": "9a2a9a9ace0df8aa703ef7fdd10be994128ceb90a71da7b32cddd0a10f224ad1",
+        "channel": "bank_api",
+        "timestamp": 1778751067000,
+        "status": "COUNTERSIGNED",
+        "ingestion_auth_tag": "6234b237a33619abe715c26c13a3802707f627bd25f5381e80fd83ced5aa13ca",
+        "metadata": {
+          "unit": "minor_units",
+          "tz": "UTC",
+          "schema_version": "1.0"
+        }
+      },
+      "b": {
+        "idem_key": "evt-2026-0001",
+        "source_seq": 1,
+        "beneficiary_code": "SSC-HN-002",
+        "obligation_ref": "INV-2026-0007",
+        "h_payer": "47ba0dad7ed75400b11892a4b465d38ec4e75220e4cfc64873e37756f12deddb",
+        "h_amount": "9a2a9a9ace0df8aa703ef7fdd10be994128ceb90a71da7b32cddd0a10f224ad1",
+        "channel": "bank_api",
+        "timestamp": 1778751067000,
+        "status": "COUNTERSIGNED",
+        "ingestion_auth_tag": "6234b237a33619abe715c26c13a3802707f627bd25f5381e80fd83ced5aa13ca",
+        "metadata": {
+          "unit": "minor_units",
+          "tz": "UTC",
+          "schema_version": "1.0"
+        }
+      }
+    },
+    {
+      "id": "N02",
+      "schema": "k12",
+      "expect": "Neq",
+      "labels": [
+        "NC1 (\u00a74): different h_amount"
+      ],
+      "a": {
+        "idem_key": "evt-2026-0001",
+        "source_seq": 1,
+        "beneficiary_code": "SSC-HN-001",
+        "obligation_ref": "INV-2026-0007",
+        "h_payer": "47ba0dad7ed75400b11892a4b465d38ec4e75220e4cfc64873e37756f12deddb",
+        "h_amount": "9a2a9a9ace0df8aa703ef7fdd10be994128ceb90a71da7b32cddd0a10f224ad1",
+        "channel": "bank_api",
+        "timestamp": 1778751067000,
+        "status": "COUNTERSIGNED",
+        "ingestion_auth_tag": "6234b237a33619abe715c26c13a3802707f627bd25f5381e80fd83ced5aa13ca",
+        "metadata": {
+          "unit": "minor_units",
+          "tz": "UTC",
+          "schema_version": "1.0"
+        }
+      },
+      "b": {
+        "idem_key": "evt-2026-0001",
+        "source_seq": 1,
+        "beneficiary_code": "SSC-HN-001",
+        "obligation_ref": "INV-2026-0007",
+        "h_payer": "47ba0dad7ed75400b11892a4b465d38ec4e75220e4cfc64873e37756f12deddb",
+        "h_amount": "758d82c170582c27d298cb4849bb652bf600db2907a53eb5c3348459582cccab",
+        "channel": "bank_api",
+        "timestamp": 1778751067000,
+        "status": "COUNTERSIGNED",
+        "ingestion_auth_tag": "6234b237a33619abe715c26c13a3802707f627bd25f5381e80fd83ced5aa13ca",
+        "metadata": {
+          "unit": "minor_units",
+          "tz": "UTC",
+          "schema_version": "1.0"
+        }
+      }
+    },
+    {
+      "id": "N03",
+      "schema": "k12",
+      "expect": "Neq",
+      "labels": [
+        "NC4 (\u00a74): different status"
+      ],
+      "a": {
+        "idem_key": "evt-2026-0001",
+        "source_seq": 1,
+        "beneficiary_code": "SSC-HN-001",
+        "obligation_ref": "INV-2026-0007",
+        "h_payer": "47ba0dad7ed75400b11892a4b465d38ec4e75220e4cfc64873e37756f12deddb",
+        "h_amount": "9a2a9a9ace0df8aa703ef7fdd10be994128ceb90a71da7b32cddd0a10f224ad1",
+        "channel": "bank_api",
+        "timestamp": 1778751067000,
+        "status": "COUNTERSIGNED",
+        "ingestion_auth_tag": "6234b237a33619abe715c26c13a3802707f627bd25f5381e80fd83ced5aa13ca",
+        "metadata": {
+          "unit": "minor_units",
+          "tz": "UTC",
+          "schema_version": "1.0"
+        }
+      },
+      "b": {
+        "idem_key": "evt-2026-0001",
+        "source_seq": 1,
+        "beneficiary_code": "SSC-HN-001",
+        "obligation_ref": "INV-2026-0007",
+        "h_payer": "47ba0dad7ed75400b11892a4b465d38ec4e75220e4cfc64873e37756f12deddb",
+        "h_amount": "9a2a9a9ace0df8aa703ef7fdd10be994128ceb90a71da7b32cddd0a10f224ad1",
+        "channel": "bank_api",
+        "timestamp": 1778751067000,
+        "status": "DISPUTED",
+        "ingestion_auth_tag": "6234b237a33619abe715c26c13a3802707f627bd25f5381e80fd83ced5aa13ca",
+        "metadata": {
+          "unit": "minor_units",
+          "tz": "UTC",
+          "schema_version": "1.0"
+        }
+      }
+    },
+    {
+      "id": "N04",
+      "schema": "k12",
+      "expect": "Neq",
+      "labels": [
+        "NC5 (\u00a74): timestamps 5000 ms apart"
+      ],
+      "a": {
+        "idem_key": "evt-2026-0001",
+        "source_seq": 1,
+        "beneficiary_code": "SSC-HN-001",
+        "obligation_ref": "INV-2026-0007",
+        "h_payer": "47ba0dad7ed75400b11892a4b465d38ec4e75220e4cfc64873e37756f12deddb",
+        "h_amount": "9a2a9a9ace0df8aa703ef7fdd10be994128ceb90a71da7b32cddd0a10f224ad1",
+        "channel": "bank_api",
+        "timestamp": 1778751067000,
+        "status": "COUNTERSIGNED",
+        "ingestion_auth_tag": "6234b237a33619abe715c26c13a3802707f627bd25f5381e80fd83ced5aa13ca",
+        "metadata": {
+          "unit": "minor_units",
+          "tz": "UTC",
+          "schema_version": "1.0"
+        }
+      },
+      "b": {
+        "idem_key": "evt-2026-0001",
+        "source_seq": 1,
+        "beneficiary_code": "SSC-HN-001",
+        "obligation_ref": "INV-2026-0007",
+        "h_payer": "47ba0dad7ed75400b11892a4b465d38ec4e75220e4cfc64873e37756f12deddb",
+        "h_amount": "9a2a9a9ace0df8aa703ef7fdd10be994128ceb90a71da7b32cddd0a10f224ad1",
+        "channel": "bank_api",
+        "timestamp": 1778751072000,
+        "status": "COUNTERSIGNED",
+        "ingestion_auth_tag": "6234b237a33619abe715c26c13a3802707f627bd25f5381e80fd83ced5aa13ca",
+        "metadata": {
+          "unit": "minor_units",
+          "tz": "UTC",
+          "schema_version": "1.0"
+        }
+      }
+    },
+    {
+      "id": "N05",
+      "schema": "k12",
+      "expect": "Neq",
+      "labels": [
+        "NC2 (\u00a74): different payer commitment"
+      ],
+      "a": {
+        "idem_key": "evt-2026-0001",
+        "source_seq": 1,
+        "beneficiary_code": "SSC-HN-001",
+        "obligation_ref": "INV-2026-0007",
+        "h_payer": "47ba0dad7ed75400b11892a4b465d38ec4e75220e4cfc64873e37756f12deddb",
+        "h_amount": "9a2a9a9ace0df8aa703ef7fdd10be994128ceb90a71da7b32cddd0a10f224ad1",
+        "channel": "bank_api",
+        "timestamp": 1778751067000,
+        "status": "COUNTERSIGNED",
+        "ingestion_auth_tag": "6234b237a33619abe715c26c13a3802707f627bd25f5381e80fd83ced5aa13ca",
+        "metadata": {
+          "unit": "minor_units",
+          "tz": "UTC",
+          "schema_version": "1.0"
+        }
+      },
+      "b": {
+        "idem_key": "evt-2026-0001",
+        "source_seq": 1,
+        "beneficiary_code": "SSC-HN-001",
+        "obligation_ref": "INV-2026-0007",
+        "h_payer": "e6d4892a13fdde90736eba7357d50f2c42c54a708586d6d3e7799fd2b031d9b6",
+        "h_amount": "9a2a9a9ace0df8aa703ef7fdd10be994128ceb90a71da7b32cddd0a10f224ad1",
+        "channel": "bank_api",
+        "timestamp": 1778751067000,
+        "status": "COUNTERSIGNED",
+        "ingestion_auth_tag": "6234b237a33619abe715c26c13a3802707f627bd25f5381e80fd83ced5aa13ca",
+        "metadata": {
+          "unit": "minor_units",
+          "tz": "UTC",
+          "schema_version": "1.0"
+        }
+      }
+    }
+  ]
+}

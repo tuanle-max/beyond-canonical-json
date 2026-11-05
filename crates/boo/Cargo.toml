@@ -2,5 +2,19 @@
 name = "boo"
 version = "0.1.0"
 edition = "2024"
+description = "canon-drift Business Object Oracle (P01.1): specification-level equivalence per docs/business_rules.md v1.0"
+
+[[bin]]
+name = "boo"
+path = "src/main.rs"
 
 [dependencies]
+# Deliberately independent of the mutator stack: no rfc8785, no cyberphone/json-canonicalization,
+# no jsoncanonicalizer. The BOO must be a specification-level oracle (P01.1 B2), not a wrapper
+# around the code it is supposed to check.
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+regex = "1"
+
+[dev-dependencies]
+proptest = "1"

@@ -410,3 +410,62 @@ Ràng buộc đã giữ:
 Quyết định Lead: PENDING — xem docs/CR-0006-OPEN.md §7 (re-freeze theo artifact / giữ công thức
                 và coi đây là finding / lấy MerkleRoot(B_j) từ tác giả).
 ```
+
+---
+
+## CR-0007 — business_rules.md v1.0: sáu điểm chưa đủ để implement tất định (P01.1)
+
+```
+ID:            CR-0007
+Ngày:          2026-11-06
+Người báo:     implementation agent, task P01.1
+Mục spec:      P01.1 BƯỚC 1/2 + S1 ("rule mơ hồ với một case cụ thể → CR, không tự suy diễn")
+Trạng thái:    OPEN — code đã implement theo diễn giải nêu dưới, mỗi điểm đánh dấu CR-0007
+               trong crates/boo/src/*.rs và liệt kê ở TASK_REPORT_P01_1.md §8.
+Input chặn:    docs/business_rules.md v1.0 (Lead-signed, read-only với agent)
+
+Tóm tắt: sáu điểm dưới đây không suy ra được duy nhất từ v1.0. Agent chọn một diễn giải tối thiểu,
+đánh dấu trong code, và KHÔNG tự sửa business_rules.md. Cần Lead xác nhận (hoặc cấp v1.1).
+
+(1) §2 status alias map chưa đầy đủ.
+    Spec chỉ cho "PAID/paid/Paid → Countersigned; v.v.". "v.v." không nói alias nào khác tồn tại.
+    Diễn giải đang dùng: so khớp ba tên canonical không phân biệt hoa/thường + alias "paid".
+    Giá trị khác ("SETTLED", …) → REJECT StatusUnknown.
+    Cần: bảng alias đầy đủ, hoặc xác nhận "không có alias nào khác".
+
+(2) §6 dùng "mandatory"/"optional" nhưng §2 không gắn nhãn cho từng field.
+    Diễn giải đang dùng:
+      mandatory  = idem_key, source_seq, beneficiary_code, h_payer, h_amount, channel,
+                   timestamp, status, ingestion_auth_tag (9 field)
+      optional   = obligation_ref (M3: "missing → treat as absent")
+      E9 domain  = 6 field, coi là BẮT BUỘC khi so sánh theo schema e9 (missing → Abstain)
+    Cần: xác nhận cách chia này (nếu obligation_ref là mandatory thì M3 vô nghĩa, nên agent
+    hiểu là optional — nhưng phải do Lead chốt).
+
+(3) Business metadata (unit, timezone, schema version) không có vị trí xác định.
+    P01.1 §3.1 quy định pair file chỉ có {"a", "b"}; §3 (M8) và §5 lại cần metadata.
+    Diễn giải đang dùng: mỗi record có object "metadata" tuỳ chọn
+    {"unit", "tz", "schema_version"}; thiếu bất kỳ khoá nào → Abstain INSUFFICIENT_METADATA.
+    Cần: chốt vị trí/khoá metadata (per-record hay per-pair) — hiện chỉ hỗ trợ per-record.
+
+(4) §4 NC5 ngụ ý dung sai 1 giây nhưng không phát biểu thành rule.
+    "NC5: timestamp khác nhau > 1 giây" ⇒ hai timestamp lệch ≤ 1s được coi là bằng nhau.
+    Diễn giải đang dùng: TIMESTAMP_TOLERANCE_MS = 1000 (lệch 1001 ms → Neq).
+    Cần: xác nhận dung sai (và đơn vị) — đây là ngưỡng ảnh hưởng trực tiếp UCR.
+
+(5) Missing mandatory field: §2 nói ABSTAIN, §5 chỉ đặt tên reason_code cho metadata.
+    Diễn giải đang dùng: dùng chung INSUFFICIENT_METADATA, kèm tên field trong danh sách
+    ("INSUFFICIENT_METADATA: status"). Không tạo reason_code mới (tránh bịa vocabulary).
+    Cần: hoặc xác nhận, hoặc cấp reason_code riêng (ví dụ INSUFFICIENT_FIELD).
+
+(6) §3 M8 "unit scaling" chưa có ngữ nghĩa số học.
+    Spec chỉ nói "chỉ áp dụng nếu metadata unit khai báo rõ; nếu thiếu → ABSTAIN", không nói
+    khi CÓ unit thì làm gì (ví dụ quy đổi VND ↔ minor_units trước khi so h_amount).
+    Diễn giải đang dùng: không thực hiện quy đổi nào; h_amount là commitment nên chỉ so byte.
+    "unit missing → Abstain" vẫn được thực thi như một điều kiện tiên quyết.
+    Cần: nếu có quy đổi thì phải cấp công thức; nếu không, xác nhận "unit chỉ là điều kiện
+    tiên quyết, không có phép tính".
+
+Ghi chú thêm (không phải CR): §3 nói source_seq đảo lộn là "REJECT ở tầng mutator, không phải BOO"
+→ BOO KHÔNG kiểm tra tính đơn điệu của source_seq. Đây là chủ ý của spec, agent giữ nguyên.
+```

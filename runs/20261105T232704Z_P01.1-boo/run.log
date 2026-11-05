@@ -1,0 +1,75 @@
+### 0. toolchain
+cargo 1.99.1 (5f94df478 2026-08-27)
+rustc 1.99.1 (58cf8f9c3 2026-10-13)
+Linux 6.6.87.2-microsoft-standard-WSL2 x86_64
+
+### 1. boo CLI demo over the whole golden set (release binary)
+E01 expect=Eq     got=Eq      exit=0 match=True reason=- labels=['identical']
+E02 expect=Eq     got=Eq      exit=0 match=True reason=- labels=['┬º2 status alias map: PAID -> COUNTERSIGNED']
+E03 expect=Eq     got=Eq      exit=0 match=True reason=- labels=['┬º2 timestamp: epoch ms vs RFC 3339 Z instant']
+E04 expect=Eq     got=Eq      exit=0 match=True reason=- labels=['┬º6 optional field: obligation_ref absent on both sides (M3)']
+E05 expect=Eq     got=Eq      exit=0 match=True reason=- labels=['┬º4 NC5 tolerance: timestamps 1000 ms apart']
+N01 expect=Neq    got=Neq     exit=1 match=True reason=FIELD_MISMATCH: beneficiary_code labels=['NC3 (┬º4): different beneficiary_code']
+N02 expect=Neq    got=Neq     exit=1 match=True reason=FIELD_MISMATCH: h_amount labels=['NC1 (┬º4): different h_amount']
+N03 expect=Neq    got=Neq     exit=1 match=True reason=FIELD_MISMATCH: status labels=['NC4 (┬º4): different status']
+N04 expect=Neq    got=Neq     exit=1 match=True reason=FIELD_MISMATCH: timestamp labels=['NC5 (┬º4): timestamps 5000 ms apart']
+N05 expect=Neq    got=Neq     exit=1 match=True reason=FIELD_MISMATCH: h_payer labels=['NC2 (┬º4): different payer commitment']
+CLI golden-set agreement: 10/10
+ABSTAIN-DEMO stdout={"reason":"INSUFFICIENT_METADATA: unit","verdict":"Abstain"} exit=2
+PARSE-ERROR-DEMO stdout={"reason":"h_amount: not 64 lowercase hex (000000000000000000000000000000000000000000000000000000000000000) at line 1 column 85","verdict":"ParseError"} exit=3
+
+### 2. golden set summary (cargo test --test golden_set -- --nocapture)
+test golden_set_is_complete ... ignored, B1 gate: requires the Lead-authored 50 Eq + 50 Neq/Abstain pairs
+golden_set: version=0.1.0 status=placeholder rules=docs/business_rules.md v1.0 pairs=10 eq=5 negative=5 verdicts={"Eq": 5, "Neq": 5}
+test golden_set_verdicts_match ... ok
+test result: ok. 1 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+### 3. full test suite
+running 7 tests
+test types::tests::source_seq_must_be_positive ... ok
+test types::tests::idem_key_bounds ... ok
+test types::tests::status_alias_map ... ok
+test types::tests::timestamp_parsing ... ok
+test types::tests::commitments_are_strict_hex64 ... ok
+test types::tests::record_deserialises_and_rejects_invalid ... ok
+test types::tests::domain_patterns ... ok
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+running 2 tests
+test golden_set_is_complete ... ignored, B1 gate: requires the Lead-authored 50 Eq + 50 Neq/Abstain pairs
+test golden_set_verdicts_match ... ok
+test result: ok. 1 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.04s
+running 8 tests
+test negative_controls_never_collapse ... ok
+test invalid_records_are_rejected_by_the_parser ... ok
+test m7_bill_period_is_enforced ... ok
+test abstain_conditions_are_covered ... ok
+test single_field_mutation_is_never_eq ... ok
+test cli_exit_codes_follow_the_contract ... ok
+test symmetry_holds ... ok
+test reflexivity_holds_for_complete_records ... ok
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.46s
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+### 4. B2 dependency isolation
+-- cargo tree | grep -E 'rfc8785|cyberphone|canonicaliz|jcs'
+   (grep exit=1 ΓÇö 1 means no match, i.e. clean)
+-- cargo tree direct dependencies
+boo v0.1.0 (/repo/crates/boo)
+Γö£ΓöÇΓöÇ regex v1.13.1
+Γö£ΓöÇΓöÇ serde v1.0.229
+ΓööΓöÇΓöÇ serde_json v1.0.154
+[dev-dependencies]
+ΓööΓöÇΓöÇ proptest v1.12.0
+-- grep -rn 'json.dumps|JSON.stringify' src tests
+   (grep exit=1 ΓÇö 1 means no match, i.e. clean)
+
+### 5. release artefacts
+release build exit=0
+c95ad04a15edc2321a5da905171b7c1d1b7bdcb9315db5481cd4ecb44d999693  target/release/libboo.rlib
+d4cb04ebf7bdf86e942a975fb42bbffac6053687a6b65423ff22d4f7e5aa0da5  target/release/boo
+
+### 6. warnings audit (must be empty)
+no warnings

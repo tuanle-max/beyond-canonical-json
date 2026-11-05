@@ -100,5 +100,11 @@ Consequently:
 2. the close-out was executed after the Lead re-sent the decision (**option A**): `pins_digests_sha` and `ssot_commit_sha` frozen in `docs/FREEZE.md`, committed as `chore(close-out): freeze pins_digests_sha + ssot_commit_sha`, and tagged **`p00-close`** on that commit.
 
 P00.6 gate status: OPEN → P01.3 blocked
-P01.1 gate status: OPEN → P01.3 blocked
+P01.1 gate status: IMPLEMENTED, REVIEW PENDING -> P01.3 blocked
+  commit `feat(boo): specification-level business object oracle` on `exp/p01`
+  B2 (dependency isolation) PASS - B3 (abstain coverage) PASS - B5 (5 NC) PASS
+  B1 (50+50 Lead-authored pairs) OPEN - golden set is a 5+5 agent placeholder; `golden_set_is_complete` is `#[ignore]`d
+  B4 (Lead review, no merge) OPEN - CR-0007 (6 under-specified rules) OPEN
+  evidence: `runs/20261105T232704Z_P01.1-boo/run.log` - `libboo.rlib` c95ad04a... - 16/16 tests, 0 warnings
+  caveat: build host is the Linux container (p005); the Windows host has no MSVC `link.exe`
 P01.3 can start when BOTH P00.6=CLOSED and P01.1=merge-approved

@@ -12,6 +12,7 @@ ROLE / R1). `docs/FREEZE.md` remains the SSOT for artifact hashes and is not tou
 | **P00.2** | 2026-11-05 | **PASS** | `TASK_REPORT_P00_2.md`, `pins/DIGESTS.json`, `runs/20261105T153607Z_P00.2-smoke/`, `runs/20261105T153621Z_P00.2-test/`, commits `7a77cf4…4c515a9` | B1–B8 all met. B2 is signed on the 15:36Z green run (20/20 byte-identical, digest `a7654a53…89985`); re-execution on the authoring host is blocked by Windows App Control and was accepted as an environmental limitation (decision **B**), with the clean re-run deferred to P00.5 on the Linux box. |
 | **P00.3** | 2026-11-05 | **PASS** | `TASK_REPORT_P00_3.md`, `schema/k12_core.json`, `schema/e9_extended.json`, `py/canon/schema_validator.py`, `docs/SCHEMA_TRACE.md`, `derived/schema_validation_{k12,e9}.csv`, commits `5bf7aa6…18aa56a` | A1–A7 met: 10/16 properties, 100/100 synthetic records valid, negative control fails as expected, 0 orphan mutators, `make test` still 13 passed. Task first stopped at BƯỚC 1 (CR-0003: inputs absent from `docs/`; §VII-A/Table 14 carry no field list) and was executed under **decision B** with the Lead-supplied field list. Provenance caveat recorded (report §6): the paper/patent citations supplied with decision B could not be verified and were **not** quoted. |
 | **P00.4** | 2026-11-05 | **PASS** | `TASK_REPORT_P00_4.md`, `py/canon/hashing.py`, `vectors/golden_v1.json` (`0785c6cc…`), `derived/legacy_validation.csv`, `derived/os_hash_evidence.log`, `docs/FREEZE.md`, commits `a9ab5b9…3d0f418` | A1–A6 met under **CR-0004 Option 3**: 170/200 vectors OS-anchored (`Get-FileHash`, `certutil` cross-check, 170-row evidence log) + 30/200 manifest-anchored; 30/30 root-chain match is implementation↔generator agreement because the manifest is synthetic (**CR-0005 kept OPEN for the P00.5 mainnet injection**). Interim build `61b551d6…` superseded by `0785c6cc…` before co-sign, so R6 holds. `golden_v1_sha` now co-signed. |
+| **P00.5** | 2026-11-05 | **PASS** | `TASK_REPORT_P00_5.md`, `docs/LINUX_SMOKE_CONFIRMATION.md`, `runs/20261105T181958Z_P00.5-smoke/`, commits `5530c7a` + `5e2b1bf` | A1 PASS: Linux re-run of `make smoke` → 20/20 byte-identical, all three legs `a7654a53…89985`, **identical to the Windows 15:36Z run** (cross-platform consistency; Windows Device Guard block recorded and closed via Linux). A2 PASS with **warning**: TeX build exit 0 but **14 pages > 12** — content decision outstanding. A3/A4 PASS. |
 
 Signed by: **Experiment Lead**, 2026-11-05.
 
@@ -74,3 +75,32 @@ Signed by: **Experiment Lead**, 2026-11-05.
 | **CR-0005** — `docs/drtrea_mainnet_manifest.json` is **synthetic** (`tx_synthetic_*`, `synthetic_merkle_*`), so A1 is implementation↔generator agreement | **Lead** | **OPEN**, per Lead decision: mainnet injection deferred to **P00.5**; frozen vectors do not need to change |
 | Provenance of schema field names (CR-0003 §9 above) | **Lead** | open; needed before the manuscript pin wording is fixed |
 
+## Phase P00 close-out (2026-11-05)
+
+All five P00 tasks are signed: **P00.1 PASS · P00.2 PASS · P00.3 PASS · P00.4 PASS · P00.5 PASS**.
+
+| item | state |
+|---|---|
+| `golden_v1_sha` (`vectors/golden_v1.json`) | frozen + Lead-co-signed — `0785c6cc0ea35eaa63aca595493a76aad8de9565c91783c3d042490f9d0b876f` |
+| `pins_digests_sha` (`pins/DIGESTS.json`) | **pending** — to be frozen at close-out (waiting for the Lead's close-out command) |
+| `ssot_commit_sha` | **pending** — to be frozen at close-out (waiting for the Lead's close-out command) |
+| `manuscript_tex_sha` | pending **@P05** (per Lead) |
+| `protocol_sha`, `corpus_sha` | pending **@P02** (per Lead) |
+| TeX PDF | builds clean (exit 0) but **14 pages > 12** — A2 warning, Lead decides what to cut |
+| CR-0005 (synthetic manifest → real mainnet batches) | **OPEN** — rerun `scripts/validate_legacy_chain.py` when supplied; frozen vectors unaffected |
+| CR-0003 §9 (provenance of schema field names) | **OPEN** — needed before the manuscript pin wording is fixed |
+
+### Transmission note (why two items are still pending)
+
+The Lead's two code blocks in this message arrived as **placeholders** (`123456789`, `1234`).
+Consequently:
+
+1. the P00.5 row above is transcribed from the surrounding instructions (review table content was
+   lost) — correct freely if the wording differs;
+2. the **close-out command was not executed**: no `docs/FREEZE.md` edit and **no git tag** were made,
+   because both are consequential/irreversible and their exact form is unknown. Re-send the command
+   and it will be run verbatim.
+
+P00.6 gate status: OPEN → P01.3 blocked
+P01.1 gate status: OPEN → P01.3 blocked
+P01.3 can start when BOTH P00.6=CLOSED and P01.1=merge-approved

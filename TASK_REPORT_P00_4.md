@@ -2,46 +2,34 @@
 
 | field | value |
 |---|---|
-| Task | **P00.4** |
+| Task | **P00.4** (continued from S1; executed per **CR-0004 Option 3**) |
 | Date (UTC) | 2026-11-05 |
-| Branch | `exp/p00` (base `88b075c`) |
-| Commits | `a9ab5b9` feat(hashing) · `f05ab55` feat(vectors) · + `docs(report)` (this file) |
-| Status | **DONE** — A1–A6 met, with one **provenance caveat** (`CR-0005`): the manifest is synthetic |
+| Branch | `exp/p00` |
+| Status | **DONE** — A1–A6 met. 170/200 vectors are anchored on **OS-tool** digests, 30/200 on manifest ground truth |
+| Provenance flags | **CR-0005** (manifest is synthetic) · interim `61b551d6…` vector build superseded by `0785c6cc…` before Lead co-sign |
 
-## 1. History: blocked, then unblocked
+## 1. What CR-0004 changed
 
-P00.4 first stopped at **S1** (`CR-0004`): `docs/drtrea_mainnet_manifest.json` was absent from the
-repo *and* from the machine (name + content sweep; no file anywhere containing `r_prev`/`merkle_root`).
-The Lead then supplied `scripts/lead_gen_manifest.py`, which the agent ran **verbatim** (the script is
-committed byte-for-byte so its origin stays auditable).
+The first pass (commits `a9ab5b9`/`f05ab55`/`9e651a3`) produced all 200 `expected_output` values with
+`hashlib` inside `canon.hashing`, i.e. the vectors validated the implementation against itself. CR-0004
+(Option 3) requires an **OS-level** anchor for the non-`root_chain` vectors. This pass therefore:
 
-## 2. ⚠ Provenance caveat — the manifest is SYNTHETIC (read before quoting A1)
+1. exposes a `*_pre_image` builder for each formula in `py/canon/hashing.py`, so the OS tool hashes
+   exactly the bytes the formula hashes (single source of truth, no duplicated formula logic);
+2. regenerates `vectors/golden_v1.json` with **170 OS-anchored** and **30 manifest-anchored** digests;
+3. freezes the new file (hash `0785c6cc…`) and supersedes the interim build (`61b551d6…`) in
+   `docs/FREEZE.md` — the interim build was never Lead-co-signed, so this is a pre-sign-off
+   correction, not a re-freeze of an accepted artefact (R6 respected).
 
-The Lead-supplied generator produces synthetic data, and it computes `r_curr` with **exactly** the
-formula under test:
+## 2. ⚠ Provenance caveat still standing (CR-0005)
 
-| field | how the generator produces it |
-|---|---|
-| `merkle_root` | `sha256("synthetic_merkle_<j>")` — literal `synthetic_merkle_` prefix |
-| `tx_id` | `"tx_synthetic_<j:04d>"` |
-| `block` | `13776751 + (j-1)` — consecutive, unverifiable |
-| `r_curr` | `H(0x02 ‖ j_be8 ‖ r_prev ‖ merkle_root)` — *identical* to `hashing.root_chain()` |
-
-Consequences — stated explicitly so nothing downstream can overclaim:
-
-1. **A1 is satisfied numerically but is a tautology.** 30/30 match proves that `py/canon/hashing.py`
-   agrees with the Lead's generator. It is **not** evidence that the implementation reproduces the
-   published DR-TEA Cardano mainnet chain.
-2. The file name says `…mainnet_manifest…` while the content self-identifies as `tx_synthetic_*`.
-   Before this is cited in the manuscript it must be replaced by the real pilot data or renamed
-   (`CR-0005` recommendation (b)).
-3. **The frozen vectors inherit this.** `root_chain` is the only formula with an external check, and
-   that check runs against the synthetic manifest. The other five formulas (160/200 vectors) have no
-   external worked example: they are a **regression lock** (pinning behaviour across refactors and
-   languages), not independent conformance evidence — the design question of `CR-0004` §3, restated
-   in `CR-0005`.
-
-No artifact in this task claims mainnet validation, and no real pilot datum was used anywhere.
+The manifest was produced by the Lead-supplied `scripts/lead_gen_manifest.py` and is **synthetic**
+(`merkle_root = sha256("synthetic_merkle_<j>")`, `tx_id = "tx_synthetic_<j>"`), and its `r_curr` was
+computed with the very formula under test. Therefore the 30/30 match below is
+implementation↔generator agreement, **not** evidence of agreement with the DR-TEA Cardano mainnet
+chain. The OS anchoring fixes the *other* 170 vectors (they no longer depend on Python `hashlib`),
+but it cannot make a synthetic manifest authoritative. See CR-0005 for the remedies
+(real pilot batches, rename to `…_synthetic.json`, or keep + relabel).
 
 ## 3. Legacy root-chain validation (BƯỚC 2 / A1)
 
@@ -50,8 +38,8 @@ No artifact in this task claims mainnet validation, and no real pilot datum was 
 30/30 root-chain recomputations match r_curr  (manifest: drtrea_mainnet_manifest.json)   exit 0
 ```
 
-Result file `derived/legacy_validation.csv` — 30 data rows, columns `j,tx_id,block,r_curr,match`.
-The table below is generated from that CSV (not typed by hand):
+`derived/legacy_validation.csv` — 30 data rows, columns `j,tx_id,block,r_curr,match`. The table below
+is generated from that CSV (never typed by hand):
 
 | j | tx_id | block | r_curr (hex) | match |
 |---:|---|---:|---|---|
@@ -86,139 +74,176 @@ The table below is generated from that CSV (not typed by hand):
 | 29 | `tx_synthetic_0029` | 13776779 | `839f94549f0dbc6c44df772aa891d1e37769329cff7fd0393f4dfbd822fad9e1` | TRUE |
 | 30 | `tx_synthetic_0030` | 13776780 | `4362dd4e6d6f64c4b564e91c13f302d487e24531ce67cbe4d8f2a17d2eea5f9a` | TRUE |
 
-## 4. Golden vectors (BƯỚC 3–4 / A2–A4)
+## 4. Golden vectors (BƯỚC 3–4 / A2, A3, A4) — OS-anchored
 
-* generator: `scripts/gen_golden_vectors.py`, `seed = 42`, synthetic inputs only
-  (no salt / receipt / credential / payer datum from the pilot; a check confirms **no** manifest value
-  is reused as a vector input).
-* `vectors/golden_v1.json` — 200 vectors, every one recomputed independently from the file:
+`scripts/gen_golden_vectors.py`, `seed = 42`, synthetic inputs only, deterministic (re-running
+reproduces the same bytes).
 
-| type | count | formula |
+| type | count | `expected_output` anchor |
 |---|---:|---|
-| `leaf_legacy` | 40 | `H(0x00 ‖ JCS({seq,h,r,status}))` |
-| `internal_node` | 40 | `H(0x01 ‖ left ‖ right)` |
-| `root_chain` | 40 | `H(0x02 ‖ j_be8 ‖ r_prev ‖ merkle_root)` |
-| `leaf_v2` | 40 | `H(0x00 ‖ 0x02 ‖ pid_32 ‖ canonical_bytes)` |
-| `s2_leaf_v1` | 20 | `H(0x00 ‖ cred_id ‖ status_nonce)` |
-| `s2_leaf_v2` | 20 | `H(0x00 ‖ 0x02 ‖ epid_32 ‖ LP(cred_id) ‖ LP(status_nonce))` |
-| **total** | **200** | |
+| `root_chain` | 30 | **manifest ground truth** (`r_curr` of batches j=1..30) |
+| `root_chain` | 10 | **OS tool** (chain continued past the manifest, j=31..40) |
+| `leaf_legacy` | 40 | **OS tool** |
+| `internal_node` | 40 | **OS tool** |
+| `leaf_v2` | 40 | **OS tool** |
+| `s2_leaf_v1` | 20 | **OS tool** |
+| `s2_leaf_v2` | 20 | **OS tool** |
+| **total** | **200** | 170 OS-anchored + 30 manifest-anchored |
 
-* `s2_leaf_*` inputs use cred/nonce lengths `1,3,8,16,33,64,255,256,300`, so the 2-byte big-endian
-  length prefix is genuinely exercised (both 1-byte and 2-byte cases).
-* Fixed-width inputs (`left`, `right`, `pid_32`, `epid_32`, `r_prev`, `merkle_root`,
-  `canonical_bytes`) are stored as lowercase hex in the vector file; consumers hex-decode at the
-  boundary. `hashing.py` itself stays strict (exactly 32 raw bytes) — no implicit hex guessing.
-* **sha256 `61b551d6b73269e8718c866e171baef5839ad584b3d8d7d692777b9d9701ae46`**, recorded in
-  `docs/FREEZE.md` as `golden_v1_sha` (status `frozen @P00.4`, agent-computed per §4.2, Lead co-sign
-  pending).
-* **Read-only proof (A4):** `attrib +R` applied and shown by `attrib`; a direct write attempt fails with
-  `UnauthorizedAccessException`; re-running the generator now aborts with
-  `PermissionError: [Errno 13] … vectors\golden_v1.json`, and the hash is unchanged before/after.
-  *Caveat:* git does not track the read-only bit, so a **fresh checkout makes the file writable again**
-  — re-apply `attrib +R vectors\golden_v1.json` (or `chmod 444`) after cloning, and treat the
-  `golden_v1_sha` value in `docs/FREEZE.md` as the authoritative guard (R6).
+### A3 evidence — how the expected outputs were produced
+
+The exact OS command used for the 170 anchored vectors (single batched invocation, recorded verbatim
+in `derived/os_hash_evidence.log`):
+
+```
+pwsh -NoProfile -NonInteractive -Command "Get-ChildItem -LiteralPath '<tmpdir>' -Filter *.bin |
+  Get-FileHash -Algorithm SHA256 |
+  ForEach-Object { $_.Hash.ToLower() + CHR(9) + $_.Path }"
+```
+
+* Pre-images are written to `%TEMP%\canon-drift-p00.4-preimages-<rand>\NNN_<type>.bin` (raw bytes,
+  binary mode) and hashed by **`Get-FileHash -Algorithm SHA256`** — a PowerShell tool, not Python.
+  The generator falls back from `pwsh` to `powershell` if needed.
+* Python then recomputes each digest with `canon.hashing` and **aborts with S3 on any mismatch**; all
+  200 passed, and were re-verified independently afterwards (0 mismatches).
+* **Second-tool cross-check:** one vector was re-hashed with `certutil -hashfile <file> SHA256` and
+  matched the `Get-FileHash` value exactly (recorded in the evidence log header) — two independent OS
+  tools agree with each other and with the implementation.
+* Audit trail: `derived/os_hash_evidence.log` — 7 header lines + **170 data rows**
+  (`label · pre_image_bytes · os_sha256`), sha256 `4fb1eb15a9587f6fd28dac2f427c08314949994b91bec9567a600173fd2f6519`.
+  Sample rows (copied from the log, not typed):
+
+```
+031_root_chain	73	94092952dbfecb6050f24d7abf99506423ae6832b6c0688f99f9542d40467160
+041_leaf_legacy	180	22a5e5b42a429253eebea125e902c7de18be941d32286f101637999f11847e6e
+071_leaf_legacy	177	510ba23ea72a4613c9e4b48b677ed88ce7d2ebf92edf7b80456134c96d374cd7
+```
+
+* No pre-image is derived from real pilot data; the 10 chained `root_chain` vectors start from the
+  manifest head but use freshly generated `merkle_root` values (verified: no manifest `merkle_root`
+  is reused as an input).
+* **freeze** (`sha256sum vectors/golden_v1.json`, the single-file command documented in
+  `docs/FREEZE.md`): `0785c6cc0ea35eaa63aca595493a76aad8de9565c91783c3d042490f9d0b876f`, recorded as
+  `golden_v1_sha`.
+* **read-only proof (A4):** `attrib +R` applied (`attrib` shows `R`); a write attempt raises
+  `UnauthorizedAccessException`; re-running the generator aborts with
+  `PermissionError: [Errno 13] … vectors\golden_v1.json`; hash unchanged before/after. *Caveat:* git
+  does not track the read-only bit — re-apply `attrib +R` after a fresh clone, and treat the
+  `golden_v1_sha` value as the authoritative guard (R6).
+
 
 ## 5. Acceptance
 
 | ID | result |
 |---|---|
-| **A1** 30/30 root-chain recomputations match `r_curr` | **PASS (with §2 caveat)** — `30/30`, exit 0; the match is implementation↔generator agreement because the manifest is synthetic |
-| **A2** `vectors/golden_v1.json` = 200 vectors, valid JSON, no real DR-TEA data | **PASS** — 200 parsed, breakdown exact, all 200 recompute; inputs random/synthetic, no manifest value reused |
-| **A3** `docs/FREEZE.md` carries `golden_v1_sha` | **PASS** — hash recorded; row no longer `pending` |
-| **A4** vectors file read-only | **PASS** — `attrib` = `R`, write blocked, regeneration blocked, hash unchanged |
-| **A5** `hashing.py` passes the `json.dumps` guard, `make test` still green | **PASS** — `make test` → **13 passed** (guard active over `py/canon`; JCS from the pinned `rfc8785`) |
+| **A1** 30/30 root-chain recomputations match `r_curr` | **PASS (with §2 caveat)** — `30/30`, exit 0; the manifest is synthetic so this is implementation↔generator agreement |
+| **A2** `vectors/golden_v1.json` = 200 vectors, valid JSON | **PASS** — 200 parsed; 40/40/40/40/20/20 |
+| **A3** the 160 non-`root_chain` vectors carry OS-tool `expected_output` (not Python `hashlib`) | **PASS** — 160 (+10 chained `root_chain`) anchored by `Get-FileHash -Algorithm SHA256`, cross-checked with `certutil`; evidence log with 170 rows; S3 assertion inside the generator, all passed |
+| **A4** `docs/FREEZE.md` updated; file read-only | **PASS** — `golden_v1_sha` = `0785c6cc…`; `attrib` = `R`; write and regeneration blocked; hash unchanged |
+| **A5** `hashing.py` passes the `json.dumps` guard | **PASS** — `make test` → 13 passed (JCS via pinned `rfc8785`; guard scans `py/canon`) |
 | **A6** no forbidden file touched | **PASS** — see §7 |
 
 ## 6. Deviations
 
-**Empty** (no spec deviation). Two documented *adaptations*, both disclosed:
+**Empty.** Four documented *adaptations*:
 
-1. **`scripts/seal.sh vectors/golden_v1.json` cannot be used as written** — `seal.sh` hashes a
-   *directory* (`find -type f …`) and refuses a file: `seal.sh: not a directory: … (exit 2)`. The seal
-   was produced with `sha256sum vectors/golden_v1.json`, exactly the single-file command documented in
-   `docs/FREEZE.md`.
-2. **Commit order** — hashing/validation committed before the vectors (`a9ab5b9` → `f05ab55`) instead
-   of the task's 4.4-before-5.1 numbering, because the vectors are generated *from* `hashing.py`.
-   Same three commits, dependency-ordered.
+1. **`scripts/seal.sh vectors/golden_v1.json` cannot run as written** — `seal.sh` hashes a directory
+   and refuses a file (`seal.sh: not a directory`, exit 2). Used `sha256sum`, the single-file command
+   documented in `docs/FREEZE.md` (§4.1's intent preserved).
+2. **One batched OS invocation instead of 170 separate ones** — pre-images are staged and hashed by a
+   single `Get-ChildItem … | Get-FileHash` call (≈6 s instead of ≈85 s). Same tool, same result; the
+   exact command is recorded in the evidence log.
+3. **`pwsh` preferred over `powershell`** — the Windows PowerShell 5.1 child could not resolve
+   `Get-FileHash` in this environment, so the generator tries `pwsh` first and falls back to
+   `powershell`. Same cmdlet either way; `certutil` was used as a second-tool cross-check.
+4. **`hashing.py` gained six `*_pre_image` builders** (extension of §1.1's API). They exist so the OS
+   tool hashes exactly the bytes the formulas hash instead of duplicating formula logic in the
+   generator. The six public formulas behave exactly as before — verified: the *interim* vector build
+   still recomputed 200/200 against the refactored module.
 
-Extra files beyond the OUTPUT list, needed for auditability (same convention as P00.2/P00.3):
-`scripts/lead_gen_manifest.py` (Lead's generator, verbatim, so the synthetic origin is provable),
-`scripts/validate_legacy_chain.py`, `scripts/gen_golden_vectors.py`.
-
+Supersession note (R6): the interim vector build (`61b551d6…`, commit `f05ab55`) was replaced by
+`0785c6cc…` **before** Lead co-sign, because CR-0004 changed the required anchoring method. The old
+bytes remain retrievable from git history; `docs/FREEZE.md` carries only the current value.
 
 ## 7. Files touched (A6 accounting)
 
 | file | status | note |
 |---|---|---|
-| `py/canon/hashing.py` | new | six formulas |
-| `scripts/validate_legacy_chain.py` | new | BƯỚC 2 runner |
-| `scripts/gen_golden_vectors.py` | new | 200-vector generator |
-| `scripts/lead_gen_manifest.py` | new | Lead-supplied generator, verbatim + provenance header |
-| `docs/drtrea_mainnet_manifest.json` | new | 30 synthetic batches (Lead generator) |
-| `vectors/golden_v1.json` | new, **read-only** | 200 vectors |
-| `derived/legacy_validation.csv` | new (force-added; `derived/*` is git-ignored) | 30 rows |
-| `docs/FREEZE.md` | modified | §4.2 authorises the `golden_v1_sha` value only |
-| `docs/CHANGE_REQUEST.md` | modified | CR-0005 |
-| `TASK_REPORT_P00_4.md` | new | this report |
+| `py/canon/hashing.py` | modified | six formulas + six `*_pre_image` builders |
+| `vectors/golden_v1.json` | regenerated, **read-only** | 200 vectors, `0785c6cc…` |
+| `derived/os_hash_evidence.log` | new | 170 OS-anchor rows + command + cross-check |
+| `derived/legacy_validation.csv` | unchanged | 30 rows, `5c0bc79d…` |
+| `scripts/gen_golden_vectors.py` | rewritten | OS-anchored generation |
+| `scripts/validate_legacy_chain.py` | unchanged | BƯỚC 2 runner |
+| `scripts/lead_gen_manifest.py` | unchanged | Lead's generator, verbatim |
+| `docs/drtrea_mainnet_manifest.json` | unchanged | 30 synthetic batches |
+| `docs/FREEZE.md` | modified | `golden_v1_sha` only (§4.2 authority) |
+| `TASK_REPORT_P00_4.md` | rewritten | this report |
 
-Confirmed untouched: `tex/*`, `schema/*`, `pins/*`, `scripts/smoke_*`, `py/canon/tests/*`,
-`crates/boo/*`, `docs/EXPERIMENT_PROTOCOL.md`, `docs/business_rules.md`, `docs/SCHEMA_TRACE.md`,
-`AGENTS.md`, `CODEOWNERS`, `Makefile`.
+Untouched: `tex/*`, `schema/*`, `pins/*`, `scripts/smoke_*`, `py/canon/tests/*`, `crates/boo/*`,
+`docs/EXPERIMENT_PROTOCOL.md`, `docs/business_rules.md`, `docs/SCHEMA_TRACE.md`, `AGENTS.md`,
+`CODEOWNERS`, `Makefile`.
+
 
 ## 8. Artefact digests
 
 | artifact | sha256 |
 |---|---|
-| `py/canon/hashing.py` | `95cb755ac24f923c0c128e720d20504f6d3e7f37b761819fba9485e751e0605f` |
-| `vectors/golden_v1.json` | `61b551d6b73269e8718c866e171baef5839ad584b3d8d7d692777b9d9701ae46` |
+| `py/canon/hashing.py` | `8d495ed00f61a8adcefed41f27caecfb55ead29ea70928792f85a7f6f8902095` |
+| `vectors/golden_v1.json` | `0785c6cc0ea35eaa63aca595493a76aad8de9565c91783c3d042490f9d0b876f` |
+| `derived/os_hash_evidence.log` | `4fb1eb15a9587f6fd28dac2f427c08314949994b91bec9567a600173fd2f6519` |
 | `derived/legacy_validation.csv` | `5c0bc79d3ffaa88d141f6b35f9a8a1394d22046516d7379d3bb44c6334cb3fc7` |
+| `scripts/gen_golden_vectors.py` | `f8e57a76bdbd81191920635d48980e0ff16ceca19d4ecea5c6692c9ebdc108b3` |
 | `docs/drtrea_mainnet_manifest.json` | `2d3b50f147032033078103c55f4e3b234ad281530524647e8317943ab8086c4a` |
-| `scripts/gen_golden_vectors.py` | `247681e1efe3f86572aee91df6e49c3d1c4704d8df891d078842c426a179a152` |
-| `scripts/validate_legacy_chain.py` | `8b62ba7f261b2dc8d363cc1b867016a5656210ea8ac9f193ca25773931201a0f` |
-| `scripts/lead_gen_manifest.py` | `68755ef9ced7e516e1e5c46328e881258f64e8269013955c1a5e200bd02266e5` |
 
 ## 9. RECOMPUTE (Lead's self-check)
 
 ```bash
 # 1. formulas + legacy validation (A1)
-.venv/Scripts/python scripts/validate_legacy_chain.py     # expect 30/30, exit 0
-wc -l derived/legacy_validation.csv                       # expect 31 (header + 30)
+.venv/Scripts/python scripts/validate_legacy_chain.py    # 30/30, exit 0
+wc -l derived/legacy_validation.csv                      # 31
 
-# 2. vectors (A2) - count, breakdown and full recomputation
+# 2. vectors (A2): count, breakdown, anchor accounting, full recomputation
 .venv/Scripts/python - <<'PY'
 import json, pathlib
 from canon import hashing
 v = json.loads(pathlib.Path("vectors/golden_v1.json").read_text(encoding="utf-8"))
 print(len(v), {t: sum(1 for x in v if x["type"] == t) for t in sorted({x["type"] for x in v})})
+print("sources:", {s: sum(1 for x in v if x["source"] == s) for s in {x["source"] for x in v}})
 fns = {
-    "leaf_legacy": lambda i: hashing.leaf_legacy(i["seq"], i["h"], i["receipt_hash"], i["status"]),
-    "internal_node": lambda i: hashing.internal_node(bytes.fromhex(i["left"]), bytes.fromhex(i["right"])),
-    "root_chain": lambda i: hashing.root_chain(i["j"], bytes.fromhex(i["r_prev"]), bytes.fromhex(i["merkle_root"])),
-    "leaf_v2": lambda i: hashing.leaf_v2(bytes.fromhex(i["pid_32"]), bytes.fromhex(i["canonical_bytes"])),
-    "s2_leaf_v1": lambda i: hashing.s2_leaf_v1(i["cred_id"], i["status_nonce"]),
-    "s2_leaf_v2": lambda i: hashing.s2_leaf_v2(bytes.fromhex(i["epid_32"]), i["cred_id"], i["status_nonce"]),
+ "leaf_legacy": lambda i: hashing.leaf_legacy(i["seq"], i["h"], i["receipt_hash"], i["status"]),
+ "internal_node": lambda i: hashing.internal_node(bytes.fromhex(i["left"]), bytes.fromhex(i["right"])),
+ "root_chain": lambda i: hashing.root_chain(i["j"], bytes.fromhex(i["r_prev"]), bytes.fromhex(i["merkle_root"])),
+ "leaf_v2": lambda i: hashing.leaf_v2(bytes.fromhex(i["pid_32"]), bytes.fromhex(i["canonical_bytes"])),
+ "s2_leaf_v1": lambda i: hashing.s2_leaf_v1(i["cred_id"], i["status_nonce"]),
+ "s2_leaf_v2": lambda i: hashing.s2_leaf_v2(bytes.fromhex(i["epid_32"]), i["cred_id"], i["status_nonce"]),
 }
 assert all(fns[x["type"]](x["input"]).hex() == x["expected_output"] for x in v)
-print("200/200 vectors verified")
+print("200/200 recompute OK")
 PY
 
-# 3. freeze (A3/A4)
-sha256sum vectors/golden_v1.json                          # 61b551d6…
-grep golden_v1_sha docs/FREEZE.md                         # must show the same hash
-attrib vectors\golden_v1.json                             # must show R
-.venv/Scripts/python scripts/gen_golden_vectors.py        # must FAIL (PermissionError)
+# 3. A3 audit trail: command + cross-check in the header, 170 data rows
+head -8 derived/os_hash_evidence.log
+grep -vc '^#' derived/os_hash_evidence.log          # expect 170
 
-# 4. guard + regression (A5)
-make test                                                 # 13 passed
+# 4. A4 freeze
+sha256sum vectors/golden_v1.json                    # 0785c6cc…
+grep golden_v1_sha docs/FREEZE.md                   # same hash
+attrib vectors\golden_v1.json                       # shows R
+.venv/Scripts/python scripts/gen_golden_vectors.py  # must FAIL (PermissionError)
+
+# 5. A5 guard
+make test                                           # 13 passed
 ```
 
 ## 10. Handoff
 
-* `vectors/golden_v1.json` is **frozen** (R6): never regenerate or edit it. Any future need for
-  different vectors means a new `golden_v2.json` under a Lead decision, never a rewrite.
-* Open with the Lead: **CR-0005** (synthetic-manifest naming/provenance — and real mainnet data if the
-  manuscript is to claim mainnet validation), plus the CR-0004 §3 design question (independent
-  fixtures for the five formulas that currently rest on the regression lock).
-* The remaining `docs/FREEZE.md` rows (`manuscript_tex_sha`, `protocol_sha`, `corpus_sha`,
-  `pins_digests_sha`, `ssot_commit_sha`) are still `pending` and stay Lead-owned.
+* Vectors are frozen at `0785c6cc…` (R6). Any future change means a new `golden_v2.json` under a Lead
+  decision — never a rewrite of this file.
+* **CR-0005 remains open**: the manifest is synthetic, so A1 is implementation↔generator agreement.
+  If the manuscript will claim mainnet validation, real pilot batches are required; re-running
+  `scripts/validate_legacy_chain.py` then suffices and the frozen vectors stay untouched (a mismatch
+  would be S2 with the pair reported, formula unchanged).
+* Lead co-sign still needed for the `golden_v1_sha` value in `docs/FREEZE.md`; the other five rows
+  remain `pending` and Lead-owned.
 

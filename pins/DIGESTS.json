@@ -36,7 +36,8 @@
   },
   "rust": {
     "toolchain": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
-    "cargo_toml_sha256": "f8fcb0a95b2b7382c7bc72278b83120d918cc479e1b13f25f0f5f4811ee5990d"
+    "cargo_toml_sha256": "e368070c4cf4531c8dfe00c6946e6c11a6c776f91a4fd1b669dcb64bcc21c5d5",
+    "cargo_lock_sha256": "11b2611690da30414e3906d8696a95a413cb2e6f7d034ef76bd2ae40379add69"
   },
   "container": "n/a-host-pinned"
 }

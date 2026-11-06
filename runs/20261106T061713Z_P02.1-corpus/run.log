@@ -1,0 +1,15 @@
+# run_id: 20261106T061713Z_P02.1-corpus
+# task_id: P02.1-corpus
+# command: python3 scripts/gen_corpus_p02.py
+# cwd: /repo
+# started_utc: 2026-11-06T06:17:13Z
+# seed: 42
+# --- output ---
+funnel: {"Nacc": 7750, "Neq": 7250, "Ngen": 7900, "Ninvalid": 0, "Nneq": 0, "Nrej": 150, "Nund": 500}
+by_schema: {"e9": {"Eq": 2700, "Nneq": 0, "Nund": 150, "accepted": 2850, "generated": 3000, "invalid": 0, "reject": 150}, "k12": {"Eq": 4550, "Nneq": 0, "Nund": 350, "accepted": 4900, "generated": 4900, "invalid": 0, "reject": 0}}
+controls: [["NC1-01", "Neq"], ["NC2-01", "Neq"], ["NC3-01", "Neq"], ["NC4-01", "Neq"], ["NC5-01", "Neq"]]
+pairs written: 7900
+wrote derived/corpus_v1.1.json
+RESULT: PASS (funnel matches the frozen targets, all 5 NC Neq)
+# --- end: exit_code=0 ---
+# finished_utc: 2026-11-06T06:23:45Z

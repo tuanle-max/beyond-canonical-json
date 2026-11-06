@@ -11,3 +11,5 @@ run_id,timestamp_utc,task_id,command,seed,config_sha256,output_sha256
 20261106T024243Z_P01.3-pipeline,2026-11-06T02:42:43Z,P01.3-pipeline,"python3 -m pytest py/canon/tests/ -q","42","","b90d44012e8ac34fd8904de797946fcf9a418e0003acf7ae676fb076d117116c"
 20261106T032548Z_P01.2b-funnel-rerun,2026-11-06T03:25:48Z,P01.2b-funnel-rerun,"python3 scripts/gen_funnel_demo.py --boo /repo/crates/boo/target/release/boo","42","","43e01f994b87ecee2baa54858c7779c0f39d41e1ac61b305f27763e05f3bd7e7"
 20261106T051313Z_P01.2b-FULL-funnel,2026-11-06T05:13:13Z,P01.2b-FULL-funnel,"python3 scripts/gen_funnel_demo.py --boo /repo/crates/boo/target/release/boo","42","","7afb3b437f7bc4f83470792cef3fa475f5a500a1e3fd6f44c7344d03a07d9049"
+20261106T061331Z_P02.1-corpus,2026-11-06T06:13:31Z,P02.1-corpus,"python3 scripts/gen_corpus_p02.py","42","","5fecdc915a88ab310b634867798fb7a31f68e07a1dfa381f4d76c164b3d6cdd1"
+20261106T061713Z_P02.1-corpus,2026-11-06T06:17:13Z,P02.1-corpus,"python3 scripts/gen_corpus_p02.py","42","","45864d6c9ba321c5c40cf6a456088e4e2c74df0a5aa327b9296e51bfce8ffe5e"

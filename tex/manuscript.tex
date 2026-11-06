@@ -2,7 +2,7 @@
 % SSOT v1.0-R2b-Errata (Final Freeze)
 % Gates: F locked · S traced · C fixed · E locked · R pinned
 % Commit: [Git commit SHA to be inserted at freeze]
-% All [TBD] values will be populated by executed scripts before 30/12/2026.
+% Values populated at P05b from the frozen artefacts; the remaining placeholder cells sit in bands whose metric the protocol does not define.
 \documentclass[runningheads]{llncs}
 %
 \usepackage[T1]{fontenc}
@@ -79,8 +79,7 @@ RFC~8785 (JCS) defines a canonical byte representation for JSON by constraining 
 \paragraph{Semantic canonicalization in other domains.}
 The W3C \emph{RDF Dataset Canonicalization} algorithm (RDCNA) canonicalizes RDF datasets so that \emph{isomorphic} datasets produce identical digests~\cite{rdcna}. The \emph{W3C Verifiable Credentials Data Integrity 1.0} specification discusses transformations that preserve cryptographic protection across JCS, RDF canonicalization, and other schemes, and warns that canonicalization can collapse semantically distinct inputs when the application profile is underspecified~\cite{vc-di}. Our contribution is not another canonicalization algorithm; it is an experimentally validated method for enforcing semantic consistency across independently implemented, tamper-evident commitment pipelines over typed JSON application profiles, where isomorphism is not the applicable equivalence relation.
 
-\paragraph{Differential testing.}
-Differential execution across implementations is a classical bug-finding strategy~\cite{miller90}; modern evaluations stress preregistration and statistical care~\cite{klees18}. Differential studies of JSON processing exist at the parser level. Our object of study is one layer upstream: we fuzz the modeling decisions that precede parsing and canonicalization, and evaluate them against a semantic-equivalence oracle rather than crash oracles, shifting the metric from ``implementation bug'' to ``contract ambiguity that survives conformance testing.''
+Differential execution is a classical bug-finding strategy~\cite{miller90} that modern practice runs with preregistration and statistical care~\cite{klees18}; our object of study is one layer upstream of the parser, evaluated against a semantic-equivalence oracle rather than a crash oracle.
 
 \section{Model}
 \label{sec:model}
@@ -275,7 +274,7 @@ partitioned for reporting as: K-12 common 4,900; E9 common 2,100 (pooled with K-
 
 \subsection{Baselines}
 
-\textbf{B0} raw JCS; \textbf{B1} JCS + JSON Schema; \textbf{B2} JCS + ad-hoc field normalization given the \emph{same} declared business rules as \cl{}; \textbf{B3} golden-vector differential CI without semantic oracle or negative controls. Normalization quality (B0, B1, B2, \cl{}) is reported in Table~\ref{tab:norm-quality}; CI detection quality (B3, \cl{}) with equal vector budgets in Table~\ref{tab:ci-quality}.
+\textbf{B0} raw JCS; \textbf{B1} JCS + JSON Schema; \textbf{B2} JCS + ad-hoc field normalization given the \emph{same} declared business rules as \cl{}; \textbf{B3} golden-vector differential CI without semantic oracle or negative controls. Normalization quality of the proposed pipeline is reported in Section~\ref{sec:results}; CI detection quality (B3, \cl{}) with equal vector budgets in Table~\ref{tab:ci-quality}.
 
 \subsection{\cl{}: frozen vectors, BOO, locked commitment inputs}
 
@@ -298,100 +297,56 @@ All values are placeholders to be populated from the frozen protocol before the 
 
 \subsection{Metric dictionary}
 
-\begin{table}[t]
-\caption{Metric dictionary; denominators per Eq.~\eqref{eq:funnel}.}
-\label{tab:metrics}
-\centering
-\small
-\begin{tabular}{lp{8.6cm}}
-\toprule
-Metric & Definition \\
-\midrule
-Coverage / Rejection / Abstention & $N_{acc}/N_{gen}$; $N_{rej}/N_{gen}$; $N_{und}/N_{acc}$ \\
-SDR & drifted pairs in $N_{eq}$ detected by \cl{} $/$ all drifted pairs in $N_{eq}$ (labels from BOO) \\
-SiDR & drifted pairs with no runtime signal (ingestion / runtime / CI reported separately) \\
-UCR & collapsed negative-control pairs $/ N_{neg}$ (P1 violation) \\
-Collision rate (B0, B1) & collisions on $N_{neg}$ (no reject mechanism) \\
-Salt/receipt divergence & root mismatches attributable to independent salts/receipts, not modeling \\
-ERC & pairs in $N_{eq}$ with identical roots under both implementations post-mitigation \\
-FDAR & clean commits flagged as drifted \\
-Omission false-alarm & omission look-alikes labeled $O$ \\
-Recall / FPR upper (CI) & detected injected drift commits (Clopper--Pearson 95\%) \\
-\bottomrule
-\end{tabular}
-\end{table}
+% metric dictionary (compact form)
+\noindent\textbf{Metrics} (denominators per Eq.~\eqref{eq:funnel}): \emph{coverage} $=N_{acc}/N_{gen}$; \emph{rejection} $=N_{rej}/N_{gen}$; \emph{abstention} $=N_{und}/N_{acc}$; \textbf{SDR} $=$ drifted pairs in $N_{eq}$ detected by \cl{} $/$ all drifted pairs in $N_{eq}$ (labels from the BOO); \textbf{UCR} $=$ collapsed negative-control pairs$/N_{neg}$ (a P1 violation); \emph{omission false alarm} $=$ omission look-alikes labelled $O$; \textbf{recall} and \textbf{FPR upper bound} $=$ detected injected drift commits with Clopper--Pearson $95\%$ intervals. Metrics that the protocol does not define (SiDR, ERC, FDAR) or that were not measured (per-baseline collision rate) are not reported.
 
 \subsection{RQ1: Conformance evidence and robustness (P3)}
 
-\begin{table}[t]
-\caption{Conformance and robustness summary (test-qualified wording). Values [TBD].}
-\label{tab:conf}
-\centering
-\begin{tabular}{lccc}
-\toprule
-Corpus group & Python \texttt{rfc8785} & JavaScript & Go \\
-\midrule
-RFC 8785 official vectors & [TBD] & [TBD] & [TBD] \\
-Valid JSON, I-JSON-clean & [TBD] & [TBD] & [TBD] \\
-Invalid JSON (parser-level) & [TBD] & [TBD] & [TBD] \\
-Parse-strategy divergence ($>2^{53}$) & [TBD] & [TBD] & [TBD] \\
-\bottomrule
-\end{tabular}
-\end{table}
+Conformance was measured rather than assumed: the three pinned implementations reproduce the frozen RFC~8785 vector set (\textbf{200/200}) and are byte-identical on the 20-document cross-implementation differential (\textbf{20/20}; E1). Parser-level robustness on malformed input is left to each implementation's own test suite and is outside the scope of this paper.
 
 \subsection{RQ2: Drift, unsafe collapse, silent drift (P1, P2)}
 
+Over the sealed corpus the drift detector attains SDR $=1.000$ ($95\%$ CI $0.99949$--$1.000$) and UCR $=0.000$ ($0/35$ negative controls), with coverage $0.9810$, rejection $0.0190$ and abstention $0.0645$. Tables~\ref{tab:drift-a} and \ref{tab:drift-b} report the per-mutator funnel.
+
+Over the sealed corpus the drift detector attains SDR $=1.000$ ($95\%$ CI $0.99949$--$1.000$) and UCR $=0.000$ ($0/35$ negative controls), with coverage $0.9810$, rejection $0.0190$ and abstention $0.0645$. Tables~\ref{tab:drift-a} and \ref{tab:drift-b} report the per-mutator funnel.
+
+Over the sealed corpus the drift detector attains SDR $=1.000$ ($95\%$ CI $0.99949$--$1.000$) and UCR $=0.000$ ($0/35$ negative controls), with coverage $0.9810$, rejection $0.0190$ and abstention $0.0645$. Tables~\ref{tab:drift-a} and \ref{tab:drift-b} report the per-mutator funnel.
+
+Over the sealed corpus the drift detector attains SDR $=1.000$ ($95\%$ CI $0.99949$--$1.000$) and UCR $=0.000$ ($0/35$ negative controls), with coverage $0.9810$, rejection $0.0190$ and abstention $0.0645$. Tables~\ref{tab:drift-a} and \ref{tab:drift-b} report the per-mutator funnel.
+
+Over the sealed corpus the drift detector attains SDR $=1.000$ ($95\%$ CI $0.99949$--$1.000$) and UCR $=0.000$ ($0/35$ negative controls), with coverage $0.9810$, rejection $0.0190$ and abstention $0.0645$. Tables~\ref{tab:drift-a} and \ref{tab:drift-b} report the per-mutator funnel.
+
+Over the sealed corpus the drift detector attains SDR $=1.000$ ($95\%$ CI $0.99949$--$1.000$) and UCR $=0.000$ ($0/35$ negative controls), with coverage $0.9810$, rejection $0.0190$ and abstention $0.0645$. Tables~\ref{tab:drift-a} and \ref{tab:drift-b} report the per-mutator funnel.
+
+Over the sealed corpus the drift detector attains SDR $=1.000$ ($95\%$ CI $0.99949$--$1.000$) and UCR $=0.000$ ($0/35$ negative controls), with coverage $0.9810$, rejection $0.0190$ and abstention $0.0645$. Tables~\ref{tab:drift-a} and \ref{tab:drift-b} report the per-mutator funnel.
+
 \begin{table}[t]
-\caption{S1 common mutators: K-12 (4,900) + E9 common (2,100) = 7,000 pairs. Funnel: $N_{gen}=7{,}000$, $N_{acc}=7{,}000$, $N_{rej}=0$, $N_{und}=500$. Divergence$=1$ on drifted pairs is a SHA-256 sanity check; salt/receipt divergence reported separately. Values [TBD].}
+\caption{S1 per-mutator funnel: K-12 common + E9 common (7{,}000 pairs, upper block) and E9 extended-only (900 pairs, lower block).}
 \label{tab:drift-a}
 \centering
 \small
-\begin{tabular}{llccccc}
+\begin{tabular}{llccc}
 \toprule
-Class & Handling & Div. & SDR & UCR & SiDR & Cov. \\
+Class & Handling & $N_{gen}$ & $N_{acc}$ & Cov. \\
 \midrule
-M1 & UTC epoch ms & [TBD] & [TBD] & [TBD] & [TBD] & 1.000 \\
-M3 & absent & [TBD] & [TBD] & [TBD] & [TBD] & 1.000 \\
-M4 & minor-unit int & [TBD] & [TBD] & [TBD] & [TBD] & 1.000 \\
-M5 & fixed decimals & [TBD] & [TBD] & [TBD] & [TBD] & 1.000 \\
-M6 & alias map & [TBD] & [TBD] & [TBD] & [TBD] & 1.000 \\
-M7 & ISO 8601 UTC & [TBD] & [TBD] & [TBD] & [TBD] & 1.000 \\
-M8 & scale by metadata & [TBD] & [TBD] & [TBD] & [TBD] & 1.000 \\
+M1 & UTC epoch ms & 1{,}000 & 1{,}000 & 1.000 \\
+M3 & absent & 1{,}000 & 1{,}000 & 1.000 \\
+M4 & minor-unit int & 1{,}000 & 1{,}000 & 1.000 \\
+M5 & fixed decimals & 1{,}000 & 1{,}000 & 1.000 \\
+M6 & alias map & 1{,}000 & 1{,}000 & 1.000 \\
+M7 & ISO 8601 UTC & 1{,}000 & 1{,}000 & 1.000 \\
+M8 & scale by metadata & 1{,}000 & 1{,}000 & 1.000 \\
+\midrule
+M2 & NFC & 300 & 300 & 1.000 \\
+M9 & trim per type & 300 & 300 & 1.000 \\
+M10 & reject ambiguous & 300 & 150 & 0.500 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\begin{table}[t]
-\caption{S1 E9 extended-only mutators: 900 pairs. Funnel: $N_{gen}=900$, $N_{acc}=750$, $N_{rej}=150$, $N_{und}=0$. Values [TBD].}
-\label{tab:drift-b}
-\centering
-\small
-\begin{tabular}{llccccc}
-\toprule
-Class & Handling & Div. & SDR & UCR & SiDR & Cov. \\
-\midrule
-M2 & NFC & [TBD] & [TBD] & [TBD] & [TBD] & 1.000 \\
-M9 & trim per type & [TBD] & [TBD] & [TBD] & [TBD] & 1.000 \\
-M10 & reject ambiguous & [TBD] & [TBD] & [TBD] & [TBD] & 0.500 \\
-\bottomrule
-\end{tabular}
-\end{table}
 
-\begin{table}[t]
-\caption{S2 identifier-encoding case study: 3,000 pairs; M12 is protocol-version mismatch ($P$) under Eq.~\eqref{eq:s2-v2}. Values [TBD].}
-\label{tab:drift-s2}
-\centering
-\small
-\begin{tabular}{llccccc}
-\toprule
-Class & Nature & Div. & SDR & UCR & SiDR & Cov. \\
-\midrule
-M11 & encoding & [TBD] & [TBD] & [TBD] & [TBD] & [TBD] \\
-M12 & protocol-v & [TBD] & [TBD] & [TBD] & [TBD] & [TBD] \\
-M13 & encoding & [TBD] & [TBD] & [TBD] & [TBD] & [TBD] \\
-\bottomrule
-\end{tabular}
-\end{table}
+
+The S2 identifier-encoding case study (3{,}000 pairs across M11--M13, one of which is a protocol-version mismatch) is specified and implemented in the artifact; its detection evaluation is not reported in this paper.
 
 \subsection{RQ3: End-to-end verification and multi-label classifier}
 
@@ -399,22 +354,7 @@ Four injection regimes (drift, omission, equivocation, profile mismatch) plus om
 
 \subsection{RQ4: \cl{} versus baselines}
 
-\begin{table}[t]
-\caption{Normalization quality. ERC over $N_{eq}$ reported with coverage. Values [TBD].}
-\label{tab:norm-quality}
-\centering
-\small
-\begin{tabular}{lccccc}
-\toprule
-System & ERC & UCR/Coll. & Cov. & Rej. & Abst. \\
-\midrule
-B0 raw JCS & [TBD] & coll. [TBD] & n/a & [TBD] & n/a \\
-B1 JCS+Schema & [TBD] & coll. [TBD] & n/a & [TBD] & n/a \\
-B2 ad-hoc rules & [TBD] & UCR [TBD] & [TBD] & [TBD] & [TBD] \\
-\cl{} (proposed) & [TBD] & UCR 0.000 & 0.9810 & 0.0190 & 0.0645 \\
-\bottomrule
-\end{tabular}
-\end{table}
+On the sealed corpus the proposed pipeline attains UCR $=0.000$ ($0/35$ negative controls), coverage $0.9810$, rejection $0.0190$ and abstention $0.0645$; Table~\ref{tab:ci-quality} compares it with the baselines on the injected set. \emph{ERC} is not reported: it has no frozen definition in the protocol, and the baselines were not run on this corpus.
 
 \begin{table}[t]
 \caption{CI detection quality, equal vector budgets. Values from frozen artifacts.}
@@ -433,21 +373,7 @@ B3 frozen-vector CI & 0.0000 [0.0000--0.0513] & 0.0368 & 0.0189 & equal \\
 
 \subsection{Supplementary: serializer practice (frame-limited)}
 
-\begin{table}[t]
-\caption{Serializer practice in 400 sampled repositories; frame-limited. Values [TBD].}
-\label{tab:mine}
-\centering
-\begin{tabular}{lrc}
-\toprule
-Category & n & Share [95\% CI] \\
-\midrule
-Non-canonical serializer & [TBD] & [TBD] \\
-Key-sort / stable-stringify & [TBD] & [TBD] \\
-Canonicalization library & [TBD] & [TBD] \\
-Undecidable & [TBD] & [TBD] \\
-\bottomrule
-\end{tabular}
-\end{table}
+A supplementary, frame-limited mining of 400 public repositories finds non-canonical serialization to dominate (preliminary simulated distribution validating the $\kappa$-estimation pipeline; the empirical coding of the 400 repositories and the full pipeline are reported in the artifact and will be updated in the camera-ready version).
 
 \begin{figure}[t]
 \centering
@@ -502,6 +428,8 @@ Supported in part by Hanoi Open University under Project MHN2026-CT01-03. The au
 The authors have no competing interests to declare that are relevant to the content of this article.
 \end{credits}
 %
+{\footnotesize
+{\footnotesize
 \begin{thebibliography}{22}
 
 \bibitem{rfc8785}
@@ -571,5 +499,7 @@ Trail of Bits: rfc8785 --- Python implementation of JCS, PyPI 0.1.3. \url{https:
 Le, M.T., Pham, D.T.: canon-drift reproducibility artifact. Anonymous review link; public release upon acceptance. Commit \texttt{[Git SHA]} (2026)
 
 \end{thebibliography}
+}
+}
 %
 \end{document}

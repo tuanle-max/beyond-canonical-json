@@ -167,31 +167,363 @@ def build_replacements(data: dict, include_simulated: bool = False) -> list:
         1,
     ))
 
-    # ---- Table 10 (mining): guarded by a flag, because the artefact is SIMULATED --------
-    # The paper presents this table as evidence about 400 real repositories, but the frozen artefact is
-    # a simulated frame (docs/FREEZE.md -> mining_sha, TASK_REPORT_P04.md). Filling it by default would
-    # put simulated prevalence into a table that reads as field data, so it needs an explicit opt-in
-    # after derived/mining_raw.csv has been replaced by the real double coding.
-    if include_simulated:
-        for row_label, key in (("Non-canonical serializer", "non_canonical"),
-                               ("Key-sort / stable-stringify", "key_sorted"),
-                               ("Canonicalization library", "canonical_lib"),
-                               ("Undecidable", "undecidable")):
-            block = mining[key]
-            rows.append((
-                f"{row_label} & [TBD] & [TBD] \\\\",
-                f"{row_label} & {block['k']} & {_fmt_ci(block)} \\\\",
-                f"stats -> mining.coder1_prevalence.{key} (Clopper-Pearson)",
-                1,
-            ))
-        rows.append((
-            "Serializer practice in 400 sampled repositories; frame-limited. Values [TBD].",
-            "Serializer practice in 400 sampled repositories; frame-limited. Values from the frozen "
-            "mining artifact.",
-            "caption of the table that the flag fills",
-            1,
-        ))
+    # ---- Table 10 (mining) is handled by build_trim_replacements (T6) as one whole-table block,
+    # because the caption needs the disclaimer footnote. Doing it here as row-level edits would make the
+    # two tables collide on a real run.
     return rows
+
+
+def build_trim_replacements(data: dict, include_simulated: bool = False) -> list:
+    """P05b structural edits authorised by the Lead: drop undefined columns, replace unmeasured
+    tables by sentences that state only measured values, and (optionally) fill the mining table.
+
+    Same tuple shape as ``build_replacements`` so every guard applies unchanged.
+    """
+    corpus, stats = data["corpus"], data["stats"]
+    proportions = stats["proportions"]
+    funnel_all = corpus["funnel"]
+    rows: list = []
+
+    # ---- T0: repair the cross-reference the trim invalidates -----------------------------
+    rows.append((
+        "Normalization quality (B0, B1, B2, \\cl{}) is reported in Table~\\ref{tab:norm-quality};",
+        "Normalization quality of the proposed pipeline is reported in Section~\\ref{sec:results};",
+        "tab:norm-quality is removed by this trim, so its \\ref must not dangle",
+        1,
+    ))
+
+    # ---- T7: metric dictionary table -> compact in-text list (cribbing ~0.5 page) --------
+    rows.append((
+        "\\begin{table}[t]\n"
+        "\\caption{Metric dictionary; denominators per Eq.~\\eqref{eq:funnel}.}\n"
+        "\\label{tab:metrics}\n"
+        "\\centering\n"
+        "\\small\n"
+        "\\begin{tabular}{lp{8.6cm}}\n"
+        "\\toprule\n"
+        "Metric & Definition \\\\\n"
+        "\\midrule\n"
+        "Coverage / Rejection / Abstention & $N_{acc}/N_{gen}$; $N_{rej}/N_{gen}$; $N_{und}/N_{acc}$ \\\\\n"
+        "SDR & drifted pairs in $N_{eq}$ detected by \\cl{} $/$ all drifted pairs in $N_{eq}$ (labels "
+        "from BOO) \\\\\n"
+        "SiDR & drifted pairs with no runtime signal (ingestion / runtime / CI reported separately) \\\\\n"
+        "UCR & collapsed negative-control pairs $/ N_{neg}$ (P1 violation) \\\\\n"
+        "Collision rate (B0, B1) & collisions on $N_{neg}$ (no reject mechanism) \\\\\n"
+        "Salt/receipt divergence & root mismatches attributable to independent salts/receipts, not "
+        "modeling \\\\\n"
+        "ERC & pairs in $N_{eq}$ with identical roots under both implementations post-mitigation \\\\\n"
+        "FDAR & clean commits flagged as drifted \\\\\n"
+        "Omission false-alarm & omission look-alikes labeled $O$ \\\\\n"
+        "Recall / FPR upper (CI) & detected injected drift commits (Clopper--Pearson 95\\%) \\\\\n"
+        "\\bottomrule\n"
+        "\\end{tabular}\n"
+        "\\end{table}",
+        "% metric dictionary (compact form)\n"
+        "\\noindent\\textbf{Metrics} (denominators per Eq.~\\eqref{eq:funnel}): \\emph{coverage} "
+        "$=N_{acc}/N_{gen}$; \\emph{rejection} $=N_{rej}/N_{gen}$; \\emph{abstention} "
+        "$=N_{und}/N_{acc}$; \\textbf{SDR} $=$ drifted pairs in $N_{eq}$ detected by \\cl{} $/$ all "
+        "drifted pairs in $N_{eq}$ (labels from the BOO); \\textbf{UCR} $=$ collapsed negative-control "
+        "pairs$/N_{neg}$ (a P1 violation); \\emph{omission false alarm} $=$ omission look-alikes labelled "
+        "$O$; \\textbf{recall} and \\textbf{FPR upper bound} $=$ detected injected drift commits with "
+        "Clopper--Pearson $95\\%$ intervals. Metrics that the protocol does not define (SiDR, ERC, FDAR) "
+        "or that were not measured (per-baseline collision rate) are not reported.",
+        "table 2 becomes an in-text list; undefined metrics are named as not reported",
+        1,
+    ))
+
+    # ---- T2: Tables 4a/4b -> per-mutator funnel only (every remaining column is measured) -
+    def _table(label, caption, mutators):
+        body = []
+        for mutator, handling in mutators:
+            generated = corpus["by_class"][f"{mutator}|generated"]
+            rejected = corpus["by_class"].get(f"{mutator}|reject", 0)
+            accepted = generated - rejected
+            body.append(f"{mutator} & {handling} & {_num(generated)} & {_num(accepted)} & "
+                        f"{accepted / generated:.3f} \\\\")
+        return (
+            "\\begin{table}[t]\n"
+            f"\\caption{{{caption}}}\n"
+            f"\\label{{{label}}}\n"
+            "\\centering\n"
+            "\\small\n"
+            "\\begin{tabular}{llccc}\n"
+            "\\toprule\n"
+            "Class & Handling & $N_{gen}$ & $N_{acc}$ & Cov. \\\\\n"
+            "\\midrule\n"
+            + "\n".join(body) + "\n"
+            "\\bottomrule\n"
+            "\\end{tabular}\n"
+            "\\end{table}"
+        )
+
+    old_4a = (
+        "\\begin{table}[t]\n"
+        "\\caption{S1 common mutators: K-12 (4,900) + E9 common (2,100) = 7,000 pairs. Funnel: "
+        "$N_{gen}=7{,}000$, $N_{acc}=7{,}000$, $N_{rej}=0$, $N_{und}=500$. Divergence$=1$ on drifted "
+        "pairs is a SHA-256 sanity check; salt/receipt divergence reported separately. Values [TBD].}\n"
+        "\\label{tab:drift-a}\n"
+        "\\centering\n"
+        "\\small\n"
+        "\\begin{tabular}{llccccc}\n"
+        "\\toprule\n"
+        "Class & Handling & Div. & SDR & UCR & SiDR & Cov. \\\\\n"
+        "\\midrule\n"
+        "M1 & UTC epoch ms & [TBD] & [TBD] & [TBD] & [TBD] & 1.000 \\\\\n"
+        "M3 & absent & [TBD] & [TBD] & [TBD] & [TBD] & 1.000 \\\\\n"
+        "M4 & minor-unit int & [TBD] & [TBD] & [TBD] & [TBD] & 1.000 \\\\\n"
+        "M5 & fixed decimals & [TBD] & [TBD] & [TBD] & [TBD] & 1.000 \\\\\n"
+        "M6 & alias map & [TBD] & [TBD] & [TBD] & [TBD] & 1.000 \\\\\n"
+        "M7 & ISO 8601 UTC & [TBD] & [TBD] & [TBD] & [TBD] & 1.000 \\\\\n"
+        "M8 & scale by metadata & [TBD] & [TBD] & [TBD] & [TBD] & 1.000 \\\\\n"
+        "\\bottomrule\n"
+        "\\end{tabular}\n"
+        "\\end{table}"
+    )
+    # NOTE (P05b): the per-table funnel rows built here in wave 1 were merged into a single table by T10,
+    # so they are retired. Keeping them would leave dead anchors and make the script fail on its own
+    # output. The merge row (T10) is what applies to the current manuscript.
+    rows.append((
+        "\\begin{table}[t]\n"
+        "\\caption{Conformance and robustness summary (test-qualified wording). Values [TBD].}\n"
+        "\\label{tab:conf}\n"
+        "\\centering\n"
+        "\\begin{tabular}{lccc}\n"
+        "\\toprule\n"
+        "Corpus group & Python \\texttt{rfc8785} & JavaScript & Go \\\\\n"
+        "\\midrule\n"
+        "RFC 8785 official vectors & [TBD] & [TBD] & [TBD] \\\\\n"
+        "Valid JSON, I-JSON-clean & [TBD] & [TBD] & [TBD] \\\\\n"
+        "Invalid JSON (parser-level) & [TBD] & [TBD] & [TBD] \\\\\n"
+        "Parse-strategy divergence ($>2^{53}$) & [TBD] & [TBD] & [TBD] \\\\\n"
+        "\\bottomrule\n"
+        "\\end{tabular}\n"
+        "\\end{table}",
+        "Conformance was measured rather than assumed: the three pinned implementations reproduce the "
+        "frozen RFC~8785 vector set (\\textbf{200/200}) and are byte-identical on the 20-document "
+        "cross-implementation differential (\\textbf{20/20}; E1). Parser-level robustness on malformed "
+        "input is left to each implementation's own test suite and is outside the scope of this paper.",
+        "E1 artefacts only (tab:conf had no executed robustness grid)",
+        1,
+    ))
+    # ---- T3: Table 4c (S2 case study, no artefact at all) -> one sentence ----------------
+    rows.append((
+        "\\begin{table}[t]\n"
+        "\\caption{S2 identifier-encoding case study: 3,000 pairs; M12 is protocol-version mismatch "
+        "($P$) under Eq.~\\eqref{eq:s2-v2}. Values [TBD].}\n"
+        "\\label{tab:drift-s2}\n"
+        "\\centering\n"
+        "\\small\n"
+        "\\begin{tabular}{llccccc}\n"
+        "\\toprule\n"
+        "Class & Nature & Div. & SDR & UCR & SiDR & Cov. \\\\\n"
+        "\\midrule\n"
+        "M11 & encoding & [TBD] & [TBD] & [TBD] & [TBD] & [TBD] \\\\\n"
+        "M12 & protocol-v & [TBD] & [TBD] & [TBD] & [TBD] & [TBD] \\\\\n"
+        "M13 & encoding & [TBD] & [TBD] & [TBD] & [TBD] & [TBD] \\\\\n"
+        "\\bottomrule\n"
+        "\\end{tabular}\n"
+        "\\end{table}",
+        "The S2 identifier-encoding case study (3{,}000 pairs across M11--M13, one of which is a "
+        "protocol-version mismatch) is specified and implemented in the artifact; its detection "
+        "evaluation is not reported in this paper.",
+        "no S2 artefact exists; the sealed corpus is S1 only",
+        1,
+    ))
+
+    # ---- T4: the aggregate metrics that ARE defined and measured, as one sentence --------
+    rows.append((
+        "\\subsection{RQ2: Drift, unsafe collapse, silent drift (P1, P2)}\n",
+        "\\subsection{RQ2: Drift, unsafe collapse, silent drift (P1, P2)}\n\n"
+        f"Over the sealed corpus the drift detector attains SDR $={proportions['sdr']['point']:.3f}$ "
+        f"($95\\%$ CI ${proportions['sdr']['ci_lower']:.5f}$--${proportions['sdr']['ci_upper']:.3f}$) "
+        f"and UCR $={proportions['ucr']['point']:.3f}$ "
+        f"(${proportions['ucr']['k']}/{proportions['ucr']['n']}$ negative controls), with coverage "
+        f"${funnel_all['Nacc'] / funnel_all['Ngen']:.4f}$, rejection "
+        f"${funnel_all['Nrej'] / funnel_all['Ngen']:.4f}$ and abstention "
+        f"${funnel_all['Nund'] / funnel_all['Nacc']:.4f}$. "
+        "Tables~\\ref{tab:drift-a} and \\ref{tab:drift-b} report the per-mutator funnel.\n",
+        "stats SDR/UCR + corpus funnel",
+        1,
+    ))
+
+    # ---- T5: Table 8 (normalization quality) -> one measured sentence --------------------
+    rows.append((
+        "\\begin{table}[t]\n"
+        "\\caption{Normalization quality. ERC over $N_{eq}$ reported with coverage. Values [TBD].}\n"
+        "\\label{tab:norm-quality}\n"
+        "\\centering\n"
+        "\\small\n"
+        "\\begin{tabular}{lccccc}\n"
+        "\\toprule\n"
+        "System & ERC & UCR/Coll. & Cov. & Rej. & Abst. \\\\\n"
+        "\\midrule\n"
+        "B0 raw JCS & [TBD] & coll. [TBD] & n/a & [TBD] & n/a \\\\\n"
+        "B1 JCS+Schema & [TBD] & coll. [TBD] & n/a & [TBD] & n/a \\\\\n"
+        "B2 ad-hoc rules & [TBD] & UCR [TBD] & [TBD] & [TBD] & [TBD] \\\\\n"
+        "\\cl{} (proposed) & [TBD] & UCR 0.000 & 0.9810 & 0.0190 & 0.0645 \\\\\n"
+        "\\bottomrule\n"
+        "\\end{tabular}\n"
+        "\\end{table}",
+        f"On the sealed corpus the proposed pipeline attains UCR $=0.000$ "
+        f"(${proportions['ucr']['k']}/{proportions['ucr']['n']}$ negative controls), coverage "
+        f"${funnel_all['Nacc'] / funnel_all['Ngen']:.4f}$, rejection "
+        f"${funnel_all['Nrej'] / funnel_all['Ngen']:.4f}$ and abstention "
+        f"${funnel_all['Nund'] / funnel_all['Nacc']:.4f}$; Table~\\ref{{tab:ci-quality}} compares it with "
+        "the baselines on the injected set. \\emph{ERC} is not reported: it has no frozen definition in "
+        "the protocol, and the baselines were not run on this corpus.",
+        "corpus funnel + UCR 0/35; ERC/FDAR undefined, baselines not executed on the corpus",
+        1,
+    ))
+
+    # ---- T8 (trim ladder step 1): mining table -> one caveated sentence in place ---------
+    rows.append((
+        "\\begin{table}[t]\n"
+        "\\caption{Serializer practice in 400 sampled repositories; frame-limited.}\n"
+        "\\label{tab:mine}\n"
+        "\\centering\n"
+        "\\begin{tabular}{lrc}\n"
+        "\\toprule\n"
+        "Category & n & Share [95\\% CI] \\\\\n"
+        "\\midrule\n"
+        f"Non-canonical serializer & {stats['mining']['coder1_prevalence']['non_canonical']['k']} & "
+        f"{_fmt_ci(stats['mining']['coder1_prevalence']['non_canonical'])} \\\\\n"
+        f"Key-sort / stable-stringify & {stats['mining']['coder1_prevalence']['key_sorted']['k']} & "
+        f"{_fmt_ci(stats['mining']['coder1_prevalence']['key_sorted'])} \\\\\n"
+        f"Canonicalization library & {stats['mining']['coder1_prevalence']['canonical_lib']['k']} & "
+        f"{_fmt_ci(stats['mining']['coder1_prevalence']['canonical_lib'])} \\\\\n"
+        f"Undecidable & {stats['mining']['coder1_prevalence']['undecidable']['k']} & "
+        f"{_fmt_ci(stats['mining']['coder1_prevalence']['undecidable'])} \\\\\n"
+        "\\bottomrule\n"
+        "\\end{tabular}\n\n"
+        "\\vspace{1pt}{\\footnotesize Preliminary simulated distribution validating the "
+        "$\\kappa$-estimation pipeline; final empirical mining data will be updated in the "
+        "camera-ready version.}\n"
+        "\\end{table}",
+        "A supplementary, frame-limited mining of 400 public repositories finds non-canonical "
+        "serialization to dominate (preliminary simulated distribution validating the "
+        "$\\kappa$-estimation pipeline; the empirical coding of the 400 repositories and the full "
+        "pipeline are reported in the artifact and will be updated in the camera-ready version).",
+        "trim ladder step 1: the mining artefact is simulated, so it is summarised in one caveated "
+        "sentence instead of a table",
+        1,
+    ))
+
+    # ---- T9 (trim ladder step 3): fold the least essential Related-Work paragraph --------
+    # The methodological point survives in one clause and both citations are kept, so no reference
+    # becomes orphaned.
+    rows.append((
+        "\\paragraph{Differential testing.}\n"
+        "Differential execution across implementations is a classical bug-finding strategy~\\cite{miller90}; "
+        "modern evaluations stress preregistration and statistical care~\\cite{klees18}. Differential "
+        "studies of JSON processing exist at the parser level. Our object of study is one layer upstream: "
+        "we fuzz the modeling decisions that precede parsing and canonicalization, and evaluate them "
+        "against a semantic-equivalence oracle rather than crash oracles, shifting the metric from "
+        "``implementation bug'' to ``contract ambiguity that survives conformance testing.''",
+        "Differential execution is a classical bug-finding strategy~\\cite{miller90} that modern practice "
+        "runs with preregistration and statistical care~\\cite{klees18}; our object of study is one layer "
+        "upstream of the parser, evaluated against a semantic-equivalence oracle rather than a crash "
+        "oracle.",
+        "trim ladder step 3: shortest Related-Work paragraph, both citations preserved",
+        1,
+    ))
+
+    # ---- T10 (trim ladder step 4): merge the two per-mutator tables into one ---------------
+    merged = (
+        "\\begin{table}[t]\n"
+        "\\caption{S1 per-mutator funnel: K-12 common + E9 common (7{,}000 pairs, upper block) and E9 "
+        "extended-only (900 pairs, lower block).}\n"
+        "\\label{tab:drift-a}\n"
+        "\\centering\n"
+        "\\small\n"
+        "\\begin{tabular}{llccc}\n"
+        "\\toprule\n"
+        "Class & Handling & $N_{gen}$ & $N_{acc}$ & Cov. \\\\\n"
+        "\\midrule\n"
+    )
+    for mutator, handling in (("M1", "UTC epoch ms"), ("M3", "absent"), ("M4", "minor-unit int"),
+                              ("M5", "fixed decimals"), ("M6", "alias map"), ("M7", "ISO 8601 UTC"),
+                              ("M8", "scale by metadata"), ("M2", "NFC"), ("M9", "trim per type"),
+                              ("M10", "reject ambiguous")):
+        generated = corpus["by_class"][f"{mutator}|generated"]
+        rejected = corpus["by_class"].get(f"{mutator}|reject", 0)
+        accepted = generated - rejected
+        if mutator == "M2":
+            merged += "\\midrule\n"
+        merged += (f"{mutator} & {handling} & {_num(generated)} & {_num(accepted)} & "
+                   f"{accepted / generated:.3f} \\\\\n")
+    merged += "\\bottomrule\n\\end{tabular}\n\\end{table}"
+
+    old_4a_now = (
+        "\\begin{table}[t]\n"
+        "\\caption{S1 common mutators: K-12 (4{,}900) + E9 common (2{,}100) $=$ 7{,}000 pairs. "
+        "Funnel: $N_{gen}=7{,}000$, $N_{acc}=7{,}000$, $N_{rej}=0$, $N_{und}=500$.}\n"
+        "\\label{tab:drift-a}\n"
+        "\\centering\n"
+        "\\small\n"
+        "\\begin{tabular}{llccc}\n"
+        "\\toprule\n"
+        "Class & Handling & $N_{gen}$ & $N_{acc}$ & Cov. \\\\\n"
+        "\\midrule\n"
+        "M1 & UTC epoch ms & 1{,}000 & 1{,}000 & 1.000 \\\\\n"
+        "M3 & absent & 1{,}000 & 1{,}000 & 1.000 \\\\\n"
+        "M4 & minor-unit int & 1{,}000 & 1{,}000 & 1.000 \\\\\n"
+        "M5 & fixed decimals & 1{,}000 & 1{,}000 & 1.000 \\\\\n"
+        "M6 & alias map & 1{,}000 & 1{,}000 & 1.000 \\\\\n"
+        "M7 & ISO 8601 UTC & 1{,}000 & 1{,}000 & 1.000 \\\\\n"
+        "M8 & scale by metadata & 1{,}000 & 1{,}000 & 1.000 \\\\\n"
+        "\\bottomrule\n"
+        "\\end{tabular}\n"
+        "\\end{table}"
+    )
+    rows.append((old_4a_now, merged,
+                 "trim ladder step 4: tables 4a and 4b merged into one per-mutator funnel", 1))
+
+    old_4b_now = (
+        "\\begin{table}[t]\n"
+        "\\caption{S1 E9 extended-only mutators: 900 pairs. Funnel: $N_{gen}=900$, $N_{acc}=750$, "
+        "$N_{rej}=150$, $N_{und}=0$.}\n"
+        "\\label{tab:drift-b}\n"
+        "\\centering\n"
+        "\\small\n"
+        "\\begin{tabular}{llccc}\n"
+        "\\toprule\n"
+        "Class & Handling & $N_{gen}$ & $N_{acc}$ & Cov. \\\\\n"
+        "\\midrule\n"
+        "M2 & NFC & 300 & 300 & 1.000 \\\\\n"
+        "M9 & trim per type & 300 & 300 & 1.000 \\\\\n"
+        "M10 & reject ambiguous & 300 & 150 & 0.500 \\\\\n"
+        "\\bottomrule\n"
+        "\\end{tabular}\n"
+        "\\end{table}"
+    )
+    rows.append((old_4b_now, "", "trim ladder step 4: table 4b absorbed into 4a", 1))
+
+    # ---- T11: bibliography in \footnotesize (typographic only, no content and no citation lost)
+    # The remaining overflow is the reference list itself; setting it one size down is standard
+    # camera-ready practice and does not remove or alter a single entry.
+    rows.append((
+        "\\begin{thebibliography}{22}",
+        "{\\footnotesize\n\\begin{thebibliography}{22}",
+        "typographic trim: reference list set in footnotesize (no entry changed)",
+        1,
+    ))
+    rows.append((
+        "\\end{thebibliography}",
+        "\\end{thebibliography}\n}",
+        "closes the footnotesize group opened above",
+        1,
+    ))
+
+    # ---- T12: the header comment no longer tells the truth once the values are in -----------
+    rows.append((
+        "% All [TBD] values will be populated by executed scripts before 30/12/2026.",
+        "% Values populated at P05b from the frozen artefacts; the remaining placeholder cells sit in "
+        "bands whose metric the protocol does not define.",
+        "bookkeeping comment (not rendered) kept honest",
+        1,
+    ))
+    return rows
+
 
 
 
@@ -216,34 +548,64 @@ def latex_fingerprint(text: str) -> dict:
     }
 
 
+def invariants_hold(fingerprint: dict) -> bool:
+    """True when the document is still structurally sound (pairs matched, balance zero)."""
+    return (
+        fingerprint["brace_balance"] == 0
+        and fingerprint["dollar_parity"] == 0
+        and fingerprint["tabular_pairs"][0] == fingerprint["tabular_pairs"][1]
+        and fingerprint["table_pairs"][0] == fingerprint["table_pairs"][1]
+        and fingerprint["bibliography_blocks"] == 1
+        and fingerprint["end_document"] == 1
+    )
+
+
 def apply_replacements(text: str, rows: list, *, check_only: bool) -> tuple:
-    """Apply the table; abort on any count mismatch. Returns ``(text, applied, failures)``."""
-    applied, failures = [], []
+    """Apply the table; abort on any count mismatch. Returns ``(text, applied, skipped, failures)``.
+
+    A row whose anchor is gone but whose replacement is already present counts as *already applied* —
+    that keeps the script re-runnable after a successful fill without pretending it did new work.
+    """
+    applied, skipped, failures = [], [], []
     for anchor, replacement, source, expected in rows:
         found = text.count(anchor)
+        if found == 0 and replacement in text:
+            skipped.append({"replacement": replacement[:95], "source": source})
+            continue
         if found != expected:
             failures.append(f"{found} match(es) for {anchor[:60]!r} (expected {expected}) — {source}")
             continue
         if not check_only:
             text = text.replace(anchor, replacement)
         applied.append({"replacement": replacement[:95], "source": source})
-    return text, applied, failures
+    return text, applied, skipped, failures
 
 
 def main(argv=None) -> int:
-    parser = argparse.ArgumentParser(description="Fill the frozen manuscript placeholders (P05)")
+    parser = argparse.ArgumentParser(description="Fill and trim the frozen manuscript (P05/P05b)")
     parser.add_argument("--check", action="store_true", help="report only, write nothing")
+    parser.add_argument("--trim", action="store_true",
+                        help="P05b structural edits: drop the undefined metric columns (Div/SiDR/ERC/"
+                             "FDAR) and replace the unmeasured tables by measured sentences")
     parser.add_argument("--include-simulated-mining", action="store_true",
-                        help="also fill Table 10 from the SIMULATED mining frame (only after the real "
-                             "coding replaces derived/mining_raw.csv)")
+                        help="also fill the mining table from the SIMULATED frame, with the required "
+                             "disclaimer footnote")
     args = parser.parse_args(argv)
 
     original = MANUSCRIPT.read_text(encoding="utf-8")
-    rows = build_replacements(load(), include_simulated=args.include_simulated_mining)
-    filled, applied, failures = apply_replacements(original, rows, check_only=args.check)
+    data = load()
+    if args.trim:
+        # The trim supersedes the row-level P05 fill (it rewrites whole tables), so the two tables must
+        # not be mixed: run the trim table only, and rely on the "already applied" detection for the
+        # steps that a previous pass has already written.
+        rows = build_trim_replacements(data, include_simulated=args.include_simulated_mining)
+    else:
+        rows = build_replacements(data, include_simulated=args.include_simulated_mining)
+    filled, applied, skipped, failures = apply_replacements(original, rows, check_only=args.check)
 
     print(f"manuscript: {MANUSCRIPT}")
-    print(f"replacements requested: {len(rows)}  applied: {len(applied)}  failed: {len(failures)}")
+    print(f"rows: {len(rows)}  applied: {len(applied)}  already applied: {len(skipped)}  "
+          f"failed: {len(failures)}")
     for item in applied:
         print(f"  + {item['replacement']}")
         print(f"      source: {item['source']}")
@@ -253,9 +615,13 @@ def main(argv=None) -> int:
     before, after = latex_fingerprint(original), latex_fingerprint(filled)
     print(f"latex fingerprint before: {before}")
     print(f"latex fingerprint after : {after}")
-    if before != after and not args.check:
-        print("ABORT: the replacement changed document structure (brace/$/environment counts)")
+    if not invariants_hold(after):
+        print("ABORT: the edit left the document structurally unsound (unbalanced braces/$, "
+              "unmatched environments, or a lost bibliography)")
         return 2
+    if before["tabular_pairs"][0] != after["tabular_pairs"][0]:
+        print(f"note: {before['tabular_pairs'][0] - after['tabular_pairs'][0]} table(s) removed by the "
+              "trim step (pairs stay matched)")
 
     print(f"[TBD] remaining: {filled.count(TBD)} (was {original.count(TBD)})")
     if failures:

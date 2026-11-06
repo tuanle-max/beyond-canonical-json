@@ -1,0 +1,30 @@
+# run_id: 20261106T082253Z_P03b-experiments
+# task_id: P03b-experiments
+# command: python3 scripts/run_experiments.py
+# cwd: /repo
+# started_utc: 2026-11-06T08:22:53Z
+# seed: 42
+# --- output ---
+wrote derived/results/e0_salt_selftest.json
+selftest: {"F1_py_equals_js": true, "F2_differs_in_h_amount": true, "F2_differs_in_h_payer": true, "F2_py_differs_from_js": true, "default_E_S_is_S0_behaviour": true, "oracle_F1_verdict": "Eq", "oracle_F2_reason": "FIELD_MISMATCH: h_payer", "oracle_F2_verdict": "Neq"}
+wrote derived/results/e1_conformance.json
+E1: {"differential": {"byte_identical_all_legs": 20, "documents": 20, "go_leg_host": "host"}, "golden_vectors": {"by_type": {"internal_node": 40, "leaf_legacy": 40, "leaf_v2": 40, "root_chain": 40, "s2_leaf_v1": 20, "s2_leaf_v2": 20}, "failed": 0, "failures": [], "passed": 200, "total": 200}}
+wrote derived/results/e2_drift_ucr.json
+E2: {"run_A": {"Abstain": 500, "Eq": 7250, "Neq": 0, "ParseError": 0}, "run_B": {"Abstain": 500, "Eq": 0, "Neq": 7250, "ParseError": 0}, "salt_divergence": {"comparable_pairs_run_a": 7250, "definition": "share of pairs that the oracle accepts as Eq under F1 and reports Neq under F2 \u2014 i.e. the pairs whose only difference is the salt choice", "examples": ["M1-k12-0000", "M3-k12-0000", "M4-k12-0000", "M5-k12-0000", "M6-k12-0000"], "pairs_flipped_to_neq": 7250, "rate": 1.0}}
+wrote derived/results/e3_classifier.json
+E3: {"exact_match": {"ci95_high": 1.0, "ci95_low": 0.963783, "k": 100, "n": 100, "point": 1.0}, "macro_f1": 1.0, "unknown_rate": 0.1}
+wrote derived/results/e3b_omission_far.json
+E3b: {"omission_far": {"ci95_high": 0.059629, "ci95_low": 0.0, "definition": "look_alike_pairs_labeled_O / total_look_alike_pairs", "k": 0, "metric": "Omission FAR", "n": 60, "point": 0.0}, "per_kind": {"delayed_event": {"labeled_O": 0, "total": 20}, "incomplete_stream": {"labeled_O": 0, "total": 20}, "unexpired_sla": {"labeled_O": 0, "total": 20}}}
+wrote derived/results/e4_baselines.json
+E4: {"B0": {"fpr": 0.5, "recall": 0.571429}, "B1": {"fpr": 0.5, "recall": 0.571429}, "B2": {"fpr": 0.25, "recall": 0.571429}, "B3": {"fpr": 0.0, "recall": 0.0}, "Proposed": {"fpr": 0.0, "recall": 1.0}}
+E5: SKIPPED — not defined anywhere: neither the P03 nor the P03b prompt describes E5, and protocol §8-§10 (decision rules, artifact plan) are still TO FREEZE
+---
+selftest: PASS
+E1: PASS
+E2: PASS
+E3: PASS
+E3b: PASS
+E4: PASS
+RESULT: PASS
+# --- end: exit_code=0 ---
+# finished_utc: 2026-11-06T08:41:34Z

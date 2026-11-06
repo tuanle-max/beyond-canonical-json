@@ -1,0 +1,135 @@
+{
+  "b3_vector_gate": {
+    "note": "200/200 frozen vectors reproduced",
+    "passes": true,
+    "seconds": 0.01887
+  },
+  "budget": {
+    "equal_for_every_method": true,
+    "fault_batches": 70,
+    "negative_batches": 80,
+    "negative_breakdown": {
+      "clean": 20,
+      "lookalikes": 60
+    },
+    "rule_note": "\u00a76 'equal vector budget' had no Lead text (see protocol, ESCALATED @P03b); all methods consume the identical batch list, so the budget is equal by construction"
+  },
+  "passed": true,
+  "per_method": {
+    "B0": {
+      "fpr": {
+        "ci95_high": 0.613952,
+        "ci95_low": 0.386048,
+        "k": 40,
+        "n": 80,
+        "point": 0.5
+      },
+      "fpr_upper_one_sided": 0.613952,
+      "overhead_seconds": {
+        "mean": 0.000802,
+        "n": 150,
+        "p95": 0.001208
+      },
+      "recall": {
+        "ci95_high": 0.689132,
+        "ci95_low": 0.447487,
+        "k": 40,
+        "n": 70,
+        "point": 0.571429
+      }
+    },
+    "B1": {
+      "fpr": {
+        "ci95_high": 0.613952,
+        "ci95_low": 0.386048,
+        "k": 40,
+        "n": 80,
+        "point": 0.5
+      },
+      "fpr_upper_one_sided": 0.613952,
+      "overhead_seconds": {
+        "mean": 0.017221,
+        "n": 150,
+        "p95": 0.043995
+      },
+      "recall": {
+        "ci95_high": 0.689132,
+        "ci95_low": 0.447487,
+        "k": 40,
+        "n": 70,
+        "point": 0.571429
+      }
+    },
+    "B2": {
+      "fpr": {
+        "ci95_high": 0.359363,
+        "ci95_low": 0.15988,
+        "k": 20,
+        "n": 80,
+        "point": 0.25
+      },
+      "fpr_upper_one_sided": 0.359363,
+      "overhead_seconds": {
+        "mean": 0.000603,
+        "n": 150,
+        "p95": 0.000879
+      },
+      "recall": {
+        "ci95_high": 0.689132,
+        "ci95_low": 0.447487,
+        "k": 40,
+        "n": 70,
+        "point": 0.571429
+      }
+    },
+    "B3": {
+      "fpr": {
+        "ci95_high": 0.045064,
+        "ci95_low": 0.0,
+        "k": 0,
+        "n": 80,
+        "point": 0.0
+      },
+      "fpr_upper_one_sided": 0.045064,
+      "overhead_seconds": {
+        "mean": 0.000125,
+        "n": 151,
+        "p95": 0.0
+      },
+      "recall": {
+        "ci95_high": 0.051334,
+        "ci95_low": 0.0,
+        "k": 0,
+        "n": 70,
+        "point": 0.0
+      }
+    },
+    "Proposed": {
+      "fpr": {
+        "ci95_high": 0.045064,
+        "ci95_low": 0.0,
+        "k": 0,
+        "n": 80,
+        "point": 0.0
+      },
+      "fpr_upper_one_sided": 0.045064,
+      "overhead_seconds": {
+        "mean": 0.001636,
+        "n": 150,
+        "p95": 0.002762
+      },
+      "recall": {
+        "ci95_high": 1.0,
+        "ci95_low": 0.948666,
+        "k": 70,
+        "n": 70,
+        "point": 1.0
+      }
+    }
+  },
+  "protocol": "\u00a76 + \u00a77 (FROZEN P03b)",
+  "reproducibility_note": "Every count in this file is deterministic (seed 42, sealed corpus, frozen vectors). The overhead_seconds block is wall-clock of THIS run and is machine dependent by nature; it is reported because \u00a75 asks for mean and p95 execution time.",
+  "seed": 42,
+  "stage": "E4",
+  "task": "P03b"
+}

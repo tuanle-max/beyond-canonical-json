@@ -1,0 +1,1145 @@
+{
+  "dataset": {
+    "batch_size": 8,
+    "batches": 100,
+    "plan": {
+      "clean": 20,
+      "drift": 20,
+      "equivocation": 20,
+      "omission": 20,
+      "precondition": 10,
+      "profile": 10
+    },
+    "salt_regime": "F1 locked for sealing, F2 independent for the drift injection",
+    "schema": "k12"
+  },
+  "exact_match": {
+    "ci95_high": 1.0,
+    "ci95_low": 0.963783,
+    "k": 100,
+    "n": 100,
+    "point": 1.0
+  },
+  "labels_detail": [
+    {
+      "batch_id": "B000",
+      "kind": "clean",
+      "predicted": [],
+      "truth": [],
+      "verdict": "Eq"
+    },
+    {
+      "batch_id": "B001",
+      "kind": "clean",
+      "predicted": [],
+      "truth": [],
+      "verdict": "Eq"
+    },
+    {
+      "batch_id": "B002",
+      "kind": "clean",
+      "predicted": [],
+      "truth": [],
+      "verdict": "Eq"
+    },
+    {
+      "batch_id": "B003",
+      "kind": "clean",
+      "predicted": [],
+      "truth": [],
+      "verdict": "Eq"
+    },
+    {
+      "batch_id": "B004",
+      "kind": "clean",
+      "predicted": [],
+      "truth": [],
+      "verdict": "Eq"
+    },
+    {
+      "batch_id": "B005",
+      "kind": "clean",
+      "predicted": [],
+      "truth": [],
+      "verdict": "Eq"
+    },
+    {
+      "batch_id": "B006",
+      "kind": "clean",
+      "predicted": [],
+      "truth": [],
+      "verdict": "Eq"
+    },
+    {
+      "batch_id": "B007",
+      "kind": "clean",
+      "predicted": [],
+      "truth": [],
+      "verdict": "Eq"
+    },
+    {
+      "batch_id": "B008",
+      "kind": "clean",
+      "predicted": [],
+      "truth": [],
+      "verdict": "Eq"
+    },
+    {
+      "batch_id": "B009",
+      "kind": "clean",
+      "predicted": [],
+      "truth": [],
+      "verdict": "Eq"
+    },
+    {
+      "batch_id": "B010",
+      "kind": "clean",
+      "predicted": [],
+      "truth": [],
+      "verdict": "Eq"
+    },
+    {
+      "batch_id": "B011",
+      "kind": "clean",
+      "predicted": [],
+      "truth": [],
+      "verdict": "Eq"
+    },
+    {
+      "batch_id": "B012",
+      "kind": "clean",
+      "predicted": [],
+      "truth": [],
+      "verdict": "Eq"
+    },
+    {
+      "batch_id": "B013",
+      "kind": "clean",
+      "predicted": [],
+      "truth": [],
+      "verdict": "Eq"
+    },
+    {
+      "batch_id": "B014",
+      "kind": "clean",
+      "predicted": [],
+      "truth": [],
+      "verdict": "Eq"
+    },
+    {
+      "batch_id": "B015",
+      "kind": "clean",
+      "predicted": [],
+      "truth": [],
+      "verdict": "Eq"
+    },
+    {
+      "batch_id": "B016",
+      "kind": "clean",
+      "predicted": [],
+      "truth": [],
+      "verdict": "Eq"
+    },
+    {
+      "batch_id": "B017",
+      "kind": "clean",
+      "predicted": [],
+      "truth": [],
+      "verdict": "Eq"
+    },
+    {
+      "batch_id": "B018",
+      "kind": "clean",
+      "predicted": [],
+      "truth": [],
+      "verdict": "Eq"
+    },
+    {
+      "batch_id": "B019",
+      "kind": "clean",
+      "predicted": [],
+      "truth": [],
+      "verdict": "Eq"
+    },
+    {
+      "batch_id": "B020",
+      "kind": "drift",
+      "predicted": [
+        "D"
+      ],
+      "truth": [
+        "D"
+      ],
+      "verdict": "Neq"
+    },
+    {
+      "batch_id": "B021",
+      "kind": "drift",
+      "predicted": [
+        "D"
+      ],
+      "truth": [
+        "D"
+      ],
+      "verdict": "Neq"
+    },
+    {
+      "batch_id": "B022",
+      "kind": "drift",
+      "predicted": [
+        "D"
+      ],
+      "truth": [
+        "D"
+      ],
+      "verdict": "Neq"
+    },
+    {
+      "batch_id": "B023",
+      "kind": "drift",
+      "predicted": [
+        "D"
+      ],
+      "truth": [
+        "D"
+      ],
+      "verdict": "Neq"
+    },
+    {
+      "batch_id": "B024",
+      "kind": "drift",
+      "predicted": [
+        "D"
+      ],
+      "truth": [
+        "D"
+      ],
+      "verdict": "Neq"
+    },
+    {
+      "batch_id": "B025",
+      "kind": "drift",
+      "predicted": [
+        "D"
+      ],
+      "truth": [
+        "D"
+      ],
+      "verdict": "Neq"
+    },
+    {
+      "batch_id": "B026",
+      "kind": "drift",
+      "predicted": [
+        "D"
+      ],
+      "truth": [
+        "D"
+      ],
+      "verdict": "Neq"
+    },
+    {
+      "batch_id": "B027",
+      "kind": "drift",
+      "predicted": [
+        "D"
+      ],
+      "truth": [
+        "D"
+      ],
+      "verdict": "Neq"
+    },
+    {
+      "batch_id": "B028",
+      "kind": "drift",
+      "predicted": [
+        "D"
+      ],
+      "truth": [
+        "D"
+      ],
+      "verdict": "Neq"
+    },
+    {
+      "batch_id": "B029",
+      "kind": "drift",
+      "predicted": [
+        "D"
+      ],
+      "truth": [
+        "D"
+      ],
+      "verdict": "Neq"
+    },
+    {
+      "batch_id": "B030",
+      "kind": "drift",
+      "predicted": [
+        "D"
+      ],
+      "truth": [
+        "D"
+      ],
+      "verdict": "Neq"
+    },
+    {
+      "batch_id": "B031",
+      "kind": "drift",
+      "predicted": [
+        "D"
+      ],
+      "truth": [
+        "D"
+      ],
+      "verdict": "Neq"
+    },
+    {
+      "batch_id": "B032",
+      "kind": "drift",
+      "predicted": [
+        "D"
+      ],
+      "truth": [
+        "D"
+      ],
+      "verdict": "Neq"
+    },
+    {
+      "batch_id": "B033",
+      "kind": "drift",
+      "predicted": [
+        "D"
+      ],
+      "truth": [
+        "D"
+      ],
+      "verdict": "Neq"
+    },
+    {
+      "batch_id": "B034",
+      "kind": "drift",
+      "predicted": [
+        "D"
+      ],
+      "truth": [
+        "D"
+      ],
+      "verdict": "Neq"
+    },
+    {
+      "batch_id": "B035",
+      "kind": "drift",
+      "predicted": [
+        "D"
+      ],
+      "truth": [
+        "D"
+      ],
+      "verdict": "Neq"
+    },
+    {
+      "batch_id": "B036",
+      "kind": "drift",
+      "predicted": [
+        "D"
+      ],
+      "truth": [
+        "D"
+      ],
+      "verdict": "Neq"
+    },
+    {
+      "batch_id": "B037",
+      "kind": "drift",
+      "predicted": [
+        "D"
+      ],
+      "truth": [
+        "D"
+      ],
+      "verdict": "Neq"
+    },
+    {
+      "batch_id": "B038",
+      "kind": "drift",
+      "predicted": [
+        "D"
+      ],
+      "truth": [
+        "D"
+      ],
+      "verdict": "Neq"
+    },
+    {
+      "batch_id": "B039",
+      "kind": "drift",
+      "predicted": [
+        "D"
+      ],
+      "truth": [
+        "D"
+      ],
+      "verdict": "Neq"
+    },
+    {
+      "batch_id": "B040",
+      "kind": "omission",
+      "predicted": [
+        "O"
+      ],
+      "truth": [
+        "O"
+      ],
+      "verdict": "Neq"
+    },
+    {
+      "batch_id": "B041",
+      "kind": "omission",
+      "predicted": [
+        "O"
+      ],
+      "truth": [
+        "O"
+      ],
+      "verdict": "Neq"
+    },
+    {
+      "batch_id": "B042",
+      "kind": "omission",
+      "predicted": [
+        "O"
+      ],
+      "truth": [
+        "O"
+      ],
+      "verdict": "Neq"
+    },
+    {
+      "batch_id": "B043",
+      "kind": "omission",
+      "predicted": [
+        "O"
+      ],
+      "truth": [
+        "O"
+      ],
+      "verdict": "Neq"
+    },
+    {
+      "batch_id": "B044",
+      "kind": "omission",
+      "predicted": [
+        "O"
+      ],
+      "truth": [
+        "O"
+      ],
+      "verdict": "Neq"
+    },
+    {
+      "batch_id": "B045",
+      "kind": "omission",
+      "predicted": [
+        "O"
+      ],
+      "truth": [
+        "O"
+      ],
+      "verdict": "Neq"
+    },
+    {
+      "batch_id": "B046",
+      "kind": "omission",
+      "predicted": [
+        "O"
+      ],
+      "truth": [
+        "O"
+      ],
+      "verdict": "Neq"
+    },
+    {
+      "batch_id": "B047",
+      "kind": "omission",
+      "predicted": [
+        "O"
+      ],
+      "truth": [
+        "O"
+      ],
+      "verdict": "Neq"
+    },
+    {
+      "batch_id": "B048",
+      "kind": "omission",
+      "predicted": [
+        "O"
+      ],
+      "truth": [
+        "O"
+      ],
+      "verdict": "Neq"
+    },
+    {
+      "batch_id": "B049",
+      "kind": "omission",
+      "predicted": [
+        "O"
+      ],
+      "truth": [
+        "O"
+      ],
+      "verdict": "Neq"
+    },
+    {
+      "batch_id": "B050",
+      "kind": "omission",
+      "predicted": [
+        "O"
+      ],
+      "truth": [
+        "O"
+      ],
+      "verdict": "Neq"
+    },
+    {
+      "batch_id": "B051",
+      "kind": "omission",
+      "predicted": [
+        "O"
+      ],
+      "truth": [
+        "O"
+      ],
+      "verdict": "Neq"
+    },
+    {
+      "batch_id": "B052",
+      "kind": "omission",
+      "predicted": [
+        "O"
+      ],
+      "truth": [
+        "O"
+      ],
+      "verdict": "Neq"
+    },
+    {
+      "batch_id": "B053",
+      "kind": "omission",
+      "predicted": [
+        "O"
+      ],
+      "truth": [
+        "O"
+      ],
+      "verdict": "Neq"
+    },
+    {
+      "batch_id": "B054",
+      "kind": "omission",
+      "predicted": [
+        "O"
+      ],
+      "truth": [
+        "O"
+      ],
+      "verdict": "Neq"
+    },
+    {
+      "batch_id": "B055",
+      "kind": "omission",
+      "predicted": [
+        "O"
+      ],
+      "truth": [
+        "O"
+      ],
+      "verdict": "Neq"
+    },
+    {
+      "batch_id": "B056",
+      "kind": "omission",
+      "predicted": [
+        "O"
+      ],
+      "truth": [
+        "O"
+      ],
+      "verdict": "Neq"
+    },
+    {
+      "batch_id": "B057",
+      "kind": "omission",
+      "predicted": [
+        "O"
+      ],
+      "truth": [
+        "O"
+      ],
+      "verdict": "Neq"
+    },
+    {
+      "batch_id": "B058",
+      "kind": "omission",
+      "predicted": [
+        "O"
+      ],
+      "truth": [
+        "O"
+      ],
+      "verdict": "Neq"
+    },
+    {
+      "batch_id": "B059",
+      "kind": "omission",
+      "predicted": [
+        "O"
+      ],
+      "truth": [
+        "O"
+      ],
+      "verdict": "Neq"
+    },
+    {
+      "batch_id": "B060",
+      "kind": "equivocation",
+      "predicted": [
+        "E"
+      ],
+      "truth": [
+        "E"
+      ],
+      "verdict": "Neq"
+    },
+    {
+      "batch_id": "B061",
+      "kind": "equivocation",
+      "predicted": [
+        "E"
+      ],
+      "truth": [
+        "E"
+      ],
+      "verdict": "Neq"
+    },
+    {
+      "batch_id": "B062",
+      "kind": "equivocation",
+      "predicted": [
+        "E"
+      ],
+      "truth": [
+        "E"
+      ],
+      "verdict": "Neq"
+    },
+    {
+      "batch_id": "B063",
+      "kind": "equivocation",
+      "predicted": [
+        "E"
+      ],
+      "truth": [
+        "E"
+      ],
+      "verdict": "Neq"
+    },
+    {
+      "batch_id": "B064",
+      "kind": "equivocation",
+      "predicted": [
+        "E"
+      ],
+      "truth": [
+        "E"
+      ],
+      "verdict": "Neq"
+    },
+    {
+      "batch_id": "B065",
+      "kind": "equivocation",
+      "predicted": [
+        "E"
+      ],
+      "truth": [
+        "E"
+      ],
+      "verdict": "Neq"
+    },
+    {
+      "batch_id": "B066",
+      "kind": "equivocation",
+      "predicted": [
+        "E"
+      ],
+      "truth": [
+        "E"
+      ],
+      "verdict": "Neq"
+    },
+    {
+      "batch_id": "B067",
+      "kind": "equivocation",
+      "predicted": [
+        "E"
+      ],
+      "truth": [
+        "E"
+      ],
+      "verdict": "Neq"
+    },
+    {
+      "batch_id": "B068",
+      "kind": "equivocation",
+      "predicted": [
+        "E"
+      ],
+      "truth": [
+        "E"
+      ],
+      "verdict": "Neq"
+    },
+    {
+      "batch_id": "B069",
+      "kind": "equivocation",
+      "predicted": [
+        "E"
+      ],
+      "truth": [
+        "E"
+      ],
+      "verdict": "Neq"
+    },
+    {
+      "batch_id": "B070",
+      "kind": "equivocation",
+      "predicted": [
+        "E"
+      ],
+      "truth": [
+        "E"
+      ],
+      "verdict": "Neq"
+    },
+    {
+      "batch_id": "B071",
+      "kind": "equivocation",
+      "predicted": [
+        "E"
+      ],
+      "truth": [
+        "E"
+      ],
+      "verdict": "Neq"
+    },
+    {
+      "batch_id": "B072",
+      "kind": "equivocation",
+      "predicted": [
+        "E"
+      ],
+      "truth": [
+        "E"
+      ],
+      "verdict": "Neq"
+    },
+    {
+      "batch_id": "B073",
+      "kind": "equivocation",
+      "predicted": [
+        "E"
+      ],
+      "truth": [
+        "E"
+      ],
+      "verdict": "Neq"
+    },
+    {
+      "batch_id": "B074",
+      "kind": "equivocation",
+      "predicted": [
+        "E"
+      ],
+      "truth": [
+        "E"
+      ],
+      "verdict": "Neq"
+    },
+    {
+      "batch_id": "B075",
+      "kind": "equivocation",
+      "predicted": [
+        "E"
+      ],
+      "truth": [
+        "E"
+      ],
+      "verdict": "Neq"
+    },
+    {
+      "batch_id": "B076",
+      "kind": "equivocation",
+      "predicted": [
+        "E"
+      ],
+      "truth": [
+        "E"
+      ],
+      "verdict": "Neq"
+    },
+    {
+      "batch_id": "B077",
+      "kind": "equivocation",
+      "predicted": [
+        "E"
+      ],
+      "truth": [
+        "E"
+      ],
+      "verdict": "Neq"
+    },
+    {
+      "batch_id": "B078",
+      "kind": "equivocation",
+      "predicted": [
+        "E"
+      ],
+      "truth": [
+        "E"
+      ],
+      "verdict": "Neq"
+    },
+    {
+      "batch_id": "B079",
+      "kind": "equivocation",
+      "predicted": [
+        "E"
+      ],
+      "truth": [
+        "E"
+      ],
+      "verdict": "Neq"
+    },
+    {
+      "batch_id": "B080",
+      "kind": "profile",
+      "predicted": [
+        "P"
+      ],
+      "truth": [
+        "P"
+      ],
+      "verdict": "Neq"
+    },
+    {
+      "batch_id": "B081",
+      "kind": "profile",
+      "predicted": [
+        "P"
+      ],
+      "truth": [
+        "P"
+      ],
+      "verdict": "Neq"
+    },
+    {
+      "batch_id": "B082",
+      "kind": "profile",
+      "predicted": [
+        "P"
+      ],
+      "truth": [
+        "P"
+      ],
+      "verdict": "Neq"
+    },
+    {
+      "batch_id": "B083",
+      "kind": "profile",
+      "predicted": [
+        "P"
+      ],
+      "truth": [
+        "P"
+      ],
+      "verdict": "Neq"
+    },
+    {
+      "batch_id": "B084",
+      "kind": "profile",
+      "predicted": [
+        "P"
+      ],
+      "truth": [
+        "P"
+      ],
+      "verdict": "Neq"
+    },
+    {
+      "batch_id": "B085",
+      "kind": "profile",
+      "predicted": [
+        "P"
+      ],
+      "truth": [
+        "P"
+      ],
+      "verdict": "Neq"
+    },
+    {
+      "batch_id": "B086",
+      "kind": "profile",
+      "predicted": [
+        "P"
+      ],
+      "truth": [
+        "P"
+      ],
+      "verdict": "Neq"
+    },
+    {
+      "batch_id": "B087",
+      "kind": "profile",
+      "predicted": [
+        "P"
+      ],
+      "truth": [
+        "P"
+      ],
+      "verdict": "Neq"
+    },
+    {
+      "batch_id": "B088",
+      "kind": "profile",
+      "predicted": [
+        "P"
+      ],
+      "truth": [
+        "P"
+      ],
+      "verdict": "Neq"
+    },
+    {
+      "batch_id": "B089",
+      "kind": "profile",
+      "predicted": [
+        "P"
+      ],
+      "truth": [
+        "P"
+      ],
+      "verdict": "Neq"
+    },
+    {
+      "batch_id": "B090",
+      "kind": "precondition",
+      "predicted": [],
+      "truth": [],
+      "verdict": "UNKNOWN"
+    },
+    {
+      "batch_id": "B091",
+      "kind": "precondition",
+      "predicted": [],
+      "truth": [],
+      "verdict": "UNKNOWN"
+    },
+    {
+      "batch_id": "B092",
+      "kind": "precondition",
+      "predicted": [],
+      "truth": [],
+      "verdict": "UNKNOWN"
+    },
+    {
+      "batch_id": "B093",
+      "kind": "precondition",
+      "predicted": [],
+      "truth": [],
+      "verdict": "UNKNOWN"
+    },
+    {
+      "batch_id": "B094",
+      "kind": "precondition",
+      "predicted": [],
+      "truth": [],
+      "verdict": "UNKNOWN"
+    },
+    {
+      "batch_id": "B095",
+      "kind": "precondition",
+      "predicted": [],
+      "truth": [],
+      "verdict": "UNKNOWN"
+    },
+    {
+      "batch_id": "B096",
+      "kind": "precondition",
+      "predicted": [],
+      "truth": [],
+      "verdict": "UNKNOWN"
+    },
+    {
+      "batch_id": "B097",
+      "kind": "precondition",
+      "predicted": [],
+      "truth": [],
+      "verdict": "UNKNOWN"
+    },
+    {
+      "batch_id": "B098",
+      "kind": "precondition",
+      "predicted": [],
+      "truth": [],
+      "verdict": "UNKNOWN"
+    },
+    {
+      "batch_id": "B099",
+      "kind": "precondition",
+      "predicted": [],
+      "truth": [],
+      "verdict": "UNKNOWN"
+    }
+  ],
+  "macro_f1": 1.0,
+  "oracle_cross_check": {
+    "agree": 6,
+    "scope": "first record pair of 6 clean/drift batches (the pair oracle judges records, not batches)",
+    "total": 6,
+    "verdicts": {
+      "B000": "Eq",
+      "B001": "Eq",
+      "B002": "Eq",
+      "B020": "Neq",
+      "B021": "Neq",
+      "B022": "Neq"
+    }
+  },
+  "passed": true,
+  "per_label": {
+    "D": {
+      "f1": 1.0,
+      "fn": 0,
+      "fp": 0,
+      "name": "Drift (F2 salt)",
+      "precision": {
+        "ci95_high": 1.0,
+        "ci95_low": 0.831567,
+        "k": 20,
+        "n": 20,
+        "point": 1.0
+      },
+      "recall": {
+        "ci95_high": 1.0,
+        "ci95_low": 0.831567,
+        "k": 20,
+        "n": 20,
+        "point": 1.0
+      },
+      "support": 20,
+      "tp": 20
+    },
+    "E": {
+      "f1": 1.0,
+      "fn": 0,
+      "fp": 0,
+      "name": "Equivocation (two roots, one batch id)",
+      "precision": {
+        "ci95_high": 1.0,
+        "ci95_low": 0.831567,
+        "k": 20,
+        "n": 20,
+        "point": 1.0
+      },
+      "recall": {
+        "ci95_high": 1.0,
+        "ci95_low": 0.831567,
+        "k": 20,
+        "n": 20,
+        "point": 1.0
+      },
+      "support": 20,
+      "tp": 20
+    },
+    "O": {
+      "f1": 1.0,
+      "fn": 0,
+      "fp": 0,
+      "name": "Omission (one event dropped)",
+      "precision": {
+        "ci95_high": 1.0,
+        "ci95_low": 0.831567,
+        "k": 20,
+        "n": 20,
+        "point": 1.0
+      },
+      "recall": {
+        "ci95_high": 1.0,
+        "ci95_low": 0.831567,
+        "k": 20,
+        "n": 20,
+        "point": 1.0
+      },
+      "support": 20,
+      "tp": 20
+    },
+    "P": {
+      "f1": 1.0,
+      "fn": 0,
+      "fp": 0,
+      "name": "Profile mismatch (v1 manifest for v2 batch)",
+      "precision": {
+        "ci95_high": 1.0,
+        "ci95_low": 0.691503,
+        "k": 10,
+        "n": 10,
+        "point": 1.0
+      },
+      "recall": {
+        "ci95_high": 1.0,
+        "ci95_low": 0.691503,
+        "k": 10,
+        "n": 10,
+        "point": 1.0
+      },
+      "support": 10,
+      "tp": 10
+    }
+  },
+  "protocol": "\u00a77 (FROZEN P03b)",
+  "section5_metrics": {
+    "SDR": {
+      "ci95_high": 1.0,
+      "ci95_low": 0.999491,
+      "definition": "detected_drift_pairs / total_drift_pairs (F1=Eq AND F2=Neq)",
+      "k": 7250,
+      "metric": "SDR",
+      "n": 7250,
+      "point": 1.0,
+      "source": "derived/results/e2_drift_ucr.json"
+    },
+    "UCR": {
+      "ci95_high": 0.100032,
+      "ci95_low": 0.0,
+      "collapsed": 0,
+      "definition": "collapsed_negative_control_pairs / total_negative_control_pairs",
+      "k": 0,
+      "metric": "UCR",
+      "n": 35,
+      "point": 0.0,
+      "total": 35
+    }
+  },
+  "seed": 42,
+  "stage": "E3",
+  "task": "P03b",
+  "unknown_rate": {
+    "ci95_high": 0.176223,
+    "ci95_low": 0.049005,
+    "k": 10,
+    "n": 100,
+    "note": "\u00a77: UNKNOWN when a precondition (BatchID, stream completeness) fails",
+    "point": 0.1
+  }
+}

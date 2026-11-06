@@ -1,0 +1,548 @@
+{
+  "abstained_unknown": {
+    "ci95_high": 0.783131,
+    "ci95_low": 0.533127,
+    "expected_by_protocol": "UNKNOWN or no O label",
+    "k": 40,
+    "n": 60,
+    "point": 0.666667
+  },
+  "controls": {
+    "plan": {
+      "delayed_event": 20,
+      "incomplete_stream": 20,
+      "unexpired_sla": 20
+    },
+    "total": 60
+  },
+  "omission_far": {
+    "ci95_high": 0.059629,
+    "ci95_low": 0.0,
+    "definition": "look_alike_pairs_labeled_O / total_look_alike_pairs",
+    "k": 0,
+    "metric": "Omission FAR",
+    "n": 60,
+    "point": 0.0
+  },
+  "passed": true,
+  "per_kind": {
+    "delayed_event": {
+      "labeled_O": 0,
+      "total": 20
+    },
+    "incomplete_stream": {
+      "labeled_O": 0,
+      "total": 20
+    },
+    "unexpired_sla": {
+      "labeled_O": 0,
+      "total": 20
+    }
+  },
+  "protocol": "\u00a77 (FROZEN P03b)",
+  "rows": [
+    {
+      "batch_id": "C000",
+      "kind": "unexpired_sla",
+      "predicted": [],
+      "reasons": [],
+      "verdict": "Eq"
+    },
+    {
+      "batch_id": "C001",
+      "kind": "unexpired_sla",
+      "predicted": [],
+      "reasons": [],
+      "verdict": "Eq"
+    },
+    {
+      "batch_id": "C002",
+      "kind": "unexpired_sla",
+      "predicted": [],
+      "reasons": [],
+      "verdict": "Eq"
+    },
+    {
+      "batch_id": "C003",
+      "kind": "unexpired_sla",
+      "predicted": [],
+      "reasons": [],
+      "verdict": "Eq"
+    },
+    {
+      "batch_id": "C004",
+      "kind": "unexpired_sla",
+      "predicted": [],
+      "reasons": [],
+      "verdict": "Eq"
+    },
+    {
+      "batch_id": "C005",
+      "kind": "unexpired_sla",
+      "predicted": [],
+      "reasons": [],
+      "verdict": "Eq"
+    },
+    {
+      "batch_id": "C006",
+      "kind": "unexpired_sla",
+      "predicted": [],
+      "reasons": [],
+      "verdict": "Eq"
+    },
+    {
+      "batch_id": "C007",
+      "kind": "unexpired_sla",
+      "predicted": [],
+      "reasons": [],
+      "verdict": "Eq"
+    },
+    {
+      "batch_id": "C008",
+      "kind": "unexpired_sla",
+      "predicted": [],
+      "reasons": [],
+      "verdict": "Eq"
+    },
+    {
+      "batch_id": "C009",
+      "kind": "unexpired_sla",
+      "predicted": [],
+      "reasons": [],
+      "verdict": "Eq"
+    },
+    {
+      "batch_id": "C010",
+      "kind": "unexpired_sla",
+      "predicted": [],
+      "reasons": [],
+      "verdict": "Eq"
+    },
+    {
+      "batch_id": "C011",
+      "kind": "unexpired_sla",
+      "predicted": [],
+      "reasons": [],
+      "verdict": "Eq"
+    },
+    {
+      "batch_id": "C012",
+      "kind": "unexpired_sla",
+      "predicted": [],
+      "reasons": [],
+      "verdict": "Eq"
+    },
+    {
+      "batch_id": "C013",
+      "kind": "unexpired_sla",
+      "predicted": [],
+      "reasons": [],
+      "verdict": "Eq"
+    },
+    {
+      "batch_id": "C014",
+      "kind": "unexpired_sla",
+      "predicted": [],
+      "reasons": [],
+      "verdict": "Eq"
+    },
+    {
+      "batch_id": "C015",
+      "kind": "unexpired_sla",
+      "predicted": [],
+      "reasons": [],
+      "verdict": "Eq"
+    },
+    {
+      "batch_id": "C016",
+      "kind": "unexpired_sla",
+      "predicted": [],
+      "reasons": [],
+      "verdict": "Eq"
+    },
+    {
+      "batch_id": "C017",
+      "kind": "unexpired_sla",
+      "predicted": [],
+      "reasons": [],
+      "verdict": "Eq"
+    },
+    {
+      "batch_id": "C018",
+      "kind": "unexpired_sla",
+      "predicted": [],
+      "reasons": [],
+      "verdict": "Eq"
+    },
+    {
+      "batch_id": "C019",
+      "kind": "unexpired_sla",
+      "predicted": [],
+      "reasons": [],
+      "verdict": "Eq"
+    },
+    {
+      "batch_id": "C020",
+      "kind": "delayed_event",
+      "predicted": [],
+      "reasons": [
+        "views differ only by coverage (late or partial delivery): no label is justified"
+      ],
+      "verdict": "UNKNOWN"
+    },
+    {
+      "batch_id": "C021",
+      "kind": "delayed_event",
+      "predicted": [],
+      "reasons": [
+        "views differ only by coverage (late or partial delivery): no label is justified"
+      ],
+      "verdict": "UNKNOWN"
+    },
+    {
+      "batch_id": "C022",
+      "kind": "delayed_event",
+      "predicted": [],
+      "reasons": [
+        "views differ only by coverage (late or partial delivery): no label is justified"
+      ],
+      "verdict": "UNKNOWN"
+    },
+    {
+      "batch_id": "C023",
+      "kind": "delayed_event",
+      "predicted": [],
+      "reasons": [
+        "views differ only by coverage (late or partial delivery): no label is justified"
+      ],
+      "verdict": "UNKNOWN"
+    },
+    {
+      "batch_id": "C024",
+      "kind": "delayed_event",
+      "predicted": [],
+      "reasons": [
+        "views differ only by coverage (late or partial delivery): no label is justified"
+      ],
+      "verdict": "UNKNOWN"
+    },
+    {
+      "batch_id": "C025",
+      "kind": "delayed_event",
+      "predicted": [],
+      "reasons": [
+        "views differ only by coverage (late or partial delivery): no label is justified"
+      ],
+      "verdict": "UNKNOWN"
+    },
+    {
+      "batch_id": "C026",
+      "kind": "delayed_event",
+      "predicted": [],
+      "reasons": [
+        "views differ only by coverage (late or partial delivery): no label is justified"
+      ],
+      "verdict": "UNKNOWN"
+    },
+    {
+      "batch_id": "C027",
+      "kind": "delayed_event",
+      "predicted": [],
+      "reasons": [
+        "views differ only by coverage (late or partial delivery): no label is justified"
+      ],
+      "verdict": "UNKNOWN"
+    },
+    {
+      "batch_id": "C028",
+      "kind": "delayed_event",
+      "predicted": [],
+      "reasons": [
+        "views differ only by coverage (late or partial delivery): no label is justified"
+      ],
+      "verdict": "UNKNOWN"
+    },
+    {
+      "batch_id": "C029",
+      "kind": "delayed_event",
+      "predicted": [],
+      "reasons": [
+        "views differ only by coverage (late or partial delivery): no label is justified"
+      ],
+      "verdict": "UNKNOWN"
+    },
+    {
+      "batch_id": "C030",
+      "kind": "delayed_event",
+      "predicted": [],
+      "reasons": [
+        "views differ only by coverage (late or partial delivery): no label is justified"
+      ],
+      "verdict": "UNKNOWN"
+    },
+    {
+      "batch_id": "C031",
+      "kind": "delayed_event",
+      "predicted": [],
+      "reasons": [
+        "views differ only by coverage (late or partial delivery): no label is justified"
+      ],
+      "verdict": "UNKNOWN"
+    },
+    {
+      "batch_id": "C032",
+      "kind": "delayed_event",
+      "predicted": [],
+      "reasons": [
+        "views differ only by coverage (late or partial delivery): no label is justified"
+      ],
+      "verdict": "UNKNOWN"
+    },
+    {
+      "batch_id": "C033",
+      "kind": "delayed_event",
+      "predicted": [],
+      "reasons": [
+        "views differ only by coverage (late or partial delivery): no label is justified"
+      ],
+      "verdict": "UNKNOWN"
+    },
+    {
+      "batch_id": "C034",
+      "kind": "delayed_event",
+      "predicted": [],
+      "reasons": [
+        "views differ only by coverage (late or partial delivery): no label is justified"
+      ],
+      "verdict": "UNKNOWN"
+    },
+    {
+      "batch_id": "C035",
+      "kind": "delayed_event",
+      "predicted": [],
+      "reasons": [
+        "views differ only by coverage (late or partial delivery): no label is justified"
+      ],
+      "verdict": "UNKNOWN"
+    },
+    {
+      "batch_id": "C036",
+      "kind": "delayed_event",
+      "predicted": [],
+      "reasons": [
+        "views differ only by coverage (late or partial delivery): no label is justified"
+      ],
+      "verdict": "UNKNOWN"
+    },
+    {
+      "batch_id": "C037",
+      "kind": "delayed_event",
+      "predicted": [],
+      "reasons": [
+        "views differ only by coverage (late or partial delivery): no label is justified"
+      ],
+      "verdict": "UNKNOWN"
+    },
+    {
+      "batch_id": "C038",
+      "kind": "delayed_event",
+      "predicted": [],
+      "reasons": [
+        "views differ only by coverage (late or partial delivery): no label is justified"
+      ],
+      "verdict": "UNKNOWN"
+    },
+    {
+      "batch_id": "C039",
+      "kind": "delayed_event",
+      "predicted": [],
+      "reasons": [
+        "views differ only by coverage (late or partial delivery): no label is justified"
+      ],
+      "verdict": "UNKNOWN"
+    },
+    {
+      "batch_id": "C040",
+      "kind": "incomplete_stream",
+      "predicted": [],
+      "reasons": [
+        "stream_complete = false: coverage unknown, no label is justified"
+      ],
+      "verdict": "UNKNOWN"
+    },
+    {
+      "batch_id": "C041",
+      "kind": "incomplete_stream",
+      "predicted": [],
+      "reasons": [
+        "stream_complete = false: coverage unknown, no label is justified"
+      ],
+      "verdict": "UNKNOWN"
+    },
+    {
+      "batch_id": "C042",
+      "kind": "incomplete_stream",
+      "predicted": [],
+      "reasons": [
+        "stream_complete = false: coverage unknown, no label is justified"
+      ],
+      "verdict": "UNKNOWN"
+    },
+    {
+      "batch_id": "C043",
+      "kind": "incomplete_stream",
+      "predicted": [],
+      "reasons": [
+        "stream_complete = false: coverage unknown, no label is justified"
+      ],
+      "verdict": "UNKNOWN"
+    },
+    {
+      "batch_id": "C044",
+      "kind": "incomplete_stream",
+      "predicted": [],
+      "reasons": [
+        "stream_complete = false: coverage unknown, no label is justified"
+      ],
+      "verdict": "UNKNOWN"
+    },
+    {
+      "batch_id": "C045",
+      "kind": "incomplete_stream",
+      "predicted": [],
+      "reasons": [
+        "stream_complete = false: coverage unknown, no label is justified"
+      ],
+      "verdict": "UNKNOWN"
+    },
+    {
+      "batch_id": "C046",
+      "kind": "incomplete_stream",
+      "predicted": [],
+      "reasons": [
+        "stream_complete = false: coverage unknown, no label is justified"
+      ],
+      "verdict": "UNKNOWN"
+    },
+    {
+      "batch_id": "C047",
+      "kind": "incomplete_stream",
+      "predicted": [],
+      "reasons": [
+        "stream_complete = false: coverage unknown, no label is justified"
+      ],
+      "verdict": "UNKNOWN"
+    },
+    {
+      "batch_id": "C048",
+      "kind": "incomplete_stream",
+      "predicted": [],
+      "reasons": [
+        "stream_complete = false: coverage unknown, no label is justified"
+      ],
+      "verdict": "UNKNOWN"
+    },
+    {
+      "batch_id": "C049",
+      "kind": "incomplete_stream",
+      "predicted": [],
+      "reasons": [
+        "stream_complete = false: coverage unknown, no label is justified"
+      ],
+      "verdict": "UNKNOWN"
+    },
+    {
+      "batch_id": "C050",
+      "kind": "incomplete_stream",
+      "predicted": [],
+      "reasons": [
+        "stream_complete = false: coverage unknown, no label is justified"
+      ],
+      "verdict": "UNKNOWN"
+    },
+    {
+      "batch_id": "C051",
+      "kind": "incomplete_stream",
+      "predicted": [],
+      "reasons": [
+        "stream_complete = false: coverage unknown, no label is justified"
+      ],
+      "verdict": "UNKNOWN"
+    },
+    {
+      "batch_id": "C052",
+      "kind": "incomplete_stream",
+      "predicted": [],
+      "reasons": [
+        "stream_complete = false: coverage unknown, no label is justified"
+      ],
+      "verdict": "UNKNOWN"
+    },
+    {
+      "batch_id": "C053",
+      "kind": "incomplete_stream",
+      "predicted": [],
+      "reasons": [
+        "stream_complete = false: coverage unknown, no label is justified"
+      ],
+      "verdict": "UNKNOWN"
+    },
+    {
+      "batch_id": "C054",
+      "kind": "incomplete_stream",
+      "predicted": [],
+      "reasons": [
+        "stream_complete = false: coverage unknown, no label is justified"
+      ],
+      "verdict": "UNKNOWN"
+    },
+    {
+      "batch_id": "C055",
+      "kind": "incomplete_stream",
+      "predicted": [],
+      "reasons": [
+        "stream_complete = false: coverage unknown, no label is justified"
+      ],
+      "verdict": "UNKNOWN"
+    },
+    {
+      "batch_id": "C056",
+      "kind": "incomplete_stream",
+      "predicted": [],
+      "reasons": [
+        "stream_complete = false: coverage unknown, no label is justified"
+      ],
+      "verdict": "UNKNOWN"
+    },
+    {
+      "batch_id": "C057",
+      "kind": "incomplete_stream",
+      "predicted": [],
+      "reasons": [
+        "stream_complete = false: coverage unknown, no label is justified"
+      ],
+      "verdict": "UNKNOWN"
+    },
+    {
+      "batch_id": "C058",
+      "kind": "incomplete_stream",
+      "predicted": [],
+      "reasons": [
+        "stream_complete = false: coverage unknown, no label is justified"
+      ],
+      "verdict": "UNKNOWN"
+    },
+    {
+      "batch_id": "C059",
+      "kind": "incomplete_stream",
+      "predicted": [],
+      "reasons": [
+        "stream_complete = false: coverage unknown, no label is justified"
+      ],
+      "verdict": "UNKNOWN"
+    }
+  ],
+  "seed": 42,
+  "stage": "E3b",
+  "task": "P03b"
+}

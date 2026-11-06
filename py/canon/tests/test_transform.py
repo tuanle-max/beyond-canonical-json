@@ -54,7 +54,7 @@ def base_event(**overrides):
         "timestamp": "2026-05-14T09:31:07Z",
         "status": "COUNTERSIGNED",
         "ingestion_auth_tag": HEX_A,
-        "metadata": {"unit": "vnd", "tz": "UTC", "schema_version": "1.0"},
+        "metadata": {"unit": "vnd", "tz": "UTC", "schema_version": "k12_core"},
     }
     for key, value in overrides.items():
         if value is None:
@@ -137,7 +137,7 @@ def test_integer_timestamp_is_epoch_ms_passthrough():
 
 
 def test_render_timestamp_is_iso_utc_z():
-    assert render_timestamp(TS_MS) == "2026-05-14T09:31:07Z"
+    assert render_timestamp(TS_MS) == "2026-05-14T09:31:07.000Z"
 
 
 # ------------------------------------------------------------------ amount (M4 / M5 / M8)
@@ -334,7 +334,7 @@ def test_e_s_is_deterministic_and_salt_is_explicit():
 def test_e_s_omits_absent_obligation_ref_and_renders_utc():
     encoded = E_S(T_S(base_event(obligation_ref=None)))
     assert "obligation_ref" not in encoded
-    assert encoded["timestamp"] == "2026-05-14T09:31:07Z"
+    assert encoded["timestamp"] == "2026-05-14T09:31:07.000Z"
 
 
 def test_e_s_copies_e9_domain_and_metadata():

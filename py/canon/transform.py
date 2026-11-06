@@ -242,9 +242,12 @@ def parse_timestamp(value: Any, meta: Mapping[str, Any]) -> int:
 
 
 def render_timestamp(epoch_ms: int) -> str:
-    """Canonical rendering for the schema (``format: date-time``): ISO 8601 UTC with ``Z``."""
+    """Canonical rendering for the schema (CR-0009): ISO 8601 UTC with exactly three ms digits."""
     moment = datetime.fromtimestamp(epoch_ms / 1000, tz=timezone.utc)
-    return moment.strftime("%Y-%m-%dT%H:%M:%SZ")
+    # CR-0009 resolution authorises the three-digit form. The milliseconds are taken from the
+    # instant rather than hard-coded to `.000` so a sub-second event is not silently re-rounded;
+    # for whole-second events (the whole campaign corpus) the output is exactly `...:07.000Z`.
+    return moment.strftime("%Y-%m-%dT%H:%M:%S.") + f"{moment.microsecond // 1000:03d}Z"
 
 # ---------------------------------------------------------------------------------------------
 # Amount normalisation (M4 numeric typing, M5 decimal scale, M8 unit scaling)

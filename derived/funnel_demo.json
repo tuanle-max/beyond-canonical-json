@@ -1,0 +1,158 @@
+{
+  "bases": {
+    "e9": 300,
+    "k12": 700
+  },
+  "boo_binary": "/repo/crates/boo/target/release/boo",
+  "by_class": {
+    "M1": {
+      "Abstain": 0,
+      "Eq": 1000,
+      "Neq": 0,
+      "accepted": 1000,
+      "generated": 1000,
+      "invalid": 0,
+      "parse_error": 0,
+      "reject": 0
+    },
+    "M10": {
+      "Abstain": 0,
+      "Eq": 150,
+      "Neq": 0,
+      "accepted": 150,
+      "generated": 300,
+      "invalid": 0,
+      "parse_error": 0,
+      "reject": 150
+    },
+    "M2": {
+      "Abstain": 0,
+      "Eq": 300,
+      "Neq": 0,
+      "accepted": 300,
+      "generated": 300,
+      "invalid": 0,
+      "parse_error": 0,
+      "reject": 0
+    },
+    "M3": {
+      "Abstain": 0,
+      "Eq": 0,
+      "Neq": 0,
+      "accepted": 0,
+      "generated": 1000,
+      "invalid": 1000,
+      "parse_error": 0,
+      "reject": 0
+    },
+    "M4": {
+      "Abstain": 0,
+      "Eq": 1000,
+      "Neq": 0,
+      "accepted": 1000,
+      "generated": 1000,
+      "invalid": 0,
+      "parse_error": 0,
+      "reject": 0
+    },
+    "M5": {
+      "Abstain": 0,
+      "Eq": 1000,
+      "Neq": 0,
+      "accepted": 1000,
+      "generated": 1000,
+      "invalid": 0,
+      "parse_error": 0,
+      "reject": 0
+    },
+    "M6": {
+      "Abstain": 0,
+      "Eq": 1000,
+      "Neq": 0,
+      "accepted": 1000,
+      "generated": 1000,
+      "invalid": 0,
+      "parse_error": 0,
+      "reject": 0
+    },
+    "M7": {
+      "Abstain": 0,
+      "Eq": 1000,
+      "Neq": 0,
+      "accepted": 1000,
+      "generated": 1000,
+      "invalid": 0,
+      "parse_error": 0,
+      "reject": 0
+    },
+    "M8": {
+      "Abstain": 500,
+      "Eq": 500,
+      "Neq": 0,
+      "accepted": 1000,
+      "generated": 1000,
+      "invalid": 0,
+      "parse_error": 0,
+      "reject": 0
+    },
+    "M9": {
+      "Abstain": 0,
+      "Eq": 300,
+      "Neq": 0,
+      "accepted": 300,
+      "generated": 300,
+      "invalid": 0,
+      "parse_error": 0,
+      "reject": 0
+    }
+  },
+  "by_schema": {
+    "e9": {
+      "Abstain": 150,
+      "Eq": 2400,
+      "Neq": 0,
+      "accepted": 2550,
+      "generated": 3000,
+      "invalid": 300,
+      "parse_error": 0,
+      "reject": 150
+    },
+    "k12": {
+      "Abstain": 350,
+      "Eq": 3850,
+      "Neq": 0,
+      "accepted": 4200,
+      "generated": 4900,
+      "invalid": 700,
+      "parse_error": 0,
+      "reject": 0
+    }
+  },
+  "funnel": {
+    "Nacc": 6750,
+    "Neq": 6250,
+    "Ngen": 7900,
+    "Ninvalid": 1000,
+    "Nneq": 0,
+    "Nrej": 150,
+    "Nund": 500
+  },
+  "identities": {
+    "Nacc = Neq + Nneq + Nund": true,
+    "Ngen = Nacc + Nrej + Ninvalid": true,
+    "Ngen == 7900": true
+  },
+  "invalid_examples": [
+    "M3/k12/0",
+    "M3/k12/1",
+    "M3/k12/2",
+    "M3/k12/3",
+    "M3/k12/4"
+  ],
+  "reject_reasons": {
+    "M10:AmbiguousCompound": 150
+  },
+  "seed": 42,
+  "task": "P01.2",
+  "verdict_mismatches": []
+}

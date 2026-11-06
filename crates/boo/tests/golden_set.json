@@ -17,8 +17,8 @@
       "expected": "Eq",
       "reason": "",
       "labels": [
-        "§2 status alias map (CR-0007(1))",
-        "alias PAID -> COUNTERSIGNED"
+        "§2 status alias map — ratified table CR-0007(1)",
+        "countersigned -> COUNTERSIGNED"
       ],
       "a": {
         "idem_key": "evt-2026-0000",
@@ -46,7 +46,7 @@
         "h_amount": "73776b20881349dd20656a57132f7942b7a99fac0d0285440ecd794f1b3c4e50",
         "channel": "bank_api",
         "timestamp": 1778751067000,
-        "status": "PAID",
+        "status": "countersigned",
         "ingestion_auth_tag": "9ebd7d8119ed4131a8b4f1f25810a4e98213dd68129051b8d484b2829869c3ec",
         "metadata": {
           "unit": "minor_units",
@@ -62,8 +62,8 @@
       "expected": "Eq",
       "reason": "",
       "labels": [
-        "§2 status alias map (CR-0007(1))",
-        "alias paid -> COUNTERSIGNED"
+        "§2 status alias map — ratified table CR-0007(1)",
+        "paid -> COUNTERSIGNED"
       ],
       "a": {
         "idem_key": "evt-2026-0001",
@@ -107,8 +107,8 @@
       "expected": "Eq",
       "reason": "",
       "labels": [
-        "§2 status alias map (CR-0007(1))",
-        "alias Paid -> COUNTERSIGNED"
+        "§2 status alias map — ratified table CR-0007(1)",
+        "settled -> COUNTERSIGNED"
       ],
       "a": {
         "idem_key": "evt-2026-0002",
@@ -136,7 +136,7 @@
         "h_amount": "00992209ff22dd967b6b02631537e066486e1a9b7321f25784dea0483d8bb5e4",
         "channel": "bank_api",
         "timestamp": 1778751067000,
-        "status": "Paid",
+        "status": "settled",
         "ingestion_auth_tag": "df3ab84137174b55a31e06aff3e91e300114f008d6ddb21d340273e88bf2b86f",
         "metadata": {
           "unit": "minor_units",
@@ -152,8 +152,8 @@
       "expected": "Eq",
       "reason": "",
       "labels": [
-        "§2 status alias map (CR-0007(1))",
-        "alias pAiD -> COUNTERSIGNED"
+        "§2 status alias map — ratified table CR-0007(1)",
+        "completed -> COUNTERSIGNED"
       ],
       "a": {
         "idem_key": "evt-2026-0003",
@@ -181,7 +181,7 @@
         "h_amount": "205267d4c0631349938cd4566da376743bd033b799e6bb29aaa0726eab4555c7",
         "channel": "bank_api",
         "timestamp": 1778751067000,
-        "status": "pAiD",
+        "status": "completed",
         "ingestion_auth_tag": "06cca1d50dbf2799037baf15fc4970346e8575e2824cb85b60a8caffdc56136d",
         "metadata": {
           "unit": "minor_units",
@@ -197,8 +197,8 @@
       "expected": "Eq",
       "reason": "",
       "labels": [
-        "§2 status alias map (CR-0007(1))",
-        "alias PAID -> COUNTERSIGNED"
+        "§2 status alias map — ratified table CR-0007(1)",
+        "provisional -> PROVISIONAL"
       ],
       "a": {
         "idem_key": "evt-2026-0004",
@@ -209,7 +209,7 @@
         "h_amount": "3b48e9f17882f330d87555367985728348ae8e5ce731d2480e267395f8b5c19e",
         "channel": "bank_api",
         "timestamp": 1778751067000,
-        "status": "COUNTERSIGNED",
+        "status": "PROVISIONAL",
         "ingestion_auth_tag": "c21af1f67efbee106af90d04abd0620653f66b88a92720c636e6384e3ba2bf60",
         "metadata": {
           "unit": "minor_units",
@@ -226,7 +226,7 @@
         "h_amount": "3b48e9f17882f330d87555367985728348ae8e5ce731d2480e267395f8b5c19e",
         "channel": "bank_api",
         "timestamp": 1778751067000,
-        "status": "PAID",
+        "status": "provisional",
         "ingestion_auth_tag": "c21af1f67efbee106af90d04abd0620653f66b88a92720c636e6384e3ba2bf60",
         "metadata": {
           "unit": "minor_units",
@@ -242,8 +242,8 @@
       "expected": "Eq",
       "reason": "",
       "labels": [
-        "§2 status alias map (CR-0007(1))",
-        "alias paid -> COUNTERSIGNED"
+        "§2 status alias map — ratified table CR-0007(1)",
+        "pending -> PROVISIONAL"
       ],
       "a": {
         "idem_key": "evt-2026-0005",
@@ -254,7 +254,7 @@
         "h_amount": "0c9c176aa52d93fc66d68dafdbb31f74cd468a974bed12d59138d0ff2ebcc718",
         "channel": "bank_api",
         "timestamp": 1778751067000,
-        "status": "COUNTERSIGNED",
+        "status": "PROVISIONAL",
         "ingestion_auth_tag": "6f884d83e571bb77eff518b4e66d7741d9efead7ff8a76bf3a3b11362d84f186",
         "metadata": {
           "unit": "minor_units",
@@ -271,7 +271,7 @@
         "h_amount": "0c9c176aa52d93fc66d68dafdbb31f74cd468a974bed12d59138d0ff2ebcc718",
         "channel": "bank_api",
         "timestamp": 1778751067000,
-        "status": "paid",
+        "status": "pending",
         "ingestion_auth_tag": "6f884d83e571bb77eff518b4e66d7741d9efead7ff8a76bf3a3b11362d84f186",
         "metadata": {
           "unit": "minor_units",
@@ -287,8 +287,8 @@
       "expected": "Eq",
       "reason": "",
       "labels": [
-        "§2 status alias map (CR-0007(1))",
-        "alias Paid -> COUNTERSIGNED"
+        "§2 status alias map — ratified table CR-0007(1)",
+        "awaiting -> PROVISIONAL"
       ],
       "a": {
         "idem_key": "evt-2026-0006",
@@ -299,7 +299,7 @@
         "h_amount": "e9cc64877a4205d459aaa5fdca5b57f9d1d0bcb4854023072a5b80e25a66a6f2",
         "channel": "bank_api",
         "timestamp": 1778751067000,
-        "status": "COUNTERSIGNED",
+        "status": "PROVISIONAL",
         "ingestion_auth_tag": "7b73aff2cb7fe875e4786f729718404552a64898c262bf6ca4e484907e4a7c70",
         "metadata": {
           "unit": "minor_units",
@@ -316,7 +316,7 @@
         "h_amount": "e9cc64877a4205d459aaa5fdca5b57f9d1d0bcb4854023072a5b80e25a66a6f2",
         "channel": "bank_api",
         "timestamp": 1778751067000,
-        "status": "Paid",
+        "status": "awaiting",
         "ingestion_auth_tag": "7b73aff2cb7fe875e4786f729718404552a64898c262bf6ca4e484907e4a7c70",
         "metadata": {
           "unit": "minor_units",
@@ -332,8 +332,8 @@
       "expected": "Eq",
       "reason": "",
       "labels": [
-        "§2 status alias map (CR-0007(1))",
-        "alias pAiD -> COUNTERSIGNED"
+        "§2 status alias map — ratified table CR-0007(1)",
+        "disputed -> DISPUTED"
       ],
       "a": {
         "idem_key": "evt-2026-0007",
@@ -344,7 +344,7 @@
         "h_amount": "c77dea9242960240d29644fc758e50f5815f3e9a445c254966a300762bd525d0",
         "channel": "bank_api",
         "timestamp": 1778751067000,
-        "status": "COUNTERSIGNED",
+        "status": "DISPUTED",
         "ingestion_auth_tag": "0b2ed5beed7143c0ca3415e7fca9cc8d08b299c09623ef728322b0c1fee90e8f",
         "metadata": {
           "unit": "minor_units",
@@ -361,7 +361,7 @@
         "h_amount": "c77dea9242960240d29644fc758e50f5815f3e9a445c254966a300762bd525d0",
         "channel": "bank_api",
         "timestamp": 1778751067000,
-        "status": "pAiD",
+        "status": "disputed",
         "ingestion_auth_tag": "0b2ed5beed7143c0ca3415e7fca9cc8d08b299c09623ef728322b0c1fee90e8f",
         "metadata": {
           "unit": "minor_units",
@@ -377,8 +377,8 @@
       "expected": "Eq",
       "reason": "",
       "labels": [
-        "§2 status alias map (CR-0007(1))",
-        "alias PAID -> COUNTERSIGNED"
+        "§2 status alias map — ratified table CR-0007(1)",
+        "rejected -> DISPUTED"
       ],
       "a": {
         "idem_key": "evt-2026-0008",
@@ -389,7 +389,7 @@
         "h_amount": "97372bb509cb8259455965ca692a2212e238b53f929fdbddf7a9a0c99eab439f",
         "channel": "bank_api",
         "timestamp": 1778751067000,
-        "status": "COUNTERSIGNED",
+        "status": "DISPUTED",
         "ingestion_auth_tag": "11c4e74a7d0aae40f1b58fad74b934f7b7287ed22eb4661ea7dc1ea64365c2b7",
         "metadata": {
           "unit": "minor_units",
@@ -406,7 +406,7 @@
         "h_amount": "97372bb509cb8259455965ca692a2212e238b53f929fdbddf7a9a0c99eab439f",
         "channel": "bank_api",
         "timestamp": 1778751067000,
-        "status": "PAID",
+        "status": "rejected",
         "ingestion_auth_tag": "11c4e74a7d0aae40f1b58fad74b934f7b7287ed22eb4661ea7dc1ea64365c2b7",
         "metadata": {
           "unit": "minor_units",
@@ -422,8 +422,8 @@
       "expected": "Eq",
       "reason": "",
       "labels": [
-        "§2 status alias map (CR-0007(1))",
-        "alias paid -> COUNTERSIGNED"
+        "§2 status alias map — ratified table CR-0007(1)",
+        "failed -> DISPUTED"
       ],
       "a": {
         "idem_key": "evt-2026-0009",
@@ -434,7 +434,7 @@
         "h_amount": "d9eb0147449f65667b592e44530fd5397854c20bf2475a15b5df9d78bd0df990",
         "channel": "bank_api",
         "timestamp": 1778751067000,
-        "status": "COUNTERSIGNED",
+        "status": "DISPUTED",
         "ingestion_auth_tag": "374d18efcc43b49e2e51e1e89668db2473e81c87bff611a4aca23d78b6d55318",
         "metadata": {
           "unit": "minor_units",
@@ -451,7 +451,7 @@
         "h_amount": "d9eb0147449f65667b592e44530fd5397854c20bf2475a15b5df9d78bd0df990",
         "channel": "bank_api",
         "timestamp": 1778751067000,
-        "status": "paid",
+        "status": "failed",
         "ingestion_auth_tag": "374d18efcc43b49e2e51e1e89668db2473e81c87bff611a4aca23d78b6d55318",
         "metadata": {
           "unit": "minor_units",

@@ -384,3 +384,86 @@ git status --short                                          # chỉ còn file c�
 | `crates/boo/tests/golden_set_test.rs` | harness 100 pair (thay `golden_set.rs`) |
 | `runs/20261105T235057Z_P01.1-golden-set/run.log` | bằng chứng: tái lập byte + toàn bộ test |
 
+
+### 13.7 Addendum — P01.1b: spec/code alignment (status alias map + envelope schema)
+
+Mở sau B4 checklist mục 1/8 (Lead phát hiện lệch). Ba thay đổi:
+
+**(a) Alias map ratified — CR-0007(1)** (`types.rs`). `Status::from_alias` thay bảng 4-alias cũ:
+
+| canonical | alias (case-insensitive) |
+|---|---|
+| `COUNTERSIGNED` | `countersigned`, `paid`, `settled`, `completed` |
+| `PROVISIONAL` | `provisional`, `pending`, `awaiting` |
+| `DISPUTED` | `disputed`, `rejected`, `failed` |
+
+Giá trị ngoài bảng → `Status::Unknown` ⇒ verdict **`Neq { StatusUnknown }`** (không phải parse
+error, không phải Abstain). `Status::parse` (strict, §2) vẫn tồn tại cho caller muốn REJECT.
+
+> **Ghi chú spec-override (cần Lead ghi vào business_rules v1.1):** §2 ghi "status: REJECT when value
+> outside enum"; CR-0007(1) ratified đổi thành **Neq**. Bản ratified thắng ở đây (quyết định sau, có
+> chữ ký Lead), nhưng `docs/business_rules.md` vẫn là v1.0 và agent **không được sửa** → v1.1 phải
+> ghi rõ thay đổi này. `RejectReason::StatusUnknown` được giữ cho `Status::parse`, không còn được
+> sinh ra từ deserializer.
+
+**(b) Envelope schema** (`types.rs`). `Record`/`ExtendedRecord` giờ **reject mọi top-level key lạ**
+(`RejectReason::SchemaUnknown`): K-12 chỉ nhận 10 field + `metadata`; E9 nhận thêm 6 field miền.
+Vì `schema` thuộc **envelope của pair**, một record mang `"schema": "k12"` bị REJECT (trước đây bị
+serde bỏ qua im lặng — đúng là lỗ hổng mà B4 mục 8 chỉ ra).
+
+**(c) Test mới** (tổng 12 lib test, +5 so với trước):
+
+| test | nội dung |
+|---|---|
+| `types::tests::status_alias_map_is_the_ratified_table` | 10 alias × (lower/upper/padded) + 9 assert theo nhóm + 4 giá trị ngoài bảng ⇒ Unknown/UNKNOWN/strict-parse-err |
+| `types::tests::records_reject_unknown_top_level_keys` | `schema` trong record ⇒ SchemaUnknown; key lạ; E9 key trong K-12; `metadata` vẫn hợp lệ; E9 record nhận 6 field; E9 + `schema` vẫn bị reject |
+| `equiv::tests::status_outside_the_ratified_table_is_neq_status_unknown` | Neq + reason `StatusUnknown`, đối xứng, cả khi 2 bên cùng unknown, và missing ≠ unknown |
+| `equiv::tests::ratified_aliases_compare_equal` | `pending` vs `AWAITING` ⇒ Eq; `SETTLED` ⇒ Eq; `rejected` ⇒ FIELD_MISMATCH |
+| `equiv::tests::timestamp_tolerance_is_one_second` | 1000 ms ⇒ Eq, 1001 ms ⇒ Neq (CR-0007(4) hồi quy) |
+| `proptests::cli_exit_codes_follow_the_contract` (mở rộng) | status `MYSTERY` ⇒ **exit 1 / Neq / StatusUnknown**; record mang `schema` ⇒ exit 3 |
+
+**(d) Golden set regenerate (seed 42, `newline="\n"` giữ nguyên)** — `eq_status_alias` nay lấy
+**uniform 10 alias** trải 3 nhóm, mỗi pair ghép với canonical đúng nhóm của nó:
+
+```
+EQ-STATUS-01 COUNTERSIGNED -> countersigned      EQ-STATUS-06 PROVISIONAL -> pending
+EQ-STATUS-02 COUNTERSIGNED -> paid                EQ-STATUS-07 PROVISIONAL -> awaiting
+EQ-STATUS-03 COUNTERSIGNED -> settled             EQ-STATUS-08 DISPUTED    -> disputed
+EQ-STATUS-04 COUNTERSIGNED -> completed           EQ-STATUS-09 DISPUTED    -> rejected
+EQ-STATUS-05 PROVISIONAL   -> provisional         EQ-STATUS-10 DISPUTED    -> failed
+```
+
+**STOP-guard**: phân bổ **không đổi** — 100 pair, 10/10/10/10/10/18/2/9/3/3/5/5/5, 50 Eq / 50
+negative (generator `self_check` assert đúng bảng này và đã không báo lỗi).
+
+Hash mới (thay thế số ở §13.5):
+
+```
+tests/golden_set.json        581946f7c3fce592312b60e662cf7230be8b473e8a2ad1797bfa1c2e5e3d5d69
+tests/golden_set_summary.md  05b70960dcba4f328958374d46c124231c51d69f517c9c2562c35cc8900000f6
+scripts/gen_boo_golden.py    ce033f8dc406711cc7f6e0a7223b7932efa5fb678e81838a0b43f1f1af6602e9  (thay f72e340d ở §13.5)
+runs/20261106T001429Z_P01.1b-alias-envelope/run.log
+                             552e75be50fe0f5217edbffcbf6a319a5749a2e3bd12c9c5c6cb33b65feb13b2
+```
+
+**Cross-OS / repeat-run**: generator chạy **2 lần trên Windows + 2 lần trong container Linux** →
+cả 4 lần cho **cùng** hash json và summary (bằng chứng ở run log §1 và §4). Không còn phụ thuộc OS
+sau khi sửa D5.
+
+**Kết quả test**: `cargo test` = **22 pass** (12 lib + 2 golden_set + 8 proptests), 0 fail,
+0 warning; `golden_set: pairs=100 eq=50 negative=35 abstain=15 mismatches=0`.
+
+**Lệnh RECOMPUTE bổ sung**
+
+```bash
+# alias map: mọi alias ratified phải canonicalise
+docker exec p005 bash -c 'export PATH=/root/.cargo/bin:$PATH; cd /repo/crates/boo && cargo test --color never status_alias_map_is_the_ratified_table'
+# envelope: record mang `schema` hoặc key lạ phải bị reject
+docker exec p005 bash -c 'export PATH=/root/.cargo/bin:$PATH; cd /repo/crates/boo && cargo test --color never records_reject_unknown_top_level_keys'
+# verdict cho status ngoài bảng
+docker exec p005 bash -c 'export PATH=/root/.cargo/bin:$PATH; cd /repo/crates/boo && cargo test --color never status_outside_the_ratified_table_is_neq_status_unknown'
+# hash ổn định (chạy 2 lần, so sánh)
+.venv/Scripts/python.exe scripts/gen_boo_golden.py && sha256sum crates/boo/tests/golden_set.json   # 581946f7…
+.venv/Scripts/python.exe scripts/gen_boo_golden.py && sha256sum crates/boo/tests/golden_set.json   # 581946f7…
+```
+

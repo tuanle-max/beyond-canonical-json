@@ -257,7 +257,6 @@ fn invalid_records_are_rejected_by_the_parser() {
         serde_json::json!({"source_seq": -1}),
         serde_json::json!({"source_seq": "one"}),
         serde_json::json!({"channel": "carrier_pigeon"}),
-        serde_json::json!({"status": "SETTLED"}),
         serde_json::json!({"timestamp": "11/03"}),
     ];
     for value in invalid_k12 {
@@ -312,6 +311,7 @@ fn cli_exit_codes_follow_the_contract() {
     mutated["status"] = serde_json::json!("DISPUTED");
     let mut abstaining = base.clone();
     abstaining["metadata"]["unit"] = serde_json::Value::Null;
+    let base_snapshot = base.clone();
 
     // Eq → 0
     let eq_pair = write_pair(&dir, &serde_json::json!({"a": base, "b": base}).to_string());
@@ -348,6 +348,27 @@ fn cli_exit_codes_follow_the_contract() {
     // Unknown schema → 3
     let output = boo_cli().args(["check", "--schema", "k9", "--pair"]).arg(&eq_pair).output().expect("run boo");
     assert_eq!(output.status.code(), Some(3));
+
+    // P01.1b: a status outside the ratified alias table is Neq (exit 1) with reason StatusUnknown.
+    let mut unknown_status = base_snapshot.clone();
+    unknown_status["status"] = serde_json::json!("MYSTERY");
+    let unknown_pair =
+        write_pair(&dir, &serde_json::json!({"a": base_snapshot, "b": unknown_status}).to_string());
+    let output = boo_cli().args(["check", "--schema", "k12", "--pair"]).arg(&unknown_pair).output().expect("run boo");
+    assert_eq!(output.status.code(), Some(1), "unknown status must be Neq, not a parse error");
+    let body: serde_json::Value = serde_json::from_slice(&output.stdout).expect("json output");
+    assert_eq!(body["verdict"], "Neq");
+    assert_eq!(body["reason"], "StatusUnknown");
+
+    // P01.1b: a record carrying `schema` is a schema error (exit 3), because the envelope owns it.
+    let with_schema = write_pair(
+        &dir,
+        "{\"a\": {\"idem_key\": \"evt-1\", \"schema\": \"k12\"}, \"b\": {}}",
+    );
+    let output = boo_cli().args(["check", "--schema", "k12", "--pair"]).arg(&with_schema).output().expect("run boo");
+    assert_eq!(output.status.code(), Some(3));
+    let body: serde_json::Value = serde_json::from_slice(&output.stdout).expect("json output");
+    assert_ne!(body["verdict"], "Eq");
 
     // Missing arguments → 3
     let output = boo_cli().args(["check"]).output().expect("run boo");

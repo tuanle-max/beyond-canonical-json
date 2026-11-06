@@ -34,6 +34,8 @@ pub enum RejectReason {
     StatusUnknown { raw: String },
     DomainFieldMalformed { field: &'static str, raw: String },
     BillPeriodYearOutOfRange { bill_period: String, timestamp_year: i32 },
+    /// A top-level key that the schema does not define (P01.1b: the envelope owns `schema`).
+    SchemaUnknown { field: String },
 }
 
 impl fmt::Display for RejectReason {
@@ -67,6 +69,10 @@ impl fmt::Display for RejectReason {
                 f,
                 "bill_period {bill_period} outside [{} .. {timestamp_year}] (§3 M7)",
                 timestamp_year - 1
+            ),
+            RejectReason::SchemaUnknown { field } => write!(
+                f,
+                "schema: unknown top-level field {field:?} (the pair envelope owns `schema`)"
             ),
         }
     }
@@ -255,31 +261,57 @@ impl Channel {
     }
 }
 
-/// §2 `status` enum with the alias map ("PAID/paid/Paid → Countersigned; v.v.").
+/// §2 `status`, canonicalised through the **ratified** alias table of CR-0007(1) (Lead, 2026-11-07):
 ///
-/// CR-0007: §2 does not enumerate the full alias table; the implementation accepts the three
-/// canonical names case-insensitively plus `paid` → Countersigned, and rejects anything else.
+/// ```text
+/// COUNTERSIGNED <- countersigned, paid, settled, completed
+/// PROVISIONAL   <- provisional, pending, awaiting
+/// DISPUTED      <- disputed, rejected, failed
+/// ```
+///
+/// Matching is case-insensitive. A value outside the table parses to [`Status::Unknown`] and the
+/// oracle answers `Neq { StatusUnknown }` (see `equiv`) — it is **not** a parse error, which is a
+/// deliberate narrowing of §2's "REJECT when value outside enum"; the ratified CR supersedes §2 here
+/// and `business_rules.md` v1.1 must record the change (agent may not edit that file).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum Status {
     Countersigned,
     Provisional,
     Disputed,
+    /// Value outside the ratified alias table (CR-0007(1)).
+    Unknown,
 }
 
 impl Status {
-    pub fn parse(raw: &str) -> Result<Self, RejectReason> {
+    /// Ratified alias map (CR-0007(1)); never fails — unknown input maps to [`Status::Unknown`].
+    pub fn from_alias(raw: &str) -> Self {
         match raw.trim().to_ascii_lowercase().as_str() {
-            "countersigned" | "paid" => Ok(Status::Countersigned),
-            "provisional" => Ok(Status::Provisional),
-            "disputed" => Ok(Status::Disputed),
-            _ => Err(RejectReason::StatusUnknown { raw: raw.to_string() }),
+            "countersigned" | "paid" | "settled" | "completed" => Status::Countersigned,
+            "provisional" | "pending" | "awaiting" => Status::Provisional,
+            "disputed" | "rejected" | "failed" => Status::Disputed,
+            _ => Status::Unknown,
         }
     }
+
+    /// Strict variant kept for callers that want the §2 REJECT behaviour.
+    pub fn parse(raw: &str) -> Result<Self, RejectReason> {
+        match Self::from_alias(raw) {
+            Status::Unknown => Err(RejectReason::StatusUnknown { raw: raw.to_string() }),
+            known => Ok(known),
+        }
+    }
+
+    /// Is this value outside the ratified alias table?
+    pub fn is_unknown(self) -> bool {
+        matches!(self, Status::Unknown)
+    }
+
     pub fn canonical(self) -> &'static str {
         match self {
             Status::Countersigned => "COUNTERSIGNED",
             Status::Provisional => "PROVISIONAL",
             Status::Disputed => "DISPUTED",
+            Status::Unknown => "UNKNOWN",
         }
     }
 }
@@ -405,6 +437,50 @@ pub struct Record {
     pub metadata: Metadata,
 }
 
+/// The ten K-12 core property names (`schema/k12_core.json`) — the only keys a `Record` accepts,
+/// besides `metadata`. P01.1b: the pair **envelope** owns `schema`, so a record carrying `schema`
+/// (or any other undefined key) is rejected as `SchemaUnknown` instead of being silently ignored.
+pub const K12_FIELDS: [&str; 10] = [
+    "idem_key",
+    "source_seq",
+    "beneficiary_code",
+    "obligation_ref",
+    "h_payer",
+    "h_amount",
+    "channel",
+    "timestamp",
+    "status",
+    "ingestion_auth_tag",
+];
+
+/// The six E9 domain property names (`schema/e9_extended.json`).
+pub const E9_FIELDS: [&str; 6] = [
+    "semester",
+    "faculty_code",
+    "university_id",
+    "meter_id",
+    "bill_period",
+    "utility_type",
+];
+
+/// Rejects any top-level key that neither list defines (`metadata` is always allowed).
+fn reject_unknown_keys(
+    map: &serde_json::Map<String, serde_json::Value>,
+    allowed_primary: &[&str],
+    allowed_secondary: &[&str],
+) -> Result<(), RejectReason> {
+    for key in map.keys() {
+        if key == "metadata"
+            || allowed_primary.contains(&key.as_str())
+            || allowed_secondary.contains(&key.as_str())
+        {
+            continue;
+        }
+        return Err(RejectReason::SchemaUnknown { field: key.clone() });
+    }
+    Ok(())
+}
+
 /// E9 extended record — `Record` plus the six domain fields.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct ExtendedRecord {
@@ -490,7 +566,7 @@ impl TryFrom<RawRecord> for Record {
             .map(|v| Commitment::from_hex("ingestion_auth_tag", v))
             .transpose()?;
         let channel = raw.channel.as_deref().map(Channel::parse).transpose()?;
-        let status = raw.status.as_deref().map(Status::parse).transpose()?;
+        let status = raw.status.as_deref().map(Status::from_alias);
 
         let metadata: Metadata = raw.metadata.into();
         let timestamp = match raw.timestamp {
@@ -516,9 +592,11 @@ impl TryFrom<RawRecord> for Record {
 
 impl<'de> Deserialize<'de> for Record {
     fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        RawRecord::deserialize(deserializer)?
-            .try_into()
-            .map_err(serde::de::Error::custom)
+        let map = serde_json::Map::<String, serde_json::Value>::deserialize(deserializer)?;
+        reject_unknown_keys(&map, &K12_FIELDS, &[]).map_err(serde::de::Error::custom)?;
+        let raw: RawRecord =
+            serde_json::from_value(serde_json::Value::Object(map)).map_err(serde::de::Error::custom)?;
+        raw.try_into().map_err(serde::de::Error::custom)
     }
 }
 
@@ -655,9 +733,11 @@ impl TryFrom<RawExtendedRecord> for ExtendedRecord {
 
 impl<'de> Deserialize<'de> for ExtendedRecord {
     fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        RawExtendedRecord::deserialize(deserializer)?
-            .try_into()
-            .map_err(serde::de::Error::custom)
+        let map = serde_json::Map::<String, serde_json::Value>::deserialize(deserializer)?;
+        reject_unknown_keys(&map, &K12_FIELDS, &E9_FIELDS).map_err(serde::de::Error::custom)?;
+        let raw: RawExtendedRecord =
+            serde_json::from_value(serde_json::Value::Object(map)).map_err(serde::de::Error::custom)?;
+        raw.try_into().map_err(serde::de::Error::custom)
     }
 }
 
@@ -692,13 +772,93 @@ mod tests {
         assert!(Commitment::from_hex("h_payer", &format!("0X{ok}")).is_err());
     }
 
+    /// CR-0007(1) ratified alias table — every alias of every group (§2) must canonicalise.
     #[test]
-    fn status_alias_map() {
-        for raw in ["PAID", "paid", "Paid", "COUNTERSIGNED", "countersigned"] {
-            assert_eq!(Status::parse(raw).map(Status::canonical), Ok("COUNTERSIGNED"), "{raw}");
+    fn status_alias_map_is_the_ratified_table() {
+        let table: [(&str, &str); 10] = [
+            ("countersigned", "COUNTERSIGNED"),
+            ("paid", "COUNTERSIGNED"),
+            ("settled", "COUNTERSIGNED"),
+            ("completed", "COUNTERSIGNED"),
+            ("provisional", "PROVISIONAL"),
+            ("pending", "PROVISIONAL"),
+            ("awaiting", "PROVISIONAL"),
+            ("disputed", "DISPUTED"),
+            ("rejected", "DISPUTED"),
+            ("failed", "DISPUTED"),
+        ];
+        for (alias, expected) in table {
+            assert_eq!(Status::from_alias(alias).canonical(), expected, "alias {alias}");
+            assert_eq!(
+                Status::from_alias(&alias.to_uppercase()).canonical(),
+                expected,
+                "alias {alias} (upper case)"
+            );
+            assert_eq!(
+                Status::from_alias(&format!("  {alias}  ")).canonical(),
+                expected,
+                "alias {alias} (padded)"
+            );
+            assert_eq!(
+                Status::parse(alias).map(Status::canonical),
+                Ok(expected),
+                "strict parse of {alias}"
+            );
         }
-        assert_eq!(Status::parse("provisional").map(Status::canonical), Ok("PROVISIONAL"));
-        assert!(Status::parse("SETTLED").is_err());
+        // ── group by group, one assertion each (≥ 9 required by P01.1b §2) ─────────────────────
+        assert_eq!(Status::from_alias("paid"), Status::Countersigned);
+        assert_eq!(Status::from_alias("settled"), Status::Countersigned);
+        assert_eq!(Status::from_alias("completed"), Status::Countersigned);
+        assert_eq!(Status::from_alias("pending"), Status::Provisional);
+        assert_eq!(Status::from_alias("awaiting"), Status::Provisional);
+        assert_eq!(Status::from_alias("rejected"), Status::Disputed);
+        assert_eq!(Status::from_alias("failed"), Status::Disputed);
+        assert_eq!(Status::from_alias("COUNTERSIGNED"), Status::Countersigned);
+        assert_eq!(Status::from_alias("Provisional"), Status::Provisional);
+
+        // Outside the table: parseable as Unknown (⇒ Neq StatusUnknown in `equiv`), and the strict
+        // §2 helper still rejects it.
+        for outside in ["MYSTERY", "settled-down", "0", ""] {
+            assert!(Status::from_alias(outside).is_unknown(), "{outside:?} must be Unknown");
+            assert_eq!(Status::canonical(Status::from_alias(outside)), "UNKNOWN");
+            assert!(Status::parse(outside).is_err(), "{outside:?} must fail the strict parse");
+        }
+    }
+
+    /// P01.1b §3: the envelope owns `schema`; a record with an undefined top-level key is rejected.
+    #[test]
+    fn records_reject_unknown_top_level_keys() {
+        let with_schema = serde_json::json!({"idem_key": "evt-1", "schema": "k12"});
+        let error = serde_json::from_value::<Record>(with_schema)
+            .expect_err("a record carrying `schema` must be rejected")
+            .to_string();
+        assert!(error.contains("unknown top-level field \"schema\""), "{error}");
+
+        assert!(
+            serde_json::from_value::<Record>(serde_json::json!({"favourite_colour": "blue"})).is_err()
+        );
+        // an E9 domain key is not part of the K-12 schema
+        assert!(serde_json::from_value::<Record>(serde_json::json!({"semester": "2026-1"})).is_err());
+        // `metadata` remains allowed on both schemas
+        assert!(serde_json::from_value::<Record>(serde_json::json!({"metadata": {"unit": "x"}})).is_ok());
+
+        let e9 = serde_json::json!({
+            "semester": "2026-1",
+            "faculty_code": "FEE",
+            "university_id": "UNI-0007",
+            "meter_id": "MTR00A17",
+            "bill_period": "2026-05",
+            "utility_type": "water",
+            "metadata": {"unit": "x"}
+        });
+        assert!(serde_json::from_value::<ExtendedRecord>(e9.clone()).is_ok());
+
+        let mut e9_with_schema = e9;
+        e9_with_schema["schema"] = serde_json::json!("e9");
+        assert!(
+            serde_json::from_value::<ExtendedRecord>(e9_with_schema).is_err(),
+            "an E9 record carrying `schema` must also be rejected"
+        );
     }
 
     #[test]

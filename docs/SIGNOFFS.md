@@ -119,9 +119,15 @@ Consequently:
   - **B1 golden set: 100/100 PASS** (100 pairs, seed 42, status final; `golden_set: pairs=100 eq=50
     negative=35 abstain=15 mismatches=0`). Split 50 Eq / 50 negative, per approved policy.
   - **Policy B1: APPROVED (50/50 split)** by Lead 2026-11-07; executed by
-    `scripts/gen_boo_golden.py` (committed, byte-reproducible: `7220682b...`).
+    `scripts/gen_boo_golden.py` (committed; byte-reproducible, current hash `581946f7...` after P01.1b).
   - **CR-0007: RESOLVED (2026-11-07)** - (4) 1000 ms tolerance and (7) strict hex64 amended in code;
     (2)(3)(5)(6) confirmed implicitly by the B1 policy; (1) alias map used as implemented.
+  - **CR-0007(1): code-aligned (P01.1b, 2026-11-07)** - ratified alias table
+    (COUNTERSIGNED <- countersigned|paid|settled|completed; PROVISIONAL <- provisional|pending|awaiting;
+    DISPUTED <- disputed|rejected|failed), out-of-table status => Neq StatusUnknown, and the record
+    schemas now reject unknown top-level keys (SchemaUnknown) so `schema` stays in the pair envelope.
+    Golden set regenerated: 100 pairs, 50 Eq / 50 negative unchanged, hash 581946f7... (byte-identical
+    across Windows and Linux); cargo test = 22 pass.
   - **B2** (dependency isolation), **B3** (abstain coverage), **B5** (5 NC): PASS.
   - **B4 (Lead review of types.rs + equiv.rs, merge approval): OPEN** - the agent does not merge.
 - **P01.3**: UNBLOCKED with respect to P00.6; waits only for P01.1 = merge-approved (B4).

@@ -1,0 +1,70 @@
+### P01.1b ΓÇö status alias map + envelope schema
+awk: line 1: runaway string constant "{print ...
+### utc: 2026-11-06T00:13:47Z | rustc 1.99.1 (58cf8f9c3 2026-10-13) | python3 
+
+### 1. cross-OS / repeat-run hash stability (generator x2 here, x2 on the Windows host)
+581946f7c3fce592312b60e662cf7230be8b473e8a2ad1797bfa1c2e5e3d5d69  tests/golden_set.json
+05b70960dcba4f328958374d46c124231c51d69f517c9c2562c35cc8900000f6  tests/golden_set_summary.md
+run1 exit=0
+581946f7c3fce592312b60e662cf7230be8b473e8a2ad1797bfa1c2e5e3d5d69  tests/golden_set.json
+05b70960dcba4f328958374d46c124231c51d69f517c9c2562c35cc8900000f6  tests/golden_set_summary.md
+run2 exit=0
+581946f7c3fce592312b60e662cf7230be8b473e8a2ad1797bfa1c2e5e3d5d69  tests/golden_set.json
+05b70960dcba4f328958374d46c124231c51d69f517c9c2562c35cc8900000f6  tests/golden_set_summary.md
+
+### 2. distribution (unchanged: only eq_status_alias content differs)
+golden set: 100 pairs (Eq=50, negative=50) seed=42
+  eq_status_alias        Eq       10
+  eq_timestamp_format    Eq       10
+  eq_optional_absent     Eq       10
+  eq_identity_k12        Eq       10
+  eq_identity_e9         Eq       10
+  neq_mandatory          Neq      18
+  neq_cross_field        Neq      2
+  abstain_metadata       Abstain  9
+  abstain_e9_domain      Abstain  3
+  abstain_mandatory      Abstain  3
+  negative_control       Neq      5
+  neq_e9_field           Neq      5
+  neq_e9_cross_field     Neq      5
+wrote crates/boo/tests/golden_set.json
+
+### 3. cargo test -- --nocapture
+running 12 tests
+test types::tests::source_seq_must_be_positive ... ok
+test types::tests::idem_key_bounds ... ok
+test types::tests::timestamp_parsing ... ok
+test types::tests::status_alias_map_is_the_ratified_table ... ok
+test types::tests::record_deserialises_and_rejects_invalid ... ok
+test equiv::tests::status_outside_the_ratified_table_is_neq_status_unknown ... ok
+test equiv::tests::missing_metadata_abstains ... ok
+test equiv::tests::ratified_aliases_compare_equal ... ok
+test types::tests::commitments_are_strict_hex64 ... ok
+test equiv::tests::timestamp_tolerance_is_one_second ... ok
+test types::tests::domain_patterns ... ok
+test types::tests::records_reject_unknown_top_level_keys ... ok
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+running 2 tests
+test golden_set_header_is_final ... ok
+golden_set: pairs=100 eq=50 negative=35 abstain=15 mismatches=0
+test golden_set_verdicts_match ... ok
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+running 8 tests
+test negative_controls_never_collapse ... ok
+test invalid_records_are_rejected_by_the_parser ... ok
+test abstain_conditions_are_covered ... ok
+test m7_bill_period_is_enforced ... ok
+test single_field_mutation_is_never_eq ... ok
+test cli_exit_codes_follow_the_contract ... ok
+test symmetry_holds ... ok
+test reflexivity_holds_for_complete_records ... ok
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.50s
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+### 4. host (Windows) side of the cross-OS check - same bytes
+host run1 golden_set.json 581946f7c3fce592312b60e662cf7230be8b473e8a2ad1797bfa1c2e5e3d5d69
+host run2 golden_set.json 581946f7c3fce592312b60e662cf7230be8b473e8a2ad1797bfa1c2e5e3d5d69
+host run1 summary.md      05b70960dcba4f328958374d46c124231c51d69f517c9c2562c35cc8900000f6 (same as container)

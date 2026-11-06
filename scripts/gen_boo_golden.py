@@ -135,14 +135,27 @@ CROSS_FIELD_REASON = "CROSS_FIELD_VIOLATION: M7+bill_period"
 # 1. Eq semantic — 30 (10 + 10 + 10)
 # ---------------------------------------------------------------------------------------------
 
-STATUS_ALIASES = ["PAID", "paid", "Paid", "pAiD"] * 3
+# CR-0007(1) ratified alias table (Lead, 2026-11-07). P01.1b requires the Eq pairs to draw from
+# the whole table uniformly, one alias per pair, each paired with its own canonical group.
+RATIFIED_ALIASES = [
+    ("countersigned", "COUNTERSIGNED"),
+    ("paid", "COUNTERSIGNED"),
+    ("settled", "COUNTERSIGNED"),
+    ("completed", "COUNTERSIGNED"),
+    ("provisional", "PROVISIONAL"),
+    ("pending", "PROVISIONAL"),
+    ("awaiting", "PROVISIONAL"),
+    ("disputed", "DISPUTED"),
+    ("rejected", "DISPUTED"),
+    ("failed", "DISPUTED"),
+]
+assert len(RATIFIED_ALIASES) == 10, "the ratified table has ten aliases"
 
-for n in range(10):
+for n, (alias, canonical) in enumerate(RATIFIED_ALIASES):
     i = n
-    alias = STATUS_ALIASES[n]
     add("eq_status_alias", f"EQ-STATUS-{n + 1:02d}", "k12", "Eq", "",
-        core(i), core(i, status=alias),
-        ["§2 status alias map (CR-0007(1))", f"alias {alias} -> COUNTERSIGNED"])
+        core(i, status=canonical), core(i, status=alias),
+        ["§2 status alias map — ratified table CR-0007(1)", f"{alias} -> {canonical}"])
 
 for n in range(10):
     i = 20 + n

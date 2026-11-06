@@ -503,3 +503,38 @@ Ghi chú liêm chính của agent:
     sửa code (trừ (2) nếu obligation_ref thành mandatory, khi đó compare_core phải đổi).
 ```
 
+
+---
+
+## Process Deviations
+
+### PD-0001 — P01.3 executed before gate closure
+
+```
+PD-0001 — P01.3 executed before gate closure
+Recorded: 2026-11-08 · execution date: 2026-11-06
+Fact: P01.3 prompt required B4(P01.1)=signed AND P01.2b=PASS; at execution time
+SIGNOFFS showed B4=OPEN and no P01.2b artifact existed. Lead issued the gated
+prompt without closing the gates; agent executed and later flagged the mismatch.
+Impact analysis: pipeline.py imports only canon.hashing + rfc8785 (no transform,
+mutators, schema, boo). P01.3 acceptance (200/200 vectors, framing injectivity,
+verifier semantics) is independent of P01.2b outputs and of BOO merge state.
+No scientific result is invalidated.
+Remediation: (1) execute P01.2b now; (2) Lead performs B4 review and signs;
+(3) SIGNOFFS updated with actual dates plus this note; no backdating.
+Prevention: contract amendment R11 (below).
+```
+
+Prevention (Lead-owned, recorded here for traceability): `AGENTS.md` v1.1 adds
+
+```
+R11: before starting a gated task the agent must confirm docs/SIGNOFFS.md carries the
+     required upstream sign-offs; if any is missing the agent STOPs at class S and
+     escalates — it must not infer the gate from the prompt text.
+```
+
+Agent note (recorded 2026-11-08): R11 is not yet in the repo's `AGENTS.md` (that file is
+Lead-owned and out of the agent's allow-list). P01.2b/P01.4 were executed with the same
+precondition check that R11 will formalise, and the check result is reported in
+`TASK_REPORT_P01_2.md` (addendum) and `TASK_REPORT_P01_4.md`.
+

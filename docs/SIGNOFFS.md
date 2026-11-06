@@ -133,3 +133,25 @@ Consequently:
 - **P01.3**: UNBLOCKED with respect to P00.6; waits only for P01.1 = merge-approved (B4).
 - **Ledger unchanged**: `py/canon/hashing.py` and `vectors/golden_v1.json` (`0785c6cc...`) untouched;
   no `golden_v2.json` created; `docs/FREEZE.md` untouched.
+## Process Deviation Record (PD-0001)
+
+- **Recorded**: 2026-11-08 - **execution date**: 2026-11-06 (no backdating)
+- **Fact**: the P01.3 prompt required B4(P01.1)=signed and P01.2b=PASS. At execution time this
+  file recorded B4=OPEN and no P01.2b artifact existed. The Lead issued the gated prompt without
+  closing the gates; the agent executed it and flagged the mismatch instead of editing this file.
+- **Impact**: `py/canon/pipeline.py` imports only `canon.hashing` + `rfc8785`. P01.3 acceptance
+  (200/200 vectors, framing injectivity, verifier semantics) does not depend on P01.2b outputs or on
+  the BOO merge state, so no scientific result is invalidated.
+- **Remediation**: (1) P01.2b executed 2026-11-08 as remediation; (2) Lead performs the B4 review and
+  signs; (3) this file carries the actual dates plus this note.
+- **Prevention**: contract amendment R11 (AGENTS.md v1.1, Lead-owned).
+
+### P01.3 - pipeline adapters (executed under PD-0001)
+
+- **Status**: IMPLEMENTED, awaiting Lead signature. Results valid per the PD-0001 impact analysis.
+- Commits on `exp/p01`: `feat(pipeline): S1/S2 adapters with E_cut verifier`,
+  `test(pipeline): 200 golden vectors, framing fuzz, verifier`, `docs(report): P01.3 pipeline
+  adapters`.
+- Evidence: 200/200 frozen vectors (`vectors/golden_v1.json`, unchanged `0785c6cc...`), 2000-case
+  framing fuzz, verifier P3 cases, container run 119 passed / 0 skipped
+  (`runs/20261106T024243Z_P01.3-pipeline/run.log`); `py/canon/hashing.py` 0 lines changed.

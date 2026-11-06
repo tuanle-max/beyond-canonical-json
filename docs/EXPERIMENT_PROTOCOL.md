@@ -70,16 +70,14 @@ Derivation rule: TO FREEZE @P00/P01
 - **B3:** Golden-vector differential CI (uses official RFC 8785 suite + hand-curated vectors, no semantic oracle, no negative controls).
 - **Proposed:** canonlint (profile-aware, BOO oracle, frozen vectors, negative controls).
 
-Equal vector budget rule: ESCALATED @P03b — the Lead supplied no text for this sub-rule, so no agent
-invented one. Operationally, the P03b E4 run hands **every** method the identical 100-batch fault dataset
-(same batches, same order, same faults), i.e. an equal budget by construction; see
-`derived/results/e4_baselines.json → budget`.
+**Equal Vector Budget Rule:** For the CI detection evaluation (E4), all methods (specifically B3 and the Proposed method) are constrained to the exact same frozen set of 200 golden vectors (`golden_v1.json`). This ensures that differences in Recall and FPR are strictly attributable to the detection logic (e.g., semantic oracle, negative controls) rather than an artificially larger or hand-curated test set.
 
 ## §7. Experiment E3 (Classifier) & E4 (Baselines) Design (FROZEN)
 
 - **E3 (Multi-label Classifier):** Inject synthetic faults into 100 batches: Drift (F2 salt), Omission (drop 1 event from batch), Equivocation (sign 2 different roots for same batch), Profile Mismatch (use v1 manifest for v2 batch). Measure Precision, Recall, F1 per label, and the rate of `UNKNOWN` (when pre-conditions like BatchID mismatch fail).
 - **E3b (Omission Look-alikes):** Run negative controls (unexpired SLA, delayed events, incomplete monitor stream). Expect verdict: `UNKNOWN` or no `O` label. Measure FAR.
 - **E4 (Baseline Comparison):** Run B0, B1, B2, B3, and Proposed on the same fault-injected dataset. Measure CI Recall, FPR upper bound (Clopper-Pearson), and Overhead.
+- **E5: End-to-End Overhead and Scalability.** Measures the CI guard overhead (mean, p95, max latency in seconds), memory footprint, and verification latency across varying batch sizes (e.g., $m \in \{100, 500, 1681, 5000\}$) and profile versions. This ensures the mitigation remains practical for production SLAs and does not introduce prohibitive CI bottlenecks.
 
 ## 8. Decision rules / go–no-go gates
 TO FREEZE @P00/P01

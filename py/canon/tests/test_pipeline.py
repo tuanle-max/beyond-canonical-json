@@ -337,7 +337,9 @@ def test_nonce_evolution_is_hash_of_nonce_and_status_code():
     nonce = b"\x0a" * 32
     assert pipeline.evolve_nonce(nonce, 1) == hashlib.sha256(nonce + b"\x01").digest()
     assert pipeline.evolve_nonce(nonce, b"\x02") == hashlib.sha256(nonce + b"\x02").digest()
-    assert pipeline.evolve_nonce(nonce, "PAID") == hashlib.sha256(nonce + b"PAID").digest()
+    # §2.S: a textual alias is resolved through the registry before hashing
+    assert pipeline.evolve_nonce(nonce, "revoked") == hashlib.sha256(nonce + b"\x01").digest()
+    assert pipeline.evolve_nonce(nonce, "REINSTATED") == hashlib.sha256(nonce + b"\x03").digest()
     with pytest.raises(ValueError):
         pipeline.evolve_nonce(nonce, 256)
 
@@ -347,6 +349,103 @@ def test_nonce_evolution_is_hash_of_nonce_and_status_code():
     assert chain[1] == pipeline.evolve_nonce(chain[0], 2)
     assert chain[2] == pipeline.evolve_nonce(chain[1], 3)
     assert chain[0] != chain[1] != chain[2]
+
+
+# ------------------------------------------------------------------ §2.S StatusCode registry
+def test_status_code_registry_values():
+    assert pipeline.STATUS_CODE_REGISTRY == {
+        "REVOCATION": 0x01,
+        "SUSPENSION": 0x02,
+        "REINSTATEMENT": 0x03,
+    }
+    assert pipeline.STATUS_CODE_ALIASES == {
+        "revoked": 0x01,
+        "suspended": 0x02,
+        "reinstated": 0x03,
+    }
+
+
+@pytest.mark.parametrize(
+    ("code", "expected_byte"),
+    [
+        (1, b"\x01"),  # int, raw byte
+        (0x03, b"\x03"),
+        (0, b"\x00"),  # any int in 0..255 is a legal raw byte
+        (255, b"\xff"),
+        (b"\x02", b"\x02"),  # exactly one byte
+        (bytearray(b"\x01"), b"\x01"),
+        ("revoked", b"\x01"),  # case-insensitive aliases
+        ("Suspended", b"\x02"),
+        ("  REINSTATED  ", b"\x03"),
+    ],
+)
+def test_status_code_accepted_forms(code, expected_byte):
+    nonce = b"\x00" * 32
+    assert pipeline.evolve_nonce(nonce, code) == hashlib.sha256(nonce + expected_byte).digest()
+
+
+@pytest.mark.parametrize(
+    "code",
+    [
+        256,  # int outside one byte
+        -1,
+        True,  # bool is not a status code
+        b"",  # empty bytes
+        b"\x01\x02",  # two bytes
+        "paid",  # text that is not in the registry
+        "REVOCATION",  # the *name* is not an alias, only revoked/suspended/reinstated are
+        "",
+        3.5,  # wrong type
+        None,
+    ],
+)
+def test_status_code_outside_the_registry_is_rejected(code):
+    with pytest.raises(ValueError):
+        pipeline.evolve_nonce(b"\x00" * 32, code)
+
+
+# ------------------------------------------------------------------ §2.M odd-node promotion
+def _leaf(index: int) -> bytes:
+    return hashing.leaf_legacy(index, "aa" * 32, "bb" * 32, "DISPUTED")
+
+
+@pytest.mark.parametrize("count", [1, 2, 3, 5])
+def test_merkle_odd_node_rule_for_1_2_3_5_leaves(count):
+    """Protocol §2.M: the last node of an odd level is promoted unchanged (never duplicated)."""
+    leaves = [_leaf(index) for index in range(count)]
+    root = pipeline.merkle_root(leaves)
+    if count == 1:
+        assert root == leaves[0]
+    elif count == 2:
+        assert root == hashing.internal_node(leaves[0], leaves[1])
+    elif count == 3:
+        # level 1: [H(l0,l1), l2] → root = H(H(l0,l1), l2)
+        assert root == hashing.internal_node(hashing.internal_node(leaves[0], leaves[1]), leaves[2])
+        # promotion, not duplication and not zero-padding
+        assert root != hashing.internal_node(
+            hashing.internal_node(leaves[0], leaves[1]),
+            hashing.internal_node(leaves[2], leaves[2]),
+        )
+        assert root != hashing.internal_node(
+            hashing.internal_node(leaves[0], leaves[1]),
+            hashing.internal_node(leaves[2], b"\x00" * 32),
+        )
+    else:  # count == 5
+        level_1 = [
+            hashing.internal_node(leaves[0], leaves[1]),
+            hashing.internal_node(leaves[2], leaves[3]),
+            leaves[4],  # promoted
+        ]
+        level_2 = [
+            hashing.internal_node(level_1[0], level_1[1]),
+            level_1[2],  # promoted again
+        ]
+        assert root == hashing.internal_node(level_2[0], level_2[1])
+
+
+def test_merkle_root_is_order_sensitive():
+    leaves = [_leaf(index) for index in range(3)]
+    assert pipeline.merkle_root(leaves) != pipeline.merkle_root(list(reversed(leaves)))
 
 
 def test_legacy_leaf_requires_the_four_committed_keys():

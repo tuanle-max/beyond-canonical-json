@@ -264,14 +264,47 @@ def s2_pre_image_body(cred_id: bytes | str, status_nonce: bytes | str) -> bytes:
     return lp_fields(cred_id, status_nonce)
 
 
+#: Status-code registry (protocol §2.S): the three enumerated codes.
+STATUS_CODE_REGISTRY: Final[dict[str, int]] = {
+    "REVOCATION": 0x01,
+    "SUSPENSION": 0x02,
+    "REINSTATEMENT": 0x03,
+}
+
+#: Accepted textual aliases (case-insensitive) → code byte.
+STATUS_CODE_ALIASES: Final[dict[str, int]] = {
+    "revoked": 0x01,
+    "suspended": 0x02,
+    "reinstated": 0x03,
+}
+
+
 def _status_code_bytes(status_code: int | bytes | str) -> bytes:
+    """Encode a status code per the frozen registry (protocol §2.S).
+
+    Accepted forms: ``int`` in ``0..255`` (the raw byte), a ``bytes``-like value of **exactly one**
+    byte, or a case-insensitive alias of :data:`STATUS_CODE_ALIASES`. Anything else is a
+    ``ValueError`` — an unknown status string must never be hashed as its own text.
+    """
     if isinstance(status_code, bool):
-        raise TypeError("status_code must not be a bool")
+        raise ValueError(f"status_code must not be a bool, got {status_code!r}")
     if isinstance(status_code, int):
         if not 0 <= status_code <= 0xFF:
-            raise ValueError(f"integer status_code must fit one byte, got {status_code}")
+            raise ValueError(f"integer status_code must fit one byte (0..255), got {status_code}")
         return bytes([status_code])
-    return _as_bytes(status_code)
+    if isinstance(status_code, (bytes, bytearray, memoryview)):
+        data = bytes(status_code)
+        if len(data) != 1:
+            raise ValueError(f"bytes status_code must be exactly one byte, got {len(data)}")
+        return data
+    if isinstance(status_code, str):
+        key = status_code.strip().lower()
+        if key not in STATUS_CODE_ALIASES:
+            raise ValueError(
+                f"unknown status alias {status_code!r}; registry is {sorted(STATUS_CODE_ALIASES)}"
+            )
+        return bytes([STATUS_CODE_ALIASES[key]])
+    raise ValueError(f"status_code must be int, bytes or str, got {type(status_code).__name__}")
 
 
 def evolve_nonce(nonce: bytes | str, status_code: int | bytes | str) -> bytes:

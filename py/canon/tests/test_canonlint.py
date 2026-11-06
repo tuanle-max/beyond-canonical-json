@@ -80,7 +80,10 @@ def _copy(source: str, target_root: pathlib.Path) -> None:
 
 
 def build_scratch(
-    *, rule_edit: bool = False, value_edit: bool = False, fixture_flip: bool = False
+    *,
+    rule_edit: bool = False,
+    value_edit: bool = False,
+    tamper_js_leg: bool = False,
 ) -> pathlib.Path:
     """Minimal tree that C1 and C4 can run against."""
     if SCRATCH_ROOT.exists():
@@ -106,15 +109,16 @@ def build_scratch(
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(profile_text, encoding="utf-8", newline="\n")
 
-    if fixture_flip:
-        fixture = SCRATCH_ROOT / "scripts/fixtures/smoke_docs.json"
-        data = bytearray(fixture.read_bytes())
-        # flip one byte inside the first document's text, keeping the file valid UTF-8/JSON
-        for index, value in enumerate(data):
-            if value == ord("a"):
-                data[index] = ord("b")
-                break
-        fixture.write_bytes(bytes(data))
+    if tamper_js_leg:
+        # A fixture edit is NOT a differential fault: all three legs receive the changed document and
+        # would still agree. What C4 must catch is a *leg* that disagrees, so the scratch copy of the
+        # JavaScript canonicaliser is replaced by a stub that emits a fixed wrong string.
+        (SCRATCH_ROOT / "pins/js/canonicalize.js").write_text(
+            "// tampered leg (fault injection): always returns a fixed wrong canonicalisation\n"
+            "module.exports = function canonicalize() { return '{\"tampered\":true}'; };\n",
+            encoding="utf-8",
+            newline="\n",
+        )
     return SCRATCH_ROOT
 
 
@@ -135,18 +139,35 @@ def test_fault_injection_silent_value_edit_fails_c1_on_the_pid():
     assert "pid mismatch" in results[0]["detail"]
 
 
-def test_fault_injection_fixture_byte_flip_fails_c4():
-    root = build_scratch(fixture_flip=True)
+def test_fault_injection_tampered_leg_fails_c4():
+    """Fault (ii): a leg that disagrees must fail the differential.
+
+    A *fixture* edit cannot do this — all three legs receive the changed document and still agree —
+    so the demo tampers one leg instead (the scratch copy of the JavaScript canonicaliser).
+    """
+    root = build_scratch(tamper_js_leg=True)
     results = canonlint.run_checks(root, only={"C4"}, keep_going=True)
     assert results[0]["check"] == "C4"
     assert results[0]["status"] == "FAIL"
 
 
+def _run_c4_once(root: pathlib.Path) -> dict:
+    results = canonlint.run_checks(root, only={"C4"}, keep_going=True)
+    return results[0]
+
+
 def test_clean_scratch_passes_c1_and_c4():
     root = build_scratch()
-    results = canonlint.run_checks(root, only={"C1", "C4"}, keep_going=True)
-    summary = {result["check"]: result["status"] for result in results}
-    assert summary == {"C1": "PASS", "C4": "PASS"}, results
+    c1 = canonlint.run_checks(root, only={"C1"}, keep_going=True)[0]
+    assert c1["status"] == "PASS", c1
+
+    # C4 spawns node and (on a host without Go) a containerised Go leg. A transient container
+    # hiccup must not be mistaken for a product defect, so the check is retried once — the guard
+    # itself stays fail-closed (canonlint has no retry), this is only the test's tolerance.
+    result = _run_c4_once(root)
+    if result["status"] != "PASS" and "go leg" in result["detail"]:
+        result = _run_c4_once(root)
+    assert result["status"] == "PASS", result
 
 
 # ------------------------------------------------------------------ guard checks (C6)

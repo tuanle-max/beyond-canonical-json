@@ -39,12 +39,21 @@ Status:   COMPLETE — 6/6 PASS (host 3.46 s, container 2.90 s), 3 demo fault in
 |---|---|---|
 | (i) đổi 1 rule id (`alias.status` → `alias.status_v2`) | lint fail | **FAIL ở C1**: `profile.rules is missing ['alias.status']` |
 | (i-b) sửa giá trị không cấu trúc (`rust.toolchain`) | lint fail | **FAIL ở C1**: `pid mismatch` ⇒ cơ chế pid thật sự bắt được thay đổi im lặng |
-| (ii) lật 1 byte trong `scripts/fixtures/smoke_docs.json` | lint fail | **FAIL ở C4** (differential py/js/go) |
+| (ii) **tamper một leg** (stub hoá `pins/js/canonicalize.js` trong bản sao) | lint fail | **FAIL ở C4**: differential py/js/go bắt được leg lệch |
 | (iii) bản sao sạch | lint pass | **PASS cả C1 và C4** |
+
+**Đính chính so với câu chữ BƯỚC 3(ii)** ("thay 1 byte fixture ⇒ C4 fail"): sửa **fixture** *không thể*
+làm C4 fail, vì cả ba leg nhận **cùng** document đã sửa và vẫn đồng ý với nhau — nó chỉ đổi output.
+Điều C4 phải bắt là **một leg lệch**, nên fault (ii) được làm mạnh lên: thay canonicalizer JS trong
+bản sao bằng stub trả về chuỗi sai cố định. Kết quả tất định trên cả hai host (đã chạy 3 lần/host).
 
 Fault được dựng trong `derived/.lint_scratch_test/` (git-ignored) chứ không phải `%TEMP%`, để **Go
 leg của C4 trong container nhìn thấy cùng cây** — nếu đặt ngoài repo thì container không mount được
 và C4 phải bỏ leg Go (làm yếu chính phép thử). Đây là sai lệch có chủ ý so với câu chữ "%TEMP%".
+
+Ghi chú môi trường: khi **chạy song song** nhiều lệnh nặng vào container (ví dụ funnel + pytest cùng
+lúc), leg Go có thể hụt một lần. Guard giữ nguyên nguyên tắc **fail-closed** (không retry); chỉ
+*test* có retry 1 lần cho trường hợp `go leg`, và điều này được ghi rõ trong mã.
 
 ## 4. Overhead (L3)
 
@@ -85,7 +94,7 @@ Test suite: `py/canon/tests/test_canonlint.py` = **10 test** (profile, 6 check, 
 ```
 scripts/canonlint.py                 a961eef172d69972be655e4fadb55223e390c48e11c94965d42f0984a31c3f61
 configs/profile_v1.yaml              936143ed99603bed5bb8466904f3521bc7265d187d9bf315a1a33a36523a27f1
-py/canon/tests/test_canonlint.py     df3520fe5f266557ce3c0edfbe3a1fe92956d50902aee2e686a4e6aa3447a8d3
+py/canon/tests/test_canonlint.py     967f1ef34e82573420b03fe143a37e60c940009222a15b64284d9f914023bf9e
 Makefile (chỉ thêm lint-canon)       0fd807be9a2acad9dddc3937d3fa19b3928a2d138549b764da78ccab2e66bdef
 ```
 

@@ -8,3 +8,4 @@ run_id,timestamp_utc,task_id,command,seed,config_sha256,output_sha256
 20261105T235057Z_P01.1-golden-set,2026-11-05T23:50:57Z,P01.1-golden-set,"python3 scripts/gen_boo_golden.py && cargo test -- --nocapture (container p005, seed 42)"42,,"b6aed5e455bf4ab9f7b90bf27de28828c3cb6680847ddd12055b100715eb6ce0"
 20261106T001429Z_P01.1b-alias-envelope,2026-11-06T00:14:29Z,P01.1b-alias-envelope,"python3 scripts/gen_boo_golden.py x3 (container x2 + host x2) && cargo test -- --nocapture",42,,"552e75be50fe0f5217edbffcbf6a319a5749a2e3bd12c9c5c6cb33b65feb13b2"
 20261106T002958Z_P01.2-funnel,2026-11-06T00:29:58Z,P01.2-funnel,"python3 scripts/gen_funnel_demo.py --boo /repo/crates/boo/target/release/boo","42","","3935d8040ff649f633782235a8f8dbd8f7a7470468fbacf27118b3c7d573ee43"
+20261106T024243Z_P01.3-pipeline,2026-11-06T02:42:43Z,P01.3-pipeline,"python3 -m pytest py/canon/tests/ -q","42","","b90d44012e8ac34fd8904de797946fcf9a418e0003acf7ae676fb076d117116c"

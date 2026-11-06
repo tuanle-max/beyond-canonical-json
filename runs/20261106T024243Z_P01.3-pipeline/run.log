@@ -1,0 +1,12 @@
+# run_id: 20261106T024243Z_P01.3-pipeline
+# task_id: P01.3-pipeline
+# command: python3 -m pytest py/canon/tests/ -q
+# cwd: /repo
+# started_utc: 2026-11-06T02:42:43Z
+# seed: 42
+# --- output ---
+........................................................................ [ 60%]
+...............................................                          [100%]
+119 passed in 25.65s
+# --- end: exit_code=0 ---
+# finished_utc: 2026-11-06T02:43:10Z

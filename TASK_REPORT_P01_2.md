@@ -439,3 +439,60 @@ scripts/gen_funnel_demo.py      0a587b48234542e92f4ef287c97ded7f66473331883ac498
 derived/funnel_demo.json        6b55c7419a7d6d61abfdf02527102857fe1e87bed4321dc19b7dc508bc1dd9ab
 ```
 
+
+---
+
+## 16. Đóng P01.2b-FULL — B1 Resolution, spec↔code đồng bộ (2026-11-08)
+
+> Lead đã duyệt P01.2b-FULL (11/11 funnel, 19 guards) và chọn **B1 Option 1**. Mục này ghi lại việc
+> đóng vòng lặp: samples được regenerate và `business_rules.md` v1.1 được commit.
+
+### 16.1 B1 Resolution — 100/100 hợp lệ dưới schema v1.1
+
+| Bước | Việc | Kết quả |
+|---|---|---|
+| 1 | Chạy lại `scripts/gen_synthetic_samples.py` (seed 42, không đổi code) | `synthetic_samples_k12.json`: 80 records; `_e9.json`: 20 records |
+| 2 | Chuẩn hoá timestamp của artefact sang dạng 3 chữ số ms | **80/80** và **20/20** timestamp → `…T07:14:08.000Z` |
+| 3 | Validate lại toàn bộ qua schema v1.1 | **k12 80/80 valid, e9 20/20 valid — tổng 100/100** (trước đó 0/100) |
+
+Instant **không đổi**, chỉ thêm trường mili-giây vào *rendering*; diff của hai file là đúng **100 dòng**
+(1 dòng/record), chứng minh không có thay đổi nào khác len vào.
+
+Ghi chú allow-list: `scripts/gen_synthetic_samples.py` vẫn render dạng `…:08Z` (dòng 63) và nằm ngoài
+allow-list của task này ⇒ cần sửa cùng một dòng trong **P02.1** để các lần regenerate sau tự đúng chuẩn.
+
+### 16.2 Spec↔code đã đồng bộ
+
+`docs/business_rules.md` **v1.1** đã commit (nguyên văn Lead duyệt): 9/15 required, `obligation_ref`
+nullable + optional, alias map ratified, **metadata object** với 3 enum đóng, **timestamp 3 chữ số ms
+thực tế** (`…00.123Z`), amount rules + `UnitMismatch`, layering T_S/BOO.
+
+**Deviation 1 được Lead phê duyệt là cải tiến kỹ thuật**: giữ mili-giây thực tế thay vì hardcode
+`.000` — nay đã được *văn bản hoá* trong business_rules v1.1 ("3 chữ số ms thực tế"), nên guard 2.3 và
+schema pattern không còn là quy ước ngầm.
+
+**Deviation 2** (`mutators.make_base_event` còn tem `schema_version="1.0"`): vẫn nguyên, dọn ở P02.1.
+**Deviation 3** (agent tự commit `schema/*`): Lead chấp thuận, không revert.
+
+**CR-0009: RESOLVED** (Option A mở rộng) — schema v1.1 corrected + business_rules v1.1 + một dòng
+`transform.py`; funnel 11/11 ô khớp sau thay đổi.
+
+### 16.3 Acceptance cuối cùng của P01.2b-FULL
+
+| Mã | Nội dung | Trạng thái |
+|---|---|---|
+| B1 | 100 synthetic records pass schema v1.1 | **PASS** — 100/100 (§16.1) |
+| B2 | Funnel khớp bảng kỳ vọng từng ô | **PASS** — 11/11 (§15.2) |
+| B3 | Cross-check 825/825 | **PASS** |
+| B4 | Container skip = 0 | **PASS** — 176 passed, 0 skipped |
+| B5 | Guards xanh (5 nhóm) | **PASS** — 19 test |
+| B6 | Chỉ allow-list chạm | **PASS** — 3 file của task đóng + report; không chạm protocol/FREEZE/vectors/pins/hashing/crates/tex/Makefile |
+
+### 16.4 Hash của bước đóng
+
+```
+docs/business_rules.md              97184096cff800b4949af3e464cfa2658b2dc4e1cf916f8070683b5cd6800b95
+docs/synthetic_samples_k12.json     edb833a8e41d4aa0d728e05d6327abb8d8138281900445a1b04cbefe8a80cf71
+docs/synthetic_samples_e9.json      fd0201f25c634b057e7ceecf79de6851336f692cbec3d07f93ae3f70ce0089ef
+```
+

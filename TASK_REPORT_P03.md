@@ -243,3 +243,221 @@ single most useful result is §5: with independent salts, **100 %** of otherwise
 which is the quantitative core of the salt-drift argument and simultaneously resolves the A1 discrepancy —
 the drift is not hidden by the oracle, it is exactly what the oracle reports.
 
+
+---
+
+# ADDENDUM — P03b (2026-11-09): protocol §5–§7 frozen, E3/E3b/E4 executed
+
+The Lead answered D1–D5 and supplied the verbatim text for §5/§6/§7. This addendum supersedes the
+"BLOCKED" status of E3/E3b/E4 recorded above; §§1–10 stay as written because they document what was
+true at P03. **E5 is still undefined and still blocked.**
+
+## 11. D1 — the A1 finding is now the campaign's definition of drift
+
+Adopted verbatim from the Lead's decision: *"Under regime F2 (independent salts), the canonicalization
+pipeline produces divergent commitment hashes for `h_payer` and `h_amount`. Because these are mandatory
+fields in the schema, the BOO correctly evaluates the pair as `Neq` (reason: `FIELD_MISMATCH`). The drift
+is operationally detected as the deterministic flip from `Eq` (under F1) to `Neq` (under F2) for
+semantically equivalent events."*
+
+§5 then turns exactly that flip into the **SDR** metric, so acceptance A1, the metric dictionary and the
+E2 measurement are now one consistent statement.
+
+## 12. D2/D3/D5 — protocol frozen (§5, §6, §7)
+
+| Section | Before | After |
+|---|---|---|
+| §5 | `TO FREEZE @P00/P01` | **Metrics Dictionary (FROZEN)**: SDR, UCR, Omission FAR, CI Recall/FPR (Clopper-Pearson 95 %), CI Overhead (mean + p95) |
+| §6 | `Baselines … TO FREEZE` | **Baselines (FROZEN)**: B0 raw JCS · B1 JCS + JSON Schema · B2 JCS + ad-hoc normalisation · B3 golden-vector differential · Proposed = canonlint |
+| §7 | `TO FREEZE @P00/P01` | **E3 / E3b / E4 design (FROZEN)**: 100 batches, four labels, look-alike controls, five methods |
+
+Two honest deviations, both flagged rather than papered over:
+
+1. **Heading level.** The Lead's text writes `### §5. …`; the document uses `##` for numbered sections
+   (§2/§3 style), so the headings were set to `##`. The body text is byte-for-byte the Lead's.
+2. **"Equal vector budget rule".** That sub-line of §6 had no Lead text. An agent may not invent an
+   experimental rule (R1), so it now reads *"ESCALATED @P03b"* with the operational statement that E4
+   hands every method the identical batch list (equal budget by construction, recorded in
+   `e4_baselines.json → budget`). **Open item for the Lead: supply the rule text.**
+
+`protocol_sha` re-frozen: `1258b024500dd1fbdc2dfc65b0f556792b6e59d6a8c187b2c18e25130315c54e`
+(was `95850e88…`), recorded in `docs/FREEZE.md`. `manuscript_tex_sha` remains **`pending`** as instructed —
+the stub in `tex/` was not hashed.
+
+## 13. D4 — `pins/DIGESTS.json`
+
+Two blocks added (all pre-existing pins untouched, so canonlint C2 goes from 9 ─PASS→ 9 ─PASS with
+18 → 22 unpinned fields, an additive change):
+
+| path | sha256 |
+|---|---|
+| `schema.k12_core` | `af23dba8cebe2a57a04cbca634654b5500525f31256f4554fd2d26ae4555010d` |
+| `schema.e9_extended` | `4ccfe4dedc9e446a21aa9d9636c141b552f2436d5575a3de46da8218e2555452` |
+| `canon.pipeline_py` | `7d8441ad73afc758a9bb90c5ed2ae825d734a45bbd35e9cee26b15a02ac96b59` |
+
+`docs/FREEZE.md` protocol row updated; `make lint-canon` re-run: **6/6 PASS**
+(C1 pid `c8028de1…`, C2 9 pins match, C3 200/200, C4 20/20, C5 35 Neq + 15 Abstain, C6 6 modules clean).
+
+
+
+## 14. E3 — multi-label classifier (`derived/results/e3_classifier.json`)
+
+Design per §7: **100 batches** of 8 k12 events each, sealed under F1 (locked) salts, with the four fault
+families injected and a clean/abstention control group:
+
+| kind | n | injection |
+|---|---|---|
+| clean | 20 | two independent receipts of the same batch |
+| drift (D) | 20 | same events re-committed by a team using **F2** salts on side b |
+| omission (O) | 20 | side b lists 7 of the 8 events but keeps the sealed 8-event root |
+| equivocation (E) | 20 | one batch id, two mutually inconsistent but individually valid roots |
+| profile (P) | 10 | receipt declares manifest v1 while the audit pins v2 for that batch |
+| precondition | 10 | BatchID mismatch between the receipts (the §7 UNKNOWN trigger) |
+
+Result — the detector recovers every label exactly:
+
+| label | tp | fp | fn | precision | recall | F1 |
+|---|---|---|---|---|---|---|
+| D drift | 20 | 0 | 0 | 1.000 | 1.000 | **1.000** |
+| O omission | 20 | 0 | 0 | 1.000 | 1.000 | **1.000** |
+| E equivocation | 20 | 0 | 0 | 1.000 | 1.000 | **1.000** |
+| P profile mismatch | 10 | 0 | 0 | 1.000 | 1.000 | **1.000** |
+
+* **exact-match rate 100/100 = 1.000** (Clopper-Pearson 95 %: 0.963783 – 1.000000), macro-F1 **1.000**.
+* **UNKNOWN rate 10/100 = 0.100** — exactly the ten precondition batches; no other batch abstains.
+* **Oracle cross-check 6/6**: first record pair of 3 clean batches → `Eq`, of 3 drift batches → `Neq`.
+  (The pair oracle judges *records*; batch-level O/E/P are outside its scope — which is precisely why the
+  canonlint-style replay exists.)
+* **§5 anchors**: SDR `7250/7250 = 1.000` (CI 0.999491 – 1.0, taken from the sealed E2 artefact);
+  UCR `0/35 = 0.000` (CI 0 – 0.100032) on the 35 frozen negative-control pairs.
+
+Separability is not luck: D is decided by *re-committing the same events with the auditor's salt*
+(content identical, commitments differ), E by *two self-consistent roots for one batch id with neither
+view contained in the other*, O by *a view whose root replay fails while the covering view's succeeds*,
+P by *the manifest epoch*. The rules are in `detect_proposed()`, each with its reason string.
+
+## 15. E3b — omission look-alikes (`derived/results/e3b_omission_far.json`)
+
+60 controls (20 each), i.e. legitimate differences that a careless detector would call omission:
+
+| kind | n | what is legitimate about it | verdict |
+|---|---|---|---|
+| `unexpired_sla` | 20 | same events re-rendered with a +07:00 offset (raw bytes differ, `T_S` normalises) | `Eq` (no label) |
+| `delayed_event` | 20 | receipt sealed 7 events at cut-off, monitor sealed 8 — one view contained in the other | `UNKNOWN` |
+| `incomplete_stream` | 20 | receipt declares `stream_complete: false` | `UNKNOWN` |
+
+**Omission FAR = 0/60 = 0.000** (CI 0 – 0.059629). Zero false omission alarms, and the 40 coverage
+artefacts abstain instead of guessing — the behaviour §7 asks for ("Expect verdict: `UNKNOWN` or no `O`
+label").
+
+## 16. E4 — baselines vs Proposed (`derived/results/e4_baselines.json`)
+
+Same dataset for every method (70 faulted batches, 80 negatives = 20 clean + 60 look-alikes; equal budget
+by construction):
+
+| method | recall | recall 95 % CI | FPR | FPR 95 % CI | FPR upper (1-sided) | mean overhead |
+|---|---|---|---|---|---|---|
+| B0 raw JCS | 0.571 (40/70) | 0.447 – 0.689 | 0.500 (40/80) | 0.386 – 0.614 | 0.614 | 0.80 ms |
+| B1 JCS + schema | 0.571 (40/70) | 0.447 – 0.689 | 0.500 (40/80) | 0.386 – 0.614 | 0.614 | 17.2 ms |
+| B2 JCS + ad-hoc normalisation | 0.571 (40/70) | 0.447 – 0.689 | 0.250 (20/80) | 0.160 – 0.359 | 0.359 | 0.60 ms |
+| B3 golden-vector CI | **0.000 (0/70)** | 0.000 – 0.051 | 0.000 (0/80) | 0.000 – 0.045 | 0.045 | 0.13 ms |
+| **Proposed (canonlint)** | **1.000 (70/70)** | **0.949 – 1.000** | **0.000 (0/80)** | **0.000 – 0.045** | **0.045** | 1.64 ms |
+
+Read-out, all of it a direct consequence of what each method can *see*:
+
+* **B0/B1 miss every drift and every profile mismatch** (40 of 70 faults): byte comparison of the
+  submitted documents cannot see a commitment that was re-salted, and has no notion of a manifest epoch.
+  They simultaneously fire on 40 legitimate controls — the offset rendering and the late delivery.
+* **B2 normalisation hides drift by design**: applying the business rules without a witness makes the two
+  sides byte-identical, so D and P stay invisible; it does suppress the `unexpired_sla` false alarms,
+  which is why its FPR halves.
+* **B3 has zero recall and zero FPR**: a golden-vector CI guards the *implementation* (it reproduced
+  200/200 vectors in 8 ms), and says nothing about data-level faults. That is the gap the paper claims.
+* **Proposed** catches all 70 and raises nothing on the 80 negatives.
+
+The honest caveat, stated in the artefact itself: this is a **synthetic 100-batch injection**, not the
+400-repository mining of P04. It demonstrates that the pipeline, labels and metrics are wired and
+separable; it is not yet an estimate of field performance.
+
+
+
+## 17. Tests added (P03b)
+
+`py/canon/tests/test_p03b_experiments.py` — **9 tests, none of which needs the oracle** (so they run on
+any host):
+
+1–3. `test_clopper_pearson_matches_textbook_values[0/10, 10/10, 5/10]` — 0.0000–0.3085, 0.6915–1.0000,
+     0.1871–0.8129; this is what licenses the intervals in `e4_baselines.json` on a machine without SciPy.
+4. `test_clopper_pearson_is_zero_width_on_an_empty_sample`.
+5. `test_fault_dataset_realises_the_frozen_plan` — 100 batches with the exact §7 split, 60 look-alikes.
+6. `test_clean_batch_raises_no_label`.
+7. `test_drift_batch_is_labelled_D_and_not_E` — the D/E separation that the first draft got wrong.
+8. `test_omission_batch_is_labelled_O_and_not_E`.
+9. `test_precondition_failure_abstains` — `UNKNOWN`, as §7 requires.
+
+Suite totals after P03b: host **189 passed / 1 skipped**, container **190 passed / 0 skipped**
+(180/181 before, +9).
+
+## 18. Commands (verbatim)
+
+```bash
+# static + unit level (host)
+.venv/Scripts/python.exe -m pytest py/canon/tests -q                     # 189 passed, 1 skipped
+.venv/Scripts/python.exe scripts/run_experiments.py --only e3,e3b,e4     # E3/E3b/E4 PASS
+
+# canonical environment (container p005, release oracle)
+docker exec p005 bash -c 'cd /repo && make lint-canon LINT_PYTHON=python3'    # 6/6 PASS
+docker exec p005 bash -c 'cd /repo && python3 -m pytest py/canon/tests -q'    # 190 passed
+docker exec p005 bash -c 'cd /repo && SEED=42 bash scripts/new_run.sh P03b-experiments \
+    python3 scripts/run_experiments.py'                                       # RESULT: PASS (exit 0)
+```
+
+Two runs are recorded in this task: `20261106T082201Z_P03b-experiments` was **aborted on purpose** after
+~5 minutes (the oracle cross-check in E3 sampled six clean batches instead of three clean + three drift);
+the corrected run is `20261106T082253Z_P03b-experiments`. The aborted log is kept for the audit trail
+(no manifest row, since `new_run.sh` writes that on exit).
+
+## 19. Open items after P03b
+
+| # | Item | Owner |
+|---|---|---|
+| 1 | **E5 is still undefined** — neither the P03 nor the P03b prompt describes it, and §8–§10 (decision rules, salt/receipt policy, artifact plan) still read `TO FREEZE`. The script prints `E5: SKIPPED` on every run so the gap cannot be forgotten | Lead |
+| 2 | **§6 "equal vector budget rule"** had no supplied text; the protocol records it as ESCALATED @P03b and E4 gives every method the identical batch list | Lead |
+| 3 | **E1 robustness half** — the fault corpus named in the P03 (not P03b) prompt still does not exist; E1 therefore reports conformance only | Lead |
+| 4 | **`manuscript_tex_sha`** stays `pending` (Lead item N1, to be filled in P05) | Lead |
+| 5 | **P04 mining** — every number in §14–§16 comes from a synthetic 100-batch injection; the 400-repository mining and the bootstrap statistics are the next task | Lead / P04 |
+| 6 | Overhead values are wall-clock of the recorded run and will differ on other hardware (flagged inside `e4_baselines.json`) | — |
+
+
+
+## 20. P03b artefact hashes (sha256)
+
+Run: `20261106T082253Z_P03b-experiments` (seed 42, `runs/manifest.csv` row 17,
+`output_sha256=75430d6ae6e22672602f4a0cd6f9a389a0445ed7c3e2701005a6c6fdaa3ac94c`,
+08:22:53Z → 08:41:34Z, exit 0).
+
+| File | sha256 | status |
+|---|---|---|
+| `derived/results/e3_classifier.json` | `d80510b1c7090daf711b7ce1e67e4869dc35426629382d3f891ab7b206547a78` | new (P03b) |
+| `derived/results/e3b_omission_far.json` | `aadf46ff1473fd2b8033823a8c06c2d844c0cab2a8e0f55b274ddf8c52e68b26` | new (P03b) |
+| `derived/results/e4_baselines.json` | `5d80f0bff3e03b1a74c58943aa6228eea9f441062c98708e4a11ee82895c5bff` | new (P03b) |
+| `scripts/run_experiments.py` | `06ff3529f045c14b9a995093a8e41b55c27c44c7a0da3cf878472c962db80a89` | extended (P03b) |
+| `py/canon/tests/test_p03b_experiments.py` | `72d6b9032532ae65e539b43b44cf29950cfd33073e69c6f99e3badcc9c478506` | new (P03b) |
+| `docs/EXPERIMENT_PROTOCOL.md` | `1258b024500dd1fbdc2dfc65b0f556792b6e59d6a8c187b2c18e25130315c54e` | §5/§6/§7 frozen |
+| `derived/results/e2_drift_ucr.json` | `7e562cef78b7a0fd8ca2aa36ac40abb83a3553ac2621395d1aaabf3ff4037564` | **byte-identical to the P03 run** |
+
+That last row is the strongest reproducibility result of the campaign so far: the E2 stage was re-executed
+three hours later on the same host from the same seed and produced **the same 50-line artefact byte for
+byte** (15 500 oracle calls, `Eq 7250 / Neq 0 / Abstain 500` then `Eq 0 / Neq 7250 / Abstain 500`).
+
+**Acceptance checklist from the P03b prompt**
+
+| # | Criterion | Result |
+|---|---|---|
+| A1 | §5/§6/§7 contain the Lead's text, no `TO FREEZE` in those sections | **PASS** (remaining `TO FREEZE`: preamble, §1, §4, §8–§10) |
+| A2 | `pins/DIGESTS.json` gains a `schema` block and a pipeline hash, valid JSON | **PASS** (`schema.k12_core`, `schema.e9_extended`, `canon.pipeline_py`; `json.load` OK) |
+| A3 | `docs/FREEZE.md` has the new `protocol_sha`, `manuscript_tex_sha` still `pending` | **PASS** |
+| A4 | `derived/results/` holds `e3_classifier.json`, `e3b_omission_far.json`, `e4_baselines.json` with the specified structure | **PASS** (per-label P/R/F1 + UNKNOWN; FAR; recall/FPR with Clopper-Pearson + overhead) |
+| A5 | Container tests pass, no regression | **PASS** 190 passed / 0 skipped; canonlint 6/6 |
+
+

@@ -1,0 +1,55 @@
+{
+  "constructor": "salt = sha256(utf8(pre_image)) as lowercase hex64",
+  "freeze_date": "2026-11-08",
+  "pre_images": {
+    "f1.amount_salt": "canon-drift/f1-amount-salt/v1",
+    "f1.payer_salt": "canon-drift/f1-payer-salt/v1",
+    "f2.go.amount_salt": "canon-drift/f2-go-amount-salt/v1",
+    "f2.go.payer_salt": "canon-drift/f2-go-payer-salt/v1",
+    "f2.js.amount_salt": "canon-drift/f2-js-amount-salt/v1",
+    "f2.js.payer_salt": "canon-drift/f2-js-payer-salt/v1",
+    "f2.py.amount_salt": "canon-drift/f2-py-amount-salt/v1",
+    "f2.py.payer_salt": "canon-drift/f2-py-payer-salt/v1"
+  },
+  "purpose": "Salt fixtures for the two campaign regimes: F1 (locked, one salt pair for every implementation) and F2 (independent, one salt pair per implementation).",
+  "regimes": {
+    "F1": {
+      "description": "single salt pair shared by Python, JavaScript and Go",
+      "mode": "locked",
+      "salts": {
+        "amount_salt": "33712e05bd1f440d7bf23bdac9530961c59ba0e3524e10b83c0606dc81c2dff3",
+        "payer_salt": "ce744ba58907aaea51895e94e30753ba5aa2a960862a635b061dee995f34c7b9"
+      }
+    },
+    "F2": {
+      "description": "per-implementation salt pair (three uncoordinated teams)",
+      "implementations": {
+        "go": {
+          "amount_salt": "63c2eed3b6f954d291845724d5825f00d7f7c01b2da8510966b9b5a8e74ca67d",
+          "payer_salt": "bc13fcb045b5e18b085a2609f89a3a879cd1d5d2d6ed36093b5ed50c426ba53e"
+        },
+        "js": {
+          "amount_salt": "ab81dbf897ffe8555b456e4829bce02df1f38e6ccbfa9e64071211be36943d47",
+          "payer_salt": "06f2c15790a23f995c9ed5ca0b8451ff8ed90a0c0e2d1eb357766e38b4e8a90f"
+        },
+        "py": {
+          "amount_salt": "b97eb5849ec83ac659c6d44b41578131d7c03e89edd1e9b9c15a5f106a5c1cd0",
+          "payer_salt": "e333bb109291d429c1133a5cd05ec531ba8da0ebcd883b286d5f9e463911552b"
+        }
+      },
+      "mode": "independent"
+    }
+  },
+  "salts": {
+    "f1.amount_salt": "33712e05bd1f440d7bf23bdac9530961c59ba0e3524e10b83c0606dc81c2dff3",
+    "f1.payer_salt": "ce744ba58907aaea51895e94e30753ba5aa2a960862a635b061dee995f34c7b9",
+    "f2.go.amount_salt": "63c2eed3b6f954d291845724d5825f00d7f7c01b2da8510966b9b5a8e74ca67d",
+    "f2.go.payer_salt": "bc13fcb045b5e18b085a2609f89a3a879cd1d5d2d6ed36093b5ed50c426ba53e",
+    "f2.js.amount_salt": "ab81dbf897ffe8555b456e4829bce02df1f38e6ccbfa9e64071211be36943d47",
+    "f2.js.payer_salt": "06f2c15790a23f995c9ed5ca0b8451ff8ed90a0c0e2d1eb357766e38b4e8a90f",
+    "f2.py.amount_salt": "b97eb5849ec83ac659c6d44b41578131d7c03e89edd1e9b9c15a5f106a5c1cd0",
+    "f2.py.payer_salt": "e333bb109291d429c1133a5cd05ec531ba8da0ebcd883b286d5f9e463911552b"
+  },
+  "seed": 42,
+  "task": "P02.2"
+}

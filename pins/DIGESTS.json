@@ -1,6 +1,6 @@
 {
-  "pinned_at_utc": "2026-11-05T15:35:12Z",
-  "pinned_by": "agent-P00.2",
+  "pinned_at_utc": "2026-11-08T00:00:00Z",
+  "pinned_by": "agent-P01.4b (rust digests + refresh, Lead-approved 2026-11-08)",
   "python": {
     "package": "rfc8785",
     "version": "0.1.3",

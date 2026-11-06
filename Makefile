@@ -17,7 +17,7 @@ else
   VENV_BIN ?= .venv/bin
 endif
 
-.PHONY: setup env-check venv npm-pins rust-init smoke test build-tex seal lint-canon
+.PHONY: setup env-check venv npm-pins rust-init rust-release smoke test build-tex seal lint-canon
 
 setup: venv npm-pins rust-init
 
@@ -59,10 +59,14 @@ build-tex:
 seal:
 	@bash scripts/seal.sh
 
-# ---- lint-canon: six-check CI guard (P01.4) -------------------------------------------
+# ---- lint-canon: six-check CI guard (P01.4 / P01.4b) -----------------------------------
 # C1 profile pid · C2 pins · C3 200 golden vectors · C4 py==js==go differential ·
-# C5 BOO negative controls · C6 source guards. Exit 0 iff 6/6 PASS.
+# C5 BOO negative controls + abstentions · C6 source guards. Exit 0 iff 6/6 PASS.
+# C5 needs the RELEASE oracle binary: run `make rust-release` first in a clean tree.
 LINT_PYTHON ?= $(VENV_BIN)/python
+
+rust-release:
+	cd crates/boo && cargo build --release
 
 lint-canon:
 	@$(LINT_PYTHON) scripts/canonlint.py --keep-going

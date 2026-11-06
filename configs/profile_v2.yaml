@@ -1,0 +1,42 @@
+# canon-drift profile v2 — canonlint manifest (P01.4b)
+#
+# This file is the *input* of the lint gate; it must never contain its own identifier.
+#   pid = sha256(JCS(yaml_to_json(this file)))
+# The expected value for protocol_version 2 lives in scripts/canonlint.py (EXPECTED_PID_V2); the v1
+# constant stays untouched as a regression lock (EXPECTED_PID_V1). Editing a rule without a version
+# bump therefore fails C1 instead of silently re-blessing the profile.
+#
+# YAML subset (enforced by the strict loader in scripts/canonlint.py): comments, top-level scalars,
+# one level of nested mapping, and lists of scalars. Anything else is rejected on purpose.
+
+profile: canon-drift
+protocol_version: 2
+
+schema:
+  k12_core_sha256: 3113675be82ba844f584799289e2a458e9cca5ac02ffcb11b7031e499331dc06
+  e9_extended_sha256: 938c99d43bed43df164274cf6a7c693e89f0c22512b05455bf93856462562b9f
+
+rules:
+  - alias.status
+  - amount.minor_units
+  - tz.offset_table
+  - timestamp.utc_ms_render
+  - bill_period.compound_m10
+  - tree.odd_node_promote
+  - status_code.registry
+  - e_cut.regimes
+
+# Copied field-by-field from pins/DIGESTS.json (C2 compares each entry against that file).
+# v2 refresh (P01.4b): the rust digests are now pinned for BOTH the crate manifest and the lock
+# file; pins/DIGESTS.json was updated in the same change (profile v1 deliberately left them out
+# while the recorded Cargo.toml digest was stale).
+pins:
+  python.packages.rfc8785.sha256: 6116062831c62e7ac5d027973a1fe07b601ccd854bca4a2b401938a00a20b0c0
+  python.packages.jsonschema.sha256: d489f15263b8d200f8387e64b4c3a75f06629559fb73deb8fdfb525f2dab50ce
+  js.sha256_vendored: f9f498b55c99eefe348c99018ddcfe08efa6f7ff96b9ba9dce4b7090b33c4438
+  js.sha256_wrapper: ebf671579c72f86ce202090777cfa0f8f146476ebd16d2c73ada949c81fd1cbc
+  go.pseudo_version: v0.0.0-20261011152517-32a48195b9b2
+  go.go_sum_h1: h1:kiKRqubtsqSxZQKODeKebT0Im5VtsHkLnmVHNSTIgrk=
+  rust.toolchain: rustc 1.99.1 (58cf8f9c3 2026-10-13)
+  rust.cargo_toml_sha256: e368070c4cf4531c8dfe00c6946e6c11a6c776f91a4fd1b669dcb64bcc21c5d5
+  rust.cargo_lock_sha256: 11b2611690da30414e3906d8696a95a413cb2e6f7d034ef76bd2ae40379add69

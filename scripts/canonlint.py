@@ -42,6 +42,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import pathlib
 import re
 import subprocess
@@ -53,10 +54,17 @@ import rfc8785
 
 REPO_ROOT: Final[pathlib.Path] = pathlib.Path(__file__).resolve().parents[1]
 
-#: Expected profile id for protocol_version 1 (see the module docstring for the contract).
+#: Expected profile ids (regression locks). v1 is frozen: it must keep reproducing the old pid.
 EXPECTED_PID_V1: Final[str] = "5bc0233dbd4c954163d43d4b2dd356bf244d4b613a1b2bc4c92eff12efaca932"
+EXPECTED_PID_V2: Final[str] = "c8028de1ae1953c8633ba8df2f34583a569fd24de0a353802756c89bcd93fb4e"
+EXPECTED_PIDS: Final[dict[str, str]] = {"v1": EXPECTED_PID_V1, "v2": EXPECTED_PID_V2}
 
-PROFILE_REL: Final[str] = "configs/profile_v1.yaml"
+PROFILES: Final[dict[str, str]] = {
+    "v1": "configs/profile_v1.yaml",
+    "v2": "configs/profile_v2.yaml",
+}
+DEFAULT_PROFILE: Final[str] = "v2"
+PROFILE_REL: Final[str] = PROFILES["v1"]  # kept for the v1 regression test
 SCHEMA_KEYS: Final[tuple[str, ...]] = ("k12_core_sha256", "e9_extended_sha256")
 REQUIRED_RULES: Final[tuple[str, ...]] = (
     "alias.status",
@@ -69,12 +77,10 @@ REQUIRED_RULES: Final[tuple[str, ...]] = (
     "e_cut.regimes",
 )
 PIN_EXCLUSIONS: Final[dict[str, str]] = {
-    "rust.cargo_toml_sha256": (
-        "stale since P01.1 added dependencies to crates/boo/Cargo.toml without a pins update; "
-        "canonlint reports the discrepancy instead of blessing it (TASK_REPORT_P01_4.md)"
-    )
+    # Empty since profile v2: the rust digests are pinned in pins/DIGESTS.json and in the profile,
+    # so nothing is deliberately excluded from C2 any more.
 }
-CONTAINER: Final[str] = "p005"
+CONTAINER: Final[str] = "p005"  # default; override with LINT_CONTAINER
 CONTAINER_ROOT: Final[str] = "/repo"
 BOO_REL: Final[str] = "crates/boo/target/release/boo"
 GOLDEN_SET_REL: Final[str] = "crates/boo/tests/golden_set.json"
@@ -161,6 +167,19 @@ def profile_pid(profile: dict[str, Any]) -> str:
 # ---------------------------------------------------------------------------------------------
 
 
+def _container_name() -> str:
+    """Docker container used for the Go leg and the Rust oracle (``LINT_CONTAINER`` override)."""
+    return os.environ.get("LINT_CONTAINER", CONTAINER)
+
+
+def _release_binary_sha256(root: pathlib.Path) -> str:
+    """sha256 of the Rust oracle release binary, or ``<missing>`` when it has not been built."""
+    binary = root / BOO_REL
+    if not binary.exists():
+        return "<missing>"
+    return hashlib.sha256(binary.read_bytes()).hexdigest()
+
+
 def _run(cmd: list[str], *, cwd: pathlib.Path | None = None) -> subprocess.CompletedProcess:
     return subprocess.run(cmd, cwd=str(cwd) if cwd else None, capture_output=True, text=True)
 
@@ -189,32 +208,39 @@ def _flatten(node: Any, prefix: str = "") -> dict[str, Any]:
 # ---------------------------------------------------------------------------------------------
 
 
-def check_c1(root: pathlib.Path) -> tuple[bool, str]:
-    profile = load_profile(root / PROFILE_REL)
+def check_c1(root: pathlib.Path, profile_name: str = DEFAULT_PROFILE) -> tuple[bool, str]:
+    profile = load_profile(root / PROFILES[profile_name])
     pid = profile_pid(profile)
+    expected_version = 1 if profile_name == "v1" else 2
     missing = [
         key for key in ("profile", "protocol_version", "schema", "rules", "pins") if key not in profile
     ]
     if missing:
         raise LintError(f"profile is missing keys {missing}")
-    if profile["protocol_version"] != 1:
-        raise LintError(f"unsupported protocol_version {profile['protocol_version']!r}")
+    if profile["protocol_version"] != expected_version:
+        raise LintError(
+            f"profile {profile_name} declares protocol_version {profile['protocol_version']!r}, "
+            f"expected {expected_version}"
+        )
     for key in SCHEMA_KEYS:
         if key not in profile["schema"]:
             raise LintError(f"profile.schema.{key} is missing")
     missing_rules = [rule for rule in REQUIRED_RULES if rule not in profile["rules"]]
     if missing_rules:
         raise LintError(f"profile.rules is missing {missing_rules}")
-    if pid != EXPECTED_PID_V1:
+    if pid != EXPECTED_PIDS[profile_name]:
         raise LintError(
-            f"pid mismatch: profile has {pid}, protocol v1 expects {EXPECTED_PID_V1} "
-            "(editing the profile requires a new protocol_version and a new profile file)"
+            f"pid mismatch: profile {profile_name} has {pid}, expected {EXPECTED_PIDS[profile_name]} "
+            "(editing a profile requires a new version and a new profile file)"
         )
-    return True, f"pid {pid[:16]}... matches protocol v1 ({len(profile['rules'])} rules)"
+    return True, (
+        f"pid {pid[:16]}... matches protocol {profile_name} "
+        f"({len(profile['rules'])} rules, {len(profile['pins'])} pins)"
+    )
 
 
-def check_c2(root: pathlib.Path) -> tuple[bool, str]:
-    profile = load_profile(root / PROFILE_REL)
+def check_c2(root: pathlib.Path, profile_name: str = DEFAULT_PROFILE) -> tuple[bool, str]:
+    profile = load_profile(root / PROFILES[profile_name])
     digests = json.loads((root / "pins/DIGESTS.json").read_text(encoding="utf-8"))
     flat = _flatten(digests)
     mismatches: list[str] = []
@@ -237,7 +263,7 @@ def check_c2(root: pathlib.Path) -> tuple[bool, str]:
 # ---------------------------------------------------------------------------------------------
 
 
-def check_c3(root: pathlib.Path) -> tuple[bool, str]:
+def check_c3(root: pathlib.Path, profile_name: str = DEFAULT_PROFILE) -> tuple[bool, str]:
     sys.path.insert(0, str(root / "py"))
     from canon import pipeline  # local import keeps C1/C2 usable without the package
 
@@ -264,7 +290,7 @@ def check_c3(root: pathlib.Path) -> tuple[bool, str]:
 # ---------------------------------------------------------------------------------------------
 
 
-def check_c4(root: pathlib.Path) -> tuple[bool, str]:
+def check_c4(root: pathlib.Path, profile_name: str = DEFAULT_PROFILE) -> tuple[bool, str]:
     fixture = root / "scripts/fixtures/smoke_docs.json"
     if not fixture.exists():
         raise LintError(f"fixture not found: {fixture}")
@@ -293,12 +319,12 @@ def check_c4(root: pathlib.Path) -> tuple[bool, str]:
                 f"go leg produced no output on the host ({go_error}) and the tree is not visible "
                 "inside the container"
             )
-        host = f"container:{CONTAINER}"
+        host = f"container:{_container_name()}"
         bash = (
             f"cd {container_root}/go && go run ./smoke "
             f"{container_root}/scripts/fixtures/smoke_docs.json"
         )
-        go = _run(["docker", "exec", CONTAINER, "bash", "-c", bash])
+        go = _run(["docker", "exec", _container_name(), "bash", "-c", bash])
         if go.returncode != 0:
             raise LintError(f"go leg failed in the container: {go.stderr.strip()[:200]}")
         go_lines = go.stdout.strip().splitlines()
@@ -378,7 +404,7 @@ def _boo_batch(root: pathlib.Path, pairs: list[tuple[str, str, str]]) -> dict[st
         'name="$(basename "$f" .json)"; schema="${name%%_*}"; printf "%s\\t" "$name"; '
         f'./crates/boo/target/release/boo check --schema "$schema" --pair "$f" || true; done'
     )
-    done = _run(["docker", "exec", CONTAINER, "bash", "-c", script])
+    done = _run(["docker", "exec", _container_name(), "bash", "-c", script])
     if done.returncode != 0:
         raise LintError(f"boo batch failed in the container: {done.stderr.strip()[:200]}")
     for line in done.stdout.splitlines():
@@ -391,11 +417,17 @@ def _boo_batch(root: pathlib.Path, pairs: list[tuple[str, str, str]]) -> dict[st
     return results
 
 
-def check_c5(root: pathlib.Path) -> tuple[bool, str]:
+def check_c5(root: pathlib.Path, profile_name: str = DEFAULT_PROFILE) -> tuple[bool, str]:
     document = json.loads((root / GOLDEN_SET_REL).read_text(encoding="utf-8"))
-    selected = [pair for pair in document["pairs"] if pair.get("expected") == "Neq"]
-    if len(selected) < 30:
-        raise LintError(f"expected at least 30 Neq pairs in the golden set, found {len(selected)}")
+    neq_pairs = [pair for pair in document["pairs"] if pair.get("expected") == "Neq"]
+    abstain_pairs = [pair for pair in document["pairs"] if pair.get("expected") == "Abstain"]
+    if len(neq_pairs) < 30:
+        raise LintError(f"expected at least 30 Neq pairs in the golden set, found {len(neq_pairs)}")
+    if len(abstain_pairs) < 15:
+        raise LintError(
+            f"expected at least 15 Abstain pairs in the golden set, found {len(abstain_pairs)}"
+        )
+    selected = neq_pairs + abstain_pairs
     payloads = [
         (pair["id"], pair.get("schema", "k12"), json.dumps({"a": pair["a"], "b": pair["b"]}))
         for pair in selected
@@ -404,11 +436,21 @@ def check_c5(root: pathlib.Path) -> tuple[bool, str]:
     missing = [pair_id for pair_id, _, _ in payloads if pair_id not in results]
     if missing:
         raise LintError(f"{len(missing)} pairs produced no verdict: {missing[:5]}")
-    collapsed = [pair_id for pair_id, _, _ in payloads if results[pair_id][0] == "Eq"]
+    collapsed = [pair["id"] for pair in neq_pairs if results[pair["id"]][0] == "Eq"]
     if collapsed:
         raise LintError(f"negative control collapsed to Eq: {collapsed[:5]}")
-    abstain = sum(1 for pair_id, _, _ in payloads if results[pair_id][0] == "Abstain")
-    return True, f"{len(selected)} Neq pairs, none collapsed to Eq ({abstain} abstain, {len(selected) - abstain} Neq)"
+    wrong_abstain = [
+        f"{pair['id']}: {results[pair['id']][0]}"
+        for pair in abstain_pairs
+        if results[pair["id"]][0] != "Abstain"
+    ]
+    if wrong_abstain:
+        raise LintError(f"abstention pair did not abstain: {wrong_abstain[:5]}")
+    sha = _release_binary_sha256(root)
+    return True, (
+        f"{len(neq_pairs)} Neq pairs (none collapsed to Eq) + {len(abstain_pairs)} Abstain pairs "
+        f"(all abstained); boo_release_sha256={sha}"
+    )
 
 
 # ---------------------------------------------------------------------------------------------
@@ -416,7 +458,7 @@ def check_c5(root: pathlib.Path) -> tuple[bool, str]:
 # ---------------------------------------------------------------------------------------------
 
 
-def check_c6(root: pathlib.Path) -> tuple[bool, str]:
+def check_c6(root: pathlib.Path, profile_name: str = DEFAULT_PROFILE) -> tuple[bool, str]:
     package = root / "py/canon"
     violations: list[str] = []
     scanned = 0
@@ -454,6 +496,7 @@ def run_checks(
     *,
     only: set[str] | None = None,
     keep_going: bool = False,
+    profile: str = DEFAULT_PROFILE,
 ) -> list[dict[str, Any]]:
     """Execute the requested checks; fail-fast unless ``keep_going``."""
     results: list[dict[str, Any]] = []
@@ -462,7 +505,7 @@ def run_checks(
             continue
         started = time.perf_counter()
         try:
-            _, detail = function(root)
+            _, detail = function(root, profile)
             status = "PASS"
         except LintError as error:
             status, detail = "FAIL", str(error)
@@ -484,6 +527,12 @@ def run_checks(
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="canonlint — six-check CI guard (P01.4)")
     parser.add_argument("--root", default=str(REPO_ROOT), help="tree to lint (default: repo root)")
+    parser.add_argument(
+        "--profile",
+        default=DEFAULT_PROFILE,
+        choices=sorted(PROFILES),
+        help="lint profile to enforce (default: %(default)s)",
+    )
     parser.add_argument("--only", default=None, help="comma-separated subset, e.g. C1,C4")
     parser.add_argument("--keep-going", action="store_true", help="run every check instead of fail-fast")
     parser.add_argument("--json", action="store_true", help="emit the summary as JSON")
@@ -496,14 +545,14 @@ def main(argv: list[str] | None = None) -> int:
     profile_pid_text = "<profile unavailable>"
     protocol_version: Any = "?"
     try:
-        profile = load_profile(root / PROFILE_REL)
+        profile = load_profile(root / PROFILES[args.profile])
         profile_pid_text = profile_pid(profile)
         protocol_version = profile.get("protocol_version", "?")
     except LintError as error:
         profile_pid_text = f"<profile invalid: {error}>"
 
     started = time.perf_counter()
-    results = run_checks(root, only=only, keep_going=args.keep_going)
+    results = run_checks(root, only=only, keep_going=args.keep_going, profile=args.profile)
     elapsed = time.perf_counter() - started
     passed = sum(1 for result in results if result["status"] == "PASS")
     failed = len(results) - passed

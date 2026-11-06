@@ -27,20 +27,45 @@ spec.loader.exec_module(canonlint)
 
 
 # ------------------------------------------------------------------ profile contract (L4)
-def test_profile_parses_and_matches_the_pinned_pid():
-    profile = canonlint.load_profile(REPO_ROOT / canonlint.PROFILE_REL)
-    assert profile["profile"] == "canon-drift"
+#: Regression locks owned by the test itself (the linter holds its own copies).
+EXPECTED_PID_V1_LITERAL = "5bc0233dbd4c954163d43d4b2dd356bf244d4b613a1b2bc4c92eff12efaca932"
+EXPECTED_PID_V2_LITERAL = "c8028de1ae1953c8633ba8df2f34583a569fd24de0a353802756c89bcd93fb4e"
+
+
+def test_profile_v1_is_frozen_and_still_reproduces_its_pid():
+    profile = canonlint.load_profile(REPO_ROOT / canonlint.PROFILES["v1"])
     assert profile["protocol_version"] == 1
-    assert tuple(profile["rules"]) == canonlint.REQUIRED_RULES
-    assert canonlint.profile_pid(profile) == canonlint.EXPECTED_PID_V1
+    assert len(profile["pins"]) == 7
+    assert canonlint.profile_pid(profile) == EXPECTED_PID_V1_LITERAL
+    assert canonlint.EXPECTED_PID_V1 == EXPECTED_PID_V1_LITERAL
+
+
+def test_profile_v2_pins_the_rust_digests_and_reproduces_its_pid():
+    v1 = canonlint.load_profile(REPO_ROOT / canonlint.PROFILES["v1"])
+    v2 = canonlint.load_profile(REPO_ROOT / canonlint.PROFILES["v2"])
+    assert v2["protocol_version"] == 2
+    assert v2["rules"] == v1["rules"], "v2 must not change the rule set"
+    assert len(v2["pins"]) == 9, v2["pins"]
+    assert "rust.cargo_toml_sha256" in v2["pins"]
+    assert "rust.cargo_lock_sha256" in v2["pins"]
+    assert canonlint.profile_pid(v2) == EXPECTED_PID_V2_LITERAL
+    assert canonlint.EXPECTED_PID_V2 == EXPECTED_PID_V2_LITERAL
+    assert canonlint.DEFAULT_PROFILE == "v2"
 
 
 def test_profile_does_not_contain_its_own_pid():
     """L4 — circularity guard: the id is derived, never stored inside the hashed document."""
-    profile = canonlint.load_profile(REPO_ROOT / canonlint.PROFILE_REL)
-    assert "pid" not in profile
-    with pytest.raises(canonlint.LintError):
-        canonlint.profile_pid(dict(profile, pid="00" * 32))
+    for name in canonlint.PROFILES:
+        profile = canonlint.load_profile(REPO_ROOT / canonlint.PROFILES[name])
+        assert "pid" not in profile, name
+        with pytest.raises(canonlint.LintError):
+            canonlint.profile_pid(dict(profile, pid="00" * 32))
+
+
+def test_container_name_is_configurable(monkeypatch):
+    assert canonlint._container_name() == "p005"
+    monkeypatch.setenv("LINT_CONTAINER", "ci-runner")
+    assert canonlint._container_name() == "ci-runner"
 
 
 def test_profile_loader_rejects_unsupported_yaml():
@@ -53,12 +78,20 @@ def test_profile_loader_rejects_unsupported_yaml():
 
 
 # ------------------------------------------------------------------ six checks on the real tree (L1)
-def test_all_six_checks_pass_on_the_repository():
+@pytest.mark.parametrize("profile", ["v1", "v2"])
+def test_all_six_checks_pass_on_the_repository(profile):
     started = time.perf_counter()
-    results = canonlint.run_checks(REPO_ROOT, keep_going=True)
+    results = canonlint.run_checks(REPO_ROOT, keep_going=True, profile=profile)
     elapsed = time.perf_counter() - started
     summary = {result["check"]: result["status"] for result in results}
-    assert summary == {"C1": "PASS", "C2": "PASS", "C3": "PASS", "C4": "PASS", "C5": "PASS", "C6": "PASS"}
+    assert summary == {
+        "C1": "PASS",
+        "C2": "PASS",
+        "C3": "PASS",
+        "C4": "PASS",
+        "C5": "PASS",
+        "C6": "PASS",
+    }, results
     assert elapsed < 30.0, f"full lint took {elapsed:.1f}s (L3 budget is 30s)"
 
 
@@ -99,15 +132,17 @@ def build_scratch(
     ):
         _copy(source, SCRATCH_ROOT)
 
-    profile_text = (REPO_ROOT / canonlint.PROFILE_REL).read_text(encoding="utf-8")
+    profile_text = (REPO_ROOT / canonlint.PROFILES["v2"]).read_text(encoding="utf-8")
     if rule_edit:
         profile_text = profile_text.replace("- alias.status", "- alias.status_v2", 1)
     if value_edit:
         # non-structural edit: the rule set stays intact, so only the derived pid can catch it
         profile_text = profile_text.replace("rust.toolchain: rustc", "rust.toolchain: rustc-nightly", 1)
-    target = SCRATCH_ROOT / canonlint.PROFILE_REL
+    target = SCRATCH_ROOT / canonlint.PROFILES["v2"]
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(profile_text, encoding="utf-8", newline="\n")
+    # the frozen v1 profile travels with the tree unchanged (regression control)
+    _copy(canonlint.PROFILES["v1"], SCRATCH_ROOT)
 
     if tamper_js_leg:
         # A fixture edit is NOT a differential fault: all three legs receive the changed document and

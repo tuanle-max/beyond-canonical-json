@@ -33,7 +33,7 @@ TARGET = REPO_ROOT / "tex" / "manuscript_anon.tex"
 
 # Strings that must not survive in the blind version.
 FORBIDDEN = (
-    "Minh Tuan Le", "Dat Thanh Pham", "M. T. Le", "D. T. Pham",
+    "Minh Tuan Le", "Dat Thanh Pham", "M. T. Le", "D. T. Pham", "Hoai Giang",
     "0009-0009-1408-5854", "0009-0002-8381-2954",
     "Hanoi Open University", "Phenikaa", "KOET", "lmtuan@", "dat.phamthanh1@",
     "MHN2026-CT01-03", "hou.edu.vn", "phenikaa-uni",

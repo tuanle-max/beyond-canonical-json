@@ -1,0 +1,40 @@
+# canon-drift profile v1 — canonlint manifest (P01.4)
+#
+# This file is the *input* of the lint gate; it must never contain its own identifier.
+#   pid = sha256(JCS(yaml_to_json(this file)))
+# The expected value for protocol_version 1 lives in scripts/canonlint.py (EXPECTED_PID_V1), so that
+# changing a rule without bumping the version fails C1 instead of silently re-blessing the profile.
+#
+# YAML subset (enforced by the strict loader in scripts/canonlint.py): comments, top-level scalars,
+# one level of nested mapping, and lists of scalars. Anything else is rejected on purpose.
+
+profile: canon-drift
+protocol_version: 1
+
+schema:
+  k12_core_sha256: 3113675be82ba844f584799289e2a458e9cca5ac02ffcb11b7031e499331dc06
+  e9_extended_sha256: 938c99d43bed43df164274cf6a7c693e89f0c22512b05455bf93856462562b9f
+
+rules:
+  - alias.status
+  - amount.minor_units
+  - tz.offset_table
+  - timestamp.utc_ms_render
+  - bill_period.compound_m10
+  - tree.odd_node_promote
+  - status_code.registry
+  - e_cut.regimes
+
+# Copied field-by-field from pins/DIGESTS.json (C2 compares each entry against that file).
+# Deliberately NOT pinned here: rust.cargo_toml_sha256 — the digest recorded in pins/DIGESTS.json
+# predates the P01.1 dependency additions to crates/boo/Cargo.toml, so it no longer matches the file
+# on disk. canonlint must not bless a stale digest; the discrepancy is reported as an open item
+# (TASK_REPORT_P01_4.md) instead of being copied into the profile.
+pins:
+  python.packages.rfc8785.sha256: 6116062831c62e7ac5d027973a1fe07b601ccd854bca4a2b401938a00a20b0c0
+  python.packages.jsonschema.sha256: d489f15263b8d200f8387e64b4c3a75f06629559fb73deb8fdfb525f2dab50ce
+  js.sha256_vendored: f9f498b55c99eefe348c99018ddcfe08efa6f7ff96b9ba9dce4b7090b33c4438
+  js.sha256_wrapper: ebf671579c72f86ce202090777cfa0f8f146476ebd16d2c73ada949c81fd1cbc
+  go.pseudo_version: v0.0.0-20261011152517-32a48195b9b2
+  go.go_sum_h1: h1:kiKRqubtsqSxZQKODeKebT0Im5VtsHkLnmVHNSTIgrk=
+  rust.toolchain: rustc 1.99.1 (58cf8f9c3 2026-10-13)

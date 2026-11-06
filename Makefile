@@ -17,7 +17,7 @@ else
   VENV_BIN ?= .venv/bin
 endif
 
-.PHONY: setup env-check venv npm-pins rust-init smoke test build-tex seal
+.PHONY: setup env-check venv npm-pins rust-init smoke test build-tex seal lint-canon
 
 setup: venv npm-pins rust-init
 
@@ -58,3 +58,11 @@ build-tex:
 
 seal:
 	@bash scripts/seal.sh
+
+# ---- lint-canon: six-check CI guard (P01.4) -------------------------------------------
+# C1 profile pid · C2 pins · C3 200 golden vectors · C4 py==js==go differential ·
+# C5 BOO negative controls · C6 source guards. Exit 0 iff 6/6 PASS.
+LINT_PYTHON ?= $(VENV_BIN)/python
+
+lint-canon:
+	@$(LINT_PYTHON) scripts/canonlint.py --keep-going

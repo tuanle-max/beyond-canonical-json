@@ -344,3 +344,98 @@ Hệ quả lên bảng kỳ vọng §3.2 của Lead: với schema như văn bả
 - **(B)** Sửa code theo schema integer + bỏ metadata khỏi record → cần mở khoá `transform.py` và thiết kế lại envelope metadata.
 - **(C)** Nếu giữ clause "luôn 3 chữ số ms" → cho phép sửa `render_timestamp` + test; số liệu funnel không đổi.
 
+
+---
+
+## 15. P01.2b-FULL hoàn tất — CR-0009 RESOLVED (Option A mở rộng), 2026-11-08
+
+> §14 ở trên ghi lại lần **STOP** đầu tiên (schema v1.1 as-drafted). Mục này là trạng thái **sau khi
+> Lead resolution CR-0009** và là bản có hiệu lực.
+
+### 15.1 Thay đổi
+
+| # | Thay đổi | Chi tiết |
+|---|---|---|
+| 1 | `schema/k12_core.json` + `schema/e9_extended.json` → **v1.1 corrected** | `timestamp` = string `date-time` với pattern `^…\.[0-9]{3}Z$`; khai báo object **`metadata`** (unit/tz/schema_version có enum, `additionalProperties:false` bên trong); `obligation_ref` = `["string","null"]` và ra khỏi `required` ⇒ **k12 9 required / e9 15 required** |
+| 2 | `py/canon/transform.py` — **một dòng** (Lead authorize) | `render_timestamp` nay in **đúng 3 chữ số ms**: `…T09:31:07.000Z` |
+| 3 | `py/canon/tests/test_transform.py` | 2 assertion timestamp cập nhật sang `.000Z`; `base_event` dùng `schema_version: "k12_core"` theo enum mới |
+| 4 | `py/canon/tests/test_guards.py` (**mới**) | 5 guard 2.1–2.5 (19 test sau parametrize) |
+| 5 | `scripts/gen_funnel_demo.py` | chuẩn hoá `metadata.schema_version` → `k12_core`/`e9_extended` (enum v1.1). `make_base_event` còn tem "1.0" vì `mutators.py` ngoài allow-list ⇒ **P02.1 phải chuyển vào factory duy nhất** |
+
+**Sai lệch nhỏ so với câu chữ, đã ghi trong commit:** Lead cho phép thay literal `.000`, tôi dùng
+`strftime("%Y-%m-%dT%H:%M:%S.") + f"{microsecond // 1000:03d}Z"`. Với instant nguyên giây (toàn bộ
+corpus) kết quả **giống hệt** `…07.000Z`; khác biệt chỉ ở instant có ms (không bị làm tròn thành
+`.000` nữa). Nếu Lead muốn đúng literal, revert 1 dòng.
+
+### 15.2 Funnel re-run (bảng Lead cần đối chiếu)
+
+```
+run_id : 20261106T051313Z_P01.2b-FULL-funnel   (new_run.sh, SEED=42, container p005)
+log    : 7afb3b437f7bc4f83470792cef3fa475f5a500a1e3fd6f44c7344d03a07d9049
+json   : derived/funnel_demo.json  sha256 6b55c7419a7d6d61abfdf02527102857fe1e87bed4321dc19b7dc508bc1dd9ab
+```
+
+| Ô | Kỳ vọng (Lead §3.2) | Thực tế | Khớp |
+|---|---|---|---|
+| Ngen | 7900 | **7900** | ✅ |
+| Nacc | 7750 | **7750** | ✅ |
+| Nrej | 150 | **150** | ✅ |
+| Ninvalid | 0 | **0** | ✅ |
+| Neq | 7250 | **7250** | ✅ |
+| Nneq | 0 | **0** | ✅ |
+| Nund | 500 | **500** | ✅ |
+| K-12: gen/acc/Eq/abstain/rej/inv | 4900/4900/4550/350/0/0 | **4900/4900/4550/350/0/0** | ✅ |
+| E9: gen/acc/Eq/abstain/rej/inv | 3000/2850/2700/150/150/0 | **3000/2850/2700/150/150/0** | ✅ |
+| Reject reason | M10 `AmbiguousCompound` 150 | **M10:AmbiguousCompound 150** | ✅ |
+| Cross-check BOO | 825/825 | **825/825 = 1.0000** (25 excluded = M10 reject) | ✅ |
+
+**Không một ô nào lệch** ⇒ không kích hoạt S1.
+
+### 15.3 Guards mới (`py/canon/tests/test_guards.py`, 19 test)
+
+| Guard | Nội dung | Kết quả |
+|---|---|---|
+| 2.1 | không `import zoneinfo` trong `py/canon/**` (trừ tests) | PASS (quét ≥5 module) |
+| 2.2 | BOO **direct-feed** record `status="WEIRD"` (bypass T_S) → `Neq` + reason `StatusUnknown` | PASS |
+| 2.3 | `E_S` render đúng 3 chữ số ms (`…T07:00:00.000Z`), và instant lẻ ms giữ nguyên (`.123Z`) | PASS |
+| 2.4 | oracle **reject** `h_payer = "0x"+64hex` (ParseError qua CLI) | PASS |
+| 2.5 | §2.S StatusCode registry: 6 dạng hợp lệ (int/bytes/alias) + 9 dạng bị `ValueError` | PASS |
+
+### 15.4 Acceptance
+
+| Mã | Nội dung | Trạng thái |
+|---|---|---|
+| B1 | 100 synthetic records pass schema v1.1 | **FAIL (chặn)** — xem §15.5 |
+| B2 | Funnel khớp bảng kỳ vọng từng ô | **PASS** (§15.2) |
+| B3 | Cross-check 825/825 | **PASS** |
+| B4 | Container skip = 0 | **PASS** — 176 passed, 0 skipped |
+| B5 | Guards xanh (5 nhóm) | **PASS** — 19 test |
+| B6 | Chỉ allow-list chạm | **PASS** — xem commit list; `business_rules.md`, protocol, FREEZE, vectors, pins, hashing.py, crates/boo, tex, Makefile không đổi |
+
+### 15.5 B1 — 100 synthetic records: **stale artefact**, không phải lỗi schema
+
+`docs/synthetic_samples_k12.json` (80) + `docs/synthetic_samples_e9.json` (20) được sinh ở **P00.3**
+theo schema **v1.0**; timestamp của chúng là `…T09:31:07Z` (**không** có `.000`) nên trượt pattern v1.1:
+
+```
+k12: n=80 valid=0 invalid=80   (80x timestamp: pattern)
+e9 : n=20 valid=0 invalid=20   (20x timestamp: pattern)
+```
+Không có lỗi nào khác (metadata không bị đòi, additionalProperties không vi phạm).
+
+**Cách khắc phục** (cần Lead cho phép vì ngoài allow-list): chạy lại
+`scripts/gen_synthetic_samples.py` (seed 42) để sinh lại 100 record theo v1.1, rồi `git add` hai file
+`docs/synthetic_samples_*.json`. Hoặc chấp nhận chúng là **fixture v1.0** và chuyển phép kiểm B1 sang
+corpus P02.1 (nơi schema v1.1 là chuẩn). Tôi **không tự sửa** vì prompt không cho phép hai đường dẫn đó.
+
+### 15.6 Hash
+
+```
+schema/k12_core.json            af23dba8cebe2a57a04cbca634654b5500525f31256f4554fd2d26ae4555010d
+schema/e9_extended.json         4ccfe4dedc9e446a21aa9d9636c141b552f2436d5575a3de46da8218e2555452
+py/canon/transform.py           360a9433151906f6b946d123bcdccbee77720eb2ab14de4f344be042e699a15f
+py/canon/tests/test_guards.py   0dde9ef22fc6894a54d09c2c715b06c9b30007e903599cdbedb34ab28c2928f6
+scripts/gen_funnel_demo.py      0a587b48234542e92f4ef287c97ded7f66473331883ac4986f6bddaf4ad90cb6
+derived/funnel_demo.json        6b55c7419a7d6d61abfdf02527102857fe1e87bed4321dc19b7dc508bc1dd9ab
+```
+

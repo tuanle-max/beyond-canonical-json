@@ -37,11 +37,11 @@
     },
     "M3": {
       "Abstain": 0,
-      "Eq": 0,
+      "Eq": 1000,
       "Neq": 0,
-      "accepted": 0,
+      "accepted": 1000,
       "generated": 1000,
-      "invalid": 1000,
+      "invalid": 0,
       "parse_error": 0,
       "reject": 0
     },
@@ -109,30 +109,30 @@
   "by_schema": {
     "e9": {
       "Abstain": 150,
-      "Eq": 2400,
+      "Eq": 2700,
       "Neq": 0,
-      "accepted": 2550,
+      "accepted": 2850,
       "generated": 3000,
-      "invalid": 300,
+      "invalid": 0,
       "parse_error": 0,
       "reject": 150
     },
     "k12": {
       "Abstain": 350,
-      "Eq": 3850,
+      "Eq": 4550,
       "Neq": 0,
-      "accepted": 4200,
+      "accepted": 4900,
       "generated": 4900,
-      "invalid": 700,
+      "invalid": 0,
       "parse_error": 0,
       "reject": 0
     }
   },
   "funnel": {
-    "Nacc": 6750,
-    "Neq": 6250,
+    "Nacc": 7750,
+    "Neq": 7250,
     "Ngen": 7900,
-    "Ninvalid": 1000,
+    "Ninvalid": 0,
     "Nneq": 0,
     "Nrej": 150,
     "Nund": 500
@@ -142,13 +142,7 @@
     "Ngen = Nacc + Nrej + Ninvalid": true,
     "Ngen == 7900": true
   },
-  "invalid_examples": [
-    "M3/k12/0",
-    "M3/k12/1",
-    "M3/k12/2",
-    "M3/k12/3",
-    "M3/k12/4"
-  ],
+  "invalid_examples": [],
   "reject_reasons": {
     "M10:AmbiguousCompound": 150
   },

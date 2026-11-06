@@ -109,6 +109,11 @@ def main(argv: list[str] | None = None) -> int:
         validator = {"k12": validate_k12, "e9": validate_e9}[schema]
         for base_index in range(count):
             base = make_base_event(base_index, schema, rng)
+            # CR-0009 / schema v1.1: `metadata.schema_version` is now an enum {k12_core, e9_extended}
+            # while make_base_event still stamps the legacy "1.0" (mutators.py is outside this task's
+            # allow-list). The funnel normalises it here; P02.1 should move this into the single
+            # base-event factory so both paths agree.
+            base["metadata"]["schema_version"] = "k12_core" if schema == "k12" else "e9_extended"
             for mutator in applicable_mutators(schema):
                 totals["Ngen"] += 1
                 by_class[mutator]["generated"] += 1

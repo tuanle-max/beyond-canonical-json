@@ -1,0 +1,14 @@
+# run_id: 20261106T032548Z_P01.2b-funnel-rerun
+# task_id: P01.2b-funnel-rerun
+# command: python3 scripts/gen_funnel_demo.py --boo /repo/crates/boo/target/release/boo
+# cwd: /repo
+# started_utc: 2026-11-06T03:25:48Z
+# seed: 42
+# --- output ---
+funnel: {"Nacc": 6750, "Neq": 6250, "Ngen": 7900, "Ninvalid": 1000, "Nneq": 0, "Nrej": 150, "Nund": 500}
+identities: {"Nacc = Neq + Nneq + Nund": true, "Ngen = Nacc + Nrej + Ninvalid": true, "Ngen == 7900": true}
+reject_reasons: {"M10:AmbiguousCompound": 150}
+by_schema: {"e9": {"Abstain": 150, "Eq": 2400, "Neq": 0, "accepted": 2550, "generated": 3000, "invalid": 300, "parse_error": 0, "reject": 150}, "k12": {"Abstain": 350, "Eq": 3850, "Neq": 0, "accepted": 4200, "generated": 4900, "invalid": 700, "parse_error": 0, "reject": 0}}
+wrote derived/funnel_demo.json
+# --- end: exit_code=0 ---
+# finished_utc: 2026-11-06T03:32:38Z

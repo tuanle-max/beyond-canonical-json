@@ -208,3 +208,73 @@ git diff cf2c47d..HEAD --name-only | grep -E "^(tex|schema|pins|vectors|py/canon
 4. `derived/funnel_demo.json` là **demo** (700+300 base) — con số chính thức của paper sẽ là corpus
    P02; số ở đây chỉ chứng minh funnel + identities + đường ống chạy đúng.
 
+
+---
+
+## 13. Addendum — P01.2b (2026-11-08, executed as remediation of PD-0001)
+
+> **P01.2b executed as remediation of PD-0001; funnel re-run supersedes the 2026-11-07 demo numbers.**
+
+### 13.1 Phạm vi đã thực thi
+
+| Mục | Nội dung | Trạng thái |
+|---|---|---|
+| (a) | Test odd-node Merkle cho 1/3/5 lá khớp §2.M (promote, không duplicate, không zero-pad) — đặt trong `py/canon/tests/test_pipeline.py` (file đã tồn tại) | **DONE** — `test_merkle_odd_node_rule_for_1_2_3_5_leaves`, `test_merkle_root_is_order_sensitive` |
+| (b) | Test StatusCode registry §2.S: int/bytes/str alias hợp lệ + `ValueError` ngoài registry — trong `test_pipeline.py` | **DONE** — kèm thay đổi `pipeline.py` (xem §13.2) |
+| (c) | Addendum này, ghi rõ P01.2b là remediation của PD-0001 và funnel re-run thay thế số liệu demo 2026-11-07 | **DONE** (mục này) |
+
+### 13.2 Thay đổi code: §2.S StatusCode registry
+
+`pipeline._status_code_bytes` trước đây nhận **mọi** `str` (UTF-8 hoá nguyên văn) và **mọi** `bytes`
+(không giới hạn độ dài) — tức là một chuỗi trạng thái lạ vẫn được hash như chính nó. Theo §2.S:
+
+```
+STATUS_CODE_REGISTRY = {REVOCATION: 0x01, SUSPENSION: 0x02, REINSTATEMENT: 0x03}
+nhận: int 0..255 (raw byte) | bytes đúng 1 byte | str alias {revoked, suspended, reinstated}
+      (case-insensitive, trim)
+khác ⇒ ValueError
+```
+
+Đây là **thay đổi hành vi**: một alias lạ (ví dụ `"PAID"`) giờ là `ValueError` thay vì được hash.
+Test P01.3 `test_nonce_evolution_...` đã được cập nhật tương ứng (dùng `"revoked"`/`"REINSTATED"`),
+và thêm 2 test tham số hoá: 9 dạng hợp lệ, 10 dạng bị từ chối.
+
+### 13.3 Funnel re-run
+
+```
+run_id : 20261106T032548Z_P01.2b-funnel-rerun   (new_run.sh, SEED=42, container p005)
+log    : 43e01f994b87ecee2baa54858c7779c0f39d41e1ac61b305f27763e05f3bd7e7
+
+funnel     : {"Nacc": 6750, "Neq": 6250, "Ngen": 7900, "Ninvalid": 1000,
+              "Nneq": 0, "Nrej": 150, "Nund": 500}
+identities : Ngen = Nacc+Nrej+Ninvalid ✓ ; Nacc = Neq+Nneq+Nund ✓ ; Ngen == 7900 ✓
+```
+
+**Kết quả trùng khít lần chạy 2026-11-07** và `derived/funnel_demo.json` **byte-identical**
+(`73ba23b9…`) — đúng như dự đoán: `T_S`/`mutators`/schema không đổi trong P01.2b, nên con số không
+thể khác. Vì vậy câu "supersedes" ở đầu mục này được hiểu là **run mới là bản ghi chính thức**, còn
+giá trị thì không đổi; nếu Lead kỳ vọng số khác thì đó là dấu hiệu schema v1.1 đã phải thay đổi
+hành vi T_S — hiện **chưa có** `business_rules.md` v1.1 trong repo.
+
+### 13.4 Phần P01.2b KHÔNG thực thi được (chặn, cần Lead)
+
+Prompt P01.2b gốc ("schema v1.1 + trace corrections + funnel re-run + guards") **không có trong
+thông điệp của Lead** — chỉ 3 bổ sung (a)(b)(c) được gửi. Ba mục sau vì thế vẫn mở:
+
+| Mục | Lý do chặn |
+|---|---|
+| schema v1.1 | `schema/*` nằm trong CẤM của mọi prompt agent; cần Lead cấp file |
+| `business_rules.md` v1.1 | Lead-owned (`VERSION 1.0` hiện tại); là điều kiện chặn theo gói việc IV.2 |
+| SCHEMA_TRACE corrections | `docs/SCHEMA_TRACE.md` CẤM với agent |
+
+Nếu Lead còn phần khác của P01.2b (ví dụ đổi T_S theo v1.1), xin gửi lại nguyên văn — agent sẽ chạy
+tiếp và re-run funnel khi đó, vì lúc ấy số liệu mới thực sự thay đổi.
+
+### 13.5 Hash sau P01.2b
+
+```
+py/canon/pipeline.py             ebb6798a9ade1c951011aa7decb3cb3592d631c7022c01c112fad444e6e01500
+py/canon/tests/test_pipeline.py  a2b467cdbd7ec2f095f872f7f6c264778a996d5f79dd30d21cb82976d09fbd54
+derived/funnel_demo.json       73ba23b96a833b77da568b0e966dc40d9fdb633890ed65ad238036d5722a075a (không đổi)
+```
+

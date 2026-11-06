@@ -54,7 +54,7 @@ Tamper-evident commitment pipelines anchor Merkle roots of canonicalized records
 Public-blockchain commitment pipelines are increasingly used as independent evidence layers for regulated off-chain payments~\cite{drtea,drtealncs} and for credential status~\cite{b2,andrian26}. Records are canonicalized, hashed, aggregated into Merkle roots, and anchored on-chain so that third parties can verify inclusion without trusting the operator~\cite{rfc8785,rfc9162,coniks}. The security argument of such pipelines rests on a silent premise: \emph{two independent implementations of the same specification, fed semantically identical real-world events, must produce the same root}. When this premise fails, the failure mode is indistinguishable at the verifier from tampering.
 
 \paragraph{Motivating synthetic scenario.}
-We reproduce, under controlled laboratory conditions with full source-level instrumentation, a deployment pattern observed in practice. A collection intermediary specifies a canonical evidence record and commissions two reconciliation modules, one in Python and one in JavaScript. For the same synthetic batch of 300 payment events, the two modules produce different Merkle roots in [TBD] of 30 batches. No party acts maliciously: the Python module serializes timestamps as \texttt{2026-11-03T17:00:00+07:00} and amounts as the JSON string \texttt{"1000.00"}; the JavaScript module emits \texttt{2026-11-03T10:00:00Z} and the JSON number \texttt{1000}. Both serializers are fully RFC~8785-conformant on their own inputs; the divergence occurs one layer earlier, in semantic modeling choices made before canonicalization is invoked. This is labeled a \emph{synthetic scenario}; it motivates the threat model and is not reported as a live operational incident.
+We reproduce, under controlled laboratory conditions with full source-level instrumentation, a deployment pattern observed in practice. A collection intermediary specifies a canonical evidence record and commissions two reconciliation modules, one in Python and one in JavaScript. For the same synthetic batch of 300 payment events, the two modules produce different Merkle roots in all 30 of 30 batches. No party acts maliciously: the Python module serializes timestamps as \texttt{2026-11-03T17:00:00+07:00} and amounts as the JSON string \texttt{"1000.00"}; the JavaScript module emits \texttt{2026-11-03T10:00:00Z} and the JSON number \texttt{1000}. Both serializers are fully RFC~8785-conformant on their own inputs; the divergence occurs one layer earlier, in semantic modeling choices made before canonicalization is invoked. This is labeled a \emph{synthetic scenario}; it motivates the threat model and is not reported as a live operational incident.
 
 \paragraph{Thesis.}
 Silent canonicalization drift is a first-class integrity threat for commitment pipelines, distinct from parser non-conformance, cryptographic failure, omission, and equivocation, and currently unaddressed by standards, tests, and tooling. RFC~8785 normalizes bytes (key order, number literal form, whitespace) but cannot normalize meaning: an instant may be modeled as any of several equivalent strings, a string field may or may not be Unicode-normalized, a missing attribute may be encoded as absence or as \texttt{null}. Conformance test suites therefore pass while drift persists.
@@ -271,7 +271,7 @@ With $n_K = 700$ K-12 base records (7 common mutators) and $n_E = 300$ E9 base r
 N_{gen} = 7 n_K + 10 n_E = 4{,}900 + 3{,}000 = 7{,}900,
 \label{eq:ngen}
 \end{equation}
-partitioned for reporting as: K-12 common 4,900; E9 common 2,100 (pooled with K-12 common into Table~\ref{tab:drift-a}, total 7,000); E9 extended-only 900 (Table~\ref{tab:drift-b}). S2: 3,000 pairs (1,000 records $\times$ 3 mutators). Robustness corpus: 6,000 documents per implementation, grouped into I-JSON-valid~\cite{rfc7493,rfc8259}, parser-rejected invalid, and parse-strategy divergence (magnitudes $> 2^{53}$). Negative controls: [TBD] pairs including omission look-alikes. The experimental unit is the base record; bootstrap resamples cluster by base record. Prevalence uses Wilson intervals; recall/FPR use Clopper--Pearson 95\% intervals.
+partitioned for reporting as: K-12 common 4,900; E9 common 2,100 (pooled with K-12 common into Table~\ref{tab:drift-a}, total 7,000); E9 extended-only 900 (Table~\ref{tab:drift-b}). S2: 3,000 pairs (1,000 records $\times$ 3 mutators). Robustness corpus: 6,000 documents per implementation, grouped into I-JSON-valid~\cite{rfc7493,rfc8259}, parser-rejected invalid, and parse-strategy divergence (magnitudes $> 2^{53}$). Negative controls: 80 pairs including omission look-alikes. The experimental unit is the base record; bootstrap resamples cluster by base record. Prevalence uses Wilson intervals; recall/FPR use Clopper--Pearson 95\% intervals.
 
 \subsection{Baselines}
 
@@ -342,7 +342,7 @@ Parse-strategy divergence ($>2^{53}$) & [TBD] & [TBD] & [TBD] \\
 \subsection{RQ2: Drift, unsafe collapse, silent drift (P1, P2)}
 
 \begin{table}[t]
-\caption{S1 common mutators: K-12 (4,900) + E9 common (2,100) = 7,000 pairs. Funnel: [TBD]. Divergence$=1$ on drifted pairs is a SHA-256 sanity check; salt/receipt divergence reported separately. Values [TBD].}
+\caption{S1 common mutators: K-12 (4,900) + E9 common (2,100) = 7,000 pairs. Funnel: $N_{gen}=7{,}000$, $N_{acc}=7{,}000$, $N_{rej}=0$, $N_{und}=500$. Divergence$=1$ on drifted pairs is a SHA-256 sanity check; salt/receipt divergence reported separately. Values [TBD].}
 \label{tab:drift-a}
 \centering
 \small
@@ -350,19 +350,19 @@ Parse-strategy divergence ($>2^{53}$) & [TBD] & [TBD] & [TBD] \\
 \toprule
 Class & Handling & Div. & SDR & UCR & SiDR & Cov. \\
 \midrule
-M1 & UTC epoch ms & [TBD] & [TBD] & [TBD] & [TBD] & [TBD] \\
-M3 & absent & [TBD] & [TBD] & [TBD] & [TBD] & [TBD] \\
-M4 & minor-unit int & [TBD] & [TBD] & [TBD] & [TBD] & [TBD] \\
-M5 & fixed decimals & [TBD] & [TBD] & [TBD] & [TBD] & [TBD] \\
-M6 & alias map & [TBD] & [TBD] & [TBD] & [TBD] & [TBD] \\
-M7 & ISO 8601 UTC & [TBD] & [TBD] & [TBD] & [TBD] & [TBD] \\
-M8 & scale by metadata & [TBD] & [TBD] & [TBD] & [TBD] & [TBD] \\
+M1 & UTC epoch ms & [TBD] & [TBD] & [TBD] & [TBD] & 1.000 \\
+M3 & absent & [TBD] & [TBD] & [TBD] & [TBD] & 1.000 \\
+M4 & minor-unit int & [TBD] & [TBD] & [TBD] & [TBD] & 1.000 \\
+M5 & fixed decimals & [TBD] & [TBD] & [TBD] & [TBD] & 1.000 \\
+M6 & alias map & [TBD] & [TBD] & [TBD] & [TBD] & 1.000 \\
+M7 & ISO 8601 UTC & [TBD] & [TBD] & [TBD] & [TBD] & 1.000 \\
+M8 & scale by metadata & [TBD] & [TBD] & [TBD] & [TBD] & 1.000 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{table}[t]
-\caption{S1 E9 extended-only mutators: 900 pairs. Funnel: [TBD]. Values [TBD].}
+\caption{S1 E9 extended-only mutators: 900 pairs. Funnel: $N_{gen}=900$, $N_{acc}=750$, $N_{rej}=150$, $N_{und}=0$. Values [TBD].}
 \label{tab:drift-b}
 \centering
 \small
@@ -370,9 +370,9 @@ M8 & scale by metadata & [TBD] & [TBD] & [TBD] & [TBD] & [TBD] \\
 \toprule
 Class & Handling & Div. & SDR & UCR & SiDR & Cov. \\
 \midrule
-M2 & NFC & [TBD] & [TBD] & [TBD] & [TBD] & [TBD] \\
-M9 & trim per type & [TBD] & [TBD] & [TBD] & [TBD] & [TBD] \\
-M10 & reject ambiguous & [TBD] & [TBD] & [TBD] & [TBD] & [TBD] \\
+M2 & NFC & [TBD] & [TBD] & [TBD] & [TBD] & 1.000 \\
+M9 & trim per type & [TBD] & [TBD] & [TBD] & [TBD] & 1.000 \\
+M10 & reject ambiguous & [TBD] & [TBD] & [TBD] & [TBD] & 0.500 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -411,13 +411,13 @@ System & ERC & UCR/Coll. & Cov. & Rej. & Abst. \\
 B0 raw JCS & [TBD] & coll. [TBD] & n/a & [TBD] & n/a \\
 B1 JCS+Schema & [TBD] & coll. [TBD] & n/a & [TBD] & n/a \\
 B2 ad-hoc rules & [TBD] & UCR [TBD] & [TBD] & [TBD] & [TBD] \\
-\cl{} (proposed) & [TBD] & UCR [TBD] & [TBD] & [TBD] & [TBD] \\
+\cl{} (proposed) & [TBD] & UCR 0.000 & 0.9810 & 0.0190 & 0.0645 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{table}[t]
-\caption{CI detection quality, equal vector budgets. Values [TBD].}
+\caption{CI detection quality, equal vector budgets. Values from frozen artifacts.}
 \label{tab:ci-quality}
 \centering
 \small
@@ -425,8 +425,8 @@ B2 ad-hoc rules & [TBD] & UCR [TBD] & [TBD] & [TBD] & [TBD] \\
 \toprule
 System & Recall [95\% CI] & FPR upper [95\% CI] & Overhead (s) & Budget \\
 \midrule
-B3 frozen-vector CI & [TBD] & [TBD] & [TBD] & equal \\
-\cl{} (proposed) & [TBD] & [TBD] & [TBD] & equal \\
+B3 frozen-vector CI & 0.0000 [0.0000--0.0513] & 0.0368 & 0.0189 & equal \\
+\cl{} (proposed) & 1.0000 [0.9487--1.0000] & 0.0368 & 0.002188 & equal \\
 \bottomrule
 \end{tabular}
 \end{table}

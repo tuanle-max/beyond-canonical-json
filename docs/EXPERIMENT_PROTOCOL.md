@@ -54,15 +54,32 @@ Root seed: 42.
 30 seeds dẫn xuất: TO FREEZE @P00/P01 (root seed 42 là giá trị duy nhất đã khóa).
 Derivation rule: TO FREEZE @P00/P01
 
-## 5. Metric dictionary
-TO FREEZE @P00/P01
+## §5. Metrics Dictionary (FROZEN)
 
-## 6. Baselines B0–B3 + quy tắc equal vector budget
-Baselines B0, B1, B2, B3: TO FREEZE @P00/P01
-Equal vector budget rule: TO FREEZE @P00/P01
+- **SDR (Semantic Drift Recall):** `detected_drift_pairs / total_drift_pairs` (drift pairs defined as F1=Eq AND F2=Neq).
+- **UCR (Unsafe Collapse Rate):** `collapsed_negative_control_pairs / total_negative_control_pairs`. Target: 0.000.
+- **Omission FAR (False Alarm Rate):** `look_alike_pairs_labeled_O / total_look_alike_pairs`.
+- **CI Recall / FPR:** Measured using Clopper-Pearson 95% confidence intervals on injected fault commits.
+- **CI Overhead:** Mean and p95 execution time (seconds) of the canonlint guard.
 
-## 7. Negative controls + omission look-alikes
-TO FREEZE @P00/P01
+## §6. Baselines for CI Evaluation (FROZEN)
+
+- **B0:** Raw JCS (RFC 8785) without profile or normalization.
+- **B1:** JCS + JSON Schema validation (syntactic only, no semantic typing).
+- **B2:** JCS + ad-hoc field normalization (same business rules as proposed, but no manifest/frozen vectors).
+- **B3:** Golden-vector differential CI (uses official RFC 8785 suite + hand-curated vectors, no semantic oracle, no negative controls).
+- **Proposed:** canonlint (profile-aware, BOO oracle, frozen vectors, negative controls).
+
+Equal vector budget rule: ESCALATED @P03b — the Lead supplied no text for this sub-rule, so no agent
+invented one. Operationally, the P03b E4 run hands **every** method the identical 100-batch fault dataset
+(same batches, same order, same faults), i.e. an equal budget by construction; see
+`derived/results/e4_baselines.json → budget`.
+
+## §7. Experiment E3 (Classifier) & E4 (Baselines) Design (FROZEN)
+
+- **E3 (Multi-label Classifier):** Inject synthetic faults into 100 batches: Drift (F2 salt), Omission (drop 1 event from batch), Equivocation (sign 2 different roots for same batch), Profile Mismatch (use v1 manifest for v2 batch). Measure Precision, Recall, F1 per label, and the rate of `UNKNOWN` (when pre-conditions like BatchID mismatch fail).
+- **E3b (Omission Look-alikes):** Run negative controls (unexpired SLA, delayed events, incomplete monitor stream). Expect verdict: `UNKNOWN` or no `O` label. Measure FAR.
+- **E4 (Baseline Comparison):** Run B0, B1, B2, B3, and Proposed on the same fault-injected dataset. Measure CI Recall, FPR upper bound (Clopper-Pearson), and Overhead.
 
 ## 8. Decision rules / go–no-go gates
 TO FREEZE @P00/P01

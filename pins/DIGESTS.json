@@ -1,6 +1,14 @@
 {
   "pinned_at_utc": "2026-11-08T00:00:00Z",
   "pinned_by": "agent-P01.4b (rust digests + refresh, Lead-approved 2026-11-08)",
+  "schema_version": "1.1 (P03b block; Lead decision D4 — schema digests recorded)",
+  "schema": {
+    "k12_core": "af23dba8cebe2a57a04cbca634654b5500525f31256f4554fd2d26ae4555010d",
+    "e9_extended": "4ccfe4dedc9e446a21aa9d9636c141b552f2436d5575a3de46da8218e2555452"
+  },
+  "canon": {
+    "pipeline_py": "7d8441ad73afc758a9bb90c5ed2ae825d734a45bbd35e9cee26b15a02ac96b59"
+  },
   "python": {
     "package": "rfc8785",
     "version": "0.1.3",

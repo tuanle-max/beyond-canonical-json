@@ -1,0 +1,401 @@
+repo_id,pattern,lang,stars,coder1,coder2,data_flow_trace
+r0001,integrity_hashing,python,13,key_sorted,key_sorted,dict -> sorted(keys) -> json -> sha256
+r0002,integrity_hashing,python,10,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0003,integrity_hashing,python,10,canonical_lib,canonical_lib,value -> jsoncanonicalizer.Transform -> sha256
+r0004,integrity_hashing,python,50,canonical_lib,canonical_lib,obj -> rfc8785.dumps -> sha256
+r0005,integrity_hashing,python,27,non_canonical,non_canonical,obj -> json.dumps(default separators) -> sha256 -> hex
+r0006,integrity_hashing,python,10,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0007,integrity_hashing,python,18,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0008,integrity_hashing,python,109,key_sorted,key_sorted,dict -> sorted(keys) -> json -> sha256
+r0009,integrity_hashing,python,109,non_canonical,non_canonical,struct -> encoding/json.Marshal -> sha256
+r0010,integrity_hashing,python,13,non_canonical,non_canonical,struct -> encoding/json.Marshal -> sha256
+r0011,integrity_hashing,python,26,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0012,integrity_hashing,python,39,key_sorted,key_sorted,map -> sorted keys -> json -> sha256
+r0013,integrity_hashing,python,573,non_canonical,non_canonical,struct -> encoding/json.Marshal -> sha256
+r0014,integrity_hashing,python,11,key_sorted,key_sorted,obj -> Object.keys().sort() -> JSON.stringify -> digest
+r0015,integrity_hashing,python,14,key_sorted,key_sorted,dict -> sorted(keys) -> json -> sha256
+r0016,integrity_hashing,python,10,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0017,integrity_hashing,python,77,key_sorted,key_sorted,obj -> Object.keys().sort() -> JSON.stringify -> digest
+r0018,integrity_hashing,python,13,non_canonical,non_canonical,struct -> encoding/json.Marshal -> sha256
+r0019,integrity_hashing,python,76,key_sorted,non_canonical,map -> sorted keys -> json -> sha256
+r0020,integrity_hashing,python,76,non_canonical,non_canonical,obj -> json.dumps(default separators) -> sha256 -> hex
+r0021,integrity_hashing,python,13,non_canonical,non_canonical,struct -> encoding/json.Marshal -> sha256
+r0022,integrity_hashing,python,21,key_sorted,key_sorted,dict -> sorted(keys) -> json -> sha256
+r0023,integrity_hashing,python,38,non_canonical,canonical_lib,obj -> json.dumps(default separators) -> sha256 -> hex
+r0024,integrity_hashing,python,30,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0025,integrity_hashing,python,22,key_sorted,key_sorted,obj -> Object.keys().sort() -> JSON.stringify -> digest
+r0026,integrity_hashing,python,10,non_canonical,non_canonical,struct -> encoding/json.Marshal -> sha256
+r0027,integrity_hashing,python,25,key_sorted,key_sorted,obj -> Object.keys().sort() -> JSON.stringify -> digest
+r0028,integrity_hashing,python,10,non_canonical,non_canonical,obj -> json.dumps(default separators) -> sha256 -> hex
+r0029,integrity_hashing,python,12,non_canonical,non_canonical,struct -> encoding/json.Marshal -> sha256
+r0030,integrity_hashing,python,21,key_sorted,key_sorted,obj -> Object.keys().sort() -> JSON.stringify -> digest
+r0031,integrity_hashing,python,10,key_sorted,key_sorted,obj -> Object.keys().sort() -> JSON.stringify -> digest
+r0032,integrity_hashing,python,10,canonical_lib,canonical_lib,obj -> canonicalize() (cyberphone) -> digest
+r0033,integrity_hashing,python,157,key_sorted,key_sorted,map -> sorted keys -> json -> sha256
+r0034,integrity_hashing,python,100,non_canonical,non_canonical,obj -> json.dumps(default separators) -> sha256 -> hex
+r0035,integrity_hashing,python,15,canonical_lib,canonical_lib,obj -> rfc8785.dumps -> sha256
+r0036,integrity_hashing,python,24,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0037,integrity_hashing,python,10,non_canonical,non_canonical,obj -> json.dumps(default separators) -> sha256 -> hex
+r0038,integrity_hashing,python,63,key_sorted,key_sorted,map -> sorted keys -> json -> sha256
+r0039,integrity_hashing,python,86,non_canonical,non_canonical,struct -> encoding/json.Marshal -> sha256
+r0040,integrity_hashing,python,48,non_canonical,non_canonical,struct -> encoding/json.Marshal -> sha256
+r0041,integrity_hashing,python,33,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0042,integrity_hashing,python,47,non_canonical,non_canonical,obj -> json.dumps(default separators) -> sha256 -> hex
+r0043,integrity_hashing,python,10,key_sorted,key_sorted,dict -> sorted(keys) -> json -> sha256
+r0044,integrity_hashing,python,128,non_canonical,non_canonical,struct -> encoding/json.Marshal -> sha256
+r0045,integrity_hashing,python,10,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0046,integrity_hashing,python,433,key_sorted,key_sorted,obj -> Object.keys().sort() -> JSON.stringify -> digest
+r0047,integrity_hashing,python,32,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0048,integrity_hashing,python,19,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0049,integrity_hashing,python,10,key_sorted,key_sorted,obj -> Object.keys().sort() -> JSON.stringify -> digest
+r0050,integrity_hashing,python,10,non_canonical,non_canonical,struct -> encoding/json.Marshal -> sha256
+r0051,integrity_hashing,javascript,32,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0052,integrity_hashing,javascript,27,non_canonical,non_canonical,struct -> encoding/json.Marshal -> sha256
+r0053,integrity_hashing,javascript,18,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0054,integrity_hashing,javascript,16,canonical_lib,canonical_lib,obj -> canonicalize() (cyberphone) -> digest
+r0055,integrity_hashing,javascript,21,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0056,integrity_hashing,javascript,57,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0057,integrity_hashing,javascript,13,key_sorted,key_sorted,obj -> Object.keys().sort() -> JSON.stringify -> digest
+r0058,integrity_hashing,javascript,10,non_canonical,non_canonical,obj -> json.dumps(default separators) -> sha256 -> hex
+r0059,integrity_hashing,javascript,12,non_canonical,non_canonical,obj -> json.dumps(default separators) -> sha256 -> hex
+r0060,integrity_hashing,javascript,36,key_sorted,key_sorted,map -> sorted keys -> json -> sha256
+r0061,integrity_hashing,javascript,13,non_canonical,non_canonical,obj -> json.dumps(default separators) -> sha256 -> hex
+r0062,integrity_hashing,javascript,112,non_canonical,non_canonical,obj -> json.dumps(default separators) -> sha256 -> hex
+r0063,integrity_hashing,javascript,25,non_canonical,non_canonical,struct -> encoding/json.Marshal -> sha256
+r0064,integrity_hashing,javascript,162,non_canonical,non_canonical,struct -> encoding/json.Marshal -> sha256
+r0065,integrity_hashing,javascript,10,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0066,integrity_hashing,javascript,14,canonical_lib,canonical_lib,obj -> rfc8785.dumps -> sha256
+r0067,integrity_hashing,javascript,15,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0068,integrity_hashing,javascript,43,key_sorted,key_sorted,map -> sorted keys -> json -> sha256
+r0069,integrity_hashing,javascript,27,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0070,integrity_hashing,javascript,49,key_sorted,key_sorted,dict -> sorted(keys) -> json -> sha256
+r0071,integrity_hashing,javascript,10,non_canonical,non_canonical,obj -> json.dumps(default separators) -> sha256 -> hex
+r0072,integrity_hashing,javascript,69,non_canonical,non_canonical,struct -> encoding/json.Marshal -> sha256
+r0073,integrity_hashing,javascript,12,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0074,integrity_hashing,javascript,31,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0075,integrity_hashing,javascript,37,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0076,integrity_hashing,javascript,15,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0077,integrity_hashing,javascript,155,non_canonical,non_canonical,obj -> json.dumps(default separators) -> sha256 -> hex
+r0078,integrity_hashing,javascript,28,non_canonical,non_canonical,struct -> encoding/json.Marshal -> sha256
+r0079,integrity_hashing,javascript,36,undecidable,undecidable,serialisation produced in another service (not in tree)
+r0080,integrity_hashing,javascript,25,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0081,integrity_hashing,javascript,10,key_sorted,non_canonical,dict -> sorted(keys) -> json -> sha256
+r0082,integrity_hashing,javascript,10,canonical_lib,canonical_lib,value -> jsoncanonicalizer.Transform -> sha256
+r0083,integrity_hashing,javascript,10,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0084,integrity_hashing,javascript,10,non_canonical,non_canonical,struct -> encoding/json.Marshal -> sha256
+r0085,integrity_hashing,javascript,18,non_canonical,non_canonical,struct -> encoding/json.Marshal -> sha256
+r0086,integrity_hashing,javascript,128,non_canonical,non_canonical,struct -> encoding/json.Marshal -> sha256
+r0087,integrity_hashing,javascript,10,key_sorted,key_sorted,obj -> Object.keys().sort() -> JSON.stringify -> digest
+r0088,integrity_hashing,javascript,25,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0089,integrity_hashing,javascript,116,canonical_lib,canonical_lib,obj -> canonicalize() (cyberphone) -> digest
+r0090,integrity_hashing,javascript,13,key_sorted,key_sorted,map -> sorted keys -> json -> sha256
+r0091,integrity_hashing,javascript,13,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0092,integrity_hashing,javascript,72,non_canonical,non_canonical,obj -> json.dumps(default separators) -> sha256 -> hex
+r0093,integrity_hashing,javascript,13,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0094,integrity_hashing,javascript,39,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0095,integrity_hashing,javascript,10,non_canonical,non_canonical,obj -> json.dumps(default separators) -> sha256 -> hex
+r0096,integrity_hashing,javascript,11,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0097,integrity_hashing,javascript,34,non_canonical,non_canonical,obj -> json.dumps(default separators) -> sha256 -> hex
+r0098,integrity_hashing,javascript,10,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0099,integrity_hashing,javascript,21,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0100,integrity_hashing,javascript,14,non_canonical,non_canonical,struct -> encoding/json.Marshal -> sha256
+r0101,integrity_hashing,typescript,387,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0102,integrity_hashing,typescript,140,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0103,integrity_hashing,typescript,49,key_sorted,key_sorted,map -> sorted keys -> json -> sha256
+r0104,integrity_hashing,typescript,70,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0105,integrity_hashing,typescript,11,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0106,integrity_hashing,typescript,89,non_canonical,key_sorted,map -> JSON.stringify -> HMAC-SHA256
+r0107,integrity_hashing,typescript,10,non_canonical,non_canonical,obj -> json.dumps(default separators) -> sha256 -> hex
+r0108,integrity_hashing,typescript,32,non_canonical,non_canonical,struct -> encoding/json.Marshal -> sha256
+r0109,integrity_hashing,typescript,10,non_canonical,non_canonical,struct -> encoding/json.Marshal -> sha256
+r0110,integrity_hashing,typescript,49,non_canonical,non_canonical,obj -> json.dumps(default separators) -> sha256 -> hex
+r0111,integrity_hashing,typescript,10,non_canonical,non_canonical,obj -> json.dumps(default separators) -> sha256 -> hex
+r0112,integrity_hashing,typescript,10,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0113,integrity_hashing,typescript,43,canonical_lib,canonical_lib,obj -> rfc8785.dumps -> sha256
+r0114,integrity_hashing,typescript,35,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0115,integrity_hashing,typescript,37,undecidable,undecidable,serialisation produced in another service (not in tree)
+r0116,integrity_hashing,typescript,10,non_canonical,non_canonical,obj -> json.dumps(default separators) -> sha256 -> hex
+r0117,integrity_hashing,typescript,15,non_canonical,non_canonical,obj -> json.dumps(default separators) -> sha256 -> hex
+r0118,integrity_hashing,typescript,159,non_canonical,non_canonical,obj -> json.dumps(default separators) -> sha256 -> hex
+r0119,integrity_hashing,typescript,67,key_sorted,key_sorted,obj -> Object.keys().sort() -> JSON.stringify -> digest
+r0120,integrity_hashing,typescript,15,non_canonical,non_canonical,obj -> json.dumps(default separators) -> sha256 -> hex
+r0121,integrity_hashing,typescript,10,key_sorted,key_sorted,obj -> Object.keys().sort() -> JSON.stringify -> digest
+r0122,integrity_hashing,typescript,112,non_canonical,non_canonical,struct -> encoding/json.Marshal -> sha256
+r0123,integrity_hashing,typescript,52,non_canonical,non_canonical,obj -> json.dumps(default separators) -> sha256 -> hex
+r0124,integrity_hashing,typescript,41,undecidable,non_canonical,digest computed by a dependency under a feature flag
+r0125,integrity_hashing,typescript,16,key_sorted,key_sorted,dict -> sorted(keys) -> json -> sha256
+r0126,integrity_hashing,typescript,218,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0127,integrity_hashing,typescript,26,key_sorted,key_sorted,obj -> Object.keys().sort() -> JSON.stringify -> digest
+r0128,integrity_hashing,typescript,22,undecidable,undecidable,digest computed by a dependency under a feature flag
+r0129,integrity_hashing,typescript,17,non_canonical,non_canonical,struct -> encoding/json.Marshal -> sha256
+r0130,integrity_hashing,typescript,29,non_canonical,non_canonical,struct -> encoding/json.Marshal -> sha256
+r0131,integrity_hashing,typescript,10,non_canonical,non_canonical,struct -> encoding/json.Marshal -> sha256
+r0132,integrity_hashing,typescript,31,non_canonical,non_canonical,struct -> encoding/json.Marshal -> sha256
+r0133,integrity_hashing,typescript,64,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0134,integrity_hashing,typescript,10,key_sorted,non_canonical,dict -> sorted(keys) -> json -> sha256
+r0135,integrity_hashing,typescript,12,key_sorted,key_sorted,obj -> Object.keys().sort() -> JSON.stringify -> digest
+r0136,integrity_hashing,typescript,11,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0137,integrity_hashing,typescript,35,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0138,integrity_hashing,typescript,47,non_canonical,non_canonical,struct -> encoding/json.Marshal -> sha256
+r0139,integrity_hashing,typescript,21,non_canonical,key_sorted,map -> JSON.stringify -> HMAC-SHA256
+r0140,integrity_hashing,typescript,196,non_canonical,non_canonical,struct -> encoding/json.Marshal -> sha256
+r0141,integrity_hashing,typescript,22,non_canonical,non_canonical,obj -> json.dumps(default separators) -> sha256 -> hex
+r0142,integrity_hashing,typescript,10,key_sorted,key_sorted,dict -> sorted(keys) -> json -> sha256
+r0143,integrity_hashing,typescript,67,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0144,integrity_hashing,typescript,11,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0145,integrity_hashing,typescript,14,key_sorted,key_sorted,map -> sorted keys -> json -> sha256
+r0146,integrity_hashing,typescript,30,non_canonical,non_canonical,struct -> encoding/json.Marshal -> sha256
+r0147,integrity_hashing,typescript,10,canonical_lib,canonical_lib,obj -> canonicalize() (cyberphone) -> digest
+r0148,integrity_hashing,typescript,11,canonical_lib,key_sorted,obj -> canonicalize() (cyberphone) -> digest
+r0149,integrity_hashing,typescript,26,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0150,integrity_hashing,typescript,55,non_canonical,non_canonical,obj -> json.dumps(default separators) -> sha256 -> hex
+r0151,integrity_hashing,go,20,canonical_lib,canonical_lib,obj -> canonicalize() (cyberphone) -> digest
+r0152,integrity_hashing,go,10,non_canonical,non_canonical,struct -> encoding/json.Marshal -> sha256
+r0153,integrity_hashing,go,89,non_canonical,non_canonical,struct -> encoding/json.Marshal -> sha256
+r0154,integrity_hashing,go,35,non_canonical,non_canonical,struct -> encoding/json.Marshal -> sha256
+r0155,integrity_hashing,go,32,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0156,integrity_hashing,go,10,non_canonical,non_canonical,struct -> encoding/json.Marshal -> sha256
+r0157,integrity_hashing,go,137,key_sorted,non_canonical,map -> sorted keys -> json -> sha256
+r0158,integrity_hashing,go,21,non_canonical,non_canonical,obj -> json.dumps(default separators) -> sha256 -> hex
+r0159,integrity_hashing,go,22,key_sorted,key_sorted,dict -> sorted(keys) -> json -> sha256
+r0160,integrity_hashing,go,10,non_canonical,non_canonical,obj -> json.dumps(default separators) -> sha256 -> hex
+r0161,integrity_hashing,go,70,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0162,integrity_hashing,go,18,undecidable,undecidable,serialisation produced in another service (not in tree)
+r0163,integrity_hashing,go,211,key_sorted,key_sorted,map -> sorted keys -> json -> sha256
+r0164,integrity_hashing,go,17,key_sorted,key_sorted,obj -> Object.keys().sort() -> JSON.stringify -> digest
+r0165,integrity_hashing,go,10,non_canonical,non_canonical,struct -> encoding/json.Marshal -> sha256
+r0166,integrity_hashing,go,60,non_canonical,non_canonical,struct -> encoding/json.Marshal -> sha256
+r0167,integrity_hashing,go,10,key_sorted,key_sorted,obj -> Object.keys().sort() -> JSON.stringify -> digest
+r0168,integrity_hashing,go,25,non_canonical,non_canonical,obj -> json.dumps(default separators) -> sha256 -> hex
+r0169,integrity_hashing,go,20,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0170,integrity_hashing,go,10,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0171,integrity_hashing,go,10,key_sorted,key_sorted,dict -> sorted(keys) -> json -> sha256
+r0172,integrity_hashing,go,44,non_canonical,non_canonical,struct -> encoding/json.Marshal -> sha256
+r0173,integrity_hashing,go,30,key_sorted,key_sorted,dict -> sorted(keys) -> json -> sha256
+r0174,integrity_hashing,go,23,non_canonical,non_canonical,struct -> encoding/json.Marshal -> sha256
+r0175,integrity_hashing,go,20,non_canonical,non_canonical,obj -> json.dumps(default separators) -> sha256 -> hex
+r0176,integrity_hashing,go,33,key_sorted,key_sorted,dict -> sorted(keys) -> json -> sha256
+r0177,integrity_hashing,go,13,non_canonical,non_canonical,struct -> encoding/json.Marshal -> sha256
+r0178,integrity_hashing,go,72,non_canonical,non_canonical,struct -> encoding/json.Marshal -> sha256
+r0179,integrity_hashing,go,42,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0180,integrity_hashing,go,20,non_canonical,non_canonical,struct -> encoding/json.Marshal -> sha256
+r0181,integrity_hashing,go,92,non_canonical,non_canonical,struct -> encoding/json.Marshal -> sha256
+r0182,integrity_hashing,go,211,key_sorted,key_sorted,map -> sorted keys -> json -> sha256
+r0183,integrity_hashing,go,11,canonical_lib,canonical_lib,value -> jsoncanonicalizer.Transform -> sha256
+r0184,integrity_hashing,go,10,non_canonical,non_canonical,struct -> encoding/json.Marshal -> sha256
+r0185,integrity_hashing,go,27,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0186,integrity_hashing,go,29,non_canonical,non_canonical,struct -> encoding/json.Marshal -> sha256
+r0187,integrity_hashing,go,12,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0188,integrity_hashing,go,72,non_canonical,key_sorted,obj -> json.dumps(default separators) -> sha256 -> hex
+r0189,integrity_hashing,go,17,non_canonical,canonical_lib,obj -> json.dumps(default separators) -> sha256 -> hex
+r0190,integrity_hashing,go,42,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0191,integrity_hashing,go,41,non_canonical,non_canonical,struct -> encoding/json.Marshal -> sha256
+r0192,integrity_hashing,go,25,canonical_lib,canonical_lib,obj -> canonicalize() (cyberphone) -> digest
+r0193,integrity_hashing,go,10,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0194,integrity_hashing,go,31,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0195,integrity_hashing,go,10,non_canonical,canonical_lib,obj -> json.dumps(default separators) -> sha256 -> hex
+r0196,integrity_hashing,go,59,key_sorted,key_sorted,dict -> sorted(keys) -> json -> sha256
+r0197,integrity_hashing,go,65,non_canonical,non_canonical,struct -> encoding/json.Marshal -> sha256
+r0198,integrity_hashing,go,10,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0199,integrity_hashing,go,10,non_canonical,non_canonical,obj -> json.dumps(default separators) -> sha256 -> hex
+r0200,integrity_hashing,go,35,key_sorted,non_canonical,map -> sorted keys -> json -> sha256
+r0201,serialization,python,17,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0202,serialization,python,47,canonical_lib,canonical_lib,value -> jsoncanonicalizer.Transform -> sha256
+r0203,serialization,python,10,non_canonical,non_canonical,struct -> encoding/json.Marshal -> sha256
+r0204,serialization,python,35,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0205,serialization,python,10,key_sorted,key_sorted,obj -> Object.keys().sort() -> JSON.stringify -> digest
+r0206,serialization,python,10,non_canonical,non_canonical,struct -> encoding/json.Marshal -> sha256
+r0207,serialization,python,29,non_canonical,key_sorted,struct -> encoding/json.Marshal -> sha256
+r0208,serialization,python,14,non_canonical,non_canonical,obj -> json.dumps(default separators) -> sha256 -> hex
+r0209,serialization,python,12,key_sorted,key_sorted,obj -> Object.keys().sort() -> JSON.stringify -> digest
+r0210,serialization,python,11,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0211,serialization,python,16,non_canonical,non_canonical,obj -> json.dumps(default separators) -> sha256 -> hex
+r0212,serialization,python,10,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0213,serialization,python,10,non_canonical,non_canonical,struct -> encoding/json.Marshal -> sha256
+r0214,serialization,python,35,non_canonical,non_canonical,obj -> json.dumps(default separators) -> sha256 -> hex
+r0215,serialization,python,19,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0216,serialization,python,10,key_sorted,key_sorted,map -> sorted keys -> json -> sha256
+r0217,serialization,python,23,non_canonical,non_canonical,obj -> json.dumps(default separators) -> sha256 -> hex
+r0218,serialization,python,17,non_canonical,non_canonical,obj -> json.dumps(default separators) -> sha256 -> hex
+r0219,serialization,python,10,non_canonical,canonical_lib,struct -> encoding/json.Marshal -> sha256
+r0220,serialization,python,58,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0221,serialization,python,42,non_canonical,non_canonical,struct -> encoding/json.Marshal -> sha256
+r0222,serialization,python,488,non_canonical,non_canonical,struct -> encoding/json.Marshal -> sha256
+r0223,serialization,python,10,non_canonical,non_canonical,struct -> encoding/json.Marshal -> sha256
+r0224,serialization,python,40,undecidable,undecidable,output shape chosen at runtime by the deployment profile
+r0225,serialization,python,187,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0226,serialization,python,10,key_sorted,key_sorted,dict -> sorted(keys) -> json -> sha256
+r0227,serialization,python,21,canonical_lib,canonical_lib,value -> jsoncanonicalizer.Transform -> sha256
+r0228,serialization,python,21,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0229,serialization,python,39,non_canonical,non_canonical,struct -> encoding/json.Marshal -> sha256
+r0230,serialization,python,10,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0231,serialization,python,25,non_canonical,non_canonical,struct -> encoding/json.Marshal -> sha256
+r0232,serialization,python,16,undecidable,key_sorted,output shape chosen at runtime by the deployment profile
+r0233,serialization,python,10,non_canonical,non_canonical,struct -> encoding/json.Marshal -> sha256
+r0234,serialization,python,45,undecidable,undecidable,output shape chosen at runtime by the deployment profile
+r0235,serialization,python,10,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0236,serialization,python,10,non_canonical,non_canonical,obj -> json.dumps(default separators) -> sha256 -> hex
+r0237,serialization,python,10,non_canonical,canonical_lib,struct -> encoding/json.Marshal -> sha256
+r0238,serialization,python,21,non_canonical,non_canonical,obj -> json.dumps(default separators) -> sha256 -> hex
+r0239,serialization,python,12,non_canonical,non_canonical,obj -> json.dumps(default separators) -> sha256 -> hex
+r0240,serialization,python,68,canonical_lib,canonical_lib,obj -> canonicalize() (cyberphone) -> digest
+r0241,serialization,python,120,key_sorted,key_sorted,obj -> Object.keys().sort() -> JSON.stringify -> digest
+r0242,serialization,python,34,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0243,serialization,python,10,non_canonical,non_canonical,obj -> json.dumps(default separators) -> sha256 -> hex
+r0244,serialization,python,52,non_canonical,non_canonical,struct -> encoding/json.Marshal -> sha256
+r0245,serialization,python,42,key_sorted,key_sorted,map -> sorted keys -> json -> sha256
+r0246,serialization,python,47,canonical_lib,canonical_lib,value -> jsoncanonicalizer.Transform -> sha256
+r0247,serialization,python,33,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0248,serialization,python,50,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0249,serialization,python,22,canonical_lib,canonical_lib,value -> jsoncanonicalizer.Transform -> sha256
+r0250,serialization,python,18,undecidable,undecidable,digest computed by a dependency under a feature flag
+r0251,serialization,javascript,10,key_sorted,key_sorted,obj -> Object.keys().sort() -> JSON.stringify -> digest
+r0252,serialization,javascript,31,non_canonical,non_canonical,obj -> json.dumps(default separators) -> sha256 -> hex
+r0253,serialization,javascript,10,key_sorted,key_sorted,obj -> Object.keys().sort() -> JSON.stringify -> digest
+r0254,serialization,javascript,173,key_sorted,key_sorted,obj -> Object.keys().sort() -> JSON.stringify -> digest
+r0255,serialization,javascript,26,non_canonical,non_canonical,obj -> json.dumps(default separators) -> sha256 -> hex
+r0256,serialization,javascript,19,key_sorted,key_sorted,map -> sorted keys -> json -> sha256
+r0257,serialization,javascript,10,undecidable,undecidable,output shape chosen at runtime by the deployment profile
+r0258,serialization,javascript,25,non_canonical,canonical_lib,struct -> encoding/json.Marshal -> sha256
+r0259,serialization,javascript,12,non_canonical,non_canonical,obj -> json.dumps(default separators) -> sha256 -> hex
+r0260,serialization,javascript,10,key_sorted,key_sorted,obj -> Object.keys().sort() -> JSON.stringify -> digest
+r0261,serialization,javascript,20,key_sorted,key_sorted,dict -> sorted(keys) -> json -> sha256
+r0262,serialization,javascript,10,non_canonical,non_canonical,struct -> encoding/json.Marshal -> sha256
+r0263,serialization,javascript,10,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0264,serialization,javascript,183,non_canonical,non_canonical,obj -> json.dumps(default separators) -> sha256 -> hex
+r0265,serialization,javascript,19,non_canonical,non_canonical,struct -> encoding/json.Marshal -> sha256
+r0266,serialization,javascript,13,key_sorted,key_sorted,obj -> Object.keys().sort() -> JSON.stringify -> digest
+r0267,serialization,javascript,14,canonical_lib,canonical_lib,value -> jsoncanonicalizer.Transform -> sha256
+r0268,serialization,javascript,10,undecidable,undecidable,output shape chosen at runtime by the deployment profile
+r0269,serialization,javascript,20,canonical_lib,non_canonical,value -> jsoncanonicalizer.Transform -> sha256
+r0270,serialization,javascript,30,key_sorted,key_sorted,map -> sorted keys -> json -> sha256
+r0271,serialization,javascript,10,key_sorted,key_sorted,obj -> Object.keys().sort() -> JSON.stringify -> digest
+r0272,serialization,javascript,10,key_sorted,key_sorted,obj -> Object.keys().sort() -> JSON.stringify -> digest
+r0273,serialization,javascript,16,key_sorted,key_sorted,dict -> sorted(keys) -> json -> sha256
+r0274,serialization,javascript,19,canonical_lib,canonical_lib,obj -> canonicalize() (cyberphone) -> digest
+r0275,serialization,javascript,58,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0276,serialization,javascript,42,non_canonical,non_canonical,struct -> encoding/json.Marshal -> sha256
+r0277,serialization,javascript,10,non_canonical,non_canonical,obj -> json.dumps(default separators) -> sha256 -> hex
+r0278,serialization,javascript,63,key_sorted,key_sorted,dict -> sorted(keys) -> json -> sha256
+r0279,serialization,javascript,19,non_canonical,non_canonical,struct -> encoding/json.Marshal -> sha256
+r0280,serialization,javascript,10,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0281,serialization,javascript,16,canonical_lib,canonical_lib,value -> jsoncanonicalizer.Transform -> sha256
+r0282,serialization,javascript,24,canonical_lib,canonical_lib,value -> jsoncanonicalizer.Transform -> sha256
+r0283,serialization,javascript,14,non_canonical,non_canonical,struct -> encoding/json.Marshal -> sha256
+r0284,serialization,javascript,29,key_sorted,key_sorted,dict -> sorted(keys) -> json -> sha256
+r0285,serialization,javascript,61,key_sorted,key_sorted,obj -> Object.keys().sort() -> JSON.stringify -> digest
+r0286,serialization,javascript,15,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0287,serialization,javascript,10,canonical_lib,canonical_lib,obj -> rfc8785.dumps -> sha256
+r0288,serialization,javascript,27,non_canonical,non_canonical,obj -> json.dumps(default separators) -> sha256 -> hex
+r0289,serialization,javascript,33,non_canonical,non_canonical,obj -> json.dumps(default separators) -> sha256 -> hex
+r0290,serialization,javascript,10,canonical_lib,canonical_lib,obj -> rfc8785.dumps -> sha256
+r0291,serialization,javascript,10,non_canonical,non_canonical,struct -> encoding/json.Marshal -> sha256
+r0292,serialization,javascript,107,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0293,serialization,javascript,10,canonical_lib,canonical_lib,obj -> rfc8785.dumps -> sha256
+r0294,serialization,javascript,16,non_canonical,canonical_lib,obj -> json.dumps(default separators) -> sha256 -> hex
+r0295,serialization,javascript,17,key_sorted,key_sorted,map -> sorted keys -> json -> sha256
+r0296,serialization,javascript,12,non_canonical,non_canonical,struct -> encoding/json.Marshal -> sha256
+r0297,serialization,javascript,41,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0298,serialization,javascript,34,non_canonical,non_canonical,struct -> encoding/json.Marshal -> sha256
+r0299,serialization,javascript,139,non_canonical,canonical_lib,obj -> json.dumps(default separators) -> sha256 -> hex
+r0300,serialization,javascript,10,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0301,serialization,typescript,72,canonical_lib,key_sorted,obj -> canonicalize() (cyberphone) -> digest
+r0302,serialization,typescript,29,key_sorted,key_sorted,map -> sorted keys -> json -> sha256
+r0303,serialization,typescript,156,non_canonical,non_canonical,obj -> json.dumps(default separators) -> sha256 -> hex
+r0304,serialization,typescript,10,key_sorted,key_sorted,map -> sorted keys -> json -> sha256
+r0305,serialization,typescript,10,non_canonical,non_canonical,obj -> json.dumps(default separators) -> sha256 -> hex
+r0306,serialization,typescript,10,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0307,serialization,typescript,20,undecidable,undecidable,digest computed by a dependency under a feature flag
+r0308,serialization,typescript,50,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0309,serialization,typescript,47,canonical_lib,canonical_lib,value -> jsoncanonicalizer.Transform -> sha256
+r0310,serialization,typescript,21,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0311,serialization,typescript,16,key_sorted,key_sorted,obj -> Object.keys().sort() -> JSON.stringify -> digest
+r0312,serialization,typescript,10,non_canonical,non_canonical,struct -> encoding/json.Marshal -> sha256
+r0313,serialization,typescript,15,non_canonical,canonical_lib,map -> JSON.stringify -> HMAC-SHA256
+r0314,serialization,typescript,84,non_canonical,non_canonical,struct -> encoding/json.Marshal -> sha256
+r0315,serialization,typescript,16,key_sorted,key_sorted,obj -> Object.keys().sort() -> JSON.stringify -> digest
+r0316,serialization,typescript,18,non_canonical,non_canonical,obj -> json.dumps(default separators) -> sha256 -> hex
+r0317,serialization,typescript,42,key_sorted,key_sorted,dict -> sorted(keys) -> json -> sha256
+r0318,serialization,typescript,10,non_canonical,canonical_lib,struct -> encoding/json.Marshal -> sha256
+r0319,serialization,typescript,23,non_canonical,canonical_lib,struct -> encoding/json.Marshal -> sha256
+r0320,serialization,typescript,10,key_sorted,key_sorted,obj -> Object.keys().sort() -> JSON.stringify -> digest
+r0321,serialization,typescript,43,key_sorted,key_sorted,map -> sorted keys -> json -> sha256
+r0322,serialization,typescript,10,key_sorted,key_sorted,map -> sorted keys -> json -> sha256
+r0323,serialization,typescript,10,key_sorted,key_sorted,obj -> Object.keys().sort() -> JSON.stringify -> digest
+r0324,serialization,typescript,10,non_canonical,non_canonical,obj -> json.dumps(default separators) -> sha256 -> hex
+r0325,serialization,typescript,83,non_canonical,non_canonical,obj -> json.dumps(default separators) -> sha256 -> hex
+r0326,serialization,typescript,10,non_canonical,non_canonical,struct -> encoding/json.Marshal -> sha256
+r0327,serialization,typescript,35,non_canonical,non_canonical,obj -> json.dumps(default separators) -> sha256 -> hex
+r0328,serialization,typescript,27,non_canonical,non_canonical,struct -> encoding/json.Marshal -> sha256
+r0329,serialization,typescript,20,key_sorted,key_sorted,map -> sorted keys -> json -> sha256
+r0330,serialization,typescript,72,canonical_lib,canonical_lib,value -> jsoncanonicalizer.Transform -> sha256
+r0331,serialization,typescript,24,canonical_lib,canonical_lib,value -> jsoncanonicalizer.Transform -> sha256
+r0332,serialization,typescript,24,non_canonical,non_canonical,obj -> json.dumps(default separators) -> sha256 -> hex
+r0333,serialization,typescript,35,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0334,serialization,typescript,50,non_canonical,non_canonical,struct -> encoding/json.Marshal -> sha256
+r0335,serialization,typescript,34,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0336,serialization,typescript,10,key_sorted,key_sorted,obj -> Object.keys().sort() -> JSON.stringify -> digest
+r0337,serialization,typescript,63,key_sorted,key_sorted,dict -> sorted(keys) -> json -> sha256
+r0338,serialization,typescript,106,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0339,serialization,typescript,31,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0340,serialization,typescript,12,key_sorted,non_canonical,obj -> Object.keys().sort() -> JSON.stringify -> digest
+r0341,serialization,typescript,10,non_canonical,non_canonical,obj -> json.dumps(default separators) -> sha256 -> hex
+r0342,serialization,typescript,10,non_canonical,canonical_lib,struct -> encoding/json.Marshal -> sha256
+r0343,serialization,typescript,28,non_canonical,canonical_lib,obj -> json.dumps(default separators) -> sha256 -> hex
+r0344,serialization,typescript,13,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0345,serialization,typescript,195,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0346,serialization,typescript,27,non_canonical,non_canonical,struct -> encoding/json.Marshal -> sha256
+r0347,serialization,typescript,12,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0348,serialization,typescript,216,non_canonical,non_canonical,struct -> encoding/json.Marshal -> sha256
+r0349,serialization,typescript,10,non_canonical,non_canonical,obj -> json.dumps(default separators) -> sha256 -> hex
+r0350,serialization,typescript,10,non_canonical,non_canonical,struct -> encoding/json.Marshal -> sha256
+r0351,serialization,go,29,non_canonical,non_canonical,struct -> encoding/json.Marshal -> sha256
+r0352,serialization,go,25,key_sorted,key_sorted,dict -> sorted(keys) -> json -> sha256
+r0353,serialization,go,55,non_canonical,key_sorted,obj -> json.dumps(default separators) -> sha256 -> hex
+r0354,serialization,go,13,key_sorted,key_sorted,map -> sorted keys -> json -> sha256
+r0355,serialization,go,13,canonical_lib,canonical_lib,obj -> canonicalize() (cyberphone) -> digest
+r0356,serialization,go,30,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0357,serialization,go,18,key_sorted,key_sorted,obj -> Object.keys().sort() -> JSON.stringify -> digest
+r0358,serialization,go,17,key_sorted,key_sorted,map -> sorted keys -> json -> sha256
+r0359,serialization,go,11,non_canonical,non_canonical,obj -> json.dumps(default separators) -> sha256 -> hex
+r0360,serialization,go,31,non_canonical,non_canonical,obj -> json.dumps(default separators) -> sha256 -> hex
+r0361,serialization,go,16,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0362,serialization,go,10,undecidable,undecidable,output shape chosen at runtime by the deployment profile
+r0363,serialization,go,46,canonical_lib,canonical_lib,obj -> rfc8785.dumps -> sha256
+r0364,serialization,go,10,non_canonical,non_canonical,obj -> json.dumps(default separators) -> sha256 -> hex
+r0365,serialization,go,17,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0366,serialization,go,28,key_sorted,key_sorted,map -> sorted keys -> json -> sha256
+r0367,serialization,go,30,undecidable,undecidable,digest computed by a dependency under a feature flag
+r0368,serialization,go,10,key_sorted,key_sorted,dict -> sorted(keys) -> json -> sha256
+r0369,serialization,go,66,key_sorted,key_sorted,map -> sorted keys -> json -> sha256
+r0370,serialization,go,15,key_sorted,key_sorted,dict -> sorted(keys) -> json -> sha256
+r0371,serialization,go,20,key_sorted,key_sorted,obj -> Object.keys().sort() -> JSON.stringify -> digest
+r0372,serialization,go,13,non_canonical,non_canonical,obj -> json.dumps(default separators) -> sha256 -> hex
+r0373,serialization,go,12,key_sorted,key_sorted,dict -> sorted(keys) -> json -> sha256
+r0374,serialization,go,52,canonical_lib,canonical_lib,obj -> canonicalize() (cyberphone) -> digest
+r0375,serialization,go,37,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0376,serialization,go,13,key_sorted,key_sorted,dict -> sorted(keys) -> json -> sha256
+r0377,serialization,go,155,non_canonical,key_sorted,struct -> encoding/json.Marshal -> sha256
+r0378,serialization,go,10,canonical_lib,canonical_lib,obj -> canonicalize() (cyberphone) -> digest
+r0379,serialization,go,61,non_canonical,non_canonical,struct -> encoding/json.Marshal -> sha256
+r0380,serialization,go,40,non_canonical,non_canonical,struct -> encoding/json.Marshal -> sha256
+r0381,serialization,go,19,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0382,serialization,go,55,non_canonical,non_canonical,struct -> encoding/json.Marshal -> sha256
+r0383,serialization,go,16,key_sorted,non_canonical,obj -> Object.keys().sort() -> JSON.stringify -> digest
+r0384,serialization,go,67,key_sorted,key_sorted,map -> sorted keys -> json -> sha256
+r0385,serialization,go,72,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0386,serialization,go,21,non_canonical,non_canonical,obj -> json.dumps(default separators) -> sha256 -> hex
+r0387,serialization,go,10,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256
+r0388,serialization,go,10,key_sorted,key_sorted,map -> sorted keys -> json -> sha256
+r0389,serialization,go,47,key_sorted,non_canonical,map -> sorted keys -> json -> sha256
+r0390,serialization,go,10,undecidable,undecidable,serialisation produced in another service (not in tree)
+r0391,serialization,go,10,non_canonical,canonical_lib,struct -> encoding/json.Marshal -> sha256
+r0392,serialization,go,27,key_sorted,key_sorted,map -> sorted keys -> json -> sha256
+r0393,serialization,go,54,undecidable,undecidable,digest computed by a dependency under a feature flag
+r0394,serialization,go,10,key_sorted,key_sorted,obj -> Object.keys().sort() -> JSON.stringify -> digest
+r0395,serialization,go,22,non_canonical,non_canonical,obj -> json.dumps(default separators) -> sha256 -> hex
+r0396,serialization,go,11,non_canonical,non_canonical,obj -> json.dumps(default separators) -> sha256 -> hex
+r0397,serialization,go,16,non_canonical,non_canonical,obj -> json.dumps(default separators) -> sha256 -> hex
+r0398,serialization,go,56,non_canonical,non_canonical,obj -> json.dumps(default separators) -> sha256 -> hex
+r0399,serialization,go,28,key_sorted,key_sorted,dict -> sorted(keys) -> json -> sha256
+r0400,serialization,go,34,non_canonical,non_canonical,map -> JSON.stringify -> HMAC-SHA256

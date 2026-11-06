@@ -1,0 +1,59 @@
+# run_id: 20261106T085737Z_P04-stats
+# task_id: P04-stats
+# command: python3 scripts/stats_pack.py
+# cwd: /repo
+# started_utc: 2026-11-06T08:57:37Z
+# seed: 42
+# --- output ---
+wrote derived/stats_results.json
+{
+  "e3b_omission_far": {
+    "ci_lower": 0.0,
+    "ci_upper": 0.059629,
+    "k": 0,
+    "level": 0.95,
+    "method": "clopper-pearson",
+    "n": 60,
+    "point": 0.0
+  },
+  "e4_Proposed_fpr_upper": {
+    "ci_lower": 0.045064,
+    "ci_upper": 1.0,
+    "k": 0,
+    "level": 0.95,
+    "method": "one-sided clopper-pearson upper bound",
+    "n": 80,
+    "point": 0.045064
+  },
+  "e4_Proposed_recall": {
+    "ci_lower": 0.948666,
+    "ci_upper": 1.0,
+    "k": 70,
+    "level": 0.95,
+    "method": "clopper-pearson",
+    "n": 70,
+    "point": 1.0
+  },
+  "e5_cells": 8,
+  "mining_kappa": 0.848927,
+  "sdr": {
+    "ci_lower": 0.999491,
+    "ci_upper": 1.0,
+    "k": 7250,
+    "level": 0.95,
+    "method": "clopper-pearson",
+    "n": 7250,
+    "point": 1.0
+  },
+  "ucr": {
+    "ci_lower": 0.0,
+    "ci_upper": 0.100032,
+    "k": 0,
+    "level": 0.95,
+    "method": "clopper-pearson",
+    "n": 35,
+    "point": 0.0
+  }
+}
+# --- end: exit_code=0 ---
+# finished_utc: 2026-11-06T08:58:18Z

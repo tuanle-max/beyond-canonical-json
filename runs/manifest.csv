@@ -15,3 +15,6 @@ run_id,timestamp_utc,task_id,command,seed,config_sha256,output_sha256
 20261106T061713Z_P02.1-corpus,2026-11-06T06:17:13Z,P02.1-corpus,"python3 scripts/gen_corpus_p02.py","42","","45864d6c9ba321c5c40cf6a456088e4e2c74df0a5aa327b9296e51bfce8ffe5e"
 20261106T071348Z_P03-experiments,2026-11-06T07:13:48Z,P03-experiments,"python3 scripts/run_experiments.py","42","","f5e8e7ca7bf4a8122027066bd60704fa00cd618e086acf774ecfb5e8bfdf83f5"
 20261106T082253Z_P03b-experiments,2026-11-06T08:22:53Z,P03b-experiments,"python3 scripts/run_experiments.py","42","","75430d6ae6e22672602f4a0cd6f9a389a0445ed7c3e2701005a6c6fdaa3ac94c"
+20261106T085735Z_P04-mining,2026-11-06T08:57:35Z,P04-mining,"python3 scripts/mining.py","42","","6d3ef7bcecd5c90abb25ea8a55cb5e650197fdcfaf2091cda69053e1a85d5f24"
+20261106T085737Z_P04-stats,2026-11-06T08:57:37Z,P04-stats,"python3 scripts/stats_pack.py","42","","20309848a83ebd34362834600ae1292cb9b7bd88d7c168864e0627e5bab3ad31"
+20261106T090124Z_P04-stats,2026-11-06T09:01:24Z,P04-stats,"python3 scripts/stats_pack.py","42","","b259ca5e6b4fae8c6767a140c29f4ba4433b6060ccfb26f269b6e2690b40b4d6"

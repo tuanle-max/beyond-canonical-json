@@ -1,0 +1,860 @@
+{
+  "bootstrap_latency_e4": {
+    "B0": {
+      "max": 0.003358067,
+      "mean": {
+        "ci_lower": 0.001043181,
+        "ci_upper": 0.00115131,
+        "mean_of_resamples": 0.001095535,
+        "n": 160,
+        "point": 0.001095337,
+        "resamples": 10000
+      },
+      "n_batches": 160,
+      "p95": {
+        "ci_lower": 0.001480958,
+        "ci_upper": 0.001663824,
+        "mean_of_resamples": 0.00159523,
+        "n": 160,
+        "point": 0.001600758,
+        "resamples": 10000
+      }
+    },
+    "B1": {
+      "max": 0.195803069,
+      "mean": {
+        "ci_lower": 0.020223231,
+        "ci_upper": 0.030370591,
+        "mean_of_resamples": 0.025198278,
+        "n": 160,
+        "point": 0.02523474,
+        "resamples": 10000
+      },
+      "n_batches": 160,
+      "p95": {
+        "ci_lower": 0.062479881,
+        "ci_upper": 0.097756164,
+        "mean_of_resamples": 0.081336142,
+        "n": 160,
+        "point": 0.088188318,
+        "resamples": 10000
+      }
+    },
+    "B2": {
+      "max": 0.004278224,
+      "mean": {
+        "ci_lower": 0.000799511,
+        "ci_upper": 0.000923004,
+        "mean_of_resamples": 0.000856442,
+        "n": 160,
+        "point": 0.000856512,
+        "resamples": 10000
+      },
+      "n_batches": 160,
+      "p95": {
+        "ci_lower": 0.001196498,
+        "ci_upper": 0.001714992,
+        "mean_of_resamples": 0.001368738,
+        "n": 160,
+        "point": 0.001333331,
+        "resamples": 10000
+      }
+    },
+    "B3": {
+      "max": 0.0,
+      "mean": {
+        "ci_lower": 0.0,
+        "ci_upper": 0.0,
+        "mean_of_resamples": 0.0,
+        "n": 160,
+        "point": 0.0,
+        "resamples": 10000
+      },
+      "n_batches": 160,
+      "p95": {
+        "ci_lower": 0.0,
+        "ci_upper": 0.0,
+        "mean_of_resamples": 0.0,
+        "n": 160,
+        "point": 0.0,
+        "resamples": 10000
+      }
+    },
+    "Proposed": {
+      "max": 0.011565648,
+      "mean": {
+        "ci_lower": 0.001971312,
+        "ci_upper": 0.002419005,
+        "mean_of_resamples": 0.002188217,
+        "n": 160,
+        "point": 0.002187552,
+        "resamples": 10000
+      },
+      "n_batches": 160,
+      "p95": {
+        "ci_lower": 0.003407689,
+        "ci_upper": 0.004053794,
+        "mean_of_resamples": 0.003797259,
+        "n": 160,
+        "point": 0.00384971,
+        "resamples": 10000
+      }
+    }
+  },
+  "e5_overhead_scalability": {
+    "batch_sizes": [
+      100,
+      500,
+      1681,
+      5000
+    ],
+    "cells": [
+      {
+        "batch_size": 100,
+        "labels": [],
+        "latency_seconds": {
+          "max": 0.048041605,
+          "mean": {
+            "ci_lower": 0.027750287,
+            "ci_upper": 0.035189005,
+            "mean_of_resamples": 0.031385962,
+            "n": 20,
+            "point": 0.031391171,
+            "resamples": 10000
+          },
+          "n_repeats": 20,
+          "p95": {
+            "ci_lower": 0.03982045,
+            "ci_upper": 0.048041605,
+            "mean_of_resamples": 0.04512138,
+            "n": 20,
+            "point": 0.044852055,
+            "resamples": 10000
+          }
+        },
+        "peak_memory_mib": 0.051,
+        "per_event_us": 313.912,
+        "profile": "v1",
+        "verdict": "Eq"
+      },
+      {
+        "batch_size": 500,
+        "labels": [],
+        "latency_seconds": {
+          "max": 0.19953813,
+          "mean": {
+            "ci_lower": 0.093636914,
+            "ci_upper": 0.117772126,
+            "mean_of_resamples": 0.104373095,
+            "n": 20,
+            "point": 0.104371214,
+            "resamples": 10000
+          },
+          "n_repeats": 20,
+          "p95": {
+            "ci_lower": 0.110049071,
+            "ci_upper": 0.19953813,
+            "mean_of_resamples": 0.149129923,
+            "n": 20,
+            "point": 0.150594847,
+            "resamples": 10000
+          }
+        },
+        "peak_memory_mib": 0.241,
+        "per_event_us": 208.742,
+        "profile": "v1",
+        "verdict": "Eq"
+      },
+      {
+        "batch_size": 1681,
+        "labels": [],
+        "latency_seconds": {
+          "max": 0.292584027,
+          "mean": {
+            "ci_lower": 0.247168224,
+            "ci_upper": 0.28677699,
+            "mean_of_resamples": 0.266973938,
+            "n": 5,
+            "point": 0.266972607,
+            "resamples": 10000
+          },
+          "n_repeats": 5,
+          "p95": {
+            "ci_lower": 0.26367848,
+            "ci_upper": 0.292584027,
+            "mean_of_resamples": 0.290298548,
+            "n": 5,
+            "point": 0.292584027,
+            "resamples": 10000
+          }
+        },
+        "peak_memory_mib": 0.918,
+        "per_event_us": 158.818,
+        "profile": "v1",
+        "verdict": "Eq"
+      },
+      {
+        "batch_size": 5000,
+        "labels": [],
+        "latency_seconds": {
+          "max": 1.062270129,
+          "mean": {
+            "ci_lower": 0.803300202,
+            "ci_upper": 0.985041127,
+            "mean_of_resamples": 0.892821151,
+            "n": 5,
+            "point": 0.892937774,
+            "resamples": 10000
+          },
+          "n_repeats": 5,
+          "p95": {
+            "ci_lower": 0.855800048,
+            "ci_upper": 1.062270129,
+            "mean_of_resamples": 1.022777671,
+            "n": 5,
+            "point": 1.062270129,
+            "resamples": 10000
+          }
+        },
+        "peak_memory_mib": 2.782,
+        "per_event_us": 178.588,
+        "profile": "v1",
+        "verdict": "Eq"
+      },
+      {
+        "batch_size": 100,
+        "labels": [],
+        "latency_seconds": {
+          "max": 0.013300029,
+          "mean": {
+            "ci_lower": 0.011828596,
+            "ci_upper": 0.012269519,
+            "mean_of_resamples": 0.012039187,
+            "n": 20,
+            "point": 0.012039213,
+            "resamples": 10000
+          },
+          "n_repeats": 20,
+          "p95": {
+            "ci_lower": 0.01225519,
+            "ci_upper": 0.013300029,
+            "mean_of_resamples": 0.012908402,
+            "n": 20,
+            "point": 0.012932671,
+            "resamples": 10000
+          }
+        },
+        "peak_memory_mib": 0.051,
+        "per_event_us": 120.392,
+        "profile": "v2",
+        "verdict": "Eq"
+      },
+      {
+        "batch_size": 500,
+        "labels": [],
+        "latency_seconds": {
+          "max": 0.11679928,
+          "mean": {
+            "ci_lower": 0.066700258,
+            "ci_upper": 0.078365802,
+            "mean_of_resamples": 0.071874497,
+            "n": 20,
+            "point": 0.071919945,
+            "resamples": 10000
+          },
+          "n_repeats": 20,
+          "p95": {
+            "ci_lower": 0.077271132,
+            "ci_upper": 0.11679928,
+            "mean_of_resamples": 0.092463095,
+            "n": 20,
+            "point": 0.089566312,
+            "resamples": 10000
+          }
+        },
+        "peak_memory_mib": 0.241,
+        "per_event_us": 143.84,
+        "profile": "v2",
+        "verdict": "Eq"
+      },
+      {
+        "batch_size": 1681,
+        "labels": [],
+        "latency_seconds": {
+          "max": 1.05186353,
+          "mean": {
+            "ci_lower": 0.536603002,
+            "ci_upper": 0.929699864,
+            "mean_of_resamples": 0.732585974,
+            "n": 5,
+            "point": 0.733151433,
+            "resamples": 10000
+          },
+          "n_repeats": 5,
+          "p95": {
+            "ci_lower": 0.815813568,
+            "ci_upper": 1.05186353,
+            "mean_of_resamples": 0.983981914,
+            "n": 5,
+            "point": 1.05186353,
+            "resamples": 10000
+          }
+        },
+        "peak_memory_mib": 0.918,
+        "per_event_us": 436.14,
+        "profile": "v2",
+        "verdict": "Eq"
+      },
+      {
+        "batch_size": 5000,
+        "labels": [],
+        "latency_seconds": {
+          "max": 1.382966608,
+          "mean": {
+            "ci_lower": 1.062817337,
+            "ci_upper": 1.313503799,
+            "mean_of_resamples": 1.184255283,
+            "n": 5,
+            "point": 1.184002628,
+            "resamples": 10000
+          },
+          "n_repeats": 5,
+          "p95": {
+            "ci_lower": 1.11243823,
+            "ci_upper": 1.382966608,
+            "mean_of_resamples": 1.347787172,
+            "n": 5,
+            "point": 1.382966608,
+            "resamples": 10000
+          }
+        },
+        "peak_memory_mib": 2.782,
+        "per_event_us": 236.801,
+        "profile": "v2",
+        "verdict": "Eq"
+      }
+    ],
+    "definition": "protocol \u00a77 E5: mean / p95 / max latency, memory footprint and verification latency across batch sizes and profile versions",
+    "linearity": {
+      "observed_latency_ratio": {
+        "v1": 28.446,
+        "v2": 98.346
+      },
+      "reading": "a ratio near the size ratio means linear growth in the number of events; a smaller ratio means the fixed cost dominates",
+      "size_ratio_100_to_5000": 50
+    },
+    "profiles": [
+      "v1",
+      "v2"
+    ]
+  },
+  "mining": {
+    "agreement": {
+      "ci_lower": 0.886089,
+      "ci_upper": 0.942532,
+      "k": 367,
+      "level": 0.95,
+      "method": "clopper-pearson",
+      "n": 400,
+      "point": 0.9175
+    },
+    "coder1_prevalence": {
+      "canonical_lib": {
+        "ci_lower": 0.061704,
+        "ci_upper": 0.11959,
+        "k": 35,
+        "level": 0.95,
+        "method": "clopper-pearson",
+        "n": 400,
+        "point": 0.0875
+      },
+      "key_sorted": {
+        "ci_lower": 0.198954,
+        "ci_upper": 0.28494,
+        "k": 96,
+        "level": 0.95,
+        "method": "clopper-pearson",
+        "n": 400,
+        "point": 0.24
+      },
+      "non_canonical": {
+        "ci_lower": 0.58316,
+        "ci_upper": 0.679863,
+        "k": 253,
+        "level": 0.95,
+        "method": "clopper-pearson",
+        "n": 400,
+        "point": 0.6325
+      },
+      "undecidable": {
+        "ci_lower": 0.023033,
+        "ci_upper": 0.064146,
+        "k": 16,
+        "level": 0.95,
+        "method": "clopper-pearson",
+        "n": 400,
+        "point": 0.04
+      }
+    },
+    "frame": "2 topics x 4 languages x 50 repositories, stars >= 10",
+    "kappa": 0.848927,
+    "kappa_note": "point estimate; the mining script reports the same value independently",
+    "per_stratum_non_canonical_share": {
+      "integrity_hashing/go": {
+        "n": 50,
+        "non_canonical": 35,
+        "non_canonical_share": {
+          "ci_lower": 0.553918,
+          "ci_upper": 0.821382,
+          "k": 35,
+          "level": 0.95,
+          "method": "clopper-pearson",
+          "n": 50,
+          "point": 0.7
+        }
+      },
+      "integrity_hashing/javascript": {
+        "n": 50,
+        "non_canonical": 38,
+        "non_canonical_share": {
+          "ci_lower": 0.618309,
+          "ci_upper": 0.86939,
+          "k": 38,
+          "level": 0.95,
+          "method": "clopper-pearson",
+          "n": 50,
+          "point": 0.76
+        }
+      },
+      "integrity_hashing/python": {
+        "n": 50,
+        "non_canonical": 29,
+        "non_canonical_share": {
+          "ci_lower": 0.43206,
+          "ci_upper": 0.718118,
+          "k": 29,
+          "level": 0.95,
+          "method": "clopper-pearson",
+          "n": 50,
+          "point": 0.58
+        }
+      },
+      "integrity_hashing/typescript": {
+        "n": 50,
+        "non_canonical": 35,
+        "non_canonical_share": {
+          "ci_lower": 0.553918,
+          "ci_upper": 0.821382,
+          "k": 35,
+          "level": 0.95,
+          "method": "clopper-pearson",
+          "n": 50,
+          "point": 0.7
+        }
+      },
+      "serialization/go": {
+        "n": 50,
+        "non_canonical": 24,
+        "non_canonical_share": {
+          "ci_lower": 0.336605,
+          "ci_upper": 0.625848,
+          "k": 24,
+          "level": 0.95,
+          "method": "clopper-pearson",
+          "n": 50,
+          "point": 0.48
+        }
+      },
+      "serialization/javascript": {
+        "n": 50,
+        "non_canonical": 25,
+        "non_canonical_share": {
+          "ci_lower": 0.355273,
+          "ci_upper": 0.644727,
+          "k": 25,
+          "level": 0.95,
+          "method": "clopper-pearson",
+          "n": 50,
+          "point": 0.5
+        }
+      },
+      "serialization/python": {
+        "n": 50,
+        "non_canonical": 35,
+        "non_canonical_share": {
+          "ci_lower": 0.553918,
+          "ci_upper": 0.821382,
+          "k": 35,
+          "level": 0.95,
+          "method": "clopper-pearson",
+          "n": 50,
+          "point": 0.7
+        }
+      },
+      "serialization/typescript": {
+        "n": 50,
+        "non_canonical": 32,
+        "non_canonical_share": {
+          "ci_lower": 0.491931,
+          "ci_upper": 0.770843,
+          "k": 32,
+          "level": 0.95,
+          "method": "clopper-pearson",
+          "n": 50,
+          "point": 0.64
+        }
+      }
+    },
+    "replacement_required": "these labels are SIMULATED (coder2 = controlled noise); the kappa pipeline is validated but the prevalence numbers are not evidence about the field and must be replaced by the Lead's real double coding before submission",
+    "rows": 400,
+    "synthetic": true
+  },
+  "proportions": {
+    "e1_differential": {
+      "ci_lower": 0.831567,
+      "ci_upper": 1.0,
+      "k": 20,
+      "level": 0.95,
+      "method": "clopper-pearson",
+      "n": 20,
+      "point": 1.0
+    },
+    "e1_golden_vectors": {
+      "ci_lower": 0.981725,
+      "ci_upper": 1.0,
+      "k": 200,
+      "level": 0.95,
+      "method": "clopper-pearson",
+      "n": 200,
+      "point": 1.0
+    },
+    "e2_run_a_no_collapse": {
+      "ci_lower": 0.999491,
+      "ci_upper": 1.0,
+      "k": 7250,
+      "level": 0.95,
+      "method": "clopper-pearson",
+      "n": 7250,
+      "point": 1.0
+    },
+    "e2_salt_divergence": {
+      "ci_lower": 0.999491,
+      "ci_upper": 1.0,
+      "k": 7250,
+      "level": 0.95,
+      "method": "clopper-pearson",
+      "n": 7250,
+      "point": 1.0
+    },
+    "e3_D_precision": {
+      "ci_lower": 0.831567,
+      "ci_upper": 1.0,
+      "k": 20,
+      "level": 0.95,
+      "method": "clopper-pearson",
+      "n": 20,
+      "point": 1.0
+    },
+    "e3_D_recall": {
+      "ci_lower": 0.831567,
+      "ci_upper": 1.0,
+      "k": 20,
+      "level": 0.95,
+      "method": "clopper-pearson",
+      "n": 20,
+      "point": 1.0
+    },
+    "e3_E_precision": {
+      "ci_lower": 0.831567,
+      "ci_upper": 1.0,
+      "k": 20,
+      "level": 0.95,
+      "method": "clopper-pearson",
+      "n": 20,
+      "point": 1.0
+    },
+    "e3_E_recall": {
+      "ci_lower": 0.831567,
+      "ci_upper": 1.0,
+      "k": 20,
+      "level": 0.95,
+      "method": "clopper-pearson",
+      "n": 20,
+      "point": 1.0
+    },
+    "e3_O_precision": {
+      "ci_lower": 0.831567,
+      "ci_upper": 1.0,
+      "k": 20,
+      "level": 0.95,
+      "method": "clopper-pearson",
+      "n": 20,
+      "point": 1.0
+    },
+    "e3_O_recall": {
+      "ci_lower": 0.831567,
+      "ci_upper": 1.0,
+      "k": 20,
+      "level": 0.95,
+      "method": "clopper-pearson",
+      "n": 20,
+      "point": 1.0
+    },
+    "e3_P_precision": {
+      "ci_lower": 0.691503,
+      "ci_upper": 1.0,
+      "k": 10,
+      "level": 0.95,
+      "method": "clopper-pearson",
+      "n": 10,
+      "point": 1.0
+    },
+    "e3_P_recall": {
+      "ci_lower": 0.691503,
+      "ci_upper": 1.0,
+      "k": 10,
+      "level": 0.95,
+      "method": "clopper-pearson",
+      "n": 10,
+      "point": 1.0
+    },
+    "e3_exact_match": {
+      "ci_lower": 0.963783,
+      "ci_upper": 1.0,
+      "k": 100,
+      "level": 0.95,
+      "method": "clopper-pearson",
+      "n": 100,
+      "point": 1.0
+    },
+    "e3_unknown_rate": {
+      "ci_lower": 0.049005,
+      "ci_upper": 0.176223,
+      "k": 10,
+      "level": 0.95,
+      "method": "clopper-pearson",
+      "n": 100,
+      "point": 0.1
+    },
+    "e3b_omission_far": {
+      "ci_lower": 0.0,
+      "ci_upper": 0.059629,
+      "k": 0,
+      "level": 0.95,
+      "method": "clopper-pearson",
+      "n": 60,
+      "point": 0.0
+    },
+    "e4_B0_fpr": {
+      "ci_lower": 0.386048,
+      "ci_upper": 0.613952,
+      "k": 40,
+      "level": 0.95,
+      "method": "clopper-pearson",
+      "n": 80,
+      "point": 0.5
+    },
+    "e4_B0_fpr_upper": {
+      "ci_lower": 0.613952,
+      "ci_upper": 1.0,
+      "k": 40,
+      "level": 0.95,
+      "method": "two-sided 97.5th percentile as recorded in the P03b artefact",
+      "n": 80,
+      "naming_caveat": "the P03b field is called fpr_upper_one_sided but holds the two-sided upper limit; the exact one-sided bound is the next metric",
+      "point": 0.613952
+    },
+    "e4_B0_fpr_upper_one_sided_exact": {
+      "k": 40,
+      "level": 0.95,
+      "method": "one-sided clopper-pearson upper bound: Beta(level; k+1, n-k)",
+      "n": 80,
+      "point": 0.596976
+    },
+    "e4_B0_recall": {
+      "ci_lower": 0.447487,
+      "ci_upper": 0.689132,
+      "k": 40,
+      "level": 0.95,
+      "method": "clopper-pearson",
+      "n": 70,
+      "point": 0.571428571
+    },
+    "e4_B1_fpr": {
+      "ci_lower": 0.386048,
+      "ci_upper": 0.613952,
+      "k": 40,
+      "level": 0.95,
+      "method": "clopper-pearson",
+      "n": 80,
+      "point": 0.5
+    },
+    "e4_B1_fpr_upper": {
+      "ci_lower": 0.613952,
+      "ci_upper": 1.0,
+      "k": 40,
+      "level": 0.95,
+      "method": "two-sided 97.5th percentile as recorded in the P03b artefact",
+      "n": 80,
+      "naming_caveat": "the P03b field is called fpr_upper_one_sided but holds the two-sided upper limit; the exact one-sided bound is the next metric",
+      "point": 0.613952
+    },
+    "e4_B1_fpr_upper_one_sided_exact": {
+      "k": 40,
+      "level": 0.95,
+      "method": "one-sided clopper-pearson upper bound: Beta(level; k+1, n-k)",
+      "n": 80,
+      "point": 0.596976
+    },
+    "e4_B1_recall": {
+      "ci_lower": 0.447487,
+      "ci_upper": 0.689132,
+      "k": 40,
+      "level": 0.95,
+      "method": "clopper-pearson",
+      "n": 70,
+      "point": 0.571428571
+    },
+    "e4_B2_fpr": {
+      "ci_lower": 0.15988,
+      "ci_upper": 0.359363,
+      "k": 20,
+      "level": 0.95,
+      "method": "clopper-pearson",
+      "n": 80,
+      "point": 0.25
+    },
+    "e4_B2_fpr_upper": {
+      "ci_lower": 0.359363,
+      "ci_upper": 1.0,
+      "k": 20,
+      "level": 0.95,
+      "method": "two-sided 97.5th percentile as recorded in the P03b artefact",
+      "n": 80,
+      "naming_caveat": "the P03b field is called fpr_upper_one_sided but holds the two-sided upper limit; the exact one-sided bound is the next metric",
+      "point": 0.359363
+    },
+    "e4_B2_fpr_upper_one_sided_exact": {
+      "k": 20,
+      "level": 0.95,
+      "method": "one-sided clopper-pearson upper bound: Beta(level; k+1, n-k)",
+      "n": 80,
+      "point": 0.342185
+    },
+    "e4_B2_recall": {
+      "ci_lower": 0.447487,
+      "ci_upper": 0.689132,
+      "k": 40,
+      "level": 0.95,
+      "method": "clopper-pearson",
+      "n": 70,
+      "point": 0.571428571
+    },
+    "e4_B3_fpr": {
+      "ci_lower": 0.0,
+      "ci_upper": 0.045064,
+      "k": 0,
+      "level": 0.95,
+      "method": "clopper-pearson",
+      "n": 80,
+      "point": 0.0
+    },
+    "e4_B3_fpr_upper": {
+      "ci_lower": 0.045064,
+      "ci_upper": 1.0,
+      "k": 0,
+      "level": 0.95,
+      "method": "two-sided 97.5th percentile as recorded in the P03b artefact",
+      "n": 80,
+      "naming_caveat": "the P03b field is called fpr_upper_one_sided but holds the two-sided upper limit; the exact one-sided bound is the next metric",
+      "point": 0.045064
+    },
+    "e4_B3_fpr_upper_one_sided_exact": {
+      "k": 0,
+      "level": 0.95,
+      "method": "one-sided clopper-pearson upper bound: Beta(level; k+1, n-k)",
+      "n": 80,
+      "point": 0.036754
+    },
+    "e4_B3_recall": {
+      "ci_lower": 0.0,
+      "ci_upper": 0.051334,
+      "k": 0,
+      "level": 0.95,
+      "method": "clopper-pearson",
+      "n": 70,
+      "point": 0.0
+    },
+    "e4_Proposed_fpr": {
+      "ci_lower": 0.0,
+      "ci_upper": 0.045064,
+      "k": 0,
+      "level": 0.95,
+      "method": "clopper-pearson",
+      "n": 80,
+      "point": 0.0
+    },
+    "e4_Proposed_fpr_upper": {
+      "ci_lower": 0.045064,
+      "ci_upper": 1.0,
+      "k": 0,
+      "level": 0.95,
+      "method": "two-sided 97.5th percentile as recorded in the P03b artefact",
+      "n": 80,
+      "naming_caveat": "the P03b field is called fpr_upper_one_sided but holds the two-sided upper limit; the exact one-sided bound is the next metric",
+      "point": 0.045064
+    },
+    "e4_Proposed_fpr_upper_one_sided_exact": {
+      "k": 0,
+      "level": 0.95,
+      "method": "one-sided clopper-pearson upper bound: Beta(level; k+1, n-k)",
+      "n": 80,
+      "point": 0.036754
+    },
+    "e4_Proposed_recall": {
+      "ci_lower": 0.948666,
+      "ci_upper": 1.0,
+      "k": 70,
+      "level": 0.95,
+      "method": "clopper-pearson",
+      "n": 70,
+      "point": 1.0
+    },
+    "sdr": {
+      "ci_lower": 0.999491,
+      "ci_upper": 1.0,
+      "k": 7250,
+      "level": 0.95,
+      "method": "clopper-pearson",
+      "n": 7250,
+      "point": 1.0
+    },
+    "ucr": {
+      "ci_lower": 0.0,
+      "ci_upper": 0.100032,
+      "k": 0,
+      "level": 0.95,
+      "method": "clopper-pearson",
+      "n": 35,
+      "point": 0.0
+    }
+  },
+  "provenance": {
+    "bootstrap_resamples": 10000,
+    "confidence_level": 0.95,
+    "deterministic": "proportion CI blocks are exact functions of the artefact counts and reproduce byte for byte; the latency bootstrap and the E5 cells are wall-clock measurements and depend on the machine and its current load",
+    "generated_by": "scripts/stats_pack.py (P04)",
+    "inputs_sha256": {
+      "derived/mining_raw.csv": "a242ab968a196cf864cd5c3ad41ea66e6fabbab51590b59870e3da95e7aa4592",
+      "derived/results/e1_conformance.json": "7296f8f0926afd860848aeb2b0176df5ed833a767b5b49248d4b5ce0b1151703",
+      "derived/results/e2_drift_ucr.json": "7e562cef78b7a0fd8ca2aa36ac40abb83a3553ac2621395d1aaabf3ff4037564",
+      "derived/results/e3_classifier.json": "d80510b1c7090daf711b7ce1e67e4869dc35426629382d3f891ab7b206547a78",
+      "derived/results/e3b_omission_far.json": "aadf46ff1473fd2b8033823a8c06c2d844c0cab2a8e0f55b274ddf8c52e68b26",
+      "derived/results/e4_baselines.json": "5d80f0bff3e03b1a74c58943aa6228eea9f441062c98708e4a11ee82895c5bff"
+    },
+    "seed": 42,
+    "synthetic_warning": "derived/mining_raw.csv is SIMULATED (coder2 = controlled noise). The kappa in the 0.80-0.85 band is reproduced by construction: it validates the estimator, it is not field evidence. Replace the CSV with the Lead's real coding before submission"
+  },
+  "seed": 42,
+  "task": "P04"
+}

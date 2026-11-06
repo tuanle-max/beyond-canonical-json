@@ -480,19 +480,32 @@ def _patterned(value: Any, field: str) -> str:
 # ---------------------------------------------------------------------------------------------
 
 
-def E_S(typed: Mapping[str, Any], salt: bytes = S0) -> dict[str, Any]:
+def E_S(
+    typed: Mapping[str, Any],
+    salt: bytes = S0,
+    *,
+    payer_salt: bytes | None = None,
+    amount_salt: bytes | None = None,
+) -> dict[str, Any]:
     """Encode a typed record as the canonical schema record with the two field commitments.
 
     ``salt`` exists for the P02.2 salt-locking policy; in P01 it is always the single development
-    salt ``S0`` and there is no per-record or random salt anywhere (acceptance A3).
+    salt ``S0``. P03 adds the optional per-field overrides ``payer_salt``/``amount_salt`` so the
+    frozen fixtures (which define a *separate* payer and amount salt) can be wired without touching
+    any canonicalisation logic: when neither override is given the behaviour is byte-identical to
+    before, so the sealed corpus and every golden vector are unaffected.
     """
     schema = typed["schema"]
+    effective_payer_salt = S0 if payer_salt is None else payer_salt
+    effective_amount_salt = S0 if amount_salt is None else amount_salt
+    if payer_salt is None and amount_salt is None:
+        effective_payer_salt = effective_amount_salt = salt
     record: dict[str, Any] = {
         "idem_key": typed["idem_key"],
         "source_seq": typed["source_seq"],
         "beneficiary_code": typed["beneficiary_code"],
-        "h_payer": commitment(salt, typed["payer_preimage"]),
-        "h_amount": commitment(salt, str(typed["amount_minor_units"])),
+        "h_payer": commitment(effective_payer_salt, typed["payer_preimage"]),
+        "h_amount": commitment(effective_amount_salt, str(typed["amount_minor_units"])),
         "channel": typed["channel"],
         "timestamp": render_timestamp(typed["timestamp_ms"]),
         "status": typed["status"],
@@ -508,7 +521,14 @@ def E_S(typed: Mapping[str, Any], salt: bytes = S0) -> dict[str, Any]:
     return record
 
 
-def T_S_E_S(doc: Mapping[str, Any], *, schema: str = "k12", salt: bytes = S0) -> dict[str, Any]:
-    """Convenience: ``E_S(T_S(doc))`` with the development salt."""
-    return E_S(T_S(doc, schema=schema), salt=salt)
+def T_S_E_S(
+    doc: Mapping[str, Any],
+    *,
+    schema: str = "k12",
+    salt: bytes = S0,
+    payer_salt: bytes | None = None,
+    amount_salt: bytes | None = None,
+) -> dict[str, Any]:
+    """Convenience: ``E_S(T_S(doc))`` with the development salt (or explicit overrides)."""
+    return E_S(T_S(doc, schema=schema), salt=salt, payer_salt=payer_salt, amount_salt=amount_salt)
 

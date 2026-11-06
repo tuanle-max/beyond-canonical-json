@@ -455,3 +455,87 @@ def test_legacy_leaf_requires_the_four_committed_keys():
     leaf = pipeline.s1_leaf_for_record({"b": 2, "a": 1}, pid_32=b"\x07" * 32)
     assert leaf == pipeline.s1_leaf_v2(b"\x07" * 32, pipeline.canonical_record_bytes({"b": 2, "a": 1}))
 
+
+
+# ---------------------------------------------------------------------------------------------
+# P03 — salt fixtures (F1 locked / F2 independent) wired into ``E_S``
+# ---------------------------------------------------------------------------------------------
+
+
+def test_salt_fixture_has_eight_hex64_entries():
+    salts = pipeline.load_salt_fixtures()
+    assert len(salts) == 8
+    assert set(salts) == {
+        "f1.payer_salt",
+        "f1.amount_salt",
+        "f2.py.payer_salt",
+        "f2.py.amount_salt",
+        "f2.js.payer_salt",
+        "f2.js.amount_salt",
+        "f2.go.payer_salt",
+        "f2.go.amount_salt",
+    }
+    for key, value in salts.items():
+        assert len(value) == 64 and value == value.lower(), key
+
+
+def test_salt_pair_is_regime_and_implementation_dependent():
+    fixtures = pipeline.load_salt_fixtures()
+    f1_py = pipeline.salt_pair("F1", "py", fixtures=fixtures)
+    f1_js = pipeline.salt_pair("F1", "js", fixtures=fixtures)
+    f2_py = pipeline.salt_pair("F2", "py", fixtures=fixtures)
+    f2_js = pipeline.salt_pair("F2", "js", fixtures=fixtures)
+    assert f1_py == f1_js  # the locked regime is implementation independent
+    assert f2_py != f2_js  # the independent regime is not
+    assert all(len(salt) == 32 for salt in f1_py + f2_py)
+    with pytest.raises(ValueError):
+        pipeline.salt_pair("F3", "py", fixtures=fixtures)
+
+
+def test_locked_regime_reproduces_the_same_commitments_on_both_sides():
+    rng = random.Random(42)
+    from canon.mutators import make_base_event
+    from canon.transform import T_S
+
+    typed = T_S(make_base_event(0, "k12", rng))
+    fixtures = pipeline.load_salt_fixtures()
+    py = pipeline.encode_with_regime(typed, "F1", "py", fixtures=fixtures)
+    js = pipeline.encode_with_regime(typed, "F1", "js", fixtures=fixtures)
+    assert py == js
+    # the locked salts are their own regime: they differ from the dev salt S0 used by the corpus
+    assert py["h_payer"] != pipeline.encode_with_regime(typed, "F2", "py", fixtures=fixtures)["h_payer"]
+
+
+def test_independent_regime_makes_the_commitments_diverge_by_design():
+    """SPEC §6: differing ``h_payer``/``h_amount`` is a Neq — salt drift is *observable*, not hidden.
+
+    The P03 prompt expected the oracle to answer ``Eq`` for this pair; it answers ``Neq``, which is
+    the specified behaviour. This test pins the real semantics (see ``TASK_REPORT_P03.md``).
+    """
+    rng = random.Random(42)
+    from canon.mutators import make_base_event
+    from canon.transform import T_S
+
+    typed = T_S(make_base_event(0, "k12", rng))
+    fixtures = pipeline.load_salt_fixtures()
+    py = pipeline.encode_with_regime(typed, "F2", "py", fixtures=fixtures)
+    js = pipeline.encode_with_regime(typed, "F2", "js", fixtures=fixtures)
+    assert py != js
+    assert py["h_payer"] != js["h_payer"]
+    assert py["h_amount"] != js["h_amount"]
+    # every other committed field is untouched: only the salts moved
+    assert {key: value for key, value in py.items() if not key.startswith("h_")} == {
+        key: value for key, value in js.items() if not key.startswith("h_")
+    }
+
+
+def test_default_encoding_still_uses_the_dev_salt_S0():
+    """The salt wiring must not move the frozen artefacts (corpus, golden vectors, canonlint C3)."""
+    rng = random.Random(42)
+    from canon.mutators import make_base_event
+    from canon.transform import E_S, S0, T_S
+
+    typed = T_S(make_base_event(0, "k12", rng))
+    assert E_S(typed) == E_S(typed, salt=S0)
+    assert pipeline.encode_with_regime(typed, "F1", "py") != E_S(typed)
+

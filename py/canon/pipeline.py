@@ -35,6 +35,9 @@ round-trip instead of asserting it by eye.
 from __future__ import annotations
 
 import hashlib
+import json
+import pathlib
+import re
 from dataclasses import dataclass
 from typing import Any, Final, Iterable, Mapping, Sequence
 
@@ -436,6 +439,70 @@ def differing_preconditions(left: Mapping[str, Any], right: Mapping[str, Any]) -
     """The pre-condition keys that differ (empty list ⇔ :data:`SAME`)."""
     return [key for key in PRECONDITION_KEYS if left.get(key) != right.get(key)]
 
+
+
+# ---------------------------------------------------------------------------------------------
+# Salt fixtures (P03): regime F1 (locked) / F2 (independent), wired into E_S
+# ---------------------------------------------------------------------------------------------
+
+SALT_FIXTURES_REL: Final[str] = "derived/salt_fixtures.json"
+_DEFAULT_FIXTURES: Final[pathlib.Path] = (
+    pathlib.Path(__file__).resolve().parents[2] / SALT_FIXTURES_REL
+)
+
+
+def load_salt_fixtures(path: pathlib.Path | str | None = None) -> dict[str, str]:
+    """Return the flat ``{key: hex64}`` map of the frozen salt fixture (read-only artefact)."""
+    fixture_path = pathlib.Path(path) if path is not None else _DEFAULT_FIXTURES
+    document = json.loads(fixture_path.read_text(encoding="utf-8"))
+    salts = document.get("salts", {})
+    if len(salts) != 8:
+        raise ValueError(f"{fixture_path}: expected 8 salts, found {len(salts)}")
+    for key, value in salts.items():
+        if not re.fullmatch(r"[0-9a-f]{64}", str(value)):
+            raise ValueError(f"{fixture_path}: {key} is not lowercase hex64")
+    return dict(salts)
+
+
+def salt_pair(
+    regime: str,
+    implementation: str = "py",
+    *,
+    fixtures: Mapping[str, str] | None = None,
+) -> tuple[bytes, bytes]:
+    """Return ``(payer_salt, amount_salt)`` as raw bytes for a regime.
+
+    ``F1`` (locked) uses one pair for every implementation; ``F2`` (independent) uses the pair of the
+    named implementation, which is how three uncoordinated teams are modelled.
+    """
+    table = fixtures if fixtures is not None else load_salt_fixtures()
+    key = regime.strip().lower()
+    if key == "f1":
+        prefix = "f1"
+    elif key == "f2":
+        prefix = f"f2.{implementation.strip().lower()}"
+    else:
+        raise ValueError(f"unknown salt regime {regime!r} (expected F1 or F2)")
+    try:
+        payer = bytes.fromhex(table[f"{prefix}.payer_salt"])
+        amount = bytes.fromhex(table[f"{prefix}.amount_salt"])
+    except KeyError as error:
+        raise ValueError(f"salt fixture has no entry {error.args[0]!r}") from error
+    return payer, amount
+
+
+def encode_with_regime(
+    typed: Mapping[str, Any],
+    regime: str = "F1",
+    implementation: str = "py",
+    *,
+    fixtures: Mapping[str, str] | None = None,
+) -> dict[str, Any]:
+    """Encode a typed record with the salts of ``regime`` (F1 locked, F2 independent)."""
+    from canon.transform import E_S  # local import: pipeline stays free of a hard dependency
+
+    payer, amount = salt_pair(regime, implementation, fixtures=fixtures)
+    return E_S(typed, payer_salt=payer, amount_salt=amount)
 
 
 # ---------------------------------------------------------------------------------------------

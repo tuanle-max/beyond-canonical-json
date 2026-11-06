@@ -66,7 +66,7 @@ seal:
 LINT_PYTHON ?= $(VENV_BIN)/python
 
 rust-release:
-	cd crates/boo && cargo build --release
+	export PATH=/root/.cargo/bin:$$PATH && cd crates/boo && cargo build --release
 
 lint-canon:
 	@$(LINT_PYTHON) scripts/canonlint.py --keep-going

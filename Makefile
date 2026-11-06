@@ -54,7 +54,7 @@ test:
 	$(VENV_BIN)/pytest -q py/
 
 build-tex:
-	pdflatex -halt-on-error -output-directory tex/build tex/manuscript.tex
+	export TEXINPUTS=".:tex//:$(TEXINPUTS)" && pdflatex -halt-on-error -output-directory tex/build tex/manuscript.tex
 
 seal:
 	@bash scripts/seal.sh

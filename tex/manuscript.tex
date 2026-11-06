@@ -1,1 +1,575 @@
-% imported by Lead @P00.1-handoff
+% manuscript-final.tex — SCI-2027 / Springer LNNS
+% SSOT v1.0-R2b-Errata (Final Freeze)
+% Gates: F locked · S traced · C fixed · E locked · R pinned
+% Commit: [Git commit SHA to be inserted at freeze]
+% All [TBD] values will be populated by executed scripts before 30/12/2026.
+\documentclass[runningheads]{llncs}
+%
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage[varvw]{newtxmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+% amssymb/amsthm omitted: they conflict with llncs.cls (\Bbbk, \openbox).
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\renewcommand\UrlFont{\color{blue}\rmfamily}
+\urlstyle{rm}
+%
+\newcommand{\cl}{\textsc{canonlint}}
+% definition / remark / property environments are provided by llncs.cls
+%
+\begin{document}
+%
+\title{Same Event, Two Roots: Canonicalization Drift as an Integrity Threat in Tamper-Evident Commitment Pipelines}
+%
+\titlerunning{Canonicalization Drift in Tamper-Evident Commitment Pipelines}
+%
+\author{Minh Tuan Le\inst{1,2}\orcidID{0009-0009-1408-5854} \and
+Dat Thanh Pham\inst{3}\orcidID{0009-0002-8381-2954}}
+%
+\authorrunning{M. T. Le and D. T. Pham}
+%
+\institute{Faculty of Electrical and Electronic Engineering, Hanoi Open University, Hanoi, Vietnam\\
+\email{lmtuan@hou.edu.vn} \and
+KOET Company Ltd., Hanoi, Vietnam \and
+School of Computing, Phenikaa University, Hanoi, Vietnam\\
+\email{dat.phamthanh1@phenikaa-uni.edu.vn}}
+%
+\maketitle
+%
+\begin{abstract}
+Tamper-evident commitment pipelines anchor Merkle roots of canonicalized records to public blockchains so that independent parties can verify inclusion. RFC~8785 (JCS) fixes byte-level canonicalization but deliberately cannot fix pre-canonicalization semantic modeling choices (instant representation, Unicode normalization, null-versus-absent fields, numeric typing, unit scaling). We formalize \emph{silent canonicalization drift} as root divergence between fully JCS-conformant implementations processing semantically identical events without any runtime signal, and argue that it is a first-class integrity threat distinct from parser non-conformance, cryptographic failure, omission, and equivocation. We propose a typed profile model $F_\Pi = \mathrm{JCS}\circ E_S \circ T_S$ with $T_S$ a partial typed transform that rejects ambiguous inputs; three independent soundness properties (semantic preservation, equivalence completeness, deterministic interoperability); and a profile identifier $\mathit{pid}$ derived as a digest of a canonicalized manifest and bound into v2 commitments through authenticated batch metadata. We explicitly separate \emph{semantic equivalence} from \emph{commitment-input equivalence} and lock field-commitment salts, signed receipt bytes, batch membership, and Merkle algorithm as shared test fixtures, so that observed root divergence is attributable to semantic modeling drift rather than to independent salt generation. We instantiate the model over three pinned JCS implementations and two published research prototypes (DR-TEA dual-rail triple-entry accounting; a VC-first credential-status registry), with a schema manifest traced to the published DR-TEA seven-field evidence core and its thirteen-field extended variant. A specification-level Business Object Oracle implemented in Rust provides equivalence labels without circularity. A supplementary, frame-limited mining of 400 public repositories reports serializer practice. All numbers will be produced by executed scripts from a frozen protocol and released under an anonymous review link, publicly upon acceptance.
+
+\keywords{Canonicalization drift \and RFC 8785 JCS \and Differential fuzzing \and Merkle commitment \and Tamper-evidence \and Reproducibility \and Verifiable Credentials}
+\end{abstract}
+%
+%
+\section{Introduction}
+\label{sec:intro}
+
+Public-blockchain commitment pipelines are increasingly used as independent evidence layers for regulated off-chain payments~\cite{drtea,drtealncs} and for credential status~\cite{b2,andrian26}. Records are canonicalized, hashed, aggregated into Merkle roots, and anchored on-chain so that third parties can verify inclusion without trusting the operator~\cite{rfc8785,rfc9162,coniks}. The security argument of such pipelines rests on a silent premise: \emph{two independent implementations of the same specification, fed semantically identical real-world events, must produce the same root}. When this premise fails, the failure mode is indistinguishable at the verifier from tampering.
+
+\paragraph{Motivating synthetic scenario.}
+We reproduce, under controlled laboratory conditions with full source-level instrumentation, a deployment pattern observed in practice. A collection intermediary specifies a canonical evidence record and commissions two reconciliation modules, one in Python and one in JavaScript. For the same synthetic batch of 300 payment events, the two modules produce different Merkle roots in [TBD] of 30 batches. No party acts maliciously: the Python module serializes timestamps as \texttt{2026-11-03T17:00:00+07:00} and amounts as the JSON string \texttt{"1000.00"}; the JavaScript module emits \texttt{2026-11-03T10:00:00Z} and the JSON number \texttt{1000}. Both serializers are fully RFC~8785-conformant on their own inputs; the divergence occurs one layer earlier, in semantic modeling choices made before canonicalization is invoked. This is labeled a \emph{synthetic scenario}; it motivates the threat model and is not reported as a live operational incident.
+
+\paragraph{Thesis.}
+Silent canonicalization drift is a first-class integrity threat for commitment pipelines, distinct from parser non-conformance, cryptographic failure, omission, and equivocation, and currently unaddressed by standards, tests, and tooling. RFC~8785 normalizes bytes (key order, number literal form, whitespace) but cannot normalize meaning: an instant may be modeled as any of several equivalent strings, a string field may or may not be Unicode-normalized, a missing attribute may be encoded as absence or as \texttt{null}. Conformance test suites therefore pass while drift persists.
+
+\paragraph{Contributions.}
+\begin{enumerate}
+\item \textbf{Concept and formalization.} We define a canonicalization profile as the contract that fixes semantic modeling; we formalize three independent properties---semantic preservation (P1), equivalence completeness (P2), deterministic interoperability (P3); we separate semantic equivalence from commitment-input equivalence; and we bind a profile identifier $\mathit{pid}$ into v2 commitments via authenticated batch metadata so that profile changes become auditable events (Sec.~\ref{sec:model}). We specify a multi-label mismatch classifier with explicit evidence requirements per cause.
+\item \textbf{Measurement with locked commitment inputs and negative controls.} We run a preregistered differential campaign across three pinned JCS implementations and two published research prototypes: DR-TEA~\cite{drtea,drtealncs} and a VC-first status registry~\cite{b2}. Field-commitment salts and signed receipt bytes are locked as shared fixtures; a corpus funnel ($N_{gen} = N_{acc} + N_{rej} + N_{invalid}$) makes all denominators auditable; mandatory negative controls test that the profile does not collapse distinct business records.
+\item \textbf{Mitigation with a specification-level Business Object Oracle.} We design and evaluate \cl{}, a CI guard with frozen golden vectors and a Business Object Oracle (BOO) specified semantically and implemented in Rust, reducing correlated implementation errors between mutator, oracle, and canonicalizers.
+\item \textbf{Supplementary prevalence study.} We mine 400 public repositories hashing JSON for integrity and report serializer practice within a documented sampling frame, without extrapolating to all public repositories.
+\end{enumerate}
+
+\section{Background and Related Work}
+\label{sec:related}
+
+\paragraph{Tamper-evident commitments and accountable logs.}
+Append-only authenticated structures provide inclusion proofs and, with monitors, consistency guarantees~\cite{cw09,rfc9162}. Certificate Transparency logs issuance events~\cite{rfc9162}; CONIKS commits to directory state~\cite{coniks}; DR-TEA adapts the transparency-log paradigm to fiat payment evidence with signed receipts, monotonic source sequencing, batch chaining, and omission detection~\cite{drtea,drtealncs}; B2 restricts a public ledger to epochal Merkle commitments over credential-status state~\cite{b2}. Grigg's triple-entry framing treats the shared cryptographic receipt as the core assurance object~\cite{grigg}. All of these designs assume a deterministic serialization layer; none specifies or tests it as a threat surface.
+
+\paragraph{JSON canonicalization.}
+RFC~8785 (JCS) defines a canonical byte representation for JSON by constraining key order, number serialization (via ECMAScript \texttt{ToString}), and string escaping~\cite{rfc8785,ecma}. Its scope is explicitly byte-level: it presumes the producer has already decided which semantic value each field carries and how it is typed. Unicode normalization (UAX~15), instant representation (ISO~8601 profiles), and null-versus-absent conventions remain application choices~\cite{uax15,iso8601}. To our knowledge, no prior work measures the integrity consequences of these pre-canonicalization choices in commitment pipelines.
+
+\paragraph{Semantic canonicalization in other domains.}
+The W3C \emph{RDF Dataset Canonicalization} algorithm (RDCNA) canonicalizes RDF datasets so that \emph{isomorphic} datasets produce identical digests~\cite{rdcna}. The \emph{W3C Verifiable Credentials Data Integrity 1.0} specification discusses transformations that preserve cryptographic protection across JCS, RDF canonicalization, and other schemes, and warns that canonicalization can collapse semantically distinct inputs when the application profile is underspecified~\cite{vc-di}. Our contribution is not another canonicalization algorithm; it is an experimentally validated method for enforcing semantic consistency across independently implemented, tamper-evident commitment pipelines over typed JSON application profiles, where isomorphism is not the applicable equivalence relation.
+
+\paragraph{Differential testing.}
+Differential execution across implementations is a classical bug-finding strategy~\cite{miller90}; modern evaluations stress preregistration and statistical care~\cite{klees18}. Differential studies of JSON processing exist at the parser level. Our object of study is one layer upstream: we fuzz the modeling decisions that precede parsing and canonicalization, and evaluate them against a semantic-equivalence oracle rather than crash oracles, shifting the metric from ``implementation bug'' to ``contract ambiguity that survives conformance testing.''
+
+\section{Model}
+\label{sec:model}
+
+\subsection{Canonicalization profiles as typed contracts}
+
+\begin{definition}[Canonicalization profile]
+A profile $\Pi$ for schema $S$ is the tuple $(T_S, E_S, \mathit{pins}, \mathit{pid})$ where $T_S$ is a \emph{partial} typed transform mapping well-formed documents of $S$ to typed records (rejecting ambiguous inputs), $E_S$ is a deterministic encoder from typed records to JSON values (including field-level commitments computed with declared salts), $\mathit{pins}$ fix library versions and digests, and $\mathit{pid}$ is a versioned profile identifier committed into v2 leaves.
+\end{definition}
+
+\begin{definition}[Profile-aware canonicalization]
+The canonicalization function under profile $\Pi$ is
+\begin{equation}
+F_\Pi(d) \;=\; \mathrm{JCS}\bigl(E_S(T_S(d))\bigr), \quad \text{if }T_S(d)\text{ is defined},
+\label{eq:fpi}
+\end{equation}
+and \emph{undefined} otherwise.
+\end{definition}
+
+\begin{definition}[Silent canonicalization drift]
+Let $C_I$ denote canonicalize-then-hash under implementation $I$. A pair $(d, d')$ exhibits silent drift under $\Pi$ iff $T_S(d) = T_S(d')$ (both defined), $H(C_I(d)) \neq H(C_{I'}(d'))$ for test-qualified implementations $I, I'$, and neither implementation emits an error or warning.
+\end{definition}
+
+\begin{remark}[Conformance is orthogonal to drift]
+RFC~8785 conformance asserts $C_I(x) = C_{\mathit{ref}}(x)$ for a fixed document $x$. Drift concerns pairs $d \neq d'$ (different bytes, same meaning) that conformance tests never compare. A pipeline can be fully conformant and fully drift-prone.
+\end{remark}
+
+\subsection{Three independent soundness properties}
+
+Let $\approx_S$ denote a business-meaning equivalence relation declared independently of $T_S$ in an authoritative business-rules document, and let $D_\Pi$ be the declared domain of $T_S$.
+
+\begin{property}[P1. Semantic preservation]
+For all $d, d' \in D_\Pi$: if $F_\Pi(d) = F_\Pi(d')$ then $d \approx_S d'$.
+\end{property}
+
+\begin{property}[P2. Equivalence completeness]
+For all $d, d' \in D_\Pi$: if $d \approx_S d'$ then $F_\Pi(d) = F_\Pi(d')$.
+\end{property}
+
+\begin{property}[P3. Deterministic interoperability]
+For every $d \in D_\Pi$ and every conformant implementation $I$: $F_\Pi^{I}(d) = F_\Pi^{\mathit{ref}}(d)$.
+\end{property}
+
+\begin{definition}[Conformant and test-qualified implementations]
+An implementation is \emph{conformant} to $\Pi$ iff it satisfies the normative specification of $\Pi$. It is \emph{test-qualified} iff it passes (i) 100\% of the official RFC~8785 suite, (ii) the frozen golden-vector suite of $\mathit{pid}$, and (iii) the manifest-declared reference behavior for every testable transformation in $\mathcal{N}$. All results in this paper are reported against test-qualified implementations; passing finite suites is reported as conformance evidence, not as universal conformance.
+\end{definition}
+
+\begin{remark}[Semantic equivalence vs.\ commitment-input equivalence]
+P2 guarantees identical canonical bytes for semantically equivalent documents. End-to-end root consistency additionally requires \emph{commitment-input equivalence}: identical field-commitment salts, signed receipt bytes, batch membership, leaf ordering, and Merkle algorithm across implementations. If two implementations use salts $s_A \neq s_B$ for the same business value $v$, the commitments $H(s_A\|v)$ and $H(s_B\|v)$ differ even when $T_S(d)=T_S(d')$, producing root divergence that is \emph{not} semantic drift. In drift-measurement regimes we lock salts and receipt bytes as shared fixtures; regimes that let implementations generate salts or receipts independently report \emph{salt/receipt divergence} as a separate failure mode.
+\end{remark}
+
+\subsection{Profile identifier, leaf formats, and version detection}
+
+The profile identifier is a manifest digest:
+\begin{equation}
+\mathit{pid} \;=\; \mathrm{SHA\text{-}256}\bigl(\mathrm{JCS}(\mathit{manifest})\bigr),
+\label{eq:pid}
+\end{equation}
+where $\mathit{manifest}$ is a JSON object (YAML sources are converted to JSON before hashing) containing schema version, normalization rules $\mathcal{N}$, encoding rules, protocol version, and $\mathit{pins}$ with digests; $\mathit{pid}$ itself is excluded from the hashed manifest, avoiding circularity.
+
+\paragraph{Leaf and root-chain formats (S1).}
+The legacy construction follows DR-TEA exactly~\cite{drtea}: with $h_i = H(\mathrm{JCS}(e_i))$ the canonical event hash, $R_i$ the signed receipt, and $\mathit{status}_i$ the processing status,
+\begin{align}
+\ell_i^{\mathsf{legacy}} &= H\bigl(\texttt{0x00} \,\|\, \mathrm{JCS}(\{\texttt{"seq":} seq_i, \texttt{"h":} h_i, \texttt{"r":} H(R_i), \texttt{"status":} \mathit{status}_i\})\bigr), \label{eq:leaf-legacy}\\
+n &= H(\texttt{0x01} \,\|\, n_L \,\|\, n_R), \label{eq:internal}\\
+r_j &= H(\texttt{0x02} \,\|\, j \,\|\, r_{j-1} \,\|\, \mathrm{MerkleRoot}(B_j)), \label{eq:rootchain}
+\end{align}
+with first-byte domain separation \texttt{0x00}/\texttt{0x01}/\texttt{0x02} for leaf/internal/root-chain. The v2 leaf inserts a format-version tag and $\mathit{pid}$ \emph{inside the leaf domain} (the first byte \texttt{0x00} remains the leaf separator; the tag occupies the second byte, a position never used by the internal or root-chain domains):
+\begin{equation}
+\ell_i^{v2} \;=\; H\bigl(\texttt{0x00} \,\|\, \texttt{0x02} \,\|\, \mathit{pid}_{32} \,\|\, F_\Pi(d_i)\bigr),
+\label{eq:leaf-v2}
+\end{equation}
+where $\mathit{pid}_{32}$ is the fixed 32-byte raw digest (no length prefix needed; future $\mathit{pid}$ sizes advance the tag). The v2 batch commitment extends the DR-TEA tuple with an authenticated profile field:
+\begin{equation}
+C_j^{v2} = (j, \mathit{pid}_j, r_{j-1}, r_j, s_{min}, s_{max}, t_j), \qquad \sigma_j = \mathrm{Sign}(C_j^{v2}),
+\label{eq:batch-v2}
+\end{equation}
+while legacy batches carry $C_j = (j, r_{j-1}, r_j, s_{min}, s_{max}, t_j)$ without $\mathit{pid}_j$.
+
+\paragraph{Version detection via authenticated batch context.}
+A leaf hash is a one-way digest; version cannot be read from it. The verifier instead compares the authenticated batch sequence $j$ against the declared cutover $E_{\mathsf{cut}}$: batches with $j < E_{\mathsf{cut}}$ verify under Eqs.~\eqref{eq:leaf-legacy}--\eqref{eq:rootchain}; batches with $j \geq E_{\mathsf{cut}}$ verify under Eq.~\eqref{eq:leaf-v2} with $\mathit{pid}_j$ checked against the manifest retrieved from content-addressed storage. Any $\mathit{pid}_j$ mismatch rejects the commitment. Legacy leaves remain verifiable indefinitely under their original algorithm and manifest.
+
+\subsection{Four mismatch causes and a multi-label classifier}
+
+Root divergence may arise from four non-exclusive causes: $D$ drift (violates P2/P3); $O$ omission (an acknowledged event absent from the committed set~\cite{drtea}); $E$ equivocation (one signer, two inconsistent signed commitments for one context~\cite{rfc9162}); $P$ profile mismatch ($\mathit{pid}_A \neq \mathit{pid}_B$, or $\mathit{epid}_A \neq \mathit{epid}_B$ for S2). The classifier outputs
+\begin{equation}
+\mathcal{C} \subseteq \{D, O, E, P\} \cup \{\textsc{unknown}\},
+\label{eq:classifier}
+\end{equation}
+adding a label only when its evidence package is complete; incomplete causes are reported as \textsc{unknown} without overriding proven labels.
+
+\paragraph{Pre-conditions.}
+The classifier runs only when $BatchID$, $OrderingPolicy$, $TreeAlgo$, and $ContextID$ match between parties; otherwise it returns $\{\textsc{unknown}\}$.
+
+\paragraph{Evidence rules.}
+\begin{itemize}
+\item $D$: the BOO attests $d \approx_S d'$ for the same business event, canonical evidence bytes differ under identical $\mathit{pid}$ and context, and commitment-input equivalence (shared salts, receipt bytes) is verified.
+\item $O$: a signed receipt exists for event $e$ with source sequence $seq_e$, and the committed set is \emph{authenticated-enumerable}: for the batch whose range $[s_{min}, s_{max}]$ and count $m$ (Eq.~\ref{eq:batch-v2}) cover $seq_e$, the signed manifest plus per-leaf Merkle paths enumerate exactly $m$ sequences; if $m = s_{max}-s_{min}+1$ and $seq_e$ is absent from the enumeration, or if $m < s_{max}-s_{min}+1$ and $seq_e$ falls in an uncovered gap without a valid exclusion record, omission is evidenced within the SLA window $t_{deadline} = t_R + \tau_{batch} + t_{anchor} + t_{grace}$~\cite{drtea}. Absence of an inclusion proof alone is \emph{not} omission evidence.
+\item $E$: two signed commitments for one context, mutually inconsistent.
+\item $P$: authenticated profile identifiers differ.
+\end{itemize}
+
+\paragraph{Omission negative controls.}
+The classifier is tested on non-omission look-alikes: receipts whose SLA window has not expired; events delayed within $t_{grace}$; incomplete monitor observation streams. In these cases the classifier must abstain rather than emit $O$.
+
+\section{Methods}
+\label{sec:methods}
+
+\subsection{Subjects under test and source-to-schema trace}
+
+\begin{itemize}
+\item \textbf{S1} (JCS event pipeline): DR-TEA~\cite{drtea,drtealncs}. \emph{Trace:} the K-12 schema retains the published seven-field canonical evidence core (\texttt{idem\_key}, \texttt{source\_seq}, \texttt{beneficiary\_code}, \texttt{obligation\_ref}, \texttt{channel}, \texttt{timestamp}, \texttt{status}); payer and amount enter as field-level commitments $h_{payer} = H(\mathit{salt}_p \| \mathit{payer})$, $h_{amount} = H(\mathit{salt}_a \| \mathit{minor\_units})$ per the patent embodiment~\cite{patent}, plus an ingestion authentication tag; the canonical event hash is $h = H(\mathrm{JCS}(e))$ and leaves follow Eq.~\eqref{eq:leaf-legacy} (legacy) or Eq.~\eqref{eq:leaf-v2} (v2). The E9 extended schema adds exactly six domain fields (\texttt{semester}, \texttt{faculty\_code}, \texttt{university\_id}, \texttt{meter\_id}, \texttt{bill\_period}, \texttt{utility\_type}), i.e., thirteen fields, as published~\cite{drtea}. Schema manifests are pinned in \texttt{schema/k12\_core.json} and \texttt{schema/e9\_extended.json} in the artifact; any divergence from the published schema is reported as a schema-mapping note. Implemented in Python.
+\item \textbf{S2} (identifier-encoding case study): the B2 credential-status registry with leaf $L_i = H(\texttt{0x00} \,\|\, \mathrm{CredentialID}_i \,\|\, \mathrm{StatusNonce}_i)$ and nonce evolution $\mathit{StatusNonce}^{new} = H(\mathit{StatusNonce}^{old} \| \mathit{StatusCode})$~\cite{b2}. S2 uses no JCS and is excluded from the JCS applicability matrices; an authenticated $\mathit{epid}$ is bound into batch metadata so the $P$ evidence rule applies uniformly.
+\item \textbf{S3--S5} (cross-language JCS canonicalizers): Python \texttt{rfc8785} 0.1.3 (Trail of Bits), JavaScript \texttt{cyberphone/json-canonicalization} 1.0.4, Go \texttt{jsoncanonicalizer} at pinned commits; digests recorded in the manifest.
+\end{itemize}
+
+\subsection{Mutator staging}
+
+Mutators act on \emph{raw payment events} upstream of field commitments:
+\begin{equation}
+\text{raw event} \xrightarrow{T_S} \text{typed record} \xrightarrow{E_S} \text{JSON (+commitments)} \xrightarrow{\mathrm{JCS}} \text{bytes} \xrightarrow{H} h \rightarrow \ell \rightarrow r.
+\label{eq:pipeline}
+\end{equation}
+Because commitments are salted hashes of \emph{normalized} values, semantic equivalence after $T_S$ propagates to identical commitments and identical leaves whenever $T_S$ accepts both variants and salts are shared (Remark~3).
+
+\subsection{Applicability matrices}
+
+\begin{table}[t]
+\caption{Matrix A: common mutators (K-12 core and E9). Expected handling is design-time rule coverage; measurement in Sec.~\ref{sec:results}.}
+\label{tab:app-a}
+\centering
+\small
+\begin{tabular}{lll}
+\toprule
+Class & Example (target field) & Expected handling \\
+\midrule
+M1 timezone & \texttt{+07:00} vs \texttt{Z} (\texttt{timestamp}) & UTC epoch ms \\
+M3 null vs absent & \texttt{null} vs missing (\texttt{obligation\_ref}) & treat as absent \\
+M4 numeric typing & \texttt{"1000"} vs \texttt{1000} (amount, pre-commitment) & minor-unit int \\
+M5 decimal scale & \texttt{"1000.00"} vs \texttt{"1000.0"} (amount string) & fixed decimals \\
+M6 enum case & \texttt{paid} vs \texttt{PAID} (\texttt{status}) & alias map \\
+M7 date format & ISO vs \texttt{DD/MM/YYYY hh:mm} (\texttt{timestamp}) & ISO 8601 UTC \\
+M8 unit scaling & VND vs thousand-VND (amount + metadata) & scale by metadata \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\caption{Matrix B: extended-only mutators, targeting fields that exist only in E9.}
+\label{tab:app-b}
+\centering
+\small
+\begin{tabular}{lll}
+\toprule
+Class & Example (target field) & Expected handling \\
+\midrule
+M2 Unicode NFC/NFD & code points (\texttt{faculty\_code}, \texttt{utility\_type}) & NFC-normalize \\
+M9 whitespace & leading/trailing space (\texttt{utility\_type}) & trim per field type \\
+M10 compound split & \texttt{"2026-11"} vs \{year, month\} (\texttt{bill\_period}) & reject if ambiguous \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Mandatory negative controls.}
+Pairs that are semantically distinct and must not collapse: changed amount, changed payer commitment input, changed beneficiary code, changed status, changed timestamp beyond rounding tolerance. Any collapse is a P1 violation reported as UCR.
+
+\subsection{Case Study 2: S2 identifier encoding}
+
+S2 mutators: M11 hex case of \texttt{CredentialID}; M12 protocol-version mismatch between raw concatenation (v1) and length-prefixed framing (v2), with experimental v2 leaf
+\begin{equation}
+L_i^{v2} = H\bigl(\texttt{0x00} \,\|\, \texttt{0x02} \,\|\, \mathit{epid}_{32} \,\|\, \mathrm{LP}(\mathrm{CredentialID}_i) \,\|\, \mathrm{LP}(\mathrm{StatusNonce}_i)\bigr),
+\label{eq:s2-v2}
+\end{equation}
+where $\mathrm{LP}(\cdot)$ is a fixed-width big-endian length prefix with declared maximum length; and M13 padding variants in variable-length identifiers. S2 results are reported separately from S1; the two populations are never pooled.
+
+\subsection{Corpus funnel, sizes, and statistics}
+
+Counts are non-overlapping:
+\begin{equation}
+N_{gen} = N_{acc} + N_{rej} + N_{invalid}, \qquad
+N_{acc} = N_{eq} + N_{neq} + N_{und},
+\label{eq:funnel}
+\end{equation}
+where $N_{rej}$ counts pairs with at least one document rejected by $T_S$, $N_{invalid}$ counts syntactically invalid pairs, and $N_{und}$ counts BOO abstentions. ERC, SDR, SiDR use denominator $N_{eq}$; coverage $= N_{acc}/N_{gen}$; rejection $= N_{rej}/N_{gen}$; abstention $= N_{und}/N_{acc}$.
+
+With $n_K = 700$ K-12 base records (7 common mutators) and $n_E = 300$ E9 base records (7 common $+$ 3 extended-only),
+\begin{equation}
+N_{gen} = 7 n_K + 10 n_E = 4{,}900 + 3{,}000 = 7{,}900,
+\label{eq:ngen}
+\end{equation}
+partitioned for reporting as: K-12 common 4,900; E9 common 2,100 (pooled with K-12 common into Table~\ref{tab:drift-a}, total 7,000); E9 extended-only 900 (Table~\ref{tab:drift-b}). S2: 3,000 pairs (1,000 records $\times$ 3 mutators). Robustness corpus: 6,000 documents per implementation, grouped into I-JSON-valid~\cite{rfc7493,rfc8259}, parser-rejected invalid, and parse-strategy divergence (magnitudes $> 2^{53}$). Negative controls: [TBD] pairs including omission look-alikes. The experimental unit is the base record; bootstrap resamples cluster by base record. Prevalence uses Wilson intervals; recall/FPR use Clopper--Pearson 95\% intervals.
+
+\subsection{Baselines}
+
+\textbf{B0} raw JCS; \textbf{B1} JCS + JSON Schema; \textbf{B2} JCS + ad-hoc field normalization given the \emph{same} declared business rules as \cl{}; \textbf{B3} golden-vector differential CI without semantic oracle or negative controls. Normalization quality (B0, B1, B2, \cl{}) is reported in Table~\ref{tab:norm-quality}; CI detection quality (B3, \cl{}) with equal vector budgets in Table~\ref{tab:ci-quality}.
+
+\subsection{\cl{}: frozen vectors, BOO, locked commitment inputs}
+
+\cl{} consumes the manifest (YAML converted to JSON) and enforces: (i) \emph{frozen golden vectors} committed as a versioned file, never regenerated at CI time; (ii) a \emph{specification-level BOO} in Rust deciding $d \approx_S d'$ over typed business objects, independent of the mutator's and canonicalizers' code paths (reported as specification-level independence; the BOO supplies equivalence labels and is not the detector under evaluation); (iii) an \emph{independent reference encoder} built from the specification; (iv) a \emph{manual golden set} of 50 positive and 50 negative author-approved pairs cross-checked by BOO and mutator; (v) \emph{locked commitment inputs}: shared salts and receipt bytes across implementations in drift regimes. The CI job verifies pin digests, reruns the RFC~8785 suite, runs the cross-implementation differential, runs negative controls, and fails on any divergence, pin mismatch, or collapse.
+
+\subsection{Supplementary static mining}
+
+Four GitHub code-search patterns (integrity hashing $\times$ serialization), 100 public repositories each (stars $\geq 10$; Python/JavaScript/TypeScript/Go); selection rule, deduplication, and frame published in the artifact; data-flow traced from serializer to hash call; two independent coders with Cohen's $\kappa$ reported. Frame-limited: no extrapolation; serializer choice is distinguished from realized cross-implementation drift risk.
+
+\subsection{Statistical analysis plan and reproducibility}
+
+The protocol (corpus, seeds, metrics, decision rules, negative controls, matrices, BOO spec, salt-locking policy) is committed as \texttt{EXPERIMENT\_PROTOCOL.md} at commit \texttt{[Git SHA]}; seeds are published; code, corpora, manifests, and raw logs are released via an anonymous review link and publicly upon acceptance. Generative AI assisted code writing only; all code author-reviewed; all numbers produced by executed scripts.
+
+\section{Results}
+\label{sec:results}
+
+\begin{remark}[Status]
+All values are placeholders to be populated from the frozen protocol before the 30/12/2026 full-manuscript deadline; no value is model- or language-model-generated.
+\end{remark}
+
+\subsection{Metric dictionary}
+
+\begin{table}[t]
+\caption{Metric dictionary; denominators per Eq.~\eqref{eq:funnel}.}
+\label{tab:metrics}
+\centering
+\small
+\begin{tabular}{lp{8.6cm}}
+\toprule
+Metric & Definition \\
+\midrule
+Coverage / Rejection / Abstention & $N_{acc}/N_{gen}$; $N_{rej}/N_{gen}$; $N_{und}/N_{acc}$ \\
+SDR & drifted pairs in $N_{eq}$ detected by \cl{} $/$ all drifted pairs in $N_{eq}$ (labels from BOO) \\
+SiDR & drifted pairs with no runtime signal (ingestion / runtime / CI reported separately) \\
+UCR & collapsed negative-control pairs $/ N_{neg}$ (P1 violation) \\
+Collision rate (B0, B1) & collisions on $N_{neg}$ (no reject mechanism) \\
+Salt/receipt divergence & root mismatches attributable to independent salts/receipts, not modeling \\
+ERC & pairs in $N_{eq}$ with identical roots under both implementations post-mitigation \\
+FDAR & clean commits flagged as drifted \\
+Omission false-alarm & omission look-alikes labeled $O$ \\
+Recall / FPR upper (CI) & detected injected drift commits (Clopper--Pearson 95\%) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{RQ1: Conformance evidence and robustness (P3)}
+
+\begin{table}[t]
+\caption{Conformance and robustness summary (test-qualified wording). Values [TBD].}
+\label{tab:conf}
+\centering
+\begin{tabular}{lccc}
+\toprule
+Corpus group & Python \texttt{rfc8785} & JavaScript & Go \\
+\midrule
+RFC 8785 official vectors & [TBD] & [TBD] & [TBD] \\
+Valid JSON, I-JSON-clean & [TBD] & [TBD] & [TBD] \\
+Invalid JSON (parser-level) & [TBD] & [TBD] & [TBD] \\
+Parse-strategy divergence ($>2^{53}$) & [TBD] & [TBD] & [TBD] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{RQ2: Drift, unsafe collapse, silent drift (P1, P2)}
+
+\begin{table}[t]
+\caption{S1 common mutators: K-12 (4,900) + E9 common (2,100) = 7,000 pairs. Funnel: [TBD]. Divergence$=1$ on drifted pairs is a SHA-256 sanity check; salt/receipt divergence reported separately. Values [TBD].}
+\label{tab:drift-a}
+\centering
+\small
+\begin{tabular}{llccccc}
+\toprule
+Class & Handling & Div. & SDR & UCR & SiDR & Cov. \\
+\midrule
+M1 & UTC epoch ms & [TBD] & [TBD] & [TBD] & [TBD] & [TBD] \\
+M3 & absent & [TBD] & [TBD] & [TBD] & [TBD] & [TBD] \\
+M4 & minor-unit int & [TBD] & [TBD] & [TBD] & [TBD] & [TBD] \\
+M5 & fixed decimals & [TBD] & [TBD] & [TBD] & [TBD] & [TBD] \\
+M6 & alias map & [TBD] & [TBD] & [TBD] & [TBD] & [TBD] \\
+M7 & ISO 8601 UTC & [TBD] & [TBD] & [TBD] & [TBD] & [TBD] \\
+M8 & scale by metadata & [TBD] & [TBD] & [TBD] & [TBD] & [TBD] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\caption{S1 E9 extended-only mutators: 900 pairs. Funnel: [TBD]. Values [TBD].}
+\label{tab:drift-b}
+\centering
+\small
+\begin{tabular}{llccccc}
+\toprule
+Class & Handling & Div. & SDR & UCR & SiDR & Cov. \\
+\midrule
+M2 & NFC & [TBD] & [TBD] & [TBD] & [TBD] & [TBD] \\
+M9 & trim per type & [TBD] & [TBD] & [TBD] & [TBD] & [TBD] \\
+M10 & reject ambiguous & [TBD] & [TBD] & [TBD] & [TBD] & [TBD] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\caption{S2 identifier-encoding case study: 3,000 pairs; M12 is protocol-version mismatch ($P$) under Eq.~\eqref{eq:s2-v2}. Values [TBD].}
+\label{tab:drift-s2}
+\centering
+\small
+\begin{tabular}{llccccc}
+\toprule
+Class & Nature & Div. & SDR & UCR & SiDR & Cov. \\
+\midrule
+M11 & encoding & [TBD] & [TBD] & [TBD] & [TBD] & [TBD] \\
+M12 & protocol-v & [TBD] & [TBD] & [TBD] & [TBD] & [TBD] \\
+M13 & encoding & [TBD] & [TBD] & [TBD] & [TBD] & [TBD] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{RQ3: End-to-end verification and multi-label classifier}
+
+Four injection regimes (drift, omission, equivocation, profile mismatch) plus omission look-alike controls. We report per-cause precision/recall/F1, the \textsc{unknown} rate, the multi-label fraction, and the omission false-alarm rate. Pre-condition violations force $\{\textsc{unknown}\}$.
+
+\subsection{RQ4: \cl{} versus baselines}
+
+\begin{table}[t]
+\caption{Normalization quality. ERC over $N_{eq}$ reported with coverage. Values [TBD].}
+\label{tab:norm-quality}
+\centering
+\small
+\begin{tabular}{lccccc}
+\toprule
+System & ERC & UCR/Coll. & Cov. & Rej. & Abst. \\
+\midrule
+B0 raw JCS & [TBD] & coll. [TBD] & n/a & [TBD] & n/a \\
+B1 JCS+Schema & [TBD] & coll. [TBD] & n/a & [TBD] & n/a \\
+B2 ad-hoc rules & [TBD] & UCR [TBD] & [TBD] & [TBD] & [TBD] \\
+\cl{} (proposed) & [TBD] & UCR [TBD] & [TBD] & [TBD] & [TBD] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\caption{CI detection quality, equal vector budgets. Values [TBD].}
+\label{tab:ci-quality}
+\centering
+\small
+\begin{tabular}{lcccc}
+\toprule
+System & Recall [95\% CI] & FPR upper [95\% CI] & Overhead (s) & Budget \\
+\midrule
+B3 frozen-vector CI & [TBD] & [TBD] & [TBD] & equal \\
+\cl{} (proposed) & [TBD] & [TBD] & [TBD] & equal \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Supplementary: serializer practice (frame-limited)}
+
+\begin{table}[t]
+\caption{Serializer practice in 400 sampled repositories; frame-limited. Values [TBD].}
+\label{tab:mine}
+\centering
+\begin{tabular}{lrc}
+\toprule
+Category & n & Share [95\% CI] \\
+\midrule
+Non-canonical serializer & [TBD] & [TBD] \\
+Key-sort / stable-stringify & [TBD] & [TBD] \\
+Canonicalization library & [TBD] & [TBD] \\
+Undecidable & [TBD] & [TBD] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[node distance=5mm and 10mm, font=\scriptsize,
+ box/.style={draw, rounded corners=1pt, align=center, inner sep=3pt, minimum width=22mm},
+ zone/.style={draw=red!70!black, dashed, thick, inner sep=6pt}]
+\node[box] (ev) {semantic event \\ (one real-world payment)};
+\node[box, below left=7mm and -8mm of ev] (m1) {Team A modeling\\ \texttt{"...T17:00+07:00"},\\ \texttt{"1000.00"}};
+\node[box, below right=7mm and -8mm of ev] (m2) {Team B modeling\\ \texttt{"...T10:00:00Z"},\\ \texttt{1000}};
+\node[box, below=5mm of m1] (j1) {JCS: conformant};
+\node[box, below=5mm of m2] (j2) {JCS: conformant};
+\node[box, below=5mm of j1] (h1) {root $r_A$};
+\node[box, below=5mm of j2] (h2) {root $r_B \neq r_A$};
+\draw[-Stealth] (ev) -- (m1); \draw[-Stealth] (ev) -- (m2);
+\draw[-Stealth] (m1) -- (j1); \draw[-Stealth] (m2) -- (j2);
+\draw[-Stealth] (j1) -- (h1); \draw[-Stealth] (j2) -- (h2);
+\begin{pgfonlayer}{background}
+\node[zone, fit=(m1)(m2), label={[red!70!black]left:drift zone}] {};
+\end{pgfonlayer}
+\end{tikzpicture}
+\caption{Silent canonicalization drift: conformant canonicalization downstream of divergent semantic modeling yields divergent roots with no runtime signal. Salts and receipt bytes are locked as shared fixtures (Remark~3), so divergence is attributable to the highlighted drift zone. The pair \texttt{1000.0}/\texttt{1e3} is \emph{not} a valid example (RFC~8785 normalizes both to \texttt{1000}); the string-versus-number and timezone pairings are used instead.}
+\label{fig:drift}
+\end{figure}
+
+\section{Discussion}
+\label{sec:discussion}
+
+\paragraph{Drift is a distinct mismatch family.}
+Escalating every root mismatch as fraud over-escalates drift and profile mismatch; ignoring mismatches misses omission and equivocation. Binding $\mathit{pid}$ into v2 batches (Eq.~\ref{eq:batch-v2}) makes one cause auditable; the multi-label classifier (Eq.~\ref{eq:classifier}) handles the rest with explicit evidence, abstaining when evidence is incomplete.
+
+\paragraph{Migration and backward compatibility.}
+Legacy leaves ($j < E_{\mathsf{cut}}$) verify under the original DR-TEA algorithm; v2 leaves verify with $\mathit{pid}$ checks. Retaining old manifests in content-addressed storage keeps legacy verification available indefinitely; the cutover is an auditable policy decision.
+
+\paragraph{Design guidelines.}
+(G1) publish manifests with commitments; (G2) derive $\mathit{pid}$ as manifest digest and authenticate it in batch metadata; (G3) pin canonicalizer digests in CI; (G4) treat parse-strategy choices as profile content; (G5) use a specification-level BOO in a language distinct from the mutator; (G6) ship negative controls; (G7) lock salts/receipts when measuring drift and report salt/receipt divergence separately; (G8) report intervals, never ``100\%''; (G9) classify before escalating, and allow \textsc{unknown}.
+
+\paragraph{Threats to validity.}
+\emph{Internal}: drift is contract-relative by design (the manifest makes the contract auditable). \emph{External}: subjects are research prototypes; commercial prevalence unmeasured. \emph{Construct}: UCR is bounded to $D_\Pi$; omission evidence requires authenticated enumeration, else abstention. \emph{Conclusion}: mining is frame-limited; timing is CI-relative on a single host.
+
+\paragraph{Ethics and integrity.}
+Public code only, rate-limited; no personal data; no human subjects; preregistered protocol; AI used for code assistance only, with author review and script-generated numbers.
+
+\section{Conclusion}
+\label{sec:conclusion}
+Silent canonicalization drift converts conformant, honest implementations into mutually accusing witnesses. We formalized it over typed profiles with three independent properties, separated semantic from commitment-input equivalence, bound manifest-digest profile identifiers into v2 commitments with authenticated version selection, and specified evidence-bounded multi-label classification including authenticated non-membership for omission. We will measure drift across three pinned JCS implementations and two published research prototypes with locked commitment inputs, auditable corpus funnels, and mandatory negative controls, and release \cl{} with frozen vectors and a Rust BOO. Future work: grammar-aware fuzzing over profile spaces, broader canonicalizer and chain campaigns, machine-checked drift equivalence with repair synthesis, and longitudinal prevalence studies.
+
+\begin{credits}
+\subsubsection{Acknowledgments}
+Supported in part by Hanoi Open University under Project MHN2026-CT01-03. The authors thank the maintainer communities of the evaluated canonicalizers, including Trail of Bits (Python \texttt{rfc8785}). AI-assisted coding (Cline) was used for harness development; all code was author-reviewed and all results will be produced by executed scripts.
+
+\subsubsection{Disclosure of Interests}
+The authors have no competing interests to declare that are relevant to the content of this article.
+\end{credits}
+%
+\begin{thebibliography}{22}
+
+\bibitem{rfc8785}
+Rundgren, A., Jordan, B., Erdtman, S.: JSON Canonicalization Scheme (JCS). RFC 8785, IETF (2020). \doi{10.17487/RFC8785}
+
+\bibitem{rfc9162}
+Laurie, B., Kasper, E., Messeri, E., Stradling, R.: Certificate Transparency Version 2.0. RFC 9162, IETF (2021). \doi{10.17487/RFC9162}
+
+\bibitem{rfc7493}
+Bray, T.: The I-JSON Message Format. RFC 7493, IETF (2015). \doi{10.17487/RFC7493}
+
+\bibitem{rfc8259}
+Bray, T.: The JSON Data Interchange Format. RFC 8259, IETF (2017). \doi{10.17487/RFC8259}
+
+\bibitem{drtea}
+Le, M.T., Pham, D.T., Nguyen, H.G.: Omission-aware dual-rail triple-entry accounting for regulated off-chain payments: a K--12 educational finance evaluation. IEEE Access \textbf{14}, 145926--145938 (2026). \doi{10.1109/ACCESS.2026.3735838}
+
+\bibitem{drtealncs}
+Le, M.T., Pham, D.T., Nguyen, C.: A fiat-anchored dual-rail triple-entry architecture for SSC-based K-12 financial systems. LNCS, vol. 16963. Springer, Cham (2026)
+
+\bibitem{b2}
+Le, M.T., Pham, D.T.: A verifiable-credential-first architecture for ledger-minimal and auditable micro-credentials on public blockchains. IET Blockchain \textbf{6}(1) (2026)
+
+\bibitem{andrian26}
+Andrian, N., Wiputra, R.: Improving scalability of blockchain-based micro-credentials using batching and off-chain storage. IET Blockchain \textbf{6}(1), e70041 (2026). \doi{10.1049/blc2.70041}
+
+\bibitem{patent}
+Le, M.T., Nguyen, H.G., Pham, V.T., Nguyen, C.D.: Method and system for multi-party payment reconciliation using commitment receipts on a fiat--blockchain dual-track architecture. Patent application (filed; office-action response on record) (2026)
+
+\bibitem{cw09}
+Crosby, S.A., Wallach, D.S.: Efficient data structures for tamper-evident logging. In: 18th USENIX Security Symposium, pp. 317--334 (2009)
+
+\bibitem{coniks}
+Melara, M.S., Blankstein, A., Bonneau, J., Felten, E.W., Freedman, M.J.: CONIKS: Bringing key transparency to end users. In: 24th USENIX Security Symposium, pp. 383--398 (2015)
+
+\bibitem{grigg}
+Grigg, I.: Triple entry accounting. J. Risk Financial Manage. \textbf{17}(2), 76 (2024)
+
+\bibitem{miller90}
+Miller, B.P., Fredriksen, L., So, B.: An empirical study of the reliability of UNIX utilities. Commun. ACM \textbf{33}(12), 32--44 (1990)
+
+\bibitem{klees18}
+Klees, G., Ruef, A., Cooper, B., Wei, S., Hicks, M.: Evaluating fuzz testing. In: Proc. ACM SIGSAC CCS, pp. 2123--2138 (2018)
+
+\bibitem{uax15}
+Davis, M., Whistler, K., D\"urst, M.: Unicode Normalization Forms. Unicode Standard Annex \#15 (2022)
+
+\bibitem{iso8601}
+ISO: Date and time --- Representations for information interchange. ISO 8601:2019 (2019)
+
+\bibitem{ecma}
+Ecma International: ECMAScript 2024 Language Specification, ECMA-262 (2024)
+
+\bibitem{rdcna}
+W3C: RDF Dataset Canonicalization. W3C Recommendation (2024). \url{https://www.w3.org/TR/rdf-canon/}
+
+\bibitem{vc-di}
+W3C: Verifiable Credentials Data Integrity 1.0. W3C Recommendation (2025). \url{https://www.w3.org/TR/vc-data-integrity/}
+
+\bibitem{cyberphone}
+Rundgren, A.: json-canonicalization --- reference implementations for ES6, Java, .NET, Go, Python. \url{https://github.com/cyberphone/json-canonicalization}
+
+\bibitem{rfc8785py}
+Trail of Bits: rfc8785 --- Python implementation of JCS, PyPI 0.1.3. \url{https://pypi.org/project/rfc8785/}
+
+\bibitem{artifact}
+Le, M.T., Pham, D.T.: canon-drift reproducibility artifact. Anonymous review link; public release upon acceptance. Commit \texttt{[Git SHA]} (2026)
+
+\end{thebibliography}
+%
+\end{document}

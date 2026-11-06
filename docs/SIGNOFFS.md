@@ -155,3 +155,21 @@ Consequently:
 - Evidence: 200/200 frozen vectors (`vectors/golden_v1.json`, unchanged `0785c6cc...`), 2000-case
   framing fuzz, verifier P3 cases, container run 119 passed / 0 skipped
   (`runs/20261106T024243Z_P01.3-pipeline/run.log`); `py/canon/hashing.py` 0 lines changed.
+---
+
+## P02.1 Sign-off (Lead, 2026-11-08)
+
+- **Verdict:** PASS - Funnel 11/11 match, UCR=0, corpus sealed.
+- **Deviations Approved:**
+  1. `schema_version` uses valid enum (`k12_core`/`e9_extended`) instead of literal "1.1" to prevent
+     mass invalidation (correct engineering judgment).
+  2. `sha256sum <file>` used instead of `seal.sh` for single-file hashing (correct POSIX practice).
+- **Artefacts:** `derived/corpus_v1.1.json` (sha256: 24053f221e6c5499272de2bd2c50114f77cb8294107f0c60cba06c491c9de910), read-only.
+- **Scope signed:** `chore(protocol): freeze §2/§3 v1.1` + `feat(corpus): generate and seal 7900 pairs
+  v1.1` on `exp/p02`; host 175 passed / 1 skipped, container 176 passed / 0 skipped, `make lint-canon`
+  6/6 at signature time.
+- **Next:** P02.2 (Salt fixtures F1/F2 + protocol_sha freeze).
+
+> Transcribed by the agent from the Lead 2026-11-08 sign-off message (section II). The wording of the
+> verdict and of both approved deviations is the Lead own; the agent added only the scope and
+> reproduction lines.

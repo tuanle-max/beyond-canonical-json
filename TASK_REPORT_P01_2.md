@@ -278,3 +278,69 @@ py/canon/tests/test_pipeline.py  a2b467cdbd7ec2f095f872f7f6c264778a996d5f79dd30d
 derived/funnel_demo.json       73ba23b96a833b77da568b0e966dc40d9fdb633890ed65ad238036d5722a075a (không đổi)
 ```
 
+
+---
+
+## 14. Addendum — P01.2b-FULL (2026-11-08): STOP ở S1/S3, schema v1.1 chưa dùng được
+
+> **Không commit schema v1.1.** Repo giữ nguyên v1.0 để bộ test và canonlint vẫn xanh; schema v1.1
+> của Lead được dry-run trong `derived/.p012b_scratch/` (git-ignored) và **không** vượt qua nghiệm thu.
+
+### 14.1 Tiền đề kiểm tra trước khi chạy (R11)
+
+| Tiền đề | Trạng thái repo lúc chạy |
+|---|---|
+| `docs/business_rules.md` v1.1 | **v1.0** (`VERSION: 1.0 · 2026-11-06 · signed`) — Lead-owned |
+| `docs/EXPERIMENT_PROTOCOL.md` §2/§3 frozen | **14 nhãn `TO FREEZE`** — Lead-owned |
+| `schema/*.json` v1.1 | v1.0 (`timestamp: string/date-time`, `obligation_ref` required) |
+| gói III.1 | chỉ có **nội dung** trong thông điệp Lead, chưa vào repo |
+
+### 14.2 Dry-run nội dung III.1 (read-only trên repo)
+
+`derived/.p012b_scratch/schema/{k12_core,e9_extended}.json` = bản sao **nguyên văn** schema v1.1 Lead cấp.
+
+**Bước 1.1 — hình dạng schema**: ĐẠT
+```
+k12: required=9  obligation_ref_in_required=False  obligation_ref_type=['string','null']  timestamp={'type': 'integer'}
+e9 : required=15 obligation_ref_in_required=False  obligation_ref_type=['string','null']  timestamp={'type': 'integer'}
+```
+
+**Bước 1.2 — 100 synthetic records (P00.3, seed 42)**: **TRƯỢT**
+```
+k12: n=80 valid=0 invalid=80   (80x timestamp: type)
+e9 : n=20 valid=0 invalid=20   (20x timestamp: type)
+```
+
+**Bước 3 (dry run) — 950 record thật do E_S sinh**: **TRƯỢT**
+```
+k12: schema invalid 560    e9: schema invalid 390    (e9 T_S reject: 10)
+950x timestamp: type
+950x additionalProperties            <- object `metadata` không được schema v1.1 cho phép
+```
+
+### 14.3 Kết luận: hai vi phạm hệ thống (chi tiết + đề xuất trong CR-0009)
+
+1. **`timestamp`**: schema v1.1 nói `integer`; `business_rules` v1.1 §2 vừa nói "UTC epoch ms (i64)" vừa nói "E_S render ISO-8601 UTC luôn 3 chữ số ms"; guard BƯỚC 2.3 lại đòi đúng chuỗi `.000Z`. Ba nguồn, ba kiểu. Code hiện tại render chuỗi **không** có `.000`.
+2. **`metadata`**: `additionalProperties: false` mà không khai báo `metadata` ⇒ mọi record mang `metadata.{unit,tz,schema_version}` đều invalid ⇒ **Nund = 0** và 15 pair abstain của golden set thành invalid. Toàn bộ §5/M8 sụp.
+
+Hệ quả lên bảng kỳ vọng §3.2 của Lead: với schema như văn bản, funnel sẽ ra **Ninvalid = 6750** (không phải 0) và **Nund = 0** (không phải 500) ⇒ **không ô nào khớp**. Vì vậy P01.2b-FULL dừng ở **S1** (funnel lệch) và **S3** (schema đòi đổi property khác), đồng thời chạm **S2** vì guard 2.3 đòi sửa `transform.py` (đang bị CẤM).
+
+### 14.4 Việc đã làm được trong P01.2b-FULL (không bị chặn)
+
+| Mục | Kết quả |
+|---|---|
+| BƯỚC 1.1 schema shape | **PASS** (9/15 required, `obligation_ref` nullable) |
+| BƯỚC 2.1 guard `zoneinfo` | đã có sẵn (canonlint C6 + `test_guards`-tương đương trong `test_canonlint.py`) |
+| BƯỚC 2.2 BOO direct-feed `status="WEIRD"` → `Neq StatusUnknown` | **đã có** (P01.1b: `equiv::tests::status_outside_the_ratified_table_is_neq_status_unknown` + CLI test) |
+| BƯỚC 2.4 strict hex64 (no `0x`) | **đã có** (P01.1b: `types::tests::commitments_are_strict_hex64`) |
+| BƯỚC 2.5 StatusCode registry | **đã có** (P01.2b: `test_status_code_*` 19 case) |
+| BƯỚC 2.3 ms-render `.000` | **KHÔNG ĐẠT** — code render không có `.000`, và sửa là chạm `transform.py` |
+| BƯỚC 3 funnel re-run | **STOP (S1)** — không chạy với schema v1.1 để tránh ghi đè `derived/funnel_demo.json` bằng số liệu của một schema không hợp lệ |
+| BƯỚC 4 addendum | **mục này** + CR-0009; không có commit schema v1.1 |
+
+### 14.5 Cần Lead quyết (CR-0009)
+
+- **(A) [khuyến nghị]** Sửa schema: `timestamp` = string date-time (hoặc `["string","integer"]`) + khai báo `"metadata": {"type":"object"}`. Khi đó funnel kỳ vọng §3.2 đạt đúng và 100 synthetic P00.3 hợp lệ trở lại.
+- **(B)** Sửa code theo schema integer + bỏ metadata khỏi record → cần mở khoá `transform.py` và thiết kế lại envelope metadata.
+- **(C)** Nếu giữ clause "luôn 3 chữ số ms" → cho phép sửa `render_timestamp` + test; số liệu funnel không đổi.
+

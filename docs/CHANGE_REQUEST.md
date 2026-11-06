@@ -572,3 +572,68 @@ Consequence recorded for the manuscript (Threats to validity):
 Agent note: the two code-level consequences are in `TASK_REPORT_P01_4.md` §3 and the commit
 `test(canonlint): deterministic differential fault injection (P01.4)`.
 
+
+---
+
+## CR-0009 — Schema v1.1 (III.1) không thể đạt bảng funnel kỳ vọng: 2 vi phạm hệ thống (P01.2b-FULL)
+
+```
+ID:            CR-0009
+Ngày:          2026-11-08
+Người báo:     implementation agent, task P01.2b-FULL
+Mục spec:      IV BƯỚC 1.2 + BƯỚC 3.2 (kỳ vọng Ninvalid = 0) và BƯỚC 2.3 (guard ms-render)
+Trạng thái:    OPEN — P01.2b-FULL đã STOP ở S1/S3 theo đúng STOP rule, chưa commit schema v1.1
+
+Bối cảnh: Lead cung cấp III.1 (business_rules v1.1, schema v1.1, SCHEMA_TRACE corrections,
+protocol §2/§3). Agent dry-run nội dung đó trong derived/.p012b_scratch/ (không chạm schema/*)
+trước khi Lead gõ tay. Kết quả: schema v1.1 như văn bản hiện tại KHÔNG THỂ cho Ninvalid = 0.
+
+Đo được (seed 42, pipeline hiện tại, jsonschema Draft7):
+  1. 100 synthetic records (P00.3: 80 K-12 + 20 E9) -> valid 0 / invalid 100,
+     100% lỗi `timestamp: type`.
+  2. 950 record thật do E_S sinh ra -> valid 0 / invalid 950, hai lỗi độc lập:
+       950x `timestamp: type`      (E_S render chuỗi ISO-8601, schema đòi integer)
+       950x `additionalProperties` (E_S mang object `metadata`, schema đặt
+                                    additionalProperties: false mà không khai báo `metadata`)
+  => Nếu áp schema này, funnel sẽ ra Ninvalid = 6750 (không phải 0) và Nund = 0 (không còn
+     đường abstain nào hợp lệ), tức KHÔNG ô nào của bảng kỳ vọng §3.2 khớp.
+
+Vi phạm (1) — `timestamp`: ba nguồn nói ba kiểu
+  - schema v1.1:            "timestamp": {"type": "integer"}
+  - business_rules v1.1 §2: canonical form = "UTC epoch ms (i64)"      (khớp schema)
+  - business_rules v1.1 §2 "Timestamp render (E_S)": "E_S render ISO-8601 UTC luôn 3 chữ số ms
+    (%Y-%m-%dT%H:%M:%S.%3fZ)"                                          (mâu thuẫn schema)
+  - guard BƯỚC 2.3 yêu cầu đúng chuỗi đó ("2026-11-08T07:00:00.000Z")  (mâu thuẫn schema)
+  Code hiện tại: transform.render_timestamp -> "%Y-%m-%dT%H:%M:%SZ" (chuỗi, KHÔNG có .000).
+
+Vi phạm (2) — `metadata` bị additionalProperties:false loại bỏ
+  Toàn bộ cơ chế abstain (§5) và M8 (§3) dựa trên `metadata.{unit,tz,schema_version}`. Schema
+  v1.0 không hạn chế additionalProperties; v1.1 thêm `additionalProperties: false` mà không khai
+  báo `metadata` ⇒ mọi record có metadata đều invalid ⇒ Nund luôn 0, 15 pair abstain trong golden
+  set sẽ thành invalid.
+
+Hệ quả phụ: guard BƯỚC 2.3 (ms 3 chữ số) đòi sửa transform.render_timestamp — trong khi
+ALLOW-LIST của P01.2b-FULL cấm sửa transform.py ("trừ khi re-run đòi hỏi 0 thay đổi logic"), và
+việc đổi render sẽ làm đỏ test hiện có (`test_e_s_omits_absent_obligation_ref_and_renders_utc`).
+
+Đề xuất (chọn 1; agent nghiêng (A)):
+  (A) Sửa SCHEMA cho khớp code + rule "render ISO": `timestamp` = {"type": "string",
+      "format": "date-time"} (như v1.0) HOẶC {"type": ["string","integer"]}, và thêm khai báo
+      `"metadata": {"type": "object"}` (giữ additionalProperties:false cho phần còn lại).
+      ⇒ Bốn ô funnel kỳ vọng sẽ đạt đúng (7750/150/0, 7250/500), và 100 synthetic P00.3 hợp lệ
+      trở lại. Nếu giữ chuỗi ISO thì cần thêm quyết định: có bắt buộc ".000" không (xem (C)).
+  (B) Sửa CODE cho khớp schema integer: render_timestamp trả int epoch ms + bỏ `metadata` khỏi
+      record (đẩy unit/tz/schema_version ra envelope). Việc này sửa transform.py (đang bị cấm),
+      đổi toàn bộ E_S output, và làm mất đường abstain ⇒ cần Lead mở khoá transform.py + thiết kế
+      lại envelope metadata. Không khuyến nghị trong P01.
+  (C) Nếu Lead muốn giữ đúng clause "luôn 3 chữ số ms": cho phép sửa
+      transform.render_timestamp sang "%Y-%m-%dT%H:%M:%S.%3fZ" + cập nhật test tương ứng. Số liệu
+      funnel KHÔNG đổi (hai vế đổi giống nhau), nhưng phải nới CẤM của BƯỚC 2.3.
+
+Ngoài ra (không chặn nhưng cần Lead):
+  - CR-0008 phải ghi thêm: 100 synthetic records của P00.3 được sinh theo v1.0; nếu schema v1.1
+    giữ `timestamp` là string như (A) thì chúng vẫn hợp lệ, ngược lại phải regenerate (Lead quyết).
+  - `docs/business_rules.md` v1.1 và protocol §2/§3 frozen CHƯA có trong repo tại thời điểm chạy
+    (v1.0 và 14 nhãn TO FREEZE) — agent không được ghi hai file đó.
+```
+

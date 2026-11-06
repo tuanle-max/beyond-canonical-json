@@ -1,0 +1,25 @@
+{
+  "description": "conformance: frozen golden vectors + Python/JavaScript/Go differential",
+  "differential": {
+    "byte_identical_all_legs": 20,
+    "documents": 20,
+    "go_leg_host": "host"
+  },
+  "golden_vectors": {
+    "by_type": {
+      "internal_node": 40,
+      "leaf_legacy": 40,
+      "leaf_v2": 40,
+      "root_chain": 40,
+      "s2_leaf_v1": 20,
+      "s2_leaf_v2": 20
+    },
+    "failed": 0,
+    "failures": [],
+    "passed": 200,
+    "total": 200
+  },
+  "passed": true,
+  "stage": "E1",
+  "task": "P03"
+}

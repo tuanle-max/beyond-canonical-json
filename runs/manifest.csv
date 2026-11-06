@@ -13,3 +13,4 @@ run_id,timestamp_utc,task_id,command,seed,config_sha256,output_sha256
 20261106T051313Z_P01.2b-FULL-funnel,2026-11-06T05:13:13Z,P01.2b-FULL-funnel,"python3 scripts/gen_funnel_demo.py --boo /repo/crates/boo/target/release/boo","42","","7afb3b437f7bc4f83470792cef3fa475f5a500a1e3fd6f44c7344d03a07d9049"
 20261106T061331Z_P02.1-corpus,2026-11-06T06:13:31Z,P02.1-corpus,"python3 scripts/gen_corpus_p02.py","42","","5fecdc915a88ab310b634867798fb7a31f68e07a1dfa381f4d76c164b3d6cdd1"
 20261106T061713Z_P02.1-corpus,2026-11-06T06:17:13Z,P02.1-corpus,"python3 scripts/gen_corpus_p02.py","42","","45864d6c9ba321c5c40cf6a456088e4e2c74df0a5aa327b9296e51bfce8ffe5e"
+20261106T071348Z_P03-experiments,2026-11-06T07:13:48Z,P03-experiments,"python3 scripts/run_experiments.py","42","","f5e8e7ca7bf4a8122027066bd60704fa00cd618e086acf774ecfb5e8bfdf83f5"

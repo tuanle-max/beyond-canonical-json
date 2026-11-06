@@ -1,0 +1,15 @@
+{
+  "checks": {
+    "F1_py_equals_js": true,
+    "F2_differs_in_h_amount": true,
+    "F2_differs_in_h_payer": true,
+    "F2_py_differs_from_js": true,
+    "default_E_S_is_S0_behaviour": true,
+    "oracle_F1_verdict": "Eq",
+    "oracle_F2_reason": "FIELD_MISMATCH: h_payer",
+    "oracle_F2_verdict": "Neq"
+  },
+  "passed": true,
+  "stage": "selftest",
+  "task": "P03"
+}

@@ -1,0 +1,50 @@
+{
+  "not_reported": "SDR/UCR/SiDR/Coverage are NOT emitted: their definitions live in protocol section 5, which is still TO FREEZE; inventing them would be design, not measurement",
+  "passed": true,
+  "run_A": {
+    "generated": {
+      "accepted": 7750,
+      "generated": 7900,
+      "invalid": 0,
+      "reject": 150
+    },
+    "regime": "F1 locked (both sides: f1 payer/amount salts)",
+    "verdicts": {
+      "Abstain": 500,
+      "Eq": 7250,
+      "Neq": 0,
+      "ParseError": 0
+    }
+  },
+  "run_B": {
+    "generated": {
+      "accepted": 7750,
+      "generated": 7900,
+      "invalid": 0,
+      "reject": 150
+    },
+    "regime": "F2 independent (side a: py salts, side b: js salts)",
+    "verdicts": {
+      "Abstain": 500,
+      "Eq": 0,
+      "Neq": 7250,
+      "ParseError": 0
+    }
+  },
+  "salt_divergence": {
+    "comparable_pairs_run_a": 7250,
+    "definition": "share of pairs that the oracle accepts as Eq under F1 and reports Neq under F2 \u2014 i.e. the pairs whose only difference is the salt choice",
+    "examples": [
+      "M1-k12-0000",
+      "M3-k12-0000",
+      "M4-k12-0000",
+      "M5-k12-0000",
+      "M6-k12-0000"
+    ],
+    "pairs_flipped_to_neq": 7250,
+    "rate": 1.0
+  },
+  "seed": 42,
+  "stage": "E2",
+  "task": "P03"
+}

@@ -538,3 +538,37 @@ Lead-owned and out of the agent's allow-list). P01.2b/P01.4 were executed with t
 precondition check that R11 will formalise, and the check result is reported in
 `TASK_REPORT_P01_2.md` (addendum) and `TASK_REPORT_P01_4.md`.
 
+
+## Spec Errata
+
+### SE-0001 — a differential check cannot be faulted through the shared fixture (P01.4 BƯỚC 3(ii))
+
+```
+ID:            SE-0001
+Recorded:      2026-11-08
+Raised by:     implementation agent, task P01.4 (prompt step 3, fault ii)
+Ratified by:   Lead, 2026-11-08 review ("agent đúng, prompt của Lead sai")
+Status:        RATIFIED — the strengthened fault is the accepted form; no rollback to the old wording
+
+Original wording (superseded):
+  "(ii) thay 1 byte fixture smoke ⇒ C4 fail"
+
+Why it cannot hold:
+  C4 compares three implementations on the *same* document set. Editing a byte of the fixture changes
+  the input for every leg identically, so Python, JavaScript and Go still agree — only the emitted
+  output changes. A shared-input edit can therefore never produce a differential disagreement.
+
+What the fault must do (implemented):
+  tamper ONE leg. The demo replaces the scratch copy of pins/js/canonicalize.js with a stub returning
+  a fixed wrong canonicalisation, so the JavaScript leg disagrees with Python and Go and C4 fails
+  deterministically (verified three times per host, on Windows and in the Linux container).
+
+Consequence recorded for the manuscript (Threats to validity):
+  differential checks detect *disagreement between implementations*, not a shared specification
+  defect; a set of conformant implementations can agree on a wrong answer. This is precisely why the
+  campaign keeps an independent oracle (the Rust BOO, P01.1) and the §4 negative controls.
+```
+
+Agent note: the two code-level consequences are in `TASK_REPORT_P01_4.md` §3 and the commit
+`test(canonlint): deterministic differential fault injection (P01.4)`.
+

@@ -117,3 +117,86 @@ Không chạm: `py/canon/hashing.py`, `pipeline.py` (trong task này), `transfor
    (`make lint-canon LINT_PYTHON=python3` → 6/6 PASS). Trên host dùng trực tiếp
    `.venv/Scripts/python scripts/canonlint.py`.
 
+
+
+---
+
+## 9. Addendum — P01.4b (2026-11-08): pins refresh, profile v2, hardening
+
+### 9.1 `pins/DIGESTS.json` — làm mới rust digests
+
+| Trường | Trước | Sau |
+|---|---|---|
+| `rust.cargo_toml_sha256` | `f8fcb0a9…` (cũ từ P00.2) | **`e368070c…`** (khớp `crates/boo/Cargo.toml` hiện tại) |
+| `rust.cargo_lock_sha256` | *(chưa có)* | **`11b26116…`** (`crates/boo/Cargo.lock`, đã commit từ P01.1) |
+| mọi trường khác | | **giữ nguyên** (đúng chỉ đạo) |
+
+`crates/boo/Cargo.lock` **đã được commit từ P01.1** (`git ls-files` xác nhận) — không cần commit lại;
+nay nó được pin bằng sha256.
+
+> Lưu ý trung thực: `pinned_at_utc: 2026-11-05` / `pinned_by: agent-P00.2` **giữ nguyên** theo chỉ đạo
+> "giữ nguyên mọi trường khác", nên hai trường metadata đó nay *understate* lần thay đổi cuối. Đề nghị
+> Lead cho phép refresh riêng hai trường này (agent không tự sửa vì prompt cấm).
+
+### 9.2 `configs/profile_v2.yaml`
+
+* `protocol_version: 2`, **cùng 8 rule id** như v1, **9 pin** (7 của v1 + `rust.cargo_toml_sha256` +
+  `rust.cargo_lock_sha256`), `schema` sha256 không đổi.
+* **Số pin là 9, không phải 8**: manifest v1 có 7 pin; thêm 2 digest rust ⇒ 9. Tôi **không bỏ pin nào**
+  để đạt con số 8; nếu Lead muốn đúng 8 thì xin chỉ rõ trường nào bị loại.
+* `pid(v2) = c8028de1ae1953c8633ba8df2f34583a569fd24de0a353802756c89bcd93fb4e` (`EXPECTED_PID_V2`).
+* **`EXPECTED_PID_V1` không bị chạm** và vẫn reproduce `5bc0233d…` — test hồi quy
+  `test_profile_v1_is_frozen_and_still_reproduces_its_pid` khoá lại (R2).
+
+### 9.3 Hardening trong `scripts/canonlint.py`
+
+| Thay đổi | Chi tiết |
+|---|---|
+| `--profile v1\|v2` | mặc định **v2**; C1 kiểm `protocol_version` khớp profile và pid đúng hằng số tương ứng |
+| `LINT_CONTAINER` | tên container cho leg Go và batch BOO; mặc định `p005` (`test_container_name_is_configurable`) |
+| C2 | so **9 pin** (v2) / 7 pin (v1); không còn `PIN_EXCLUSIONS` |
+| C5 | (a) 35 pair `Neq` không được `Eq`; (b) **thêm 15 pair `Abstain` phải trả `Abstain`**; (c) in **`boo_release_sha256`** vào dòng kết quả mỗi lần chạy |
+| Makefile | thêm `rust-release` (`cargo build --release`) + `.PHONY`; `lint-canon` ghi rõ cần release trước |
+
+`boo_release_sha256` sau khi build lại: `76b531acd9ef63af3dcc182b4419ae1150e90a0a99b4055bb199d1c1c1e8ba37`
+(trước khi rebuild: `d4cb04eb…`), chứng minh C5 thật sự dùng bản release.
+
+### 9.4 Kết quả chạy (2026-11-08)
+
+| Bối cảnh | Kết quả |
+|---|---|
+| Host Windows, `--profile v2` (mặc định) | **6/6 PASS** 4.61 s |
+| Host Windows, `--profile v1` (hồi quy) | **6/6 PASS** 3.65 s |
+| Container, `make rust-release` + `make lint-canon LINT_PYTHON=python3` | **6/6 PASS** 3.51 s (C1 `(8 rules, 9 pins)`) |
+| Container, `pytest test_canonlint.py` | **13 passed, 0 skipped** |
+| Overhead container (10 run) | **mean 3.68 s · p95 3.87 s · max 3.94 s** |
+
+Fault injection vẫn đúng 3 ca (rule-id edit ⇒ C1 fail; silent value edit ⇒ C1 fail `pid mismatch`;
+tamper leg ⇒ C4 fail; bản sạch ⇒ PASS) — nay chạy trên **profile v2** trong scratch tree, và bản sao
+mang theo cả profile v1 làm đối chứng không đổi.
+
+**Lưu ý môi trường (đã kiểm)**: `make rust-release` trong container cần
+`export PATH=/root/.cargo/bin:$PATH`, nếu không `cargo` của apt (1.75) báo lỗi edition 2024. Makefile
+giữ `cargo` trần (toolchain do môi trường cung cấp, đúng như `pins/DIGESTS.json → rust.toolchain`);
+đây là điều kiện CI phải thoả.
+
+### 9.5 Acceptance P01.4b
+
+| Mã | Nội dung | Trạng thái |
+|---|---|---|
+| R1 | DIGESTS khớp thực tế từng trường | **PASS** — C2 9/9 trên v2 (`18 DIGESTS fields not pinned` chỉ là thông tin) |
+| R2 | v1 pid bất biến | **PASS** — `5bc0233d…` không đổi, có test riêng |
+| R3 | 6/6 + fault đúng | **PASS** — v1 & v2 6/6, 13 test (3 fault) |
+| R4 | overhead p95 < 30 s | **PASS** — p95 3.87 s (container) |
+| R5 | không dependency mới | **PASS** — vẫn chỉ stdlib + `rfc8785` (loader YAML tự viết) |
+| R6 | container skip = 0 | **PASS** — 13 passed, 0 skipped |
+
+### 9.6 Hash sau P01.4b
+
+```
+pins/DIGESTS.json                  7a24d29e3fd7de22fd9fd19d1ead332ba73b9deafe5e06cdb855dc3e51d5983e
+configs/profile_v2.yaml            bbde2fd0c37dfd10fc72236a1d64910d3329ec7044ad0524160540e137e6fd01
+scripts/canonlint.py               2db6ef3c06316aba0349cb01ab0f7ea8495c113a7199c3f40010ba2c4a557124
+py/canon/tests/test_canonlint.py   f3f04d053e455d7d08fe993e8660f65dbd389ac801e0126efdb33cd65a6a005c
+Makefile                           1bb22c3387aee0b4d8e20f99ebab90e4ada91e7866c0e98ec23c18f0a22ca93f
+```

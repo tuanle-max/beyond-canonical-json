@@ -102,7 +102,11 @@ def make_base_event(index: int, schema: str, rng: random.Random) -> dict[str, An
         "metadata": {
             "unit": "vnd",
             "tz": "UTC",
-            "schema_version": "1.0",
+            # P02.1: schema v1.1 (frozen) declares metadata.schema_version as the closed enum
+            # {k12_core, e9_extended}; the previous stamp "1.0" violated it. The P02.1 prompt said
+            # "1.1", which is not in the enum either, so the schema-appropriate value is used and the
+            # discrepancy is recorded in TASK_REPORT_P02_1.md.
+            "schema_version": "k12_core" if schema == "k12" else "e9_extended",
         },
     }
     if schema == "e9":

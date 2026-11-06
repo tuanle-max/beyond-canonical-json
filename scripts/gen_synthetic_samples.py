@@ -60,7 +60,7 @@ def base_record(rng: random.Random, index: int, day_offset: int) -> dict:
         "h_payer": commit(payer_id, salt),
         "h_amount": commit(str(minor_units), salt),
         "channel": rng.choice(CHANNELS),
-        "timestamp": issued.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "timestamp": issued.strftime("%Y-%m-%dT%H:%M:%S.") + f"{issued.microsecond // 1000:03d}Z",
         "status": rng.choice(STATUSES),
         "ingestion_auth_tag": commit(f"{index}|{salt}", salt),
     }

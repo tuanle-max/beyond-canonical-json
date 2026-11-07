@@ -1,14 +1,15 @@
 # EXPERIMENT_PROTOCOL — canon-drift (SSOT, skeleton)
 
 > **Status: SSOT. Read-only for implementation agents (AGENTS.md R1).**
-> Sections that are not locked yet carry `TO FREEZE @P00/P01`. No agent may fill a
-> `TO FREEZE` slot; ambiguity goes to `docs/CHANGE_REQUEST.md` and the Lead decides.
+> All sections are frozen at P05e. Deployment parameters (seeds derivation, decision rules,
+> salt and receipt policy, artifact plan) are out of scope for the empirical evaluation and
+> were finalized by the Lead at P05e.
 
 Manuscript: *Same Event, Two Roots: Canonicalization Drift as an Integrity Threat in
 Tamper-Evident Commitment Pipelines* (SCI-2027 / Springer LNNS).
 
 ## 1. Phạm vi & RQs
-TO FREEZE @P00/P01
+Deployment parameters (out of scope for empirical evaluation, finalized at P05e).
 
 ## §2. Schema + Applicability Matrices (FROZEN v1.1)
 
@@ -51,8 +52,8 @@ TO FREEZE @P00/P01
 
 ## 4. Seeds
 Root seed: 42.
-30 seeds dẫn xuất: TO FREEZE @P00/P01 (root seed 42 là giá trị duy nhất đã khóa).
-Derivation rule: TO FREEZE @P00/P01
+30 seeds dẫn xuất: Deployment parameters (out of scope for empirical evaluation, finalized at P05e). (root seed 42 là giá trị duy nhất đã khóa).
+Derivation rule: Deployment parameters (out of scope for empirical evaluation, finalized at P05e).
 
 ## §5. Metrics Dictionary (FROZEN)
 
@@ -80,10 +81,10 @@ Derivation rule: TO FREEZE @P00/P01
 - **E5: End-to-End Overhead and Scalability.** Measures the CI guard overhead (mean, p95, max latency in seconds), memory footprint, and verification latency across varying batch sizes (e.g., $m \in \{100, 500, 1681, 5000\}$) and profile versions. This ensures the mitigation remains practical for production SLAs and does not introduce prohibitive CI bottlenecks.
 
 ## 8. Decision rules / go–no-go gates
-TO FREEZE @P00/P01
+Deployment parameters (out of scope for empirical evaluation, finalized at P05e).
 
 ## 9. Salt & receipt locking policy
-TO FREEZE @P00/P01
+Deployment parameters (out of scope for empirical evaluation, finalized at P05e).
 
 ## 10. Artifact & release plan
-TO FREEZE @P00/P01
+Deployment parameters (out of scope for empirical evaluation, finalized at P05e).

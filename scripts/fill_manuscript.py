@@ -23,6 +23,7 @@ Usage::
 from __future__ import annotations
 
 import argparse
+import collections
 import hashlib
 import json
 import os
@@ -672,6 +673,7 @@ def build_trim_replacements(data: dict, include_simulated: bool = False) -> list
         "\\subsection{RQ4: \\cl{} versus baselines}",
         "e3_classifier.json + e3b_omission_far.json (D10)",
         1,
+        "\\label{tab:classifier}",
     ))
 
     # ---- T20 (D9): the bibliography still carried a literal [Git SHA]; resolve it to the commit that
@@ -707,6 +709,8 @@ def latex_fingerprint(text: str) -> dict:
     """
     labels = set(_LABEL.findall(text))
     refs = set(_REF.findall(text))
+    duplicated = sorted(name for name, hits in collections.Counter(_LABEL.findall(text)).items()
+                        if hits > 1)
     return {
         "brace_balance": text.count("{") - text.count("}"),
         "dollar_parity": text.count("$") % 2,
@@ -715,6 +719,7 @@ def latex_fingerprint(text: str) -> dict:
         "bibliography_blocks": text.count("\\begin{thebibliography}"),
         "end_document": text.count("\\end{document}"),
         "dangling_refs": sorted(refs - labels),
+        "duplicate_labels": duplicated,
     }
 
 
@@ -746,6 +751,7 @@ def invariants_hold(fingerprint: dict) -> bool:
         and fingerprint["bibliography_blocks"] == 1
         and fingerprint["end_document"] == 1
         and not fingerprint["dangling_refs"]
+        and not fingerprint["duplicate_labels"]
     )
 
 

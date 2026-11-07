@@ -7,7 +7,7 @@ be checked (``python3 scripts/gen_report_all.py`` twice).
 
 Sources: docs/FREEZE.md, derived/corpus_v1.1.json, vectors/golden_v1.json, derived/results/e0..e4,
 derived/stats_results.json, derived/mining_raw.csv, derived/legacy_validation_real*.csv,
-tex/manuscript.tex, docs/EXPERIMENT_PROTOCOL.md, logs/gates_p05e.txt.
+tex/manuscript.tex, docs/EXPERIMENT_PROTOCOL.md, logs/gates_p06.txt.
 """
 from __future__ import annotations
 
@@ -181,6 +181,11 @@ def section_experiments(lines: list[str]) -> None:
     diff = e1["differential"]
     lines.append(f"Differential: **{diff['byte_identical_all_legs']}/{diff['documents']}** documents "
                  f"byte-identical across Python, JavaScript and Go (`go_leg_host` = `{diff['go_leg_host']}`).\n")
+    s2 = e1["golden_vectors"]["by_type"]
+    lines.append(f"S2 primitive validation (manuscript Sec 5.2): the `s2_leaf_v1` ({s2['s2_leaf_v1']} vectors) "
+                 f"and `s2_leaf_v2` ({s2['s2_leaf_v2']} vectors) golden vectors all pass "
+                 f"(`failed` = {e1['golden_vectors']['failed']}); the full M11/M12/M13 mutator matrix "
+                 "is deferred. Source: `derived/results/e1_conformance.json → golden_vectors`.\n")
 
     e2 = jload("derived/results/e2_drift_ucr.json")
     lines.append("### E2 — salt drift over the sealed corpus\n")
@@ -393,6 +398,27 @@ def section_statistics(lines: list[str]) -> None:
 
 
 
+def section_tco(lines: list[str]) -> None:
+    tco = jload("derived/results/tco_model.json")
+    lines.append("## 4b. Off-chain TCO estimate (model, not measurement)\n")
+    lines.append("Source: `derived/results/tco_model.json` emitted by `scripts/tco_model.py` from Lead-supplied "
+                 "2026 pricing constants. This is a back-of-the-envelope calculation, not an executed "
+                 "experiment; the constants are quoted in-code and reproduced below.\n")
+    rows = []
+    for key, value in sorted(tco["constants"].items()):
+        rows.append([f"`{key}`", value])
+    lines.append(md_table(["constant", "value"], rows))
+    lines.append("")
+    rows = []
+    for tier in tco["tiers"]:
+        rows.append([f"{tier['credentials']:,}", f"{tier['storage_gb']:.4f}",
+                     f"{tier['storage_usd_year']:.2f}", f"{tier['indexer_usd_year']:.2f}",
+                     f"{tier['compute_usd_year']:.2f}", f"{tier['total_usd_year']:.2f}"])
+    lines.append(md_table(["credentials/yr", "storage (GB)", "storage (USD/yr)",
+                           "indexer (USD/yr)", "compute (USD/yr)", "total (USD/yr)"], rows))
+    lines.append("")
+    lines.append(f"`sources` field: {tco['sources']}. The paper's Discussion states that on-chain cost is "
+                 "$O(1)$ per epoch while off-chain cost scales $O(N)$; the table is `tab:tco-estimation`.\n")
 def section_pilot(lines: list[str]) -> None:
     import csv
 
@@ -426,10 +452,10 @@ def section_pilot(lines: list[str]) -> None:
 
 def section_build(lines: list[str]) -> None:
     lines.append("## 6. Build and gate evidence\n")
-    log = ROOT / "logs" / "gates_p05e.txt"
+    log = ROOT / "logs" / "gates_p06.txt"
     lines.append("Recorded verbatim from the container run (`docker exec p005 bash /tmp/gates.sh`) and "
                  "reproduced below without edits, so every number in this section is checkable. The "
-                 "capture is written to `logs/gates_p05e.txt`, which `.gitignore` keeps out of the "
+                 "capture is written to `logs/gates_p06.txt`, which `.gitignore` keeps out of the "
                  "repository like every other run log — **the block below is the authoritative copy that "
                  "is versioned with this report**. Together with §8, this is one of the two sections whose "
                  "values come from a log rather than from a JSON artefact.\n")
@@ -438,7 +464,7 @@ def section_build(lines: list[str]) -> None:
         lines.append(log.read_text(encoding="utf-8").rstrip())
         lines.append("```")
     else:
-        lines.append("_logs/gates_p05e.txt is absent: build evidence not recorded in this checkout._")
+        lines.append("_logs/gates_p06.txt is absent: build evidence not recorded in this checkout._")
     lines.append("")
 
     ms = (ROOT / "tex" / "manuscript.tex").read_text(encoding="utf-8")
@@ -467,7 +493,7 @@ def section_build(lines: list[str]) -> None:
                  "three are tool/provenance references that the bibliography prints by design "
                  "(`cyberphone`, `rfc8785py`, `artifact`), and `rfc8259` lost its only in-text citation "
                  "when the P05e D7 sentence replaced the robustness-corpus clause. Reported here rather "
-                 "than fixed, because the manuscript is frozen at P05e.\n")
+                 "than fixed, because the manuscript is frozen.\n")
 
     # The log above is a rebuild, so its PDF digests differ from the frozen ones by construction. Prove
     # that the .tex digests, which are the canonical record, agree.
@@ -515,6 +541,14 @@ def section_limits(lines: list[str]) -> None:
                  f"**{proto.count('TO FREEZE')}** `TO FREEZE` markers; since P05e the seeds derivation, "
                  "decision rules, salt/receipt policy and artifact plan are declared out of scope for the "
                  "empirical evaluation.")
+    lines.append("8. **JSON-LD URDNA2015 is not an evaluated baseline.** No `jsonld` dependency is pinned "
+                 "(`pins/requirements.in`), so B4 was not coded; the manuscript answers the reviewer in the "
+                 "Discussion (minimal-dependency discipline + ontology-engineering cost) rather than with "
+                 "measurements.")
+    lines.append("9. **The off-chain TCO table (§4b) is a spreadsheet model, not a measurement.** Its "
+                 "constants are Lead-supplied 2026 list prices (recorded in `derived/results/tco_model.json`), "
+                 "so the table is a reproducible arithmetic statement about those constants, not an observed "
+                 "cost.")
     lines.append("")
 
 
@@ -547,11 +581,11 @@ def main(argv: list[str] | None = None) -> int:
     lines.append("Method: `python3 scripts/gen_report_all.py` (stdlib only, seed-free). The immutable "
                  "inputs are the same artefacts that `docs/FREEZE.md` pins, so a reader can recompute any "
                  "row with `sha256sum` and a JSON viewer.\n")
-    lines.append("Sections: 1 anchors · 2 corpus · 3 experiments E0–E5 · 4 statistics · 5 pilot audit · "
-                 "6 build/gate evidence · 7 limits · 8 independent verification.\n")
+    lines.append("Sections: 1 anchors · 2 corpus · 3 experiments E0–E5 · 4 statistics · 4b TCO · "
+                 "5 pilot audit · 6 build/gate evidence · 7 limits · 8 independent verification.\n")
     lines.append("---\n")
     for section in (section_anchors, section_corpus, section_experiments, section_statistics,
-                    section_pilot, section_build, section_limits, section_verification):
+                    section_tco, section_pilot, section_build, section_limits, section_verification):
         section(lines)
         lines.append("---\n")
     lines.append("Reproduce every experiment (seed 42):\n")
@@ -559,6 +593,7 @@ def main(argv: list[str] | None = None) -> int:
     lines.append("python3 scripts/run_experiments.py      # E0-E4 -> derived/results/*.json")
     lines.append("python3 scripts/stats_pack.py           # bootstrap + E5 + mining stats")
     lines.append("python3 scripts/mining.py               # derived/mining_raw.csv (simulated)")
+    lines.append("python3 scripts/tco_model.py            # derived/results/tco_model.{json,tex} (model)")
     lines.append("make lint-canon LINT_PYTHON=python3     # 6/6")
     lines.append("python3 -m pytest py/canon/tests -q     # 190 passed")
     lines.append("python3 scripts/gen_report_all.py       # this file")

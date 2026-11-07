@@ -50,7 +50,7 @@ def kappa(first, second, form):
 def main() -> int:
     # ---- sec 1 anchors ---------------------------------------------------------------------------
     anchors = re.findall(r"^\| `([a-z0-9_]+)` \| `([^`]+)` \| `([0-9a-f]{16})…`", REPORT, re.M)
-    check(len(anchors) == 7, "sec 1 lists 7 anchors", f"found {len(anchors)}")
+    check(len(anchors) == 8, "sec 1 lists 8 anchors", f"found {len(anchors)}")
     for key, path, frozen16 in anchors:
         real = hashlib.sha256((ROOT / path).read_bytes()).hexdigest()[:16]
         check(real == frozen16, f"sec 1 {key}: frozen prefix equals the file on disk",
@@ -145,6 +145,12 @@ def finish() -> int:
     present(f"| {len(eq6)} | {eq6_ok}/{len(eq6)} |", "sec 5 Eq. 6 match row")
     present(hashlib.sha256((ROOT / "docs/drtea_mainnet_manifest_REAL.json").read_bytes()).hexdigest(),
             "sec 5 manifest digest")
+    tco = jload("derived/results/tco_model.json")
+    check(len(tco["tiers"]) == 2, "sec 4b TCO has 2 tiers", f"{len(tco['tiers'])}")
+    for pair in (("10,000", 0), ("100,000", 1)):
+        tier = tco["tiers"][pair[1]]
+        present(f"| {pair[0]} | {tier['storage_gb']:.4f} |", f"sec 4b TCO {pair[0]} storage row")
+        present(f"| {tier['total_usd_year']:.2f} |", f"sec 4b TCO {pair[0]} total")
 
     ms = (ROOT / "tex" / "manuscript.tex").read_text(encoding="utf-8")
     proto = (ROOT / "docs/EXPERIMENT_PROTOCOL.md").read_text(encoding="utf-8")
@@ -154,10 +160,10 @@ def finish() -> int:
     present(f"| `[Git SHA]` remaining | **{ms.count('[Git SHA]')}** |", "sec 6 Git SHA count")
     present(f"| `TO FREEZE` remaining | **{proto.count('TO FREEZE')}** |", "sec 6 TO FREEZE count")
 
-    log = (ROOT / "logs" / "gates_p05e.txt").read_text(encoding="utf-8")
+    log = (ROOT / "logs" / "gates_p06.txt").read_text(encoding="utf-8")
     pages = re.findall(r"pages:\s+(\d+)", log)
-    check(len(pages) == 2 and pages[0] == pages[1], "sec 6 both PDFs report the same page count",
-          str(pages))
+    check(pages == ["15", "14"],
+          "sec 6 pages match the P06 build (camera-ready 15, blind 14)", str(pages))
     present("?? in extracted text:    0", "sec 6 zero ?? in the extracted text")
     present("190 passed", "sec 6 pytest line")
     present("6/6 checks PASS", "sec 6 canonlint line")

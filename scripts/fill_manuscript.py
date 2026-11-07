@@ -25,8 +25,10 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import pathlib
 import re
+import subprocess
 import sys
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -76,6 +78,20 @@ def _coverage(corpus: dict, mutator: str) -> str:
     generated = corpus["by_class"][f"{mutator}|generated"]
     rejected = corpus["by_class"].get(f"{mutator}|reject", 0)
     return f"{(generated - rejected) / generated:.3f}"
+
+
+def _git_short_sha() -> str:
+    """The commit that carries the manuscript, as short as ``git rev-parse --short=7``.
+
+    Returned empty when git is unavailable; the caller then *omits* the substitution row rather than
+    writing a placeholder that is not a commit id.
+    """
+    try:
+        out = subprocess.run(["git", "rev-parse", "--short=7", "HEAD"], cwd=REPO_ROOT,
+                             capture_output=True, text=True, check=True)
+    except (OSError, subprocess.CalledProcessError):
+        return ""
+    return out.stdout.strip()
 
 
 def build_replacements(data: dict, include_simulated: bool = False) -> list:
@@ -576,6 +592,100 @@ def build_trim_replacements(data: dict, include_simulated: bool = False) -> list
         "closes the single remaining \\footnotesize group",
         1,
     ))
+
+    # ==== P05e: the integrity pass (D6, D7, D8, D9, D10 of docs/QA_AUDIT_P05d.md) ================
+    # ---- T16 (D6): the paper claimed the campaign chaining *is* DR-TEA; our own mainnet pilot shows
+    # it is not (0/30 campaign vs 30/30 artifact Eq. 6). The symbol definitions that feed Eqs. 3-5 are
+    # kept; only the false identity claim is replaced, with the Lead's P05e wording.
+    rows.append((
+        "The legacy construction follows DR-TEA exactly~\\cite{drtea}: with $h_i = "
+        "H(\\mathrm{JCS}(e_i))$ the canonical event hash, $R_i$ the signed receipt, and "
+        "$\\mathit{status}_i$ the processing status,",
+        "The K-12 schema retains the published seven-field canonical evidence core~\\cite{drtea}. "
+        "The leaf and root-chain formats (Eqs.~\\ref{eq:leaf-legacy}--\\ref{eq:rootchain}) represent "
+        "our \\emph{campaign specification}, which intentionally introduces explicit domain separation "
+        "(\\texttt{0x00}/\\texttt{0x01}/\\texttt{0x02}) and batch indexing ($j$) to prevent structural "
+        "ambiguities. We note that the live DR-TEA artifact implementation employs a simpler chaining "
+        "construction ($r_j = \\mathrm{MerkleRoot}([r_{j-1}] + B_j)$); this spec-to-implementation "
+        "divergence was independently verified during our mainnet pilot (CR-0006, 0/30 match for the "
+        "campaign formula vs.\\ 30/30 for the artifact formula) and serves as a real-world motivating "
+        "example for the necessity of strict, versioned profile manifests.\n\n"
+        "With $h_i = H(\\mathrm{JCS}(e_i))$ the canonical event hash, $R_i$ the signed receipt, and "
+        "$\\mathit{status}_i$ the processing status, the campaign formats are",
+        "CR-0006: campaign Eqs. 3-5 are our design, not the pilot's implementation (D6)",
+        1,
+    ))
+
+    # ---- T17 (D7): no 6,000-document robustness corpus was ever built, and Sec. 5.1 already says
+    # robustness is out of scope, so the sentence contradicted the paper.
+    rows.append((
+        "Robustness corpus: 6,000 documents per implementation, grouped into I-JSON-valid"
+        "~\\cite{rfc7493,rfc8259}, parser-rejected invalid, and parse-strategy divergence "
+        "(magnitudes $> 2^{53}$).",
+        "Parser-level robustness on malformed I-JSON~\\cite{rfc7493} inputs is outside the scope of "
+        "this semantic-drift evaluation and is delegated to the underlying RFC~8785 implementations' "
+        "native test suites.",
+        "the robustness grid was never executed (D7); the I-JSON cite is kept so the entry stays cited",
+        1,
+    ))
+
+
+    # ---- T19 (D8): every prevalence CI in the artefact is Clopper-Pearson, not Wilson, and the quoted
+    # one-sided bound (0.0368) belongs to 0/80, not 0/70.
+    rows.append((
+        "Prevalence uses Wilson intervals; recall/FPR use Clopper--Pearson 95\\% intervals.",
+        "Recall and FPR bounds use Clopper--Pearson 95\\% intervals; FPR upper bounds are reported as "
+        "one-sided 95\\% limits (e.g., 0.0368 for 0/80).",
+        "stats_results.json: method = clopper-pearson; point 0.036754 at n=80 (D8, D12)",
+        1,
+    ))
+
+    # ---- T18 (D10): E3/E3b were measured and then dropped by the trim while RQ3 promised them.
+    # Every cell below is copied from e3_classifier.json / e3b_omission_far.json.
+    rows.append((
+        "\\subsection{RQ4: \\cl{} versus baselines}",
+        "Table~\\ref{tab:classifier} reports the multi-label classifier performance (E3) and omission "
+        "look-alike controls (E3b). The classifier achieved a macro-F1 of 1.000 and an exact-match "
+        "rate of 100/100 (95\\% CI [0.9638--1.0000]). Pre-condition violations correctly forced the "
+        "\\textsc{unknown} label in 10\\% of cases. Crucially, the omission false-alarm rate (FAR) on "
+        "60 look-alike controls was 0.000 (95\\% CI [0.0000--0.0596]), with the classifier correctly "
+        "abstaining on the remaining cases, demonstrating that authenticated enumeration prevents "
+        "spurious omission alerts.\n"
+        "\n"
+        "\\begin{table}[t]\n"
+        "\\caption{Multi-label classifier (E3) and omission look-alikes (E3b).}\n"
+        "\\label{tab:classifier}\n"
+        "\\centering\n"
+        "\\small\n"
+        "\\begin{tabular}{lccc}\n"
+        "\\toprule\n"
+        "Metric & Value & 95\\% CI & Denominator \\\\\n"
+        "\\midrule\n"
+        "Macro-F1 (E3) & 1.000 & -- & 100 injected \\\\\n"
+        "Exact-match (E3) & 100/100 & [0.9638--1.0000] & 100 injected \\\\\n"
+        "\\textsc{unknown} rate (E3) & 10/100 & [0.0490--0.1762] & 100 injected \\\\\n"
+        "Omission FAR (E3b) & 0/60 & [0.0000--0.0596] & 60 look-alikes \\\\\n"
+        "\\bottomrule\n"
+        "\\end{tabular}\n"
+        "\\end{table}\n"
+        "\n"
+        "\\subsection{RQ4: \\cl{} versus baselines}",
+        "e3_classifier.json + e3b_omission_far.json (D10)",
+        1,
+    ))
+
+    # ---- T20 (D9): the bibliography still carried a literal [Git SHA]; resolve it to the commit that
+    # carries this manuscript instead of a placeholder a reviewer cannot follow. ``P05E_DEFER_SHA=1``
+    # defers the substitution by one commit so that the cited commit is the one holding the final text.
+    sha = _git_short_sha()
+    if sha and os.environ.get("P05E_DEFER_SHA") != "1":
+        rows.append((
+            "\\texttt{[Git SHA]}",
+            f"\\texttt{{{sha}}}",
+            f"git rev-parse --short=7 HEAD -> {sha} (D9)",
+            "*",
+            f"\\texttt{{{sha}}}",
+        ))
     return rows
 
 
@@ -722,8 +832,9 @@ def main(argv=None) -> int:
               "unmatched environments, or a lost bibliography)")
         return 2
     if before["tabular_pairs"][0] != after["tabular_pairs"][0]:
-        print(f"note: {before['tabular_pairs'][0] - after['tabular_pairs'][0]} table(s) removed by the "
-              "trim step (pairs stay matched)")
+        delta = before["tabular_pairs"][0] - after["tabular_pairs"][0]
+        verb = "removed" if delta > 0 else "added"
+        print(f"note: {abs(delta)} table(s) {verb} by this pass (pairs stay matched)")
 
     print(f"[TBD] remaining: {filled.count(TBD)} (was {original.count(TBD)})")
     if failures:

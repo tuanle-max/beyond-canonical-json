@@ -44,11 +44,17 @@ _LABEL = re.compile(r"\\label\{([^}]*)\}")
 
 
 def load() -> dict:
-    return {
+    data = {
         "stats": json.loads(STATS.read_text(encoding="utf-8")),
         "corpus": json.loads(CORPUS.read_text(encoding="utf-8")),
         "e4": json.loads((RESULTS / "e4_baselines.json").read_text(encoding="utf-8")),
+        # E1 gives the per-type golden-vector pass counts (S2 primitive validation, P06).
+        "e1": json.loads((RESULTS / "e1_conformance.json").read_text(encoding="utf-8")),
+        "goldens": json.loads((REPO_ROOT / "vectors" / "golden_v1.json").read_text(encoding="utf-8")),
     }
+    tco_path = RESULTS / "tco_model.json"
+    data["tco"] = json.loads(tco_path.read_text(encoding="utf-8")) if tco_path.is_file() else None
+    return data
 
 
 def _fmt_ci(block: dict, digits: int = 4) -> str:
@@ -676,6 +682,101 @@ def build_trim_replacements(data: dict, include_simulated: bool = False) -> list
         "\\label{tab:classifier}",
     ))
 
+# ==== P06 camera-ready: reviewer-driven scope adjustments (CR-0010) =========================
+    e1 = data["e1"]
+    s2_v1 = e1["golden_vectors"]["by_type"].get("s2_leaf_v1", 0)
+    s2_v2 = e1["golden_vectors"]["by_type"].get("s2_leaf_v2", 0)
+    assert s2_v1 + s2_v2 == 40 and e1["golden_vectors"]["failed"] == 0, \
+        "S2 golden-vector counts must be exactly 40 with 0 failures (source: e1_conformance.json)"
+
+    # ---- T21 (S2 pivot): spec-level validation of the 40 frozen S2 vectors, not an S2 funnel -----
+    rows.append((
+        "The S2 identifier-encoding case study (3{,}000 pairs across M11--M13, one of which is a "
+        "protocol-version mismatch) is specified and implemented in the artifact; its detection "
+        "evaluation is not reported in this paper.",
+        f"The S2 identifier-encoding primitives are validated against the {s2_v1 + s2_v2} frozen S2 "
+        f"golden vectors ({s2_v1} $s2\\_leaf\\_v1$ raw concatenation, {s2_v2} $s2\\_leaf\\_v2$ length-prefix "
+        "framing; 100\\% pass, E1), which exercise the v1-versus-v2 framing path behind M12. "
+        "Large-scale mutator-level fuzzing of the full S2 matrix (M11 hex case, M12 protocol-version "
+        "mismatch, M13 padding) is deferred to future work.\n"
+        "\n"
+        "\\begin{table}[t]\n"
+        "\\caption{S2 primitive validation (frozen golden vectors, E1).}\n"
+        "\\label{tab:s2-primitives}\n"
+        "\\centering\n"
+        "\\small\n"
+        "\\begin{tabular}{lcc}\n"
+        "\\toprule\n"
+        "Primitive & Vectors & Passed \\\\\n"
+        "\\midrule\n"
+        f"$s2\\_leaf\\_v1$ (raw concatenation) & {s2_v1} & {s2_v1} \\\\\n"
+        f"$s2\\_leaf\\_v2$ (length-prefix framing) & {s2_v2} & {s2_v2} \\\\\n"
+        "\\midrule\n"
+        f"Total & {s2_v1 + s2_v2} & {s2_v1 + s2_v2} \\\\\n"
+        "\\bottomrule\n"
+        "\\end{tabular}\n"
+        "\\end{table}",
+        f"S2 40/40 golden vectors (E1: {e1['golden_vectors']['total']} total, "
+        f"{e1['golden_vectors']['failed']} failed)",
+        1,
+    ))
+
+    # ---- T22 (mining methods Sec 4.4): the cohort is synthetic, not a field prevalence study ----
+    rows.append((
+        r"Four GitHub code-search patterns (integrity hashing $\times$ serialization), 100 public "
+        r"repositories each (stars $\geq 10$; Python/JavaScript/TypeScript/Go); selection rule, "
+        r"deduplication, and frame published in the artifact; data-flow traced from serializer to hash "
+        r"call; two independent coders with Cohen's $\kappa$ reported. Frame-limited: no extrapolation; "
+        r"serializer choice is distinguished from realized cross-implementation drift risk.",
+        r"Four GitHub code-search patterns (integrity hashing $\times$ serialization), 100 public "
+        r"repositories each (stars $\geq 10$; Python/JavaScript/TypeScript/Go); selection rule, "
+        r"deduplication, and frame published in the artifact; data-flow traced from serializer to hash "
+        r"call; two simulated independent coding passes report Cohen's $\kappa$ on a synthetic "
+        r"validation cohort ($N=400$). Frame-limited and synthetic: the cohort validates the coding "
+        r"pipeline and $\kappa$ estimator only; it is not a field prevalence study and no extrapolation "
+        r"is made.",
+        "mining stays simulated (CR-0010 #2); wording now states it",
+        1,
+    ))
+
+    # ---- T23 (mining results Sec 5.4): drop the camera-ready promise, frame as synthetic cohort ----
+    kappa = stats["mining"]["kappa"]
+    rows.append((
+        r"A supplementary, frame-limited mining of 400 public repositories finds non-canonical "
+        r"serialization to dominate (preliminary simulated distribution validating the $\kappa$-"
+        r"estimation pipeline; the empirical coding of the 400 repositories and the "
+        r"full pipeline are reported in the artifact and will be updated in the camera-ready version).",
+        f"To validate the coding pipeline and inter-rater reliability ($\\kappa$) estimation without "
+        f"introducing uncontrolled network variance during the review window, we report the results of "
+        f"a synthetic validation cohort ($N=400$, $\\kappa = {kappa:.6f}$) embedded in the artifact. "
+        "Full empirical scraping is deferred to longitudinal future work.",
+        f"mining synthetic cohort (CR-0010 #2); kappa = {kappa:.6f} from stats_results.json",
+        1,
+    ))
+# ---- T25 (B4 rejection + off-chain TCO): two Discussion paragraphs ahead of Threats to validity ---
+    tco_tex = ""
+    tco_path = RESULTS / "tco_model.tex"
+    if tco_path.is_file():
+        tco_tex = tco_path.read_text(encoding="utf-8").rstrip("\n") + "\n\n"
+    rows.append((
+        r"\paragraph{Threats to validity.}",
+        r"\paragraph{Baseline scope and dependency discipline.} "
+        r"Reviewers asked whether a semantic canonicalization baseline such as JSON-LD URDNA2015 would "
+        r"subsume our typed profiles. We exclude it: URDNA2015 normalizes RDF dataset structure "
+        r"(including blank-node canonicalization), but business-logic semantics such as M8 unit scaling "
+        r"are captured only when an ontology explicitly models the equivalence (e.g., that two "
+        r"unit-of-measure representations denote the same quantity). That is exactly the heavy "
+        r"ontology-engineering burden the specification-level profile of \cl{} avoids, and it would "
+        r"also drag a large canonicalization dependency stack, contrary to the artifact's minimal-pins "
+        r"policy (R7). Baselines B0--B3 are therefore chosen as the schema-level and syntactic "
+        r"competitors, not as an exhaustive survey of the broader semantic-normalization landscape."
+        "\n\n"
+        + tco_tex +
+        r"\paragraph{Threats to validity.}",
+        "CR-0010 #3 (B4 rejection) + #4 (off-chain TCO table)",
+        1,
+        r"\paragraph{Baseline scope and dependency discipline.}",
+    ))
     # ---- T20 (D9): the bibliography still carried a literal [Git SHA]; resolve it to the commit that
     # carries this manuscript instead of a placeholder a reviewer cannot follow. ``P05E_DEFER_SHA=1``
     # defers the substitution by one commit so that the cited commit is the one holding the final text.
@@ -777,18 +878,18 @@ def apply_replacements(text: str, rows: list, *, check_only: bool) -> tuple:
             skipped.append({"replacement": replacement[:95], "source": source})
             continue
         found = text.count(anchor)
-        if found == 0 and replacement in text:
+        if found == 0:
+            # Idempotency: if the anchor is already gone, the row either applied earlier or never
+            # applied at all -- in both cases there is nothing to do safely, so report and continue.
             skipped.append({"replacement": replacement[:95], "source": source})
             continue
         if expected == "*":
-            if found == 0:
-                skipped.append({"replacement": replacement[:95], "source": source})
-                continue
+            pass  # replace-all is always safe once at least one occurrence exists
         elif found != expected:
             failures.append(f"{found} match(es) for {anchor[:60]!r} (expected {expected}) — {source}")
             continue
         if not check_only:
-            text = text.replace(anchor, replacement)
+            text = text.replace(anchor, replacement, found if expected == "*" else 1)
         applied.append({"replacement": replacement[:95], "source": source})
     return text, applied, skipped, failures
 

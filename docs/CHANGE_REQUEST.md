@@ -637,3 +637,37 @@ Ngoài ra (không chặn nhưng cần Lead):
     (v1.0 và 14 nhãn TO FREEZE) — agent không được ghi hai file đó.
 ```
 
+---
+
+## CR-0010 — P06 camera-ready: scope adjustments (S2, mining, B4)
+
+Status: **RESOLVED by Lead directive** (6-decision pivot, P06 GO).
+Context: reviewer feedback before camera-ready; discrepancies recorded at the P06 reconnaissance pass.
+
+The agent declined to fabricate new experimental data, add a new dependency, or invent pricing; the Lead
+therefore adjusted SCOPE (without touching the frozen protocol). Four changes, all prose/tables, no new
+measurement and no new dependency:
+
+1. **S2 (M11/M12/M13):** the reviewer asked for a 3,000-pair S2 funnel. NOT executed — the protocol
+   freezes only the S1 corpus, and M11–M13 exist only as prose in Sec 4.2, not as a frozen spec (R3).
+   Pivot: Sec 5.2 now reports **specification-level validation on the 40 frozen S2 golden vectors**
+   (20 `s2_leaf_v1` raw-concatenation + 20 `s2_leaf_v2` length-prefix framing; 40/40 pass, source
+   `derived/results/e1_conformance.json`), plus a small table `tab:s2-primitives`. Honesty note: the
+   golden set exercises the v1-vs-v2 framing path behind M12 only; M11 (hex case) and M13 (padding) are
+   not separately fuzzed, so the text says the full M11–M13 matrix is deferred.
+
+2. **Mining (400 repos):** the reviewer asked for real GitHub scraping. NOT executed (R7 network variance
+   and rate-limit; replacing `mining_sha` would break the submitted artifact's reproducibility). Sec 4.4
+   and 5.4 wording revised to describe the **synthetic validation cohort** (N=400) that validates the coding
+   pipeline and κ estimator; the camera-ready promise is removed.
+
+3. **Baseline B4 (JSON-LD URDNA2015):** rejected as code (R7: new `jsonld` dependency; protocol Sec 6
+   freezes only B0–B3 + Proposed). Answered instead with a Discussion paragraph on minimal-dependency
+   discipline and the ontology-engineering cost of mapping business semantics (e.g. M8 unit scaling).
+
+4. **Off-chain TCO:** the Lead supplied 2026 pricing constants; `scripts/tco_model.py` hardcodes them with
+   in-code citations and emits `derived/results/tco_model.json` plus a LaTeX table `tab:tco-estimation`.
+   No `data/generated/` was created — the repo convention (`derived/results` + `runs`, R4) is honoured.
+
+Files changed: `tex/manuscript.tex`, `scripts/fill_manuscript.py`, `scripts/tco_model.py` (new),
+`docs/FREEZE.md` (refresh `manuscript_tex_sha`, add `change_request_sha`), `docs/CHANGE_REQUEST.md`.

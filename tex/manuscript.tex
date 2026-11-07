@@ -284,7 +284,7 @@ partitioned for reporting as: K-12 common 4,900; E9 common 2,100 (pooled with K-
 
 \subsection{Supplementary static mining}
 
-Four GitHub code-search patterns (integrity hashing $\times$ serialization), 100 public repositories each (stars $\geq 10$; Python/JavaScript/TypeScript/Go); selection rule, deduplication, and frame published in the artifact; data-flow traced from serializer to hash call; two independent coders with Cohen's $\kappa$ reported. Frame-limited: no extrapolation; serializer choice is distinguished from realized cross-implementation drift risk.
+Four GitHub code-search patterns (integrity hashing $\times$ serialization), 100 public repositories each (stars $\geq 10$; Python/JavaScript/TypeScript/Go); selection rule, deduplication, and frame published in the artifact; data-flow traced from serializer to hash call; two simulated independent coding passes report Cohen's $\kappa$ on a synthetic validation cohort ($N=400$). Frame-limited and synthetic: the cohort validates the coding pipeline and $\kappa$ estimator only; it is not a field prevalence study and no extrapolation is made.
 
 \subsection{Statistical analysis plan and reproducibility}
 
@@ -336,7 +336,24 @@ M10 & reject ambiguous & 300 & 150 & 0.500 \\
 
 
 
-The S2 identifier-encoding case study (3{,}000 pairs across M11--M13, one of which is a protocol-version mismatch) is specified and implemented in the artifact; its detection evaluation is not reported in this paper.
+The S2 identifier-encoding primitives are validated against the 40 frozen S2 golden vectors (20 $s2\_leaf\_v1$ raw concatenation, 20 $s2\_leaf\_v2$ length-prefix framing; 100\% pass, E1), which exercise the v1-versus-v2 framing path behind M12. Large-scale mutator-level fuzzing of the full S2 matrix (M11 hex case, M12 protocol-version mismatch, M13 padding) is deferred to future work.
+
+\begin{table}[t]
+\caption{S2 primitive validation (frozen golden vectors, E1).}
+\label{tab:s2-primitives}
+\centering
+\small
+\begin{tabular}{lcc}
+\toprule
+Primitive & Vectors & Passed \\
+\midrule
+$s2\_leaf\_v1$ (raw concatenation) & 20 & 20 \\
+$s2\_leaf\_v2$ (length-prefix framing) & 20 & 20 \\
+\midrule
+Total & 40 & 40 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \subsection{RQ3: End-to-end verification and multi-label classifier}
 
@@ -382,7 +399,7 @@ B3 frozen-vector CI & 0.0000 [0.0000--0.0513] & 0.0368 & 0.0189 & equal \\
 
 \subsection{Supplementary: serializer practice (frame-limited)}
 
-A supplementary, frame-limited mining of 400 public repositories finds non-canonical serialization to dominate (preliminary simulated distribution validating the $\kappa$-estimation pipeline; the empirical coding of the 400 repositories and the full pipeline are reported in the artifact and will be updated in the camera-ready version).
+To validate the coding pipeline and inter-rater reliability ($\kappa$) estimation without introducing uncontrolled network variance during the review window, we report the results of a synthetic validation cohort ($N=400$, $\kappa = 0.848927$) embedded in the artifact. Full empirical scraping is deferred to longitudinal future work.
 
 \begin{figure}[t]
 \centering
@@ -418,6 +435,26 @@ Legacy leaves ($j < E_{\mathsf{cut}}$) verify under the original DR-TEA algorith
 
 \paragraph{Design guidelines.}
 (G1) publish manifests with commitments; (G2) derive $\mathit{pid}$ as manifest digest and authenticate it in batch metadata; (G3) pin canonicalizer digests in CI; (G4) treat parse-strategy choices as profile content; (G5) use a specification-level BOO in a language distinct from the mutator; (G6) ship negative controls; (G7) lock salts/receipts when measuring drift and report salt/receipt divergence separately; (G8) report intervals, never ``100\%''; (G9) classify before escalating, and allow \textsc{unknown}.
+
+\paragraph{Baseline scope and dependency discipline.} Reviewers asked whether a semantic canonicalization baseline such as JSON-LD URDNA2015 would subsume our typed profiles. We exclude it: URDNA2015 normalizes RDF dataset structure (including blank-node canonicalization), but business-logic semantics such as M8 unit scaling are captured only when an ontology explicitly models the equivalence (e.g., that two unit-of-measure representations denote the same quantity). That is exactly the heavy ontology-engineering burden the specification-level profile of \cl{} avoids, and it would also drag a large canonicalization dependency stack, contrary to the artifact's minimal-pins policy (R7). Baselines B0--B3 are therefore chosen as the schema-level and syntactic competitors, not as an exhaustive survey of the broader semantic-normalization landscape.
+
+\paragraph{Off-chain total cost of ownership.}
+Complementing the on-chain commitment cost, which is $O(1)$ per epoch (one signing transaction anchors the batch root regardless of how many credentials the epoch contains), the off-chain envelope scales $O(N)$ with credential volume: content-addressed storage, API-indexer reads and serverless verification are each billed per credential or per byte. Table~\ref{tab:tco-estimation} gives a back-of-the-envelope estimate at two tiers using 2026 pricing constants -- the numbers are order-of-magnitude indications, not a procurement quote, and are reproduced by \texttt{scripts/tco\_model.py}.
+
+\begin{table}[t]
+\caption{Estimated off-chain TCO (annual, USD). Storage assumes two redundant copies (IPFS Pinata $\$0.08$/GB/month plus S3 Glacier Deep Archive $\$0.004$/GB/month) $\times$ 12 months; indexer at $\$50$/million requests with one verification read per credential per year; compute at $\$0.20$/million serverless invocations. Sources: AWS Pricing, Pinata, Algonode (accessed Oct 2026). On-chain cost is $O(1)$ per epoch.}
+\label{tab:tco-estimation}
+\centering
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Credentials/yr & Storage (GB) & Storage (USD) & Indexer (USD) & Compute (USD) & Total (USD) \\
+\midrule
+10,000 & 0.0429 & 0.09 & 0.50 & 0.00 & 0.59 \\
+100,000 & 0.4292 & 0.87 & 5.00 & 0.02 & 5.89 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \paragraph{Threats to validity.}
 \emph{Internal}: drift is contract-relative by design (the manifest makes the contract auditable). \emph{External}: subjects are research prototypes; commercial prevalence unmeasured. \emph{Construct}: UCR is bounded to $D_\Pi$; omission evidence requires authenticated enumeration, else abstention. \emph{Conclusion}: mining is frame-limited; timing is CI-relative on a single host.

@@ -26,6 +26,7 @@ import argparse
 import hashlib
 import json
 import pathlib
+import re
 import sys
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -35,6 +36,8 @@ CORPUS = REPO_ROOT / "derived" / "corpus_v1.1.json"
 RESULTS = REPO_ROOT / "derived" / "results"
 
 TBD = "[TBD]"
+_REF = re.compile(r"\\ref\{([^}]*)\}")
+_LABEL = re.compile(r"\\label\{([^}]*)\}")
 
 
 def load() -> dict:
@@ -341,10 +344,21 @@ def build_trim_replacements(data: dict, include_simulated: bool = False) -> list
         f"${funnel_all['Nacc'] / funnel_all['Ngen']:.4f}$, rejection "
         f"${funnel_all['Nrej'] / funnel_all['Ngen']:.4f}$ and abstention "
         f"${funnel_all['Nund'] / funnel_all['Nacc']:.4f}$. "
-        "Tables~\\ref{tab:drift-a} and \\ref{tab:drift-b} report the per-mutator funnel.\n",
+        "Table~\\ref{tab:drift-a} reports the per-mutator funnel.\n",
         "stats SDR/UCR + corpus funnel",
         1,
     ))
+    # ---- T4b (P05d QA): earlier passes inserted this sentence once per run, so the superseded
+    # wording (which cited the removed table 4b) is still present in those copies. Rewrite every copy;
+    # collapse_duplicate_paragraphs() then folds the identical results back into one.
+    rows.append((
+        "Tables~\\ref{tab:drift-a} and \\ref{tab:drift-b} report the per-mutator funnel.",
+        "Table~\\ref{tab:drift-a} reports the per-mutator funnel.",
+        "superseded wording cited tab:drift-b, which T10 removed",
+        "*",
+    ))
+
+
 
     # ---- T5: Table 8 (normalization quality) -> one measured sentence --------------------
     rows.append((
@@ -506,12 +520,14 @@ def build_trim_replacements(data: dict, include_simulated: bool = False) -> list
         "{\\footnotesize\n\\begin{thebibliography}{22}",
         "typographic trim: reference list set in footnotesize (no entry changed)",
         1,
+        "{\\footnotesize",
     ))
     rows.append((
         "\\end{thebibliography}",
         "\\end{thebibliography}\n}",
         "closes the footnotesize group opened above",
         1,
+        "\\end{thebibliography}\n}",
     ))
 
     # ---- T12: the header comment no longer tells the truth once the values are in -----------
@@ -522,7 +538,45 @@ def build_trim_replacements(data: dict, include_simulated: bool = False) -> list
         "bookkeeping comment (not rendered) kept honest",
         1,
     ))
+
+    # ---- T13 (P05d QA): Tables 4a/4b were merged by T10, so this reference dangles --------------
+    rows.append((
+        "E9 extended-only 900 (Table~\\ref{tab:drift-b}).",
+        "E9 extended-only 900 (Table~\\ref{tab:drift-a}).",
+        "tab:drift-b was removed by T10; the merged table holds both blocks",
+        1,
+    ))
+
+    # ---- T14 (P05d QA): the status remark still says every value is a placeholder ---------------
+    rows.append((
+        "\\begin{remark}[Status]\n"
+        "All values are placeholders to be populated from the frozen protocol before the 30/12/2026 "
+        "full-manuscript deadline; no value is model- or language-model-generated.\n"
+        "\\end{remark}",
+        "\\begin{remark}[Provenance]\n"
+        "Every value reported here is emitted by the scripts of the artifact from the frozen corpus, "
+        "the frozen golden vectors and the recorded experiment runs; none is model- or "
+        "language-model-generated, and no placeholder remains in this paper.\n"
+        "\\end{remark}",
+        "the remark described the pre-fill state; 0 placeholders remain",
+        1,
+    ))
+    # ---- T15 (P05d QA): T11 ran twice in an earlier pass, so the reference list sits inside two
+    # nested \footnotesize groups. Rendering is identical; collapse to the single intended group.
+    rows.append((
+        "{\\footnotesize\n{\\footnotesize\n\\begin{thebibliography}{22}",
+        "{\\footnotesize\n\\begin{thebibliography}{22}",
+        "duplicate \\footnotesize group (T11 applied twice in P05b)",
+        1,
+    ))
+    rows.append((
+        "\\end{thebibliography}\n}\n}",
+        "\\end{thebibliography}\n}",
+        "closes the single remaining \\footnotesize group",
+        1,
+    ))
     return rows
+
 
 
 
@@ -536,8 +590,12 @@ def latex_fingerprint(text: str) -> dict:
     """Balance invariants, not raw counts: a legitimate fill may add ``$…$`` or braces.
 
     A replacement that lands inside a command argument breaks the *balance* (or the environment pairs),
-    which is what these three numbers detect.
+    which is what these three numbers detect. ``dangling_refs`` catches the other silent failure mode:
+    LaTeX only *warns* about an unresolved ``\\ref``, so a build can report 0 errors while the PDF
+    prints ``??``. The guard makes that impossible to ship.
     """
+    labels = set(_LABEL.findall(text))
+    refs = set(_REF.findall(text))
     return {
         "brace_balance": text.count("{") - text.count("}"),
         "dollar_parity": text.count("$") % 2,
@@ -545,11 +603,30 @@ def latex_fingerprint(text: str) -> dict:
         "table_pairs": (text.count("\\begin{table}"), text.count("\\end{table}")),
         "bibliography_blocks": text.count("\\begin{thebibliography}"),
         "end_document": text.count("\\end{document}"),
+        "dangling_refs": sorted(refs - labels),
     }
 
 
+def collapse_duplicate_paragraphs(text: str) -> tuple[str, int]:
+    """Collapse runs of verbatim-identical adjacent paragraphs.
+
+    Root cause this exists for: a trim row anchored on a heading that survives its own replacement
+    inserts the same sentence again on every run. Adjacent identical paragraphs are never legitimate
+    in a paper, so collapsing them is always safe; the count is reported so the run is auditable.
+    """
+    blocks = text.split("\n\n")
+    out: list[str] = []
+    removed = 0
+    for block in blocks:
+        if out and block.strip() and block == out[-1]:
+            removed += 1
+            continue
+        out.append(block)
+    return "\n\n".join(out), removed
+
+
 def invariants_hold(fingerprint: dict) -> bool:
-    """True when the document is still structurally sound (pairs matched, balance zero)."""
+    """True when the document is still structurally sound (pairs matched, balance zero, refs resolve)."""
     return (
         fingerprint["brace_balance"] == 0
         and fingerprint["dollar_parity"] == 0
@@ -557,6 +634,7 @@ def invariants_hold(fingerprint: dict) -> bool:
         and fingerprint["table_pairs"][0] == fingerprint["table_pairs"][1]
         and fingerprint["bibliography_blocks"] == 1
         and fingerprint["end_document"] == 1
+        and not fingerprint["dangling_refs"]
     )
 
 
@@ -565,14 +643,31 @@ def apply_replacements(text: str, rows: list, *, check_only: bool) -> tuple:
 
     A row whose anchor is gone but whose replacement is already present counts as *already applied* —
     that keeps the script re-runnable after a successful fill without pretending it did new work.
+
+    Some anchors (a heading, ``\\begin{thebibliography}``) survive their own replacement, so a plain
+    count check would re-apply them on every run and duplicate the effect. Such a row therefore carries
+    an optional 5th element, ``guard``: when that string is already in the document, the edit is in
+    place and the row is skipped.
+
+    ``expected == "*"`` means "replace every occurrence" (used for text that a previous pass inserted an
+    unknown number of times); 0 occurrences is then a no-op, not a failure.
     """
     applied, skipped, failures = [], [], []
-    for anchor, replacement, source, expected in rows:
+    for row in rows:
+        anchor, replacement, source, expected = row[:4]
+        guard = row[4] if len(row) > 4 else None
+        if guard and guard in text:
+            skipped.append({"replacement": replacement[:95], "source": source})
+            continue
         found = text.count(anchor)
         if found == 0 and replacement in text:
             skipped.append({"replacement": replacement[:95], "source": source})
             continue
-        if found != expected:
+        if expected == "*":
+            if found == 0:
+                skipped.append({"replacement": replacement[:95], "source": source})
+                continue
+        elif found != expected:
             failures.append(f"{found} match(es) for {anchor[:60]!r} (expected {expected}) — {source}")
             continue
         if not check_only:
@@ -601,7 +696,10 @@ def main(argv=None) -> int:
         rows = build_trim_replacements(data, include_simulated=args.include_simulated_mining)
     else:
         rows = build_replacements(data, include_simulated=args.include_simulated_mining)
-    filled, applied, skipped, failures = apply_replacements(original, rows, check_only=args.check)
+    # Always build the result in memory so that --check reports the *real* post-edit fingerprint;
+    # the flag only decides whether the file is written.
+    filled, applied, skipped, failures = apply_replacements(original, rows, check_only=False)
+    filled, collapsed = collapse_duplicate_paragraphs(filled)
 
     print(f"manuscript: {MANUSCRIPT}")
     print(f"rows: {len(rows)}  applied: {len(applied)}  already applied: {len(skipped)}  "
@@ -611,6 +709,9 @@ def main(argv=None) -> int:
         print(f"      source: {item['source']}")
     for failure in failures:
         print(f"  ! {failure}")
+    if collapsed:
+        print(f"  - collapsed {collapsed} duplicated paragraph(s) (a trim anchor that survives its own "
+              "replacement re-inserts the same text on every run)")
 
     before, after = latex_fingerprint(original), latex_fingerprint(filled)
     print(f"latex fingerprint before: {before}")

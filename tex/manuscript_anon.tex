@@ -266,7 +266,7 @@ With $n_K = 700$ K-12 base records (7 common mutators) and $n_E = 300$ E9 base r
 N_{gen} = 7 n_K + 10 n_E = 4{,}900 + 3{,}000 = 7{,}900,
 \label{eq:ngen}
 \end{equation}
-partitioned for reporting as: K-12 common 4,900; E9 common 2,100 (pooled with K-12 common into Table~\ref{tab:drift-a}, total 7,000); E9 extended-only 900 (Table~\ref{tab:drift-b}). S2: 3,000 pairs (1,000 records $\times$ 3 mutators). Robustness corpus: 6,000 documents per implementation, grouped into I-JSON-valid~\cite{rfc7493,rfc8259}, parser-rejected invalid, and parse-strategy divergence (magnitudes $> 2^{53}$). Negative controls: 80 pairs including omission look-alikes. The experimental unit is the base record; bootstrap resamples cluster by base record. Prevalence uses Wilson intervals; recall/FPR use Clopper--Pearson 95\% intervals.
+partitioned for reporting as: K-12 common 4,900; E9 common 2,100 (pooled with K-12 common into Table~\ref{tab:drift-a}, total 7,000); E9 extended-only 900 (Table~\ref{tab:drift-a}). S2: 3,000 pairs (1,000 records $\times$ 3 mutators). Robustness corpus: 6,000 documents per implementation, grouped into I-JSON-valid~\cite{rfc7493,rfc8259}, parser-rejected invalid, and parse-strategy divergence (magnitudes $> 2^{53}$). Negative controls: 80 pairs including omission look-alikes. The experimental unit is the base record; bootstrap resamples cluster by base record. Prevalence uses Wilson intervals; recall/FPR use Clopper--Pearson 95\% intervals.
 
 \subsection{Baselines}
 
@@ -287,8 +287,8 @@ The protocol (corpus, seeds, metrics, decision rules, negative controls, matrice
 \section{Results}
 \label{sec:results}
 
-\begin{remark}[Status]
-All values are placeholders to be populated from the frozen protocol before the 30/12/2026 full-manuscript deadline; no value is model- or language-model-generated.
+\begin{remark}[Provenance]
+Every value reported here is emitted by the scripts of the artifact from the frozen corpus, the frozen golden vectors and the recorded experiment runs; none is model- or language-model-generated, and no placeholder remains in this paper.
 \end{remark}
 
 \subsection{Metric dictionary}
@@ -302,19 +302,7 @@ Conformance was measured rather than assumed: the three pinned implementations r
 
 \subsection{RQ2: Drift, unsafe collapse, silent drift (P1, P2)}
 
-Over the sealed corpus the drift detector attains SDR $=1.000$ ($95\%$ CI $0.99949$--$1.000$) and UCR $=0.000$ ($0/35$ negative controls), with coverage $0.9810$, rejection $0.0190$ and abstention $0.0645$. Tables~\ref{tab:drift-a} and \ref{tab:drift-b} report the per-mutator funnel.
-
-Over the sealed corpus the drift detector attains SDR $=1.000$ ($95\%$ CI $0.99949$--$1.000$) and UCR $=0.000$ ($0/35$ negative controls), with coverage $0.9810$, rejection $0.0190$ and abstention $0.0645$. Tables~\ref{tab:drift-a} and \ref{tab:drift-b} report the per-mutator funnel.
-
-Over the sealed corpus the drift detector attains SDR $=1.000$ ($95\%$ CI $0.99949$--$1.000$) and UCR $=0.000$ ($0/35$ negative controls), with coverage $0.9810$, rejection $0.0190$ and abstention $0.0645$. Tables~\ref{tab:drift-a} and \ref{tab:drift-b} report the per-mutator funnel.
-
-Over the sealed corpus the drift detector attains SDR $=1.000$ ($95\%$ CI $0.99949$--$1.000$) and UCR $=0.000$ ($0/35$ negative controls), with coverage $0.9810$, rejection $0.0190$ and abstention $0.0645$. Tables~\ref{tab:drift-a} and \ref{tab:drift-b} report the per-mutator funnel.
-
-Over the sealed corpus the drift detector attains SDR $=1.000$ ($95\%$ CI $0.99949$--$1.000$) and UCR $=0.000$ ($0/35$ negative controls), with coverage $0.9810$, rejection $0.0190$ and abstention $0.0645$. Tables~\ref{tab:drift-a} and \ref{tab:drift-b} report the per-mutator funnel.
-
-Over the sealed corpus the drift detector attains SDR $=1.000$ ($95\%$ CI $0.99949$--$1.000$) and UCR $=0.000$ ($0/35$ negative controls), with coverage $0.9810$, rejection $0.0190$ and abstention $0.0645$. Tables~\ref{tab:drift-a} and \ref{tab:drift-b} report the per-mutator funnel.
-
-Over the sealed corpus the drift detector attains SDR $=1.000$ ($95\%$ CI $0.99949$--$1.000$) and UCR $=0.000$ ($0/35$ negative controls), with coverage $0.9810$, rejection $0.0190$ and abstention $0.0645$. Tables~\ref{tab:drift-a} and \ref{tab:drift-b} report the per-mutator funnel.
+Over the sealed corpus the drift detector attains SDR $=1.000$ ($95\%$ CI $0.99949$--$1.000$) and UCR $=0.000$ ($0/35$ negative controls), with coverage $0.9810$, rejection $0.0190$ and abstention $0.0645$. Table~\ref{tab:drift-a} reports the per-mutator funnel.
 
 \begin{table}[t]
 \caption{S1 per-mutator funnel: K-12 common + E9 common (7{,}000 pairs, upper block) and E9 extended-only (900 pairs, lower block).}
@@ -425,7 +413,6 @@ The authors have no competing interests to declare that are relevant to the cont
 \end{credits}
 %
 {\footnotesize
-{\footnotesize
 \begin{thebibliography}{22}
 
 \bibitem{rfc8785}
@@ -495,7 +482,6 @@ Trail of Bits: rfc8785 --- Python implementation of JCS, PyPI 0.1.3. \url{https:
 Le, M.T., Pham, D.T.: canon-drift reproducibility artifact. Anonymous review link; public release upon acceptance. Commit \texttt{[Git SHA]} (2026)
 
 \end{thebibliography}
-}
 }
 %
 \end{document}

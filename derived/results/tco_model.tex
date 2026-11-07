@@ -1,0 +1,17 @@
+\paragraph{Off-chain total cost of ownership.}
+Complementing the on-chain commitment cost, which is $O(1)$ per epoch (one signing transaction anchors the batch root regardless of how many credentials the epoch contains), the off-chain envelope scales $O(N)$ with credential volume: content-addressed storage, API-indexer reads and serverless verification are each billed per credential or per byte. Table~\ref{tab:tco-estimation} gives a back-of-the-envelope estimate at two tiers using 2026 pricing constants -- the numbers are order-of-magnitude indications, not a procurement quote, and are reproduced by \texttt{scripts/tco\_model.py}.
+
+\begin{table}[t]
+\caption{Estimated off-chain TCO (annual, USD). Storage assumes two redundant copies (IPFS Pinata $\$0.08$/GB/month plus S3 Glacier Deep Archive $\$0.004$/GB/month) $\times$ 12 months; indexer at $\$50$/million requests with one verification read per credential per year; compute at $\$0.20$/million serverless invocations. Sources: AWS Pricing, Pinata, Algonode (accessed Oct 2026). On-chain cost is $O(1)$ per epoch.}
+\label{tab:tco-estimation}
+\centering
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Credentials/yr & Storage (GB) & Storage (USD) & Indexer (USD) & Compute (USD) & Total (USD) \\
+\midrule
+10,000 & 0.0429 & 0.09 & 0.50 & 0.00 & 0.59 \\
+100,000 & 0.4292 & 0.87 & 5.00 & 0.02 & 5.89 \\
+\bottomrule
+\end{tabular}
+\end{table}

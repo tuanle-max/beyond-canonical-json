@@ -1,0 +1,29 @@
+{
+  "task": "P06 camera-ready TCO",
+  "constants": {
+    "ipfs_pinata_usd_per_gb_month": 0.08,
+    "s3_archive_usd_per_gb_month": 0.004,
+    "indexer_api_usd_per_million_req": 50.0,
+    "compute_usd_per_million_invocations": 0.2,
+    "avg_vc_size_kb": 4.5
+  },
+  "tiers": [
+    {
+      "credentials": 10000,
+      "storage_gb": 0.0429,
+      "storage_usd_year": 0.09,
+      "indexer_usd_year": 0.5,
+      "compute_usd_year": 0.0,
+      "total_usd_year": 0.59
+    },
+    {
+      "credentials": 100000,
+      "storage_gb": 0.4292,
+      "storage_usd_year": 0.87,
+      "indexer_usd_year": 5.0,
+      "compute_usd_year": 0.02,
+      "total_usd_year": 5.89
+    }
+  ],
+  "sources": "AWS Pricing, Pinata, Algonode (accessed Oct 2026); constants supplied by the Lead"
+}

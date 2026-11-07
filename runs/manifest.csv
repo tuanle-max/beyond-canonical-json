@@ -18,3 +18,4 @@ run_id,timestamp_utc,task_id,command,seed,config_sha256,output_sha256
 20261106T085735Z_P04-mining,2026-11-06T08:57:35Z,P04-mining,"python3 scripts/mining.py","42","","6d3ef7bcecd5c90abb25ea8a55cb5e650197fdcfaf2091cda69053e1a85d5f24"
 20261106T085737Z_P04-stats,2026-11-06T08:57:37Z,P04-stats,"python3 scripts/stats_pack.py","42","","20309848a83ebd34362834600ae1292cb9b7bd88d7c168864e0627e5bab3ad31"
 20261106T090124Z_P04-stats,2026-11-06T09:01:24Z,P04-stats,"python3 scripts/stats_pack.py","42","","b259ca5e6b4fae8c6767a140c29f4ba4433b6060ccfb26f269b6e2690b40b4d6"
+20261107T032919Z_P06-tco,2026-11-07,P06-tco,python3 scripts/tco_model.py,,,2bf7bee56cbd1e91de08fa840f9a42b5f07bc6cd83c67db6272140b6286abf6f

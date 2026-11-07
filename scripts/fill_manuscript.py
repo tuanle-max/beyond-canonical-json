@@ -347,6 +347,7 @@ def build_trim_replacements(data: dict, include_simulated: bool = False) -> list
         "Table~\\ref{tab:drift-a} reports the per-mutator funnel.\n",
         "stats SDR/UCR + corpus funnel",
         1,
+        "reports the per-mutator funnel.",
     ))
     # ---- T4b (P05d QA): earlier passes inserted this sentence once per run, so the superseded
     # wording (which cited the removed table 4b) is still present in those copies. Rewrite every copy;

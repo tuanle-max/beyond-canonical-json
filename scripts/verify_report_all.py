@@ -106,9 +106,59 @@ def main() -> int:
 
     return finish()
 
+def jblocks() -> None:
+    """J01-J04 artifact checks (Gate G1): existence + internal invariants of the executed JSON."""
+    def kp(d, key):
+        return d[key]
+
+    for rel in ("derived/results/j01_cases.json", "derived/results/j01_summary.json",
+                "derived/results/j02_ablation.json", "derived/results/j03_controls.json",
+                "derived/results/j04_replay.json"):
+        check((ROOT / rel).is_file(), f"J artifact exists: {rel}")
+
+    j01 = jload("derived/results/j01_summary.json")
+    check(j01["total_cases"] == 330, "J01 total cases = 330", str(j01["total_cases"]))
+    check(j01["equivalent"] == 150 and j01["non_equivalent"] == 150 and j01["ambiguous"] == 30,
+          "J01 strata = 150/150/30", "%s/%s/%s" % (j01["equivalent"], j01["non_equivalent"],
+                                                   j01["ambiguous"]))
+    check(j01["equiv_failures"] == 0, "J01 equiv failures = 0", str(j01["equiv_failures"]))
+    check(j01["unsafe_collapses"] == 0, "J01 unsafe collapses = 0", str(j01["unsafe_collapses"]))
+    check(j01["ambiguous_fail_closed"] == 30, "J01 ambiguous fail-closed = 30",
+          str(j01["ambiguous_fail_closed"]))
+    check(abs(j01["cp_upper_equiv_failures"] - 0.019773) < 1e-6,
+          "J01 CP upper bound = 0.019773 (1.98%)", str(j01["cp_upper_equiv_failures"]))
+
+    j02 = jload("derived/results/j02_ablation.json")
+    semi = j02["semantic_prevention"]
+    check(sorted(semi) == ["A0", "A1", "A1+CI", "A1+pid", "A2"],
+          "J02 has the five configs", str(sorted(semi)))
+    check(semi["A0"]["equiv_disagreement"] == [150, 150], "J02 A0 equiv disagreement = 150/150",
+          str(semi["A0"]["equiv_disagreement"]))
+    check(semi["A1"]["unsafe_collapse"] == [0, 150], "J02 A1 unsafe collapse = 0/150",
+          str(semi["A1"]["unsafe_collapse"]))
+    check(j02["profile_assurance"]["mismatch_detect"] == [20, 20],
+          "J02 profile mismatch detect = 20/20")
+    check(j02["regression_assurance"]["regression_detect"] == [10, 10],
+          "J02 regression detect = 10/10")
+
+    j03 = jload("derived/results/j03_controls.json")
+    check(j03["benign_false_positive"] == [0, 20], "J03 benign false positives = 0/20",
+          str(j03["benign_false_positive"]))
+    check(j03["profile_mismatch_detect"] == [20, 20], "J03 profile mismatch detect = 20/20",
+          str(j03["profile_mismatch_detect"]))
+
+    j04 = jload("derived/results/j04_replay.json")
+    check(j04["events"] == 100, "J04 events = 100", str(j04["events"]))
+    check(j04["root_equality"] == [100, 100], "J04 root equality = 100/100",
+          str(j04["root_equality"]))
+    check(j04["proof_validity"] == [100, 100], "J04 proof validity = 100/100",
+          str(j04["proof_validity"]))
+    check(len(j04.get("merkle_root_hex", "")) == 64, "J04 merkle root is a 64-hex digest")
+
 
 def finish() -> int:
     """sec 4–sec 6 checks run here so the file reads linearly from the artefacts to the verdict."""
+    jblocks()
     stats = jload("derived/stats_results.json")
     present(f"`proportions` blocks: **{len(stats['proportions'])}**", "sec 4 proportion block count")
     present(f"{stats['proportions']['e4_B3_fpr_upper_one_sided_exact']['point']:.6f}",

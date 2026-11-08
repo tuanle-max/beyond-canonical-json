@@ -434,6 +434,28 @@ PASS  sec 3 E4 B3 overhead mean
 PASS  sec 3 E4 Proposed recall
 PASS  sec 3 E4 Proposed FPR
 PASS  sec 3 E4 Proposed overhead mean
+PASS  J artifact exists: derived/results/j01_cases.json
+PASS  J artifact exists: derived/results/j01_summary.json
+PASS  J artifact exists: derived/results/j02_ablation.json
+PASS  J artifact exists: derived/results/j03_controls.json
+PASS  J artifact exists: derived/results/j04_replay.json
+PASS  J01 total cases = 330
+PASS  J01 strata = 150/150/30
+PASS  J01 equiv failures = 0
+PASS  J01 unsafe collapses = 0
+PASS  J01 ambiguous fail-closed = 30
+PASS  J01 CP upper bound = 0.019773 (1.98%)
+PASS  J02 has the five configs
+PASS  J02 A0 equiv disagreement = 150/150
+PASS  J02 A1 unsafe collapse = 0/150
+PASS  J02 profile mismatch detect = 20/20
+PASS  J02 regression detect = 10/10
+PASS  J03 benign false positives = 0/20
+PASS  J03 profile mismatch detect = 20/20
+PASS  J04 events = 100
+PASS  J04 root equality = 100/100
+PASS  J04 proof validity = 100/100
+PASS  J04 merkle root is a 64-hex digest
 PASS  sec 4 proportion block count
 PASS  sec 4 one-sided bound for 0/80
 PASS  sec 4 SDR CI lower
@@ -466,7 +488,7 @@ PASS  sec 6 zero ?? in the extracted text
 PASS  sec 6 pytest line
 PASS  sec 6 canonlint line
 
-84/84 checks passed
+106/106 checks passed
 ```
 
 ---

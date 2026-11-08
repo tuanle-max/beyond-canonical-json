@@ -1,0 +1,65 @@
+{
+  "ambiguous": 30,
+  "ambiguous_accepted": 0,
+  "ambiguous_fail_closed": 30,
+  "cp_upper_equiv_failures": 0.019773,
+  "equiv_failures": 0,
+  "equivalent": 150,
+  "generated_by": "scripts/gen_j01_holdout.py",
+  "non_equivalent": 150,
+  "per_family": {
+    "Ambiguous": {
+      "ambiguous": 30,
+      "ambiguous_accepted": 0,
+      "equiv_failures": 0,
+      "equiv_pairs": 0,
+      "non_equiv_pairs": 0,
+      "unsafe_collapses": 0
+    },
+    "Amount/Units": {
+      "ambiguous": 0,
+      "ambiguous_accepted": 0,
+      "equiv_failures": 0,
+      "equiv_pairs": 30,
+      "non_equiv_pairs": 30,
+      "unsafe_collapses": 0
+    },
+    "Null/Defaults": {
+      "ambiguous": 0,
+      "ambiguous_accepted": 0,
+      "equiv_failures": 0,
+      "equiv_pairs": 30,
+      "non_equiv_pairs": 30,
+      "unsafe_collapses": 0
+    },
+    "Schema Aliases": {
+      "ambiguous": 0,
+      "ambiguous_accepted": 0,
+      "equiv_failures": 0,
+      "equiv_pairs": 30,
+      "non_equiv_pairs": 30,
+      "unsafe_collapses": 0
+    },
+    "Timestamp/Precision": {
+      "ambiguous": 0,
+      "ambiguous_accepted": 0,
+      "equiv_failures": 0,
+      "equiv_pairs": 30,
+      "non_equiv_pairs": 30,
+      "unsafe_collapses": 0
+    },
+    "Unicode/IDs": {
+      "ambiguous": 0,
+      "ambiguous_accepted": 0,
+      "equiv_failures": 0,
+      "equiv_pairs": 30,
+      "non_equiv_pairs": 30,
+      "unsafe_collapses": 0
+    }
+  },
+  "seed": 42,
+  "source": "derived/results/j01_cases.json",
+  "task": "J01",
+  "total_cases": 330,
+  "unsafe_collapses": 0
+}

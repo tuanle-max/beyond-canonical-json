@@ -1,0 +1,14 @@
+{
+  "benign_false_positive": [
+    0,
+    20
+  ],
+  "config": "A2",
+  "generated_by": "scripts/run_j03_j04_controls.py",
+  "profile_mismatch_detect": [
+    20,
+    20
+  ],
+  "seed": 42,
+  "task": "J03"
+}

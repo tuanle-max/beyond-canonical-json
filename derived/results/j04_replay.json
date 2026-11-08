@@ -1,0 +1,19 @@
+{
+  "adapters": {
+    "js": "mock (same canonical model)",
+    "py": "typed model"
+  },
+  "events": 100,
+  "generated_by": "scripts/run_j03_j04_controls.py",
+  "merkle_root_hex": "8fdd79c90fc8467d822ece658f2dcd40c4a72e38353f7ad4021169bd7013de6a",
+  "proof_validity": [
+    100,
+    100
+  ],
+  "root_equality": [
+    100,
+    100
+  ],
+  "seed": 42,
+  "task": "J04"
+}

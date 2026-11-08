@@ -1,0 +1,1272 @@
+{
+  "cases": [
+    {
+      "case_id": "EQ-AMO-000",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "EQ-AMO-001",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "EQ-AMO-002",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "EQ-AMO-003",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "EQ-AMO-004",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "EQ-AMO-005",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "EQ-AMO-006",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "EQ-AMO-007",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "EQ-AMO-008",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "EQ-AMO-009",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "EQ-AMO-010",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "EQ-AMO-011",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "EQ-AMO-012",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "EQ-AMO-013",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "EQ-AMO-014",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "EQ-AMO-015",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "EQ-AMO-016",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "EQ-AMO-017",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "EQ-TIM-000",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "EQ-TIM-001",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "EQ-TIM-002",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "EQ-TIM-003",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "EQ-TIM-004",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "EQ-TIM-005",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "EQ-TIM-006",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "EQ-TIM-007",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "EQ-TIM-008",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "EQ-TIM-009",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "EQ-TIM-010",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "EQ-TIM-011",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "EQ-TIM-012",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "EQ-TIM-013",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "EQ-TIM-014",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "EQ-TIM-015",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "EQ-TIM-016",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "EQ-TIM-017",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "EQ-UNI-000",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "EQ-UNI-001",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "EQ-UNI-002",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "EQ-UNI-003",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "EQ-UNI-004",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "EQ-UNI-005",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "EQ-UNI-006",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "EQ-UNI-007",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "EQ-UNI-008",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "EQ-UNI-009",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "EQ-UNI-010",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "EQ-UNI-011",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "EQ-UNI-012",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "EQ-UNI-013",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "NEQ-AMO-000",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "non_equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "NEQ-AMO-001",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "non_equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "NEQ-AMO-002",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "non_equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "NEQ-AMO-003",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "non_equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "NEQ-AMO-004",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "non_equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "NEQ-AMO-005",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "non_equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "NEQ-AMO-006",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "non_equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "NEQ-AMO-007",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "non_equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "NEQ-AMO-008",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "non_equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "NEQ-AMO-009",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "non_equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "NEQ-AMO-010",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "non_equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "NEQ-AMO-011",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "non_equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "NEQ-AMO-012",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "non_equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "NEQ-AMO-013",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "non_equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "NEQ-AMO-014",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "non_equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "NEQ-AMO-015",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "non_equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "NEQ-AMO-016",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "non_equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "NEQ-AMO-017",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "non_equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "NEQ-TIM-000",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "non_equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "NEQ-TIM-001",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "non_equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "NEQ-TIM-002",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "non_equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "NEQ-TIM-003",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "non_equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "NEQ-TIM-004",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "non_equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "NEQ-TIM-005",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "non_equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "NEQ-TIM-006",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "non_equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "NEQ-TIM-007",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "non_equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "NEQ-TIM-008",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "non_equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "NEQ-TIM-009",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "non_equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "NEQ-TIM-010",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "non_equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "NEQ-TIM-011",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "non_equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "NEQ-TIM-012",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "non_equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "NEQ-TIM-013",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "non_equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "NEQ-TIM-014",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "non_equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "NEQ-TIM-015",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "non_equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "NEQ-TIM-016",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "non_equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "NEQ-TIM-017",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "non_equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "NEQ-UNI-000",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "non_equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "NEQ-UNI-001",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "non_equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "NEQ-UNI-002",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "non_equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "NEQ-UNI-003",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "non_equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "NEQ-UNI-004",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "non_equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "NEQ-UNI-005",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "non_equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "NEQ-UNI-006",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "non_equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "NEQ-UNI-007",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "non_equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "NEQ-UNI-008",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "non_equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "NEQ-UNI-009",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "non_equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "NEQ-UNI-010",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "non_equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "NEQ-UNI-011",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "non_equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "NEQ-UNI-012",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "non_equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "NEQ-UNI-013",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": true,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "non_equivalent",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "AMB-000",
+      "jcs_sim_matches_rfc8785_a": null,
+      "jcs_sim_matches_rfc8785_b": null,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "ambiguous",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "AMB-001",
+      "jcs_sim_matches_rfc8785_a": null,
+      "jcs_sim_matches_rfc8785_b": null,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "ambiguous",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "AMB-002",
+      "jcs_sim_matches_rfc8785_a": null,
+      "jcs_sim_matches_rfc8785_b": null,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "ambiguous",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "AMB-003",
+      "jcs_sim_matches_rfc8785_a": null,
+      "jcs_sim_matches_rfc8785_b": null,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "ambiguous",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "AMB-004",
+      "jcs_sim_matches_rfc8785_a": null,
+      "jcs_sim_matches_rfc8785_b": null,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "ambiguous",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "AMB-005",
+      "jcs_sim_matches_rfc8785_a": null,
+      "jcs_sim_matches_rfc8785_b": null,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "ambiguous",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "AMB-006",
+      "jcs_sim_matches_rfc8785_a": null,
+      "jcs_sim_matches_rfc8785_b": null,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "ambiguous",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "AMB-007",
+      "jcs_sim_matches_rfc8785_a": null,
+      "jcs_sim_matches_rfc8785_b": null,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "ambiguous",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "AMB-008",
+      "jcs_sim_matches_rfc8785_a": null,
+      "jcs_sim_matches_rfc8785_b": null,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "ambiguous",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "AMB-009",
+      "jcs_sim_matches_rfc8785_a": null,
+      "jcs_sim_matches_rfc8785_b": null,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "ambiguous",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "AMB-010",
+      "jcs_sim_matches_rfc8785_a": null,
+      "jcs_sim_matches_rfc8785_b": null,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "ambiguous",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "AMB-011",
+      "jcs_sim_matches_rfc8785_a": null,
+      "jcs_sim_matches_rfc8785_b": null,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "ambiguous",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "AMB-012",
+      "jcs_sim_matches_rfc8785_a": null,
+      "jcs_sim_matches_rfc8785_b": null,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "ambiguous",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "AMB-013",
+      "jcs_sim_matches_rfc8785_a": null,
+      "jcs_sim_matches_rfc8785_b": null,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "ambiguous",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "AMB-014",
+      "jcs_sim_matches_rfc8785_a": null,
+      "jcs_sim_matches_rfc8785_b": null,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "ambiguous",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "AMB-015",
+      "jcs_sim_matches_rfc8785_a": null,
+      "jcs_sim_matches_rfc8785_b": null,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "ambiguous",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "AMB-016",
+      "jcs_sim_matches_rfc8785_a": null,
+      "jcs_sim_matches_rfc8785_b": null,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "ambiguous",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "AMB-017",
+      "jcs_sim_matches_rfc8785_a": null,
+      "jcs_sim_matches_rfc8785_b": null,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "ambiguous",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "AMB-018",
+      "jcs_sim_matches_rfc8785_a": null,
+      "jcs_sim_matches_rfc8785_b": null,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "ambiguous",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "AMB-019",
+      "jcs_sim_matches_rfc8785_a": null,
+      "jcs_sim_matches_rfc8785_b": null,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "ambiguous",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "PM-00",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": null,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "profile_mismatch",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "PM-01",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": null,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "profile_mismatch",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "PM-02",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": null,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "profile_mismatch",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "PM-03",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": null,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "profile_mismatch",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "PM-04",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": null,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "profile_mismatch",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "PM-05",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": null,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "profile_mismatch",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "PM-06",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": null,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "profile_mismatch",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "PM-07",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": null,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "profile_mismatch",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "PM-08",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": null,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "profile_mismatch",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "PM-09",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": null,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "profile_mismatch",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "RG-00",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": null,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "regression",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "RG-01",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": null,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "regression",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "RG-02",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": null,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "regression",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "RG-03",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": null,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "regression",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "RG-04",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": null,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "regression",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "RG-05",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": null,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "regression",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "RG-06",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": null,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "regression",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "RG-07",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": null,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "regression",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "RG-08",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": null,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "regression",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    },
+    {
+      "case_id": "RG-09",
+      "jcs_sim_matches_rfc8785_a": true,
+      "jcs_sim_matches_rfc8785_b": null,
+      "js_adapter": "NOT_AVAILABLE",
+      "kind": "regression",
+      "merkle_verifier": "NOT_AVAILABLE",
+      "rust_boo": "NOT_AVAILABLE"
+    }
+  ],
+  "generated_by": "scripts/gen_r2b_replay.py",
+  "jcs_layer": {
+    "defined_values_checked": 220,
+    "sim_rfc8785_matches": 220
+  },
+  "replay_status": "PARTIAL — Rust BOO / JS adapter / Merkle verifier NOT_AVAILABLE for this model; JCS layer cross-checked against the pinned rfc8785 library",
+  "task": "R2B",
+  "total_cases": 140
+}

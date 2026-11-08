@@ -17,13 +17,14 @@ Command: `sha256sum <artifact>` (implemented in this generator as `hashlib.sha25
 | `manuscript_tex_sha` | `tex/manuscript.tex` | `7c29aeb355e29602…` | `7c29aeb355e29602…` | P06 | MATCH |
 | `manuscript_anon_tex_sha` | `tex/manuscript_anon.tex` | `4fd502f176b4a161…` | `4fd502f176b4a161…` | P06 | MATCH |
 | `protocol_sha` | `docs/EXPERIMENT_PROTOCOL.md` | `4391bc1db48d457c…` | `4391bc1db48d457c…` | P05e | MATCH |
+| `ssot_tex_sha` | `tex/MANUSCRIPT_SSOT.tex` | `d4fced5b1cde489d…` | `d4fced5b1cde489d…` | G4 | MATCH |
 | `change_request_sha` | `docs/CHANGE_REQUEST.md` | `49a178dfa395fff3…` | `49a178dfa395fff3…` | P06 | MATCH |
 | `golden_v1_sha` | `vectors/golden_v1.json` | `0785c6cc0ea35eaa…` | `0785c6cc0ea35eaa…` | P00.4 | MATCH |
 | `corpus_sha` | `derived/corpus_v1.1.json` | `24053f221e6c5499…` | `24053f221e6c5499…` | P02.1 | MATCH |
 | `pins_digests_sha` | `pins/DIGESTS.json` | `81ab52b51095e17c…` | `81ab52b51095e17c…` | P03b (refreshed), originally P00 close-out | MATCH |
 | `mining_sha` | `derived/mining_raw.csv` | `a242ab968a196cf8…` | `a242ab968a196cf8…` | P04 | MATCH |
 
-Result: **8/8 anchors match** — the frozen record and the tree agree.
+Result: **9/9 anchors match** — the frozen record and the tree agree.
 
 ---
 
@@ -381,10 +382,11 @@ Each line is derived from an artefact flag or from the absence of a file, not fr
 `scripts/verify_report_all.py` re-reads each artefact and asserts that the value printed above equals the artefact's own value. It does not import the generator, so a bug in the generator cannot validate itself. Its output is captured to `logs/verify_report_all.txt` (git-ignored like every run log) and reproduced below without edits:
 
 ```text
-PASS  sec 1 lists 8 anchors
+PASS  sec 1 lists 9 anchors
 PASS  sec 1 manuscript_tex_sha: frozen prefix equals the file on disk
 PASS  sec 1 manuscript_anon_tex_sha: frozen prefix equals the file on disk
 PASS  sec 1 protocol_sha: frozen prefix equals the file on disk
+PASS  sec 1 ssot_tex_sha: frozen prefix equals the file on disk
 PASS  sec 1 change_request_sha: frozen prefix equals the file on disk
 PASS  sec 1 golden_v1_sha: frozen prefix equals the file on disk
 PASS  sec 1 corpus_sha: frozen prefix equals the file on disk
@@ -488,7 +490,7 @@ PASS  sec 6 zero ?? in the extracted text
 PASS  sec 6 pytest line
 PASS  sec 6 canonlint line
 
-106/106 checks passed
+107/107 checks passed
 ```
 
 ---

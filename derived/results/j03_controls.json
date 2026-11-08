@@ -4,7 +4,7 @@
     20
   ],
   "config": "A2",
-  "generated_by": "scripts/run_j03_j04_controls.py",
+  "generated_by": "scripts/harness_j_block.py",
   "profile_mismatch_detect": [
     20,
     20

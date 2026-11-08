@@ -6,7 +6,7 @@
     "A1+pid": "A1 plus semantic profile id binding",
     "A2": "A1 + pid binding + CI guard"
   },
-  "generated_by": "scripts/run_j02_ablation.py",
+  "generated_by": "scripts/harness_j_block.py",
   "profile_assurance": {
     "benign_false_positive": [
       0,

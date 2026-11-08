@@ -5,7 +5,7 @@
   "cp_upper_equiv_failures": 0.019773,
   "equiv_failures": 0,
   "equivalent": 150,
-  "generated_by": "scripts/gen_j01_holdout.py",
+  "generated_by": "scripts/harness_j_block.py",
   "non_equivalent": 150,
   "per_family": {
     "Ambiguous": {

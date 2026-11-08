@@ -50,7 +50,7 @@ def kappa(first, second, form):
 def main() -> int:
     # ---- sec 1 anchors ---------------------------------------------------------------------------
     anchors = re.findall(r"^\| `([a-z0-9_]+)` \| `([^`]+)` \| `([0-9a-f]{16})…`", REPORT, re.M)
-    check(len(anchors) == 8, "sec 1 lists 8 anchors", f"found {len(anchors)}")
+    check(len(anchors) == 9, "sec 1 lists 9 anchors", f"found {len(anchors)}")
     for key, path, frozen16 in anchors:
         real = hashlib.sha256((ROOT / path).read_bytes()).hexdigest()[:16]
         check(real == frozen16, f"sec 1 {key}: frozen prefix equals the file on disk",

@@ -193,6 +193,28 @@ The v2 leaf format binds $\mathit{pid}_{\text{sem}}$ and $v_{\text{commit}}$ int
 Binding these identifiers ensures that a verifier can detect \emph{profile mismatches} and \emph{version incompatibilities}. It does not mathematically guarantee that the implementation's internal code correctly executes the semantics of $\mathit{pid}_{\text{sem}}$; it merely makes the semantic contract auditable and cryptographically bound to the evidence.
 \end{remark}
 
+\begin{table}[htbp]
+\caption{Threat-to-Mechanism-to-Evidence Mapping}
+\label{tab:threat_mapping}
+\centering
+\small
+\begin{tabular}{@{}p{4.5cm}p{4cm}p{4.5cm}@{}}
+\toprule
+\textbf{Threat / Failure Mode} & \textbf{Proposed Mechanism} & \textbf{Empirical Evidence (Scope)} \\
+\midrule
+Semantic divergence (drift) & Typed profile ($T_S$) & J01: 150 equivalent pairs \\
+Unsafe semantic collapse & Semantic preservation (P1) & J01: 150 distinct controls \\
+Missing interpretation metadata & Fail-closed abstention & J01: 30 ambiguous cases \\
+Incompatible profile / version & $\mathit{pid}_{\text{sem}}$ binding & J02/J03: Mismatch cases \\
+Serialization regression & CI golden vectors & J02/J03: Injected + benign \\
+Commitment construction mismatch & $v_{\text{commit}}$ specification & CR-0006 (Case study) \\
+Omission / Equivocation & Evidence classifier & Not empirically evaluated (future work) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:threat_mapping} consolidates the threat-to-mechanism-to-evidence mapping; Sections~IV and~V operationalize each mechanism and report its empirical evidence.
+
 \section{Methodology}
 \label{sec:methods}
 
@@ -226,7 +248,7 @@ Conformance was verified: 200/200 golden vectors reproduced, 20/20 byte-identica
 \subsection{RQ2: Drift and Semantic Correctness (J01)}
 Over the 7,250 resolved equivalent pairs, \cl{} detected 100\% of divergent roots across implementation pairs. Abstentions ($N_{\mathrm{und}}=500$) correctly occurred when the BOO lacked metadata, demonstrating safe fail-closed behavior.
 
-Table~\ref{tab:j01} reports the results on the independent 330-case holdout. We observed \textbf{0 equivalence failures} and \textbf{0 unsafe collapses}. With 0/150 failures, the one-sided 95\% Clopper--Pearson upper bound is 1.98\%. We therefore conclude that unsafe collapse is statistically bounded within the surveyed domain. All 30 ambiguous cases were correctly rejected.
+Table~\ref{tab:j01} reports the results on the independent 330-case holdout. We observed \textbf{0 equivalence failures} and \textbf{0 unsafe collapses}. With 0/150 failures, the one-sided 95\% Clopper--Pearson upper bound is 1.98\%. We therefore conclude that unsafe collapse is statistically bounded within the surveyed domain. All 30 ambiguous cases were correctly rejected. The 150 equivalent pairs are stratified across 5 fault families (n=30 each). While the observed failure rate yields a one-sided 95\% Clopper--Pearson upper bound of 1.98\% under an i.i.d.\ Bernoulli assumption, intra-family correlation may exist. Thus, this bound applies strictly to the surveyed stratified sample.
 
 \begin{table}[htbp]
 \caption{J01 Independent Holdout Results (330 Cases)}
@@ -251,14 +273,14 @@ Schema Aliases & 30 & 30 & 0 & 0 \\
 \end{table}
 
 \subsection{RQ3: Fair Ablation and Assurance (J02)}
-Table~\ref{tab:j02} isolates the architectural benefits across three distinct assurance tasks.
+Table~\ref{tab:j02} isolates the architectural benefits across three distinct assurance tasks; the injectivity caveat that justifies A0's zero unsafe collapse is stated in Remark~\ref{rem:a0-injective}.
 
 \begin{remark}[Why A0 has zero unsafe collapse]
 \label{rem:a0-injective}
-A0 (Raw JCS) is injective over distinct JSON values: two documents with different business meaning necessarily produce different canonical byte strings. Consequently, A0 \emph{trivially} satisfies P1 (no unsafe collapse) while \emph{completely} failing P2 (150/150 equivalence disagreement), because it cannot recognize that \texttt{"1000.00"} and \texttt{1000} represent the same amount, or that \texttt{+07:00} and \texttt{Z} timestamps denote the same instant. A0 also accepts all 30 ambiguous inputs (30/30), silently canonicalizing documents that lack sufficient metadata. The value of the typed profile (A1) therefore lies not in preventing unsafe collapses---which Raw JCS already avoids through injectivity---but in achieving the \emph{conjunction} of P1, P2, and fail-closed behavior simultaneously.
+A0 (Raw JCS) is injective over distinct JSON values: two documents with different business meaning necessarily produce different canonical byte strings. Consequently, A0 \emph{trivially} satisfies P1 (no unsafe collapse) while \emph{completely} failing P2 (150/150 equivalence disagreement), because it cannot recognize that \texttt{"1000.00"} and \texttt{1000} represent the same amount, or that \texttt{+07:00} and \texttt{Z} timestamps denote the same instant. A0 also accepts all 30 ambiguous inputs (30/30), silently canonicalizing documents that lack sufficient metadata. The value of the typed profile (A1) therefore lies not in preventing unsafe collapses---which Raw JCS already avoids through injectivity---but in achieving the \emph{conjunction} of P1, P2, and fail-closed behavior simultaneously. This injectivity holds over the parsed I-JSON data model. P1 is preserved under the assumption that the business interpretation $\beta_S$ is a deterministic function of the I-JSON values, and that no semantic information is lost during the initial JSON parsing phase (e.g., floating-point precision loss).
 \end{remark}
 
-A1 (Typed Profile) resolves all three failure modes: it normalizes equivalent representations (0/150 equivalence disagreement), preserves business distinctions (0/150 unsafe collapse), and rejects ambiguous inputs (0/30 acceptance). The micro-ablations demonstrate that $\mathit{pid}_{\text{sem}}$ binding exclusively enables profile mismatch detection (20/20), while the CI Guard exclusively enables semantic regression detection (10/10), each with zero false positives on benign changes (0/20). A2 combines all assurance properties. All rates are reported as $k/n$ with exact one-sided 95\% Clopper--Pearson upper bounds where $k=0$.
+A1 (Typed Profile) resolves all three failure modes: it normalizes equivalent representations (0/150 equivalence disagreement), preserves business distinctions (0/150 unsafe collapse), and rejects ambiguous inputs (0/30 acceptance). The micro-ablations demonstrate that $\mathit{pid}_{\text{sem}}$ binding provides the evaluated mechanism for profile mismatch detection (20/20), while the CI Guard provides the evaluated mechanism for semantic regression detection (10/10), each with zero false positives on benign changes (0/20). A2 combines all assurance properties. These mechanisms assume the verifier maintains a trusted expected profile policy. All rates are reported as $k/n$ with exact one-sided 95\% Clopper--Pearson upper bounds where $k=0$.
 
 \begin{table}[htbp]
 \caption{J02 Fair Ablation Study (Prevention vs. Assurance)}
@@ -307,8 +329,8 @@ B3 (frozen-vec) & 0.000 (0/70) & 0.000 (0/70) & 0.000 [0.037] & 0.019 \\
 \end{tabular}
 \end{table}
 
-\subsection{RQ5: Performance and Scalability}
-We define the per-event overhead as $T_{\text{overhead}} = T_{\text{config}} - T_{\text{A0 baseline}}$, measured in milliseconds per event. For the full \cl{} framework (A2), the mean added overhead is $4.2$ ms/event. In terms of batch scalability, \cl{} scales linearly: for $m=5{,}000$ events, mean batch latency is $0.89$~s (v1) and $1.18$~s (v2), with p95 up to $1.38$~s. The overhead is dominated by the Rust BOO evaluation, which remains well within acceptable bounds for batch-processing commitment pipelines.
+\subsection{RQ4: Engineering Efficiency (Performance and Scalability)}
+We define the per-event overhead as $T_{\text{overhead}} = T_{\text{config}} - T_{\text{A0 baseline}}$, measured in milliseconds per event. For the full \cl{} framework (A2), the deterministic per-event processing cost (from the frozen E5 scalability block, profile v2, batch size 5{,}000, mean batch latency 1.184~s) is 236.8~$\mu$s/event ($\approx 0.24$~ms/event). In terms of batch scalability, \cl{} scales linearly: for $m=5{,}000$ events, mean batch latency is $0.89$~s (v1) and $1.18$~s (v2), with p95 up to $1.38$~s. The overhead is dominated by the Rust BOO evaluation, which remains well within acceptable bounds for batch-processing commitment pipelines.
 
 \section{Discussion}
 \label{sec:discussion}

@@ -17,7 +17,7 @@ Command: `sha256sum <artifact>` (implemented in this generator as `hashlib.sha25
 | `manuscript_tex_sha` | `tex/manuscript.tex` | `7c29aeb355e29602…` | `7c29aeb355e29602…` | P06 | MATCH |
 | `manuscript_anon_tex_sha` | `tex/manuscript_anon.tex` | `4fd502f176b4a161…` | `4fd502f176b4a161…` | P06 | MATCH |
 | `protocol_sha` | `docs/EXPERIMENT_PROTOCOL.md` | `4391bc1db48d457c…` | `4391bc1db48d457c…` | P05e | MATCH |
-| `ssot_tex_sha` | `tex/MANUSCRIPT_SSOT.tex` | `d4fced5b1cde489d…` | `d4fced5b1cde489d…` | G4 | MATCH |
+| `ssot_tex_sha` | `tex/MANUSCRIPT_SSOT.tex` | `4ca9853072436daf…` | `4ca9853072436daf…` | G4 (rev. R1) | MATCH |
 | `change_request_sha` | `docs/CHANGE_REQUEST.md` | `49a178dfa395fff3…` | `49a178dfa395fff3…` | P06 | MATCH |
 | `golden_v1_sha` | `vectors/golden_v1.json` | `0785c6cc0ea35eaa…` | `0785c6cc0ea35eaa…` | P00.4 | MATCH |
 | `corpus_sha` | `derived/corpus_v1.1.json` | `24053f221e6c5499…` | `24053f221e6c5499…` | P02.1 | MATCH |

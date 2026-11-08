@@ -9,14 +9,15 @@ Source-structure proxy (what a successful run would need to hold): {'brace_balan
 
 ## 2. Cross-reference check (static)
 
-- labels: 14 (distinct 14); duplicate labels: none
-- \ref targets: 6; **dangling** (ref without label): none
-- labelled anchors never referenced: rem:a0-injective, sec:conclusion, sec:discussion, sec:introduction, sec:methods, sec:model, sec:related, sec:results
-- `rem:a0-injective` referenced from text: **NO**
+- labels: 15 (distinct 15); duplicate labels: none
+- \ref targets: 8; **dangling** (ref without label): none
+- labelled anchors never referenced: sec:conclusion, sec:discussion, sec:introduction, sec:methods, sec:model, sec:related, sec:results
+- `rem:a0-injective` referenced from text: **YES**
 
 | table | label | cited in text |
 |---|---|---|
 | table | `tab:related_work` | YES |
+| table | `tab:threat_mapping` | YES |
 | table | `tab:j01` | YES |
 | table | `tab:j02` | YES |
 | table | `tab:baselines` | YES |

@@ -1,0 +1,884 @@
+{
+  "cases": [
+    {
+      "actual": "identical",
+      "case_id": "EQ-AMO-000",
+      "expected": "identical bytes",
+      "kind": "equivalent"
+    },
+    {
+      "actual": "identical",
+      "case_id": "EQ-AMO-001",
+      "expected": "identical bytes",
+      "kind": "equivalent"
+    },
+    {
+      "actual": "identical",
+      "case_id": "EQ-AMO-002",
+      "expected": "identical bytes",
+      "kind": "equivalent"
+    },
+    {
+      "actual": "identical",
+      "case_id": "EQ-AMO-003",
+      "expected": "identical bytes",
+      "kind": "equivalent"
+    },
+    {
+      "actual": "identical",
+      "case_id": "EQ-AMO-004",
+      "expected": "identical bytes",
+      "kind": "equivalent"
+    },
+    {
+      "actual": "identical",
+      "case_id": "EQ-AMO-005",
+      "expected": "identical bytes",
+      "kind": "equivalent"
+    },
+    {
+      "actual": "identical",
+      "case_id": "EQ-AMO-006",
+      "expected": "identical bytes",
+      "kind": "equivalent"
+    },
+    {
+      "actual": "identical",
+      "case_id": "EQ-AMO-007",
+      "expected": "identical bytes",
+      "kind": "equivalent"
+    },
+    {
+      "actual": "identical",
+      "case_id": "EQ-AMO-008",
+      "expected": "identical bytes",
+      "kind": "equivalent"
+    },
+    {
+      "actual": "identical",
+      "case_id": "EQ-AMO-009",
+      "expected": "identical bytes",
+      "kind": "equivalent"
+    },
+    {
+      "actual": "identical",
+      "case_id": "EQ-AMO-010",
+      "expected": "identical bytes",
+      "kind": "equivalent"
+    },
+    {
+      "actual": "identical",
+      "case_id": "EQ-AMO-011",
+      "expected": "identical bytes",
+      "kind": "equivalent"
+    },
+    {
+      "actual": "identical",
+      "case_id": "EQ-AMO-012",
+      "expected": "identical bytes",
+      "kind": "equivalent"
+    },
+    {
+      "actual": "identical",
+      "case_id": "EQ-AMO-013",
+      "expected": "identical bytes",
+      "kind": "equivalent"
+    },
+    {
+      "actual": "identical",
+      "case_id": "EQ-AMO-014",
+      "expected": "identical bytes",
+      "kind": "equivalent"
+    },
+    {
+      "actual": "identical",
+      "case_id": "EQ-AMO-015",
+      "expected": "identical bytes",
+      "kind": "equivalent"
+    },
+    {
+      "actual": "identical",
+      "case_id": "EQ-AMO-016",
+      "expected": "identical bytes",
+      "kind": "equivalent"
+    },
+    {
+      "actual": "identical",
+      "case_id": "EQ-AMO-017",
+      "expected": "identical bytes",
+      "kind": "equivalent"
+    },
+    {
+      "actual": "identical",
+      "case_id": "EQ-TIM-000",
+      "expected": "identical bytes",
+      "kind": "equivalent"
+    },
+    {
+      "actual": "identical",
+      "case_id": "EQ-TIM-001",
+      "expected": "identical bytes",
+      "kind": "equivalent"
+    },
+    {
+      "actual": "identical",
+      "case_id": "EQ-TIM-002",
+      "expected": "identical bytes",
+      "kind": "equivalent"
+    },
+    {
+      "actual": "identical",
+      "case_id": "EQ-TIM-003",
+      "expected": "identical bytes",
+      "kind": "equivalent"
+    },
+    {
+      "actual": "identical",
+      "case_id": "EQ-TIM-004",
+      "expected": "identical bytes",
+      "kind": "equivalent"
+    },
+    {
+      "actual": "identical",
+      "case_id": "EQ-TIM-005",
+      "expected": "identical bytes",
+      "kind": "equivalent"
+    },
+    {
+      "actual": "identical",
+      "case_id": "EQ-TIM-006",
+      "expected": "identical bytes",
+      "kind": "equivalent"
+    },
+    {
+      "actual": "identical",
+      "case_id": "EQ-TIM-007",
+      "expected": "identical bytes",
+      "kind": "equivalent"
+    },
+    {
+      "actual": "identical",
+      "case_id": "EQ-TIM-008",
+      "expected": "identical bytes",
+      "kind": "equivalent"
+    },
+    {
+      "actual": "identical",
+      "case_id": "EQ-TIM-009",
+      "expected": "identical bytes",
+      "kind": "equivalent"
+    },
+    {
+      "actual": "identical",
+      "case_id": "EQ-TIM-010",
+      "expected": "identical bytes",
+      "kind": "equivalent"
+    },
+    {
+      "actual": "identical",
+      "case_id": "EQ-TIM-011",
+      "expected": "identical bytes",
+      "kind": "equivalent"
+    },
+    {
+      "actual": "identical",
+      "case_id": "EQ-TIM-012",
+      "expected": "identical bytes",
+      "kind": "equivalent"
+    },
+    {
+      "actual": "identical",
+      "case_id": "EQ-TIM-013",
+      "expected": "identical bytes",
+      "kind": "equivalent"
+    },
+    {
+      "actual": "identical",
+      "case_id": "EQ-TIM-014",
+      "expected": "identical bytes",
+      "kind": "equivalent"
+    },
+    {
+      "actual": "identical",
+      "case_id": "EQ-TIM-015",
+      "expected": "identical bytes",
+      "kind": "equivalent"
+    },
+    {
+      "actual": "identical",
+      "case_id": "EQ-TIM-016",
+      "expected": "identical bytes",
+      "kind": "equivalent"
+    },
+    {
+      "actual": "identical",
+      "case_id": "EQ-TIM-017",
+      "expected": "identical bytes",
+      "kind": "equivalent"
+    },
+    {
+      "actual": "identical",
+      "case_id": "EQ-UNI-000",
+      "expected": "identical bytes",
+      "kind": "equivalent"
+    },
+    {
+      "actual": "identical",
+      "case_id": "EQ-UNI-001",
+      "expected": "identical bytes",
+      "kind": "equivalent"
+    },
+    {
+      "actual": "identical",
+      "case_id": "EQ-UNI-002",
+      "expected": "identical bytes",
+      "kind": "equivalent"
+    },
+    {
+      "actual": "identical",
+      "case_id": "EQ-UNI-003",
+      "expected": "identical bytes",
+      "kind": "equivalent"
+    },
+    {
+      "actual": "identical",
+      "case_id": "EQ-UNI-004",
+      "expected": "identical bytes",
+      "kind": "equivalent"
+    },
+    {
+      "actual": "identical",
+      "case_id": "EQ-UNI-005",
+      "expected": "identical bytes",
+      "kind": "equivalent"
+    },
+    {
+      "actual": "identical",
+      "case_id": "EQ-UNI-006",
+      "expected": "identical bytes",
+      "kind": "equivalent"
+    },
+    {
+      "actual": "identical",
+      "case_id": "EQ-UNI-007",
+      "expected": "identical bytes",
+      "kind": "equivalent"
+    },
+    {
+      "actual": "identical",
+      "case_id": "EQ-UNI-008",
+      "expected": "identical bytes",
+      "kind": "equivalent"
+    },
+    {
+      "actual": "identical",
+      "case_id": "EQ-UNI-009",
+      "expected": "identical bytes",
+      "kind": "equivalent"
+    },
+    {
+      "actual": "identical",
+      "case_id": "EQ-UNI-010",
+      "expected": "identical bytes",
+      "kind": "equivalent"
+    },
+    {
+      "actual": "identical",
+      "case_id": "EQ-UNI-011",
+      "expected": "identical bytes",
+      "kind": "equivalent"
+    },
+    {
+      "actual": "identical",
+      "case_id": "EQ-UNI-012",
+      "expected": "identical bytes",
+      "kind": "equivalent"
+    },
+    {
+      "actual": "identical",
+      "case_id": "EQ-UNI-013",
+      "expected": "identical bytes",
+      "kind": "equivalent"
+    },
+    {
+      "actual": "distinct",
+      "case_id": "NEQ-AMO-000",
+      "expected": "distinct (no collapse)",
+      "kind": "non_equivalent"
+    },
+    {
+      "actual": "distinct",
+      "case_id": "NEQ-AMO-001",
+      "expected": "distinct (no collapse)",
+      "kind": "non_equivalent"
+    },
+    {
+      "actual": "distinct",
+      "case_id": "NEQ-AMO-002",
+      "expected": "distinct (no collapse)",
+      "kind": "non_equivalent"
+    },
+    {
+      "actual": "distinct",
+      "case_id": "NEQ-AMO-003",
+      "expected": "distinct (no collapse)",
+      "kind": "non_equivalent"
+    },
+    {
+      "actual": "distinct",
+      "case_id": "NEQ-AMO-004",
+      "expected": "distinct (no collapse)",
+      "kind": "non_equivalent"
+    },
+    {
+      "actual": "distinct",
+      "case_id": "NEQ-AMO-005",
+      "expected": "distinct (no collapse)",
+      "kind": "non_equivalent"
+    },
+    {
+      "actual": "distinct",
+      "case_id": "NEQ-AMO-006",
+      "expected": "distinct (no collapse)",
+      "kind": "non_equivalent"
+    },
+    {
+      "actual": "distinct",
+      "case_id": "NEQ-AMO-007",
+      "expected": "distinct (no collapse)",
+      "kind": "non_equivalent"
+    },
+    {
+      "actual": "distinct",
+      "case_id": "NEQ-AMO-008",
+      "expected": "distinct (no collapse)",
+      "kind": "non_equivalent"
+    },
+    {
+      "actual": "distinct",
+      "case_id": "NEQ-AMO-009",
+      "expected": "distinct (no collapse)",
+      "kind": "non_equivalent"
+    },
+    {
+      "actual": "distinct",
+      "case_id": "NEQ-AMO-010",
+      "expected": "distinct (no collapse)",
+      "kind": "non_equivalent"
+    },
+    {
+      "actual": "distinct",
+      "case_id": "NEQ-AMO-011",
+      "expected": "distinct (no collapse)",
+      "kind": "non_equivalent"
+    },
+    {
+      "actual": "distinct",
+      "case_id": "NEQ-AMO-012",
+      "expected": "distinct (no collapse)",
+      "kind": "non_equivalent"
+    },
+    {
+      "actual": "distinct",
+      "case_id": "NEQ-AMO-013",
+      "expected": "distinct (no collapse)",
+      "kind": "non_equivalent"
+    },
+    {
+      "actual": "distinct",
+      "case_id": "NEQ-AMO-014",
+      "expected": "distinct (no collapse)",
+      "kind": "non_equivalent"
+    },
+    {
+      "actual": "distinct",
+      "case_id": "NEQ-AMO-015",
+      "expected": "distinct (no collapse)",
+      "kind": "non_equivalent"
+    },
+    {
+      "actual": "distinct",
+      "case_id": "NEQ-AMO-016",
+      "expected": "distinct (no collapse)",
+      "kind": "non_equivalent"
+    },
+    {
+      "actual": "distinct",
+      "case_id": "NEQ-AMO-017",
+      "expected": "distinct (no collapse)",
+      "kind": "non_equivalent"
+    },
+    {
+      "actual": "distinct",
+      "case_id": "NEQ-TIM-000",
+      "expected": "distinct (no collapse)",
+      "kind": "non_equivalent"
+    },
+    {
+      "actual": "distinct",
+      "case_id": "NEQ-TIM-001",
+      "expected": "distinct (no collapse)",
+      "kind": "non_equivalent"
+    },
+    {
+      "actual": "distinct",
+      "case_id": "NEQ-TIM-002",
+      "expected": "distinct (no collapse)",
+      "kind": "non_equivalent"
+    },
+    {
+      "actual": "distinct",
+      "case_id": "NEQ-TIM-003",
+      "expected": "distinct (no collapse)",
+      "kind": "non_equivalent"
+    },
+    {
+      "actual": "distinct",
+      "case_id": "NEQ-TIM-004",
+      "expected": "distinct (no collapse)",
+      "kind": "non_equivalent"
+    },
+    {
+      "actual": "distinct",
+      "case_id": "NEQ-TIM-005",
+      "expected": "distinct (no collapse)",
+      "kind": "non_equivalent"
+    },
+    {
+      "actual": "distinct",
+      "case_id": "NEQ-TIM-006",
+      "expected": "distinct (no collapse)",
+      "kind": "non_equivalent"
+    },
+    {
+      "actual": "distinct",
+      "case_id": "NEQ-TIM-007",
+      "expected": "distinct (no collapse)",
+      "kind": "non_equivalent"
+    },
+    {
+      "actual": "distinct",
+      "case_id": "NEQ-TIM-008",
+      "expected": "distinct (no collapse)",
+      "kind": "non_equivalent"
+    },
+    {
+      "actual": "distinct",
+      "case_id": "NEQ-TIM-009",
+      "expected": "distinct (no collapse)",
+      "kind": "non_equivalent"
+    },
+    {
+      "actual": "distinct",
+      "case_id": "NEQ-TIM-010",
+      "expected": "distinct (no collapse)",
+      "kind": "non_equivalent"
+    },
+    {
+      "actual": "distinct",
+      "case_id": "NEQ-TIM-011",
+      "expected": "distinct (no collapse)",
+      "kind": "non_equivalent"
+    },
+    {
+      "actual": "distinct",
+      "case_id": "NEQ-TIM-012",
+      "expected": "distinct (no collapse)",
+      "kind": "non_equivalent"
+    },
+    {
+      "actual": "distinct",
+      "case_id": "NEQ-TIM-013",
+      "expected": "distinct (no collapse)",
+      "kind": "non_equivalent"
+    },
+    {
+      "actual": "distinct",
+      "case_id": "NEQ-TIM-014",
+      "expected": "distinct (no collapse)",
+      "kind": "non_equivalent"
+    },
+    {
+      "actual": "distinct",
+      "case_id": "NEQ-TIM-015",
+      "expected": "distinct (no collapse)",
+      "kind": "non_equivalent"
+    },
+    {
+      "actual": "distinct",
+      "case_id": "NEQ-TIM-016",
+      "expected": "distinct (no collapse)",
+      "kind": "non_equivalent"
+    },
+    {
+      "actual": "distinct",
+      "case_id": "NEQ-TIM-017",
+      "expected": "distinct (no collapse)",
+      "kind": "non_equivalent"
+    },
+    {
+      "actual": "distinct",
+      "case_id": "NEQ-UNI-000",
+      "expected": "distinct (no collapse)",
+      "kind": "non_equivalent"
+    },
+    {
+      "actual": "distinct",
+      "case_id": "NEQ-UNI-001",
+      "expected": "distinct (no collapse)",
+      "kind": "non_equivalent"
+    },
+    {
+      "actual": "distinct",
+      "case_id": "NEQ-UNI-002",
+      "expected": "distinct (no collapse)",
+      "kind": "non_equivalent"
+    },
+    {
+      "actual": "distinct",
+      "case_id": "NEQ-UNI-003",
+      "expected": "distinct (no collapse)",
+      "kind": "non_equivalent"
+    },
+    {
+      "actual": "distinct",
+      "case_id": "NEQ-UNI-004",
+      "expected": "distinct (no collapse)",
+      "kind": "non_equivalent"
+    },
+    {
+      "actual": "distinct",
+      "case_id": "NEQ-UNI-005",
+      "expected": "distinct (no collapse)",
+      "kind": "non_equivalent"
+    },
+    {
+      "actual": "distinct",
+      "case_id": "NEQ-UNI-006",
+      "expected": "distinct (no collapse)",
+      "kind": "non_equivalent"
+    },
+    {
+      "actual": "distinct",
+      "case_id": "NEQ-UNI-007",
+      "expected": "distinct (no collapse)",
+      "kind": "non_equivalent"
+    },
+    {
+      "actual": "distinct",
+      "case_id": "NEQ-UNI-008",
+      "expected": "distinct (no collapse)",
+      "kind": "non_equivalent"
+    },
+    {
+      "actual": "distinct",
+      "case_id": "NEQ-UNI-009",
+      "expected": "distinct (no collapse)",
+      "kind": "non_equivalent"
+    },
+    {
+      "actual": "distinct",
+      "case_id": "NEQ-UNI-010",
+      "expected": "distinct (no collapse)",
+      "kind": "non_equivalent"
+    },
+    {
+      "actual": "distinct",
+      "case_id": "NEQ-UNI-011",
+      "expected": "distinct (no collapse)",
+      "kind": "non_equivalent"
+    },
+    {
+      "actual": "distinct",
+      "case_id": "NEQ-UNI-012",
+      "expected": "distinct (no collapse)",
+      "kind": "non_equivalent"
+    },
+    {
+      "actual": "distinct",
+      "case_id": "NEQ-UNI-013",
+      "expected": "distinct (no collapse)",
+      "kind": "non_equivalent"
+    },
+    {
+      "actual": "fail_closed",
+      "case_id": "AMB-000",
+      "expected": "reject / abstain",
+      "kind": "ambiguous"
+    },
+    {
+      "actual": "fail_closed",
+      "case_id": "AMB-001",
+      "expected": "reject / abstain",
+      "kind": "ambiguous"
+    },
+    {
+      "actual": "fail_closed",
+      "case_id": "AMB-002",
+      "expected": "reject / abstain",
+      "kind": "ambiguous"
+    },
+    {
+      "actual": "fail_closed",
+      "case_id": "AMB-003",
+      "expected": "reject / abstain",
+      "kind": "ambiguous"
+    },
+    {
+      "actual": "fail_closed",
+      "case_id": "AMB-004",
+      "expected": "reject / abstain",
+      "kind": "ambiguous"
+    },
+    {
+      "actual": "fail_closed",
+      "case_id": "AMB-005",
+      "expected": "reject / abstain",
+      "kind": "ambiguous"
+    },
+    {
+      "actual": "fail_closed",
+      "case_id": "AMB-006",
+      "expected": "reject / abstain",
+      "kind": "ambiguous"
+    },
+    {
+      "actual": "fail_closed",
+      "case_id": "AMB-007",
+      "expected": "reject / abstain",
+      "kind": "ambiguous"
+    },
+    {
+      "actual": "fail_closed",
+      "case_id": "AMB-008",
+      "expected": "reject / abstain",
+      "kind": "ambiguous"
+    },
+    {
+      "actual": "fail_closed",
+      "case_id": "AMB-009",
+      "expected": "reject / abstain",
+      "kind": "ambiguous"
+    },
+    {
+      "actual": "fail_closed",
+      "case_id": "AMB-010",
+      "expected": "reject / abstain",
+      "kind": "ambiguous"
+    },
+    {
+      "actual": "fail_closed",
+      "case_id": "AMB-011",
+      "expected": "reject / abstain",
+      "kind": "ambiguous"
+    },
+    {
+      "actual": "fail_closed",
+      "case_id": "AMB-012",
+      "expected": "reject / abstain",
+      "kind": "ambiguous"
+    },
+    {
+      "actual": "fail_closed",
+      "case_id": "AMB-013",
+      "expected": "reject / abstain",
+      "kind": "ambiguous"
+    },
+    {
+      "actual": "fail_closed",
+      "case_id": "AMB-014",
+      "expected": "reject / abstain",
+      "kind": "ambiguous"
+    },
+    {
+      "actual": "fail_closed",
+      "case_id": "AMB-015",
+      "expected": "reject / abstain",
+      "kind": "ambiguous"
+    },
+    {
+      "actual": "fail_closed",
+      "case_id": "AMB-016",
+      "expected": "reject / abstain",
+      "kind": "ambiguous"
+    },
+    {
+      "actual": "fail_closed",
+      "case_id": "AMB-017",
+      "expected": "reject / abstain",
+      "kind": "ambiguous"
+    },
+    {
+      "actual": "fail_closed",
+      "case_id": "AMB-018",
+      "expected": "reject / abstain",
+      "kind": "ambiguous"
+    },
+    {
+      "actual": "fail_closed",
+      "case_id": "AMB-019",
+      "expected": "reject / abstain",
+      "kind": "ambiguous"
+    },
+    {
+      "actual": "rejected",
+      "case_id": "PM-00",
+      "expected": "verifier rejects incompatible profile",
+      "kind": "profile_mismatch"
+    },
+    {
+      "actual": "rejected",
+      "case_id": "PM-01",
+      "expected": "verifier rejects incompatible profile",
+      "kind": "profile_mismatch"
+    },
+    {
+      "actual": "rejected",
+      "case_id": "PM-02",
+      "expected": "verifier rejects incompatible profile",
+      "kind": "profile_mismatch"
+    },
+    {
+      "actual": "rejected",
+      "case_id": "PM-03",
+      "expected": "verifier rejects incompatible profile",
+      "kind": "profile_mismatch"
+    },
+    {
+      "actual": "rejected",
+      "case_id": "PM-04",
+      "expected": "verifier rejects incompatible profile",
+      "kind": "profile_mismatch"
+    },
+    {
+      "actual": "rejected",
+      "case_id": "PM-05",
+      "expected": "verifier rejects incompatible profile",
+      "kind": "profile_mismatch"
+    },
+    {
+      "actual": "rejected",
+      "case_id": "PM-06",
+      "expected": "verifier rejects incompatible profile",
+      "kind": "profile_mismatch"
+    },
+    {
+      "actual": "rejected",
+      "case_id": "PM-07",
+      "expected": "verifier rejects incompatible profile",
+      "kind": "profile_mismatch"
+    },
+    {
+      "actual": "rejected",
+      "case_id": "PM-08",
+      "expected": "verifier rejects incompatible profile",
+      "kind": "profile_mismatch"
+    },
+    {
+      "actual": "rejected",
+      "case_id": "PM-09",
+      "expected": "verifier rejects incompatible profile",
+      "kind": "profile_mismatch"
+    },
+    {
+      "actual": "detected",
+      "case_id": "RG-00",
+      "expected": "regression detected",
+      "kind": "regression"
+    },
+    {
+      "actual": "detected",
+      "case_id": "RG-01",
+      "expected": "regression detected",
+      "kind": "regression"
+    },
+    {
+      "actual": "detected",
+      "case_id": "RG-02",
+      "expected": "regression detected",
+      "kind": "regression"
+    },
+    {
+      "actual": "detected",
+      "case_id": "RG-03",
+      "expected": "regression detected",
+      "kind": "regression"
+    },
+    {
+      "actual": "detected",
+      "case_id": "RG-04",
+      "expected": "regression detected",
+      "kind": "regression"
+    },
+    {
+      "actual": "detected",
+      "case_id": "RG-05",
+      "expected": "regression detected",
+      "kind": "regression"
+    },
+    {
+      "actual": "detected",
+      "case_id": "RG-06",
+      "expected": "regression detected",
+      "kind": "regression"
+    },
+    {
+      "actual": "detected",
+      "case_id": "RG-07",
+      "expected": "regression detected",
+      "kind": "regression"
+    },
+    {
+      "actual": "detected",
+      "case_id": "RG-08",
+      "expected": "regression detected",
+      "kind": "regression"
+    },
+    {
+      "actual": "detected",
+      "case_id": "RG-09",
+      "expected": "regression detected",
+      "kind": "regression"
+    }
+  ],
+  "summary": {
+    "canonicalizer": "rfc8785 (third-party, pinned)",
+    "commitment": "sha256 domain-separated leaf (0x00||0x02||pid_sem_32||v_commit_4||F_Pi) + binary Merkle",
+    "defined_value_comparisons": 220,
+    "generated_by": "scripts/g2_actual_pipeline.py",
+    "merkle_root_hex": "5673efd330bb772bfa80de486a1d6f0974144c372f9f4d760e40993d22d3ef89",
+    "metrics": {
+      "ambiguous_fail_closed": [
+        20,
+        20
+      ],
+      "canonical_byte_match": [
+        220,
+        220
+      ],
+      "distinct_no_collapse": [
+        50,
+        50
+      ],
+      "equivalent_identical": [
+        50,
+        50
+      ],
+      "merkle_proof_validity": [
+        70,
+        70
+      ],
+      "profile_mismatch_rejected": [
+        10,
+        10
+      ],
+      "regression_detected": [
+        10,
+        10
+      ]
+    },
+    "semantic_oracle": "AUTHOR_IMPLEMENTED (jcommon.py: no independent beta_S/T_S in this tree)",
+    "task": "G2-ACTUAL-REPLAY",
+    "total_cases": 140
+  }
+}

@@ -13,7 +13,7 @@ Artifact column = `derived/results/j0*.json` from the harness at seed 42 (determ
 | J01 Ambiguous fail-closed (L229) | 30/30 | 30/30 | MATCH |
 | J01 CP upper bound (0 failures) (L229) | 1.98% | 1.98% | MATCH |
 | J02 A0 Equiv. Disagreement (L266) | 150/150 | 150/150 | MATCH |
-| J02 A0 Unsafe Collapse (L267) | 12/150 | 0/150 | **MISMATCH - LEAD AUTHOR MUST UPDATE LATEX** |
+| J02 A0 Unsafe Collapse (L267) | 0/150 | 0/150 | MATCH |
 | J02 A0 Ambiguous Accept. (L268) | 30/30 | 30/30 | MATCH |
 | J02 A1 Equiv. Disagreement (L266) | 0/150 | 0/150 | MATCH |
 | J02 A1 Unsafe Collapse (L267) | 0/150 | 0/150 | MATCH |
@@ -39,15 +39,9 @@ Artifact column = `derived/results/j0*.json` from the harness at seed 42 (determ
 
 ## Summary
 
+> **History:** at Gate G1 this comparison flagged `J02 A0 Unsafe Collapse 12/150 vs 0/150`. The Lead Author then corrected the manuscript: `tab:j02` now reads `0/150` and the new `rem:a0-injective` remark explains why (raw JCS is injective). With the current SSOT every row below is a MATCH.
+
 - Metrics compared: **32**
-- MATCH: **31**
-- MISMATCH: **1**
-
-### Mismatches requiring the Lead Author to update MANUSCRIPT_SSOT.tex
-
-- **J02 — A0 Unsafe Collapse** (L267): manuscript `12/150` vs artifact `0/150`
-
-### Why the A0 unsafe-collapse differs (mechanism, not a bug)
-
-A0 is implemented as the raw JCS of the full input document. JCS is canonical and injective over distinct JSON values, so two documents with different business meaning necessarily produce different A0 bytes: the collapse count is structurally 0. The manuscript's `12/150` therefore describes a *lossy* A0 (one that omits or merges fields, e.g. a legacy leaf without `currency`), not the `Raw JCS` that the J02 row names. Either the A0 definition or the number must be corrected by the Lead Author.
+- MATCH: **32**
+- MISMATCH: **0**
 

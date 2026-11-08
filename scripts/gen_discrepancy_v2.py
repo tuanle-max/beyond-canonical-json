@@ -51,7 +51,7 @@ def main() -> int:
                  "%.2f%%" % (100 * j01["cp_upper_equiv_failures"]), "L229"))
 
     for c in ("A0", "A1", "A1+pid", "A1+CI", "A2"):
-        claim = ("150/150", "12/150", "30/30") if c == "A0" else ("0/150", "0/150", "0/30")
+        claim = ("150/150", "0/150", "30/30") if c == "A0" else ("0/150", "0/150", "0/30")
         rows.append(("J02", "%s Equiv. Disagreement" % c, claim[0], cfg(c, "equiv_disagreement"), "L266"))
         rows.append(("J02", "%s Unsafe Collapse" % c, claim[1], cfg(c, "unsafe_collapse"), "L267"))
         rows.append(("J02", "%s Ambiguous Accept." % c, claim[2], cfg(c, "ambiguous_accept"), "L268"))
@@ -81,6 +81,11 @@ def main() -> int:
             mism.append((block, metric, claim, artifact, ref))
         lines.append("| %s %s (%s) | %s | %s | %s |" % (block, metric, ref, claim, artifact, verdict))
     lines += ["", "## Summary", "",
+              "> **History:** at Gate G1 this comparison flagged `J02 A0 Unsafe Collapse 12/150 vs 0/150`. "
+              "The Lead Author then corrected the manuscript: `tab:j02` now reads `0/150` and the new "
+              "`rem:a0-injective` remark explains why (raw JCS is injective). With the current SSOT every "
+              "row below is a MATCH.",
+              "",
               "- Metrics compared: **%d**" % len(rows),
               "- MATCH: **%d**" % (len(rows) - len(mism)),
               "- MISMATCH: **%d**" % len(mism), ""]

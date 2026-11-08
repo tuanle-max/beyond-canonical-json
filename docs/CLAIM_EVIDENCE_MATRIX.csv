@@ -1,0 +1,26 @@
+claim_id,tex_ref,claim,claimed_value,artifact_file,artifact_pointer,artifact_value,verdict
+C01,L256-258 (rem:a0-injective),A0 trivially satisfies P1: no unsafe collapse,0/150,derived/results/j02_ablation.json,A0.unsafe_collapse,0/150,SUPPORTED
+C02,L258 (rem:a0-injective),A0 completely fails P2: 150/150 equivalence disagreement,150/150,derived/results/j02_ablation.json,A0.equiv_disagreement,150/150,SUPPORTED
+C03,L258 (rem:a0-injective),A0 accepts all 30 ambiguous inputs,30/30,derived/results/j02_ablation.json,A0.ambiguous_accept,30/30,SUPPORTED
+C04,L247 (tab:j01),Total equivalence failures over 150 equivalent pairs,0/150,derived/results/j01_summary.json,equiv_failures/equivalent,0/150,SUPPORTED
+C05,L247 (tab:j01),Total unsafe collapses over 150 non-equivalent pairs,0/150,derived/results/j01_summary.json,unsafe_collapses/non_equivalent,0/150,SUPPORTED
+C06,L248 (tab:j01) + L229,All 30 ambiguous cases fail closed,30/30,derived/results/j01_summary.json,ambiguous_fail_closed/ambiguous,30/30,SUPPORTED
+C07,L241-245 (tab:j01),Per family 30 eq / 30 non-eq / 0 failures / 0 collapses (x5),ok,derived/results/j01_summary.json,per_family[*],ok,SUPPORTED
+C08,L229 (RQ2 text),One-sided 95% CP upper bound for 0/150 failures,1.98%,derived/results/j01_summary.json,cp_upper_equiv_failures,1.98%,SUPPORTED
+C09-A1,L273 (tab:j02 A1),A1 equivalence disagreement,0/150,derived/results/j02_ablation.json,A1.equiv_disagreement,0/150,SUPPORTED
+C10-A1,L275 (tab:j02 A1),A1 ambiguous acceptance,0/30,derived/results/j02_ablation.json,A1.ambiguous_accept,0/30,SUPPORTED
+C09-A1+pid,L273 (tab:j02 A1+pid),A1+pid equivalence disagreement,0/150,derived/results/j02_ablation.json,A1+pid.equiv_disagreement,0/150,SUPPORTED
+C10-A1+pid,L275 (tab:j02 A1+pid),A1+pid ambiguous acceptance,0/30,derived/results/j02_ablation.json,A1+pid.ambiguous_accept,0/30,SUPPORTED
+C09-A1+CI,L273 (tab:j02 A1+CI),A1+CI equivalence disagreement,0/150,derived/results/j02_ablation.json,A1+CI.equiv_disagreement,0/150,SUPPORTED
+C10-A1+CI,L275 (tab:j02 A1+CI),A1+CI ambiguous acceptance,0/30,derived/results/j02_ablation.json,A1+CI.ambiguous_accept,0/30,SUPPORTED
+C09-A2,L273 (tab:j02 A2),A2 equivalence disagreement,0/150,derived/results/j02_ablation.json,A2.equiv_disagreement,0/150,SUPPORTED
+C10-A2,L275 (tab:j02 A2),A2 ambiguous acceptance,0/30,derived/results/j02_ablation.json,A2.ambiguous_accept,0/30,SUPPORTED
+C11,L278 (tab:j02),A1+pid profile mismatch detection,20/20,derived/results/j02_ablation.json,profile_assurance.mismatch_detect,20/20,SUPPORTED
+C12,L282 (tab:j02),A1+CI semantic regression detection,10/10,derived/results/j02_ablation.json,regression_assurance.regression_detect,10/10,SUPPORTED
+C13,L279/L283 (tab:j02),Benign false positives (profile + regression),0/20,derived/results/j02_ablation.json,profile/regression.benign_false_positive,0/20,SUPPORTED
+C14,task spec J03 (not in SSOT),J03 benign mutations -> false positives,0/20,derived/results/j03_controls.json,benign_false_positive,0/20,SUPPORTED
+C15,task spec J03 (not in SSOT),J03 profile mismatch detection,20/20,derived/results/j03_controls.json,profile_mismatch_detect,20/20,SUPPORTED
+C16,task spec J04 (not in SSOT),J04 events replayed,100,derived/results/j04_replay.json,events,100,SUPPORTED
+C17,task spec J04 (not in SSOT),J04 root equality,100/100,derived/results/j04_replay.json,root_equality,100/100,SUPPORTED
+C18,task spec J04 (not in SSOT),J04 inclusion proof validity,100/100,derived/results/j04_replay.json,proof_validity,100/100,SUPPORTED
+C19,HISTORY (G1 tab:j02),Previous manuscript value for A0 unsafe collapse (superseded),12/150,derived/results/j02_ablation.json,A0.unsafe_collapse,0/150,SUPERSEDED (SSOT corrected to 0/150 at G2; artifact always 0/150)

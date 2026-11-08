@@ -1,0 +1,331 @@
+case_id,kind,family,A0,A1,A1+pid,A1+CI,A2
+EQ-TIM-000,equivalent,Timestamp/Precision,diverge,agree,agree,agree,agree
+EQ-TIM-001,equivalent,Timestamp/Precision,diverge,agree,agree,agree,agree
+EQ-TIM-002,equivalent,Timestamp/Precision,diverge,agree,agree,agree,agree
+EQ-TIM-003,equivalent,Timestamp/Precision,diverge,agree,agree,agree,agree
+EQ-TIM-004,equivalent,Timestamp/Precision,diverge,agree,agree,agree,agree
+EQ-TIM-005,equivalent,Timestamp/Precision,diverge,agree,agree,agree,agree
+EQ-TIM-006,equivalent,Timestamp/Precision,diverge,agree,agree,agree,agree
+EQ-TIM-007,equivalent,Timestamp/Precision,diverge,agree,agree,agree,agree
+EQ-TIM-008,equivalent,Timestamp/Precision,diverge,agree,agree,agree,agree
+EQ-TIM-009,equivalent,Timestamp/Precision,diverge,agree,agree,agree,agree
+EQ-TIM-010,equivalent,Timestamp/Precision,diverge,agree,agree,agree,agree
+EQ-TIM-011,equivalent,Timestamp/Precision,diverge,agree,agree,agree,agree
+EQ-TIM-012,equivalent,Timestamp/Precision,diverge,agree,agree,agree,agree
+EQ-TIM-013,equivalent,Timestamp/Precision,diverge,agree,agree,agree,agree
+EQ-TIM-014,equivalent,Timestamp/Precision,diverge,agree,agree,agree,agree
+EQ-TIM-015,equivalent,Timestamp/Precision,diverge,agree,agree,agree,agree
+EQ-TIM-016,equivalent,Timestamp/Precision,diverge,agree,agree,agree,agree
+EQ-TIM-017,equivalent,Timestamp/Precision,diverge,agree,agree,agree,agree
+EQ-TIM-018,equivalent,Timestamp/Precision,diverge,agree,agree,agree,agree
+EQ-TIM-019,equivalent,Timestamp/Precision,diverge,agree,agree,agree,agree
+EQ-TIM-020,equivalent,Timestamp/Precision,diverge,agree,agree,agree,agree
+EQ-TIM-021,equivalent,Timestamp/Precision,diverge,agree,agree,agree,agree
+EQ-TIM-022,equivalent,Timestamp/Precision,diverge,agree,agree,agree,agree
+EQ-TIM-023,equivalent,Timestamp/Precision,diverge,agree,agree,agree,agree
+EQ-TIM-024,equivalent,Timestamp/Precision,diverge,agree,agree,agree,agree
+EQ-TIM-025,equivalent,Timestamp/Precision,diverge,agree,agree,agree,agree
+EQ-TIM-026,equivalent,Timestamp/Precision,diverge,agree,agree,agree,agree
+EQ-TIM-027,equivalent,Timestamp/Precision,diverge,agree,agree,agree,agree
+EQ-TIM-028,equivalent,Timestamp/Precision,diverge,agree,agree,agree,agree
+EQ-TIM-029,equivalent,Timestamp/Precision,diverge,agree,agree,agree,agree
+NEQ-TIM-000,non_equivalent,Timestamp/Precision,distinct,distinct,distinct,distinct,distinct
+NEQ-TIM-001,non_equivalent,Timestamp/Precision,distinct,distinct,distinct,distinct,distinct
+NEQ-TIM-002,non_equivalent,Timestamp/Precision,distinct,distinct,distinct,distinct,distinct
+NEQ-TIM-003,non_equivalent,Timestamp/Precision,distinct,distinct,distinct,distinct,distinct
+NEQ-TIM-004,non_equivalent,Timestamp/Precision,distinct,distinct,distinct,distinct,distinct
+NEQ-TIM-005,non_equivalent,Timestamp/Precision,distinct,distinct,distinct,distinct,distinct
+NEQ-TIM-006,non_equivalent,Timestamp/Precision,distinct,distinct,distinct,distinct,distinct
+NEQ-TIM-007,non_equivalent,Timestamp/Precision,distinct,distinct,distinct,distinct,distinct
+NEQ-TIM-008,non_equivalent,Timestamp/Precision,distinct,distinct,distinct,distinct,distinct
+NEQ-TIM-009,non_equivalent,Timestamp/Precision,distinct,distinct,distinct,distinct,distinct
+NEQ-TIM-010,non_equivalent,Timestamp/Precision,distinct,distinct,distinct,distinct,distinct
+NEQ-TIM-011,non_equivalent,Timestamp/Precision,distinct,distinct,distinct,distinct,distinct
+NEQ-TIM-012,non_equivalent,Timestamp/Precision,distinct,distinct,distinct,distinct,distinct
+NEQ-TIM-013,non_equivalent,Timestamp/Precision,distinct,distinct,distinct,distinct,distinct
+NEQ-TIM-014,non_equivalent,Timestamp/Precision,distinct,distinct,distinct,distinct,distinct
+NEQ-TIM-015,non_equivalent,Timestamp/Precision,distinct,distinct,distinct,distinct,distinct
+NEQ-TIM-016,non_equivalent,Timestamp/Precision,distinct,distinct,distinct,distinct,distinct
+NEQ-TIM-017,non_equivalent,Timestamp/Precision,distinct,distinct,distinct,distinct,distinct
+NEQ-TIM-018,non_equivalent,Timestamp/Precision,distinct,distinct,distinct,distinct,distinct
+NEQ-TIM-019,non_equivalent,Timestamp/Precision,distinct,distinct,distinct,distinct,distinct
+NEQ-TIM-020,non_equivalent,Timestamp/Precision,distinct,distinct,distinct,distinct,distinct
+NEQ-TIM-021,non_equivalent,Timestamp/Precision,distinct,distinct,distinct,distinct,distinct
+NEQ-TIM-022,non_equivalent,Timestamp/Precision,distinct,distinct,distinct,distinct,distinct
+NEQ-TIM-023,non_equivalent,Timestamp/Precision,distinct,distinct,distinct,distinct,distinct
+NEQ-TIM-024,non_equivalent,Timestamp/Precision,distinct,distinct,distinct,distinct,distinct
+NEQ-TIM-025,non_equivalent,Timestamp/Precision,distinct,distinct,distinct,distinct,distinct
+NEQ-TIM-026,non_equivalent,Timestamp/Precision,distinct,distinct,distinct,distinct,distinct
+NEQ-TIM-027,non_equivalent,Timestamp/Precision,distinct,distinct,distinct,distinct,distinct
+NEQ-TIM-028,non_equivalent,Timestamp/Precision,distinct,distinct,distinct,distinct,distinct
+NEQ-TIM-029,non_equivalent,Timestamp/Precision,distinct,distinct,distinct,distinct,distinct
+EQ-AMO-000,equivalent,Amount/Units,diverge,agree,agree,agree,agree
+EQ-AMO-001,equivalent,Amount/Units,diverge,agree,agree,agree,agree
+EQ-AMO-002,equivalent,Amount/Units,diverge,agree,agree,agree,agree
+EQ-AMO-003,equivalent,Amount/Units,diverge,agree,agree,agree,agree
+EQ-AMO-004,equivalent,Amount/Units,diverge,agree,agree,agree,agree
+EQ-AMO-005,equivalent,Amount/Units,diverge,agree,agree,agree,agree
+EQ-AMO-006,equivalent,Amount/Units,diverge,agree,agree,agree,agree
+EQ-AMO-007,equivalent,Amount/Units,diverge,agree,agree,agree,agree
+EQ-AMO-008,equivalent,Amount/Units,diverge,agree,agree,agree,agree
+EQ-AMO-009,equivalent,Amount/Units,diverge,agree,agree,agree,agree
+EQ-AMO-010,equivalent,Amount/Units,diverge,agree,agree,agree,agree
+EQ-AMO-011,equivalent,Amount/Units,diverge,agree,agree,agree,agree
+EQ-AMO-012,equivalent,Amount/Units,diverge,agree,agree,agree,agree
+EQ-AMO-013,equivalent,Amount/Units,diverge,agree,agree,agree,agree
+EQ-AMO-014,equivalent,Amount/Units,diverge,agree,agree,agree,agree
+EQ-AMO-015,equivalent,Amount/Units,diverge,agree,agree,agree,agree
+EQ-AMO-016,equivalent,Amount/Units,diverge,agree,agree,agree,agree
+EQ-AMO-017,equivalent,Amount/Units,diverge,agree,agree,agree,agree
+EQ-AMO-018,equivalent,Amount/Units,diverge,agree,agree,agree,agree
+EQ-AMO-019,equivalent,Amount/Units,diverge,agree,agree,agree,agree
+EQ-AMO-020,equivalent,Amount/Units,diverge,agree,agree,agree,agree
+EQ-AMO-021,equivalent,Amount/Units,diverge,agree,agree,agree,agree
+EQ-AMO-022,equivalent,Amount/Units,diverge,agree,agree,agree,agree
+EQ-AMO-023,equivalent,Amount/Units,diverge,agree,agree,agree,agree
+EQ-AMO-024,equivalent,Amount/Units,diverge,agree,agree,agree,agree
+EQ-AMO-025,equivalent,Amount/Units,diverge,agree,agree,agree,agree
+EQ-AMO-026,equivalent,Amount/Units,diverge,agree,agree,agree,agree
+EQ-AMO-027,equivalent,Amount/Units,diverge,agree,agree,agree,agree
+EQ-AMO-028,equivalent,Amount/Units,diverge,agree,agree,agree,agree
+EQ-AMO-029,equivalent,Amount/Units,diverge,agree,agree,agree,agree
+NEQ-AMO-000,non_equivalent,Amount/Units,distinct,distinct,distinct,distinct,distinct
+NEQ-AMO-001,non_equivalent,Amount/Units,distinct,distinct,distinct,distinct,distinct
+NEQ-AMO-002,non_equivalent,Amount/Units,distinct,distinct,distinct,distinct,distinct
+NEQ-AMO-003,non_equivalent,Amount/Units,distinct,distinct,distinct,distinct,distinct
+NEQ-AMO-004,non_equivalent,Amount/Units,distinct,distinct,distinct,distinct,distinct
+NEQ-AMO-005,non_equivalent,Amount/Units,distinct,distinct,distinct,distinct,distinct
+NEQ-AMO-006,non_equivalent,Amount/Units,distinct,distinct,distinct,distinct,distinct
+NEQ-AMO-007,non_equivalent,Amount/Units,distinct,distinct,distinct,distinct,distinct
+NEQ-AMO-008,non_equivalent,Amount/Units,distinct,distinct,distinct,distinct,distinct
+NEQ-AMO-009,non_equivalent,Amount/Units,distinct,distinct,distinct,distinct,distinct
+NEQ-AMO-010,non_equivalent,Amount/Units,distinct,distinct,distinct,distinct,distinct
+NEQ-AMO-011,non_equivalent,Amount/Units,distinct,distinct,distinct,distinct,distinct
+NEQ-AMO-012,non_equivalent,Amount/Units,distinct,distinct,distinct,distinct,distinct
+NEQ-AMO-013,non_equivalent,Amount/Units,distinct,distinct,distinct,distinct,distinct
+NEQ-AMO-014,non_equivalent,Amount/Units,distinct,distinct,distinct,distinct,distinct
+NEQ-AMO-015,non_equivalent,Amount/Units,distinct,distinct,distinct,distinct,distinct
+NEQ-AMO-016,non_equivalent,Amount/Units,distinct,distinct,distinct,distinct,distinct
+NEQ-AMO-017,non_equivalent,Amount/Units,distinct,distinct,distinct,distinct,distinct
+NEQ-AMO-018,non_equivalent,Amount/Units,distinct,distinct,distinct,distinct,distinct
+NEQ-AMO-019,non_equivalent,Amount/Units,distinct,distinct,distinct,distinct,distinct
+NEQ-AMO-020,non_equivalent,Amount/Units,distinct,distinct,distinct,distinct,distinct
+NEQ-AMO-021,non_equivalent,Amount/Units,distinct,distinct,distinct,distinct,distinct
+NEQ-AMO-022,non_equivalent,Amount/Units,distinct,distinct,distinct,distinct,distinct
+NEQ-AMO-023,non_equivalent,Amount/Units,distinct,distinct,distinct,distinct,distinct
+NEQ-AMO-024,non_equivalent,Amount/Units,distinct,distinct,distinct,distinct,distinct
+NEQ-AMO-025,non_equivalent,Amount/Units,distinct,distinct,distinct,distinct,distinct
+NEQ-AMO-026,non_equivalent,Amount/Units,distinct,distinct,distinct,distinct,distinct
+NEQ-AMO-027,non_equivalent,Amount/Units,distinct,distinct,distinct,distinct,distinct
+NEQ-AMO-028,non_equivalent,Amount/Units,distinct,distinct,distinct,distinct,distinct
+NEQ-AMO-029,non_equivalent,Amount/Units,distinct,distinct,distinct,distinct,distinct
+EQ-UNI-000,equivalent,Unicode/IDs,diverge,agree,agree,agree,agree
+EQ-UNI-001,equivalent,Unicode/IDs,diverge,agree,agree,agree,agree
+EQ-UNI-002,equivalent,Unicode/IDs,diverge,agree,agree,agree,agree
+EQ-UNI-003,equivalent,Unicode/IDs,diverge,agree,agree,agree,agree
+EQ-UNI-004,equivalent,Unicode/IDs,diverge,agree,agree,agree,agree
+EQ-UNI-005,equivalent,Unicode/IDs,diverge,agree,agree,agree,agree
+EQ-UNI-006,equivalent,Unicode/IDs,diverge,agree,agree,agree,agree
+EQ-UNI-007,equivalent,Unicode/IDs,diverge,agree,agree,agree,agree
+EQ-UNI-008,equivalent,Unicode/IDs,diverge,agree,agree,agree,agree
+EQ-UNI-009,equivalent,Unicode/IDs,diverge,agree,agree,agree,agree
+EQ-UNI-010,equivalent,Unicode/IDs,diverge,agree,agree,agree,agree
+EQ-UNI-011,equivalent,Unicode/IDs,diverge,agree,agree,agree,agree
+EQ-UNI-012,equivalent,Unicode/IDs,diverge,agree,agree,agree,agree
+EQ-UNI-013,equivalent,Unicode/IDs,diverge,agree,agree,agree,agree
+EQ-UNI-014,equivalent,Unicode/IDs,diverge,agree,agree,agree,agree
+EQ-UNI-015,equivalent,Unicode/IDs,diverge,agree,agree,agree,agree
+EQ-UNI-016,equivalent,Unicode/IDs,diverge,agree,agree,agree,agree
+EQ-UNI-017,equivalent,Unicode/IDs,diverge,agree,agree,agree,agree
+EQ-UNI-018,equivalent,Unicode/IDs,diverge,agree,agree,agree,agree
+EQ-UNI-019,equivalent,Unicode/IDs,diverge,agree,agree,agree,agree
+EQ-UNI-020,equivalent,Unicode/IDs,diverge,agree,agree,agree,agree
+EQ-UNI-021,equivalent,Unicode/IDs,diverge,agree,agree,agree,agree
+EQ-UNI-022,equivalent,Unicode/IDs,diverge,agree,agree,agree,agree
+EQ-UNI-023,equivalent,Unicode/IDs,diverge,agree,agree,agree,agree
+EQ-UNI-024,equivalent,Unicode/IDs,diverge,agree,agree,agree,agree
+EQ-UNI-025,equivalent,Unicode/IDs,diverge,agree,agree,agree,agree
+EQ-UNI-026,equivalent,Unicode/IDs,diverge,agree,agree,agree,agree
+EQ-UNI-027,equivalent,Unicode/IDs,diverge,agree,agree,agree,agree
+EQ-UNI-028,equivalent,Unicode/IDs,diverge,agree,agree,agree,agree
+EQ-UNI-029,equivalent,Unicode/IDs,diverge,agree,agree,agree,agree
+NEQ-UNI-000,non_equivalent,Unicode/IDs,distinct,distinct,distinct,distinct,distinct
+NEQ-UNI-001,non_equivalent,Unicode/IDs,distinct,distinct,distinct,distinct,distinct
+NEQ-UNI-002,non_equivalent,Unicode/IDs,distinct,distinct,distinct,distinct,distinct
+NEQ-UNI-003,non_equivalent,Unicode/IDs,distinct,distinct,distinct,distinct,distinct
+NEQ-UNI-004,non_equivalent,Unicode/IDs,distinct,distinct,distinct,distinct,distinct
+NEQ-UNI-005,non_equivalent,Unicode/IDs,distinct,distinct,distinct,distinct,distinct
+NEQ-UNI-006,non_equivalent,Unicode/IDs,distinct,distinct,distinct,distinct,distinct
+NEQ-UNI-007,non_equivalent,Unicode/IDs,distinct,distinct,distinct,distinct,distinct
+NEQ-UNI-008,non_equivalent,Unicode/IDs,distinct,distinct,distinct,distinct,distinct
+NEQ-UNI-009,non_equivalent,Unicode/IDs,distinct,distinct,distinct,distinct,distinct
+NEQ-UNI-010,non_equivalent,Unicode/IDs,distinct,distinct,distinct,distinct,distinct
+NEQ-UNI-011,non_equivalent,Unicode/IDs,distinct,distinct,distinct,distinct,distinct
+NEQ-UNI-012,non_equivalent,Unicode/IDs,distinct,distinct,distinct,distinct,distinct
+NEQ-UNI-013,non_equivalent,Unicode/IDs,distinct,distinct,distinct,distinct,distinct
+NEQ-UNI-014,non_equivalent,Unicode/IDs,distinct,distinct,distinct,distinct,distinct
+NEQ-UNI-015,non_equivalent,Unicode/IDs,distinct,distinct,distinct,distinct,distinct
+NEQ-UNI-016,non_equivalent,Unicode/IDs,distinct,distinct,distinct,distinct,distinct
+NEQ-UNI-017,non_equivalent,Unicode/IDs,distinct,distinct,distinct,distinct,distinct
+NEQ-UNI-018,non_equivalent,Unicode/IDs,distinct,distinct,distinct,distinct,distinct
+NEQ-UNI-019,non_equivalent,Unicode/IDs,distinct,distinct,distinct,distinct,distinct
+NEQ-UNI-020,non_equivalent,Unicode/IDs,distinct,distinct,distinct,distinct,distinct
+NEQ-UNI-021,non_equivalent,Unicode/IDs,distinct,distinct,distinct,distinct,distinct
+NEQ-UNI-022,non_equivalent,Unicode/IDs,distinct,distinct,distinct,distinct,distinct
+NEQ-UNI-023,non_equivalent,Unicode/IDs,distinct,distinct,distinct,distinct,distinct
+NEQ-UNI-024,non_equivalent,Unicode/IDs,distinct,distinct,distinct,distinct,distinct
+NEQ-UNI-025,non_equivalent,Unicode/IDs,distinct,distinct,distinct,distinct,distinct
+NEQ-UNI-026,non_equivalent,Unicode/IDs,distinct,distinct,distinct,distinct,distinct
+NEQ-UNI-027,non_equivalent,Unicode/IDs,distinct,distinct,distinct,distinct,distinct
+NEQ-UNI-028,non_equivalent,Unicode/IDs,distinct,distinct,distinct,distinct,distinct
+NEQ-UNI-029,non_equivalent,Unicode/IDs,distinct,distinct,distinct,distinct,distinct
+EQ-NUL-000,equivalent,Null/Defaults,diverge,agree,agree,agree,agree
+EQ-NUL-001,equivalent,Null/Defaults,diverge,agree,agree,agree,agree
+EQ-NUL-002,equivalent,Null/Defaults,diverge,agree,agree,agree,agree
+EQ-NUL-003,equivalent,Null/Defaults,diverge,agree,agree,agree,agree
+EQ-NUL-004,equivalent,Null/Defaults,diverge,agree,agree,agree,agree
+EQ-NUL-005,equivalent,Null/Defaults,diverge,agree,agree,agree,agree
+EQ-NUL-006,equivalent,Null/Defaults,diverge,agree,agree,agree,agree
+EQ-NUL-007,equivalent,Null/Defaults,diverge,agree,agree,agree,agree
+EQ-NUL-008,equivalent,Null/Defaults,diverge,agree,agree,agree,agree
+EQ-NUL-009,equivalent,Null/Defaults,diverge,agree,agree,agree,agree
+EQ-NUL-010,equivalent,Null/Defaults,diverge,agree,agree,agree,agree
+EQ-NUL-011,equivalent,Null/Defaults,diverge,agree,agree,agree,agree
+EQ-NUL-012,equivalent,Null/Defaults,diverge,agree,agree,agree,agree
+EQ-NUL-013,equivalent,Null/Defaults,diverge,agree,agree,agree,agree
+EQ-NUL-014,equivalent,Null/Defaults,diverge,agree,agree,agree,agree
+EQ-NUL-015,equivalent,Null/Defaults,diverge,agree,agree,agree,agree
+EQ-NUL-016,equivalent,Null/Defaults,diverge,agree,agree,agree,agree
+EQ-NUL-017,equivalent,Null/Defaults,diverge,agree,agree,agree,agree
+EQ-NUL-018,equivalent,Null/Defaults,diverge,agree,agree,agree,agree
+EQ-NUL-019,equivalent,Null/Defaults,diverge,agree,agree,agree,agree
+EQ-NUL-020,equivalent,Null/Defaults,diverge,agree,agree,agree,agree
+EQ-NUL-021,equivalent,Null/Defaults,diverge,agree,agree,agree,agree
+EQ-NUL-022,equivalent,Null/Defaults,diverge,agree,agree,agree,agree
+EQ-NUL-023,equivalent,Null/Defaults,diverge,agree,agree,agree,agree
+EQ-NUL-024,equivalent,Null/Defaults,diverge,agree,agree,agree,agree
+EQ-NUL-025,equivalent,Null/Defaults,diverge,agree,agree,agree,agree
+EQ-NUL-026,equivalent,Null/Defaults,diverge,agree,agree,agree,agree
+EQ-NUL-027,equivalent,Null/Defaults,diverge,agree,agree,agree,agree
+EQ-NUL-028,equivalent,Null/Defaults,diverge,agree,agree,agree,agree
+EQ-NUL-029,equivalent,Null/Defaults,diverge,agree,agree,agree,agree
+NEQ-NUL-000,non_equivalent,Null/Defaults,distinct,distinct,distinct,distinct,distinct
+NEQ-NUL-001,non_equivalent,Null/Defaults,distinct,distinct,distinct,distinct,distinct
+NEQ-NUL-002,non_equivalent,Null/Defaults,distinct,distinct,distinct,distinct,distinct
+NEQ-NUL-003,non_equivalent,Null/Defaults,distinct,distinct,distinct,distinct,distinct
+NEQ-NUL-004,non_equivalent,Null/Defaults,distinct,distinct,distinct,distinct,distinct
+NEQ-NUL-005,non_equivalent,Null/Defaults,distinct,distinct,distinct,distinct,distinct
+NEQ-NUL-006,non_equivalent,Null/Defaults,distinct,distinct,distinct,distinct,distinct
+NEQ-NUL-007,non_equivalent,Null/Defaults,distinct,distinct,distinct,distinct,distinct
+NEQ-NUL-008,non_equivalent,Null/Defaults,distinct,distinct,distinct,distinct,distinct
+NEQ-NUL-009,non_equivalent,Null/Defaults,distinct,distinct,distinct,distinct,distinct
+NEQ-NUL-010,non_equivalent,Null/Defaults,distinct,distinct,distinct,distinct,distinct
+NEQ-NUL-011,non_equivalent,Null/Defaults,distinct,distinct,distinct,distinct,distinct
+NEQ-NUL-012,non_equivalent,Null/Defaults,distinct,distinct,distinct,distinct,distinct
+NEQ-NUL-013,non_equivalent,Null/Defaults,distinct,distinct,distinct,distinct,distinct
+NEQ-NUL-014,non_equivalent,Null/Defaults,distinct,distinct,distinct,distinct,distinct
+NEQ-NUL-015,non_equivalent,Null/Defaults,distinct,distinct,distinct,distinct,distinct
+NEQ-NUL-016,non_equivalent,Null/Defaults,distinct,distinct,distinct,distinct,distinct
+NEQ-NUL-017,non_equivalent,Null/Defaults,distinct,distinct,distinct,distinct,distinct
+NEQ-NUL-018,non_equivalent,Null/Defaults,distinct,distinct,distinct,distinct,distinct
+NEQ-NUL-019,non_equivalent,Null/Defaults,distinct,distinct,distinct,distinct,distinct
+NEQ-NUL-020,non_equivalent,Null/Defaults,distinct,distinct,distinct,distinct,distinct
+NEQ-NUL-021,non_equivalent,Null/Defaults,distinct,distinct,distinct,distinct,distinct
+NEQ-NUL-022,non_equivalent,Null/Defaults,distinct,distinct,distinct,distinct,distinct
+NEQ-NUL-023,non_equivalent,Null/Defaults,distinct,distinct,distinct,distinct,distinct
+NEQ-NUL-024,non_equivalent,Null/Defaults,distinct,distinct,distinct,distinct,distinct
+NEQ-NUL-025,non_equivalent,Null/Defaults,distinct,distinct,distinct,distinct,distinct
+NEQ-NUL-026,non_equivalent,Null/Defaults,distinct,distinct,distinct,distinct,distinct
+NEQ-NUL-027,non_equivalent,Null/Defaults,distinct,distinct,distinct,distinct,distinct
+NEQ-NUL-028,non_equivalent,Null/Defaults,distinct,distinct,distinct,distinct,distinct
+NEQ-NUL-029,non_equivalent,Null/Defaults,distinct,distinct,distinct,distinct,distinct
+EQ-SCH-000,equivalent,Schema Aliases,diverge,agree,agree,agree,agree
+EQ-SCH-001,equivalent,Schema Aliases,diverge,agree,agree,agree,agree
+EQ-SCH-002,equivalent,Schema Aliases,diverge,agree,agree,agree,agree
+EQ-SCH-003,equivalent,Schema Aliases,diverge,agree,agree,agree,agree
+EQ-SCH-004,equivalent,Schema Aliases,diverge,agree,agree,agree,agree
+EQ-SCH-005,equivalent,Schema Aliases,diverge,agree,agree,agree,agree
+EQ-SCH-006,equivalent,Schema Aliases,diverge,agree,agree,agree,agree
+EQ-SCH-007,equivalent,Schema Aliases,diverge,agree,agree,agree,agree
+EQ-SCH-008,equivalent,Schema Aliases,diverge,agree,agree,agree,agree
+EQ-SCH-009,equivalent,Schema Aliases,diverge,agree,agree,agree,agree
+EQ-SCH-010,equivalent,Schema Aliases,diverge,agree,agree,agree,agree
+EQ-SCH-011,equivalent,Schema Aliases,diverge,agree,agree,agree,agree
+EQ-SCH-012,equivalent,Schema Aliases,diverge,agree,agree,agree,agree
+EQ-SCH-013,equivalent,Schema Aliases,diverge,agree,agree,agree,agree
+EQ-SCH-014,equivalent,Schema Aliases,diverge,agree,agree,agree,agree
+EQ-SCH-015,equivalent,Schema Aliases,diverge,agree,agree,agree,agree
+EQ-SCH-016,equivalent,Schema Aliases,diverge,agree,agree,agree,agree
+EQ-SCH-017,equivalent,Schema Aliases,diverge,agree,agree,agree,agree
+EQ-SCH-018,equivalent,Schema Aliases,diverge,agree,agree,agree,agree
+EQ-SCH-019,equivalent,Schema Aliases,diverge,agree,agree,agree,agree
+EQ-SCH-020,equivalent,Schema Aliases,diverge,agree,agree,agree,agree
+EQ-SCH-021,equivalent,Schema Aliases,diverge,agree,agree,agree,agree
+EQ-SCH-022,equivalent,Schema Aliases,diverge,agree,agree,agree,agree
+EQ-SCH-023,equivalent,Schema Aliases,diverge,agree,agree,agree,agree
+EQ-SCH-024,equivalent,Schema Aliases,diverge,agree,agree,agree,agree
+EQ-SCH-025,equivalent,Schema Aliases,diverge,agree,agree,agree,agree
+EQ-SCH-026,equivalent,Schema Aliases,diverge,agree,agree,agree,agree
+EQ-SCH-027,equivalent,Schema Aliases,diverge,agree,agree,agree,agree
+EQ-SCH-028,equivalent,Schema Aliases,diverge,agree,agree,agree,agree
+EQ-SCH-029,equivalent,Schema Aliases,diverge,agree,agree,agree,agree
+NEQ-SCH-000,non_equivalent,Schema Aliases,distinct,distinct,distinct,distinct,distinct
+NEQ-SCH-001,non_equivalent,Schema Aliases,distinct,distinct,distinct,distinct,distinct
+NEQ-SCH-002,non_equivalent,Schema Aliases,distinct,distinct,distinct,distinct,distinct
+NEQ-SCH-003,non_equivalent,Schema Aliases,distinct,distinct,distinct,distinct,distinct
+NEQ-SCH-004,non_equivalent,Schema Aliases,distinct,distinct,distinct,distinct,distinct
+NEQ-SCH-005,non_equivalent,Schema Aliases,distinct,distinct,distinct,distinct,distinct
+NEQ-SCH-006,non_equivalent,Schema Aliases,distinct,distinct,distinct,distinct,distinct
+NEQ-SCH-007,non_equivalent,Schema Aliases,distinct,distinct,distinct,distinct,distinct
+NEQ-SCH-008,non_equivalent,Schema Aliases,distinct,distinct,distinct,distinct,distinct
+NEQ-SCH-009,non_equivalent,Schema Aliases,distinct,distinct,distinct,distinct,distinct
+NEQ-SCH-010,non_equivalent,Schema Aliases,distinct,distinct,distinct,distinct,distinct
+NEQ-SCH-011,non_equivalent,Schema Aliases,distinct,distinct,distinct,distinct,distinct
+NEQ-SCH-012,non_equivalent,Schema Aliases,distinct,distinct,distinct,distinct,distinct
+NEQ-SCH-013,non_equivalent,Schema Aliases,distinct,distinct,distinct,distinct,distinct
+NEQ-SCH-014,non_equivalent,Schema Aliases,distinct,distinct,distinct,distinct,distinct
+NEQ-SCH-015,non_equivalent,Schema Aliases,distinct,distinct,distinct,distinct,distinct
+NEQ-SCH-016,non_equivalent,Schema Aliases,distinct,distinct,distinct,distinct,distinct
+NEQ-SCH-017,non_equivalent,Schema Aliases,distinct,distinct,distinct,distinct,distinct
+NEQ-SCH-018,non_equivalent,Schema Aliases,distinct,distinct,distinct,distinct,distinct
+NEQ-SCH-019,non_equivalent,Schema Aliases,distinct,distinct,distinct,distinct,distinct
+NEQ-SCH-020,non_equivalent,Schema Aliases,distinct,distinct,distinct,distinct,distinct
+NEQ-SCH-021,non_equivalent,Schema Aliases,distinct,distinct,distinct,distinct,distinct
+NEQ-SCH-022,non_equivalent,Schema Aliases,distinct,distinct,distinct,distinct,distinct
+NEQ-SCH-023,non_equivalent,Schema Aliases,distinct,distinct,distinct,distinct,distinct
+NEQ-SCH-024,non_equivalent,Schema Aliases,distinct,distinct,distinct,distinct,distinct
+NEQ-SCH-025,non_equivalent,Schema Aliases,distinct,distinct,distinct,distinct,distinct
+NEQ-SCH-026,non_equivalent,Schema Aliases,distinct,distinct,distinct,distinct,distinct
+NEQ-SCH-027,non_equivalent,Schema Aliases,distinct,distinct,distinct,distinct,distinct
+NEQ-SCH-028,non_equivalent,Schema Aliases,distinct,distinct,distinct,distinct,distinct
+NEQ-SCH-029,non_equivalent,Schema Aliases,distinct,distinct,distinct,distinct,distinct
+AMB-000,ambiguous,Ambiguous,accept,reject,reject,reject,reject
+AMB-001,ambiguous,Ambiguous,accept,reject,reject,reject,reject
+AMB-002,ambiguous,Ambiguous,accept,reject,reject,reject,reject
+AMB-003,ambiguous,Ambiguous,accept,reject,reject,reject,reject
+AMB-004,ambiguous,Ambiguous,accept,reject,reject,reject,reject
+AMB-005,ambiguous,Ambiguous,accept,reject,reject,reject,reject
+AMB-006,ambiguous,Ambiguous,accept,reject,reject,reject,reject
+AMB-007,ambiguous,Ambiguous,accept,reject,reject,reject,reject
+AMB-008,ambiguous,Ambiguous,accept,reject,reject,reject,reject
+AMB-009,ambiguous,Ambiguous,accept,reject,reject,reject,reject
+AMB-010,ambiguous,Ambiguous,accept,reject,reject,reject,reject
+AMB-011,ambiguous,Ambiguous,accept,reject,reject,reject,reject
+AMB-012,ambiguous,Ambiguous,accept,reject,reject,reject,reject
+AMB-013,ambiguous,Ambiguous,accept,reject,reject,reject,reject
+AMB-014,ambiguous,Ambiguous,accept,reject,reject,reject,reject
+AMB-015,ambiguous,Ambiguous,accept,reject,reject,reject,reject
+AMB-016,ambiguous,Ambiguous,accept,reject,reject,reject,reject
+AMB-017,ambiguous,Ambiguous,accept,reject,reject,reject,reject
+AMB-018,ambiguous,Ambiguous,accept,reject,reject,reject,reject
+AMB-019,ambiguous,Ambiguous,accept,reject,reject,reject,reject
+AMB-020,ambiguous,Ambiguous,accept,reject,reject,reject,reject
+AMB-021,ambiguous,Ambiguous,accept,reject,reject,reject,reject
+AMB-022,ambiguous,Ambiguous,accept,reject,reject,reject,reject
+AMB-023,ambiguous,Ambiguous,accept,reject,reject,reject,reject
+AMB-024,ambiguous,Ambiguous,accept,reject,reject,reject,reject
+AMB-025,ambiguous,Ambiguous,accept,reject,reject,reject,reject
+AMB-026,ambiguous,Ambiguous,accept,reject,reject,reject,reject
+AMB-027,ambiguous,Ambiguous,accept,reject,reject,reject,reject
+AMB-028,ambiguous,Ambiguous,accept,reject,reject,reject,reject
+AMB-029,ambiguous,Ambiguous,accept,reject,reject,reject,reject

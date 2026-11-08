@@ -1,0 +1,105 @@
+{
+  "definitions": {
+    "A0": "raw JCS of the input document",
+    "A1": "typed transform T_S then canonical (F_Pi)",
+    "A1+CI": "A1 plus frozen-vector CI guard",
+    "A1+pid": "A1 plus semantic profile id binding",
+    "A2": "A1 + pid binding + CI guard"
+  },
+  "generated_by": "scripts/harness_j_block.py",
+  "profile_assurance": {
+    "benign_false_positive": [
+      0,
+      20
+    ],
+    "mismatch_detect": [
+      20,
+      20
+    ]
+  },
+  "regression_assurance": {
+    "benign_false_positive": [
+      0,
+      20
+    ],
+    "regression_detect": [
+      10,
+      10
+    ]
+  },
+  "seed": 42,
+  "semantic_prevention": {
+    "A0": {
+      "ambiguous_accept": [
+        30,
+        30
+      ],
+      "equiv_disagreement": [
+        150,
+        150
+      ],
+      "unsafe_collapse": [
+        0,
+        150
+      ]
+    },
+    "A1": {
+      "ambiguous_accept": [
+        0,
+        30
+      ],
+      "equiv_disagreement": [
+        0,
+        150
+      ],
+      "unsafe_collapse": [
+        0,
+        150
+      ]
+    },
+    "A1+CI": {
+      "ambiguous_accept": [
+        0,
+        30
+      ],
+      "equiv_disagreement": [
+        0,
+        150
+      ],
+      "unsafe_collapse": [
+        0,
+        150
+      ]
+    },
+    "A1+pid": {
+      "ambiguous_accept": [
+        0,
+        30
+      ],
+      "equiv_disagreement": [
+        0,
+        150
+      ],
+      "unsafe_collapse": [
+        0,
+        150
+      ]
+    },
+    "A2": {
+      "ambiguous_accept": [
+        0,
+        30
+      ],
+      "equiv_disagreement": [
+        0,
+        150
+      ],
+      "unsafe_collapse": [
+        0,
+        150
+      ]
+    }
+  },
+  "source": "derived/results/j01_cases.json",
+  "task": "J02"
+}

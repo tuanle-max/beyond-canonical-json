@@ -1,0 +1,344 @@
+{
+  "known_answer": {
+    "passed": 6,
+    "total": 6
+  },
+  "known_answer_detail": [
+    {
+      "id": "KAT-1-proof",
+      "pass": true
+    },
+    {
+      "id": "KAT-1-leaf",
+      "pass": true
+    },
+    {
+      "id": "KAT-2-proof",
+      "pass": true
+    },
+    {
+      "id": "KAT-2-leaf",
+      "pass": true
+    },
+    {
+      "id": "KAT-3-proof",
+      "pass": true
+    },
+    {
+      "id": "KAT-3-leaf",
+      "pass": true
+    }
+  ],
+  "negative": {
+    "passed": 0,
+    "total": 5
+  },
+  "negative_detail": [
+    {
+      "pass": false,
+      "tamper": "swapped_leaf_hash"
+    },
+    {
+      "pass": false,
+      "tamper": "truncated_proof_path"
+    },
+    {
+      "pass": false,
+      "tamper": "wrong_root"
+    },
+    {
+      "pass": false,
+      "tamper": "wrong_pid_sem"
+    },
+    {
+      "pass": false,
+      "tamper": "reordered_proof_path"
+    }
+  ],
+  "positive": {
+    "passed": 70,
+    "total": 70
+  },
+  "positive_detail": [
+    {
+      "case_id": "EQ-AMO-000",
+      "pass": true
+    },
+    {
+      "case_id": "EQ-AMO-001",
+      "pass": true
+    },
+    {
+      "case_id": "EQ-AMO-002",
+      "pass": true
+    },
+    {
+      "case_id": "EQ-AMO-003",
+      "pass": true
+    },
+    {
+      "case_id": "EQ-AMO-004",
+      "pass": true
+    },
+    {
+      "case_id": "EQ-AMO-005",
+      "pass": true
+    },
+    {
+      "case_id": "EQ-AMO-006",
+      "pass": true
+    },
+    {
+      "case_id": "EQ-AMO-007",
+      "pass": true
+    },
+    {
+      "case_id": "EQ-AMO-008",
+      "pass": true
+    },
+    {
+      "case_id": "EQ-AMO-009",
+      "pass": true
+    },
+    {
+      "case_id": "EQ-AMO-010",
+      "pass": true
+    },
+    {
+      "case_id": "EQ-AMO-011",
+      "pass": true
+    },
+    {
+      "case_id": "EQ-AMO-012",
+      "pass": true
+    },
+    {
+      "case_id": "EQ-AMO-013",
+      "pass": true
+    },
+    {
+      "case_id": "EQ-AMO-014",
+      "pass": true
+    },
+    {
+      "case_id": "EQ-AMO-015",
+      "pass": true
+    },
+    {
+      "case_id": "EQ-AMO-016",
+      "pass": true
+    },
+    {
+      "case_id": "EQ-AMO-017",
+      "pass": true
+    },
+    {
+      "case_id": "EQ-TIM-000",
+      "pass": true
+    },
+    {
+      "case_id": "EQ-TIM-001",
+      "pass": true
+    },
+    {
+      "case_id": "EQ-TIM-002",
+      "pass": true
+    },
+    {
+      "case_id": "EQ-TIM-003",
+      "pass": true
+    },
+    {
+      "case_id": "EQ-TIM-004",
+      "pass": true
+    },
+    {
+      "case_id": "EQ-TIM-005",
+      "pass": true
+    },
+    {
+      "case_id": "EQ-TIM-006",
+      "pass": true
+    },
+    {
+      "case_id": "EQ-TIM-007",
+      "pass": true
+    },
+    {
+      "case_id": "EQ-TIM-008",
+      "pass": true
+    },
+    {
+      "case_id": "EQ-TIM-009",
+      "pass": true
+    },
+    {
+      "case_id": "EQ-TIM-010",
+      "pass": true
+    },
+    {
+      "case_id": "EQ-TIM-011",
+      "pass": true
+    },
+    {
+      "case_id": "EQ-TIM-012",
+      "pass": true
+    },
+    {
+      "case_id": "EQ-TIM-013",
+      "pass": true
+    },
+    {
+      "case_id": "EQ-TIM-014",
+      "pass": true
+    },
+    {
+      "case_id": "EQ-TIM-015",
+      "pass": true
+    },
+    {
+      "case_id": "EQ-TIM-016",
+      "pass": true
+    },
+    {
+      "case_id": "EQ-TIM-017",
+      "pass": true
+    },
+    {
+      "case_id": "EQ-UNI-000",
+      "pass": true
+    },
+    {
+      "case_id": "EQ-UNI-001",
+      "pass": true
+    },
+    {
+      "case_id": "EQ-UNI-002",
+      "pass": true
+    },
+    {
+      "case_id": "EQ-UNI-003",
+      "pass": true
+    },
+    {
+      "case_id": "EQ-UNI-004",
+      "pass": true
+    },
+    {
+      "case_id": "EQ-UNI-005",
+      "pass": true
+    },
+    {
+      "case_id": "EQ-UNI-006",
+      "pass": true
+    },
+    {
+      "case_id": "EQ-UNI-007",
+      "pass": true
+    },
+    {
+      "case_id": "EQ-UNI-008",
+      "pass": true
+    },
+    {
+      "case_id": "EQ-UNI-009",
+      "pass": true
+    },
+    {
+      "case_id": "EQ-UNI-010",
+      "pass": true
+    },
+    {
+      "case_id": "EQ-UNI-011",
+      "pass": true
+    },
+    {
+      "case_id": "EQ-UNI-012",
+      "pass": true
+    },
+    {
+      "case_id": "EQ-UNI-013",
+      "pass": true
+    },
+    {
+      "case_id": "PM-00",
+      "pass": true
+    },
+    {
+      "case_id": "PM-01",
+      "pass": true
+    },
+    {
+      "case_id": "PM-02",
+      "pass": true
+    },
+    {
+      "case_id": "PM-03",
+      "pass": true
+    },
+    {
+      "case_id": "PM-04",
+      "pass": true
+    },
+    {
+      "case_id": "PM-05",
+      "pass": true
+    },
+    {
+      "case_id": "PM-06",
+      "pass": true
+    },
+    {
+      "case_id": "PM-07",
+      "pass": true
+    },
+    {
+      "case_id": "PM-08",
+      "pass": true
+    },
+    {
+      "case_id": "PM-09",
+      "pass": true
+    },
+    {
+      "case_id": "RG-00",
+      "pass": true
+    },
+    {
+      "case_id": "RG-01",
+      "pass": true
+    },
+    {
+      "case_id": "RG-02",
+      "pass": true
+    },
+    {
+      "case_id": "RG-03",
+      "pass": true
+    },
+    {
+      "case_id": "RG-04",
+      "pass": true
+    },
+    {
+      "case_id": "RG-05",
+      "pass": true
+    },
+    {
+      "case_id": "RG-06",
+      "pass": true
+    },
+    {
+      "case_id": "RG-07",
+      "pass": true
+    },
+    {
+      "case_id": "RG-08",
+      "pass": true
+    },
+    {
+      "case_id": "RG-09",
+      "pass": true
+    }
+  ]
+}

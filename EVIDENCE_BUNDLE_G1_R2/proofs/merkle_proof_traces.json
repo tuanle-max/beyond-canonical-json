@@ -1,0 +1,2735 @@
+{
+  "proofs": [
+    {
+      "canonical_bytes_hex": "7b226263223a2242432d303030222c22637572223a22555344222c22656964223a2245512d414d4f2d303030222c226d696e6f72223a32353030302c22726566223a6e756c6c2c2274223a313733303030303030303030307d",
+      "case_id": "EQ-AMO-000",
+      "expected_valid": true,
+      "leaf_hash": "daeeb6ba82fb5b836e3a35cb0da1a63895b2bd6b081d9a7112d8d82a27869da5",
+      "pid_sem_hex": "ad4cb3a4abbe05116e6ab3e35d53b0f8a253ba21ca327418e188d390b19b3afb",
+      "proof_path": [
+        [
+          "R",
+          "ec4cafe832f9fd5a4a0e7a50cad48984b0d98a9d1b18e3eaffe7d66f858e90c2"
+        ],
+        [
+          "R",
+          "e3e7d54b8b920d79a7e25cacc48788bbae900db12cf231bb9e399e3ab6b70376"
+        ],
+        [
+          "R",
+          "b0db614d154ddaf925905065f3b123ff1f306687b1cbc487ae41ada5bcef4765"
+        ],
+        [
+          "R",
+          "58c4f13fa47a7fefc0ee186cbe80085c659e28de97924421b0cbb044e32a3a50"
+        ],
+        [
+          "R",
+          "43f3d7bb9418ea6648a4c7aeca5ed229c1dec27707d66c7aa88c72c7c688aa34"
+        ],
+        [
+          "R",
+          "9ae9c4b011c11d39f79fd1f5f78d6dc7cc8f61f80bae46ef6c3de18e5243dc50"
+        ],
+        [
+          "R",
+          "5eb4dad9c44749c63fa4096e4b0293e072f3a2fef23200d5d50f750e379668b5"
+        ]
+      ],
+      "root_hash": "5673efd330bb772bfa80de486a1d6f0974144c372f9f4d760e40993d22d3ef89",
+      "v_commit_hex": "cdcba657"
+    },
+    {
+      "canonical_bytes_hex": "7b226263223a2242432d303031222c22637572223a22555344222c22656964223a2245512d414d4f2d303031222c226d696e6f72223a32353030302c22726566223a6e756c6c2c2274223a313733303030303036303030307d",
+      "case_id": "EQ-AMO-001",
+      "expected_valid": true,
+      "leaf_hash": "ec4cafe832f9fd5a4a0e7a50cad48984b0d98a9d1b18e3eaffe7d66f858e90c2",
+      "pid_sem_hex": "ad4cb3a4abbe05116e6ab3e35d53b0f8a253ba21ca327418e188d390b19b3afb",
+      "proof_path": [
+        [
+          "L",
+          "daeeb6ba82fb5b836e3a35cb0da1a63895b2bd6b081d9a7112d8d82a27869da5"
+        ],
+        [
+          "R",
+          "e3e7d54b8b920d79a7e25cacc48788bbae900db12cf231bb9e399e3ab6b70376"
+        ],
+        [
+          "R",
+          "b0db614d154ddaf925905065f3b123ff1f306687b1cbc487ae41ada5bcef4765"
+        ],
+        [
+          "R",
+          "58c4f13fa47a7fefc0ee186cbe80085c659e28de97924421b0cbb044e32a3a50"
+        ],
+        [
+          "R",
+          "43f3d7bb9418ea6648a4c7aeca5ed229c1dec27707d66c7aa88c72c7c688aa34"
+        ],
+        [
+          "R",
+          "9ae9c4b011c11d39f79fd1f5f78d6dc7cc8f61f80bae46ef6c3de18e5243dc50"
+        ],
+        [
+          "R",
+          "5eb4dad9c44749c63fa4096e4b0293e072f3a2fef23200d5d50f750e379668b5"
+        ]
+      ],
+      "root_hash": "5673efd330bb772bfa80de486a1d6f0974144c372f9f4d760e40993d22d3ef89",
+      "v_commit_hex": "cdcba657"
+    },
+    {
+      "canonical_bytes_hex": "7b226263223a2242432d303032222c22637572223a22555344222c22656964223a2245512d414d4f2d303032222c226d696e6f72223a32353030302c22726566223a6e756c6c2c2274223a313733303030303132303030307d",
+      "case_id": "EQ-AMO-002",
+      "expected_valid": true,
+      "leaf_hash": "0b30c1cd7491d63b5b004b9f0f53bc3554889768912285c896db35333ac78ae7",
+      "pid_sem_hex": "ad4cb3a4abbe05116e6ab3e35d53b0f8a253ba21ca327418e188d390b19b3afb",
+      "proof_path": [
+        [
+          "R",
+          "f5e1d73dfc8d00a914d72be0443bdf502a02fc212919b4ecf5ad566fb02c8ce8"
+        ],
+        [
+          "L",
+          "edf826aaf7798ea87ce7bf6fdb1083c93f6b691b4741f38aaf6c2a65cdce994d"
+        ],
+        [
+          "R",
+          "b0db614d154ddaf925905065f3b123ff1f306687b1cbc487ae41ada5bcef4765"
+        ],
+        [
+          "R",
+          "58c4f13fa47a7fefc0ee186cbe80085c659e28de97924421b0cbb044e32a3a50"
+        ],
+        [
+          "R",
+          "43f3d7bb9418ea6648a4c7aeca5ed229c1dec27707d66c7aa88c72c7c688aa34"
+        ],
+        [
+          "R",
+          "9ae9c4b011c11d39f79fd1f5f78d6dc7cc8f61f80bae46ef6c3de18e5243dc50"
+        ],
+        [
+          "R",
+          "5eb4dad9c44749c63fa4096e4b0293e072f3a2fef23200d5d50f750e379668b5"
+        ]
+      ],
+      "root_hash": "5673efd330bb772bfa80de486a1d6f0974144c372f9f4d760e40993d22d3ef89",
+      "v_commit_hex": "cdcba657"
+    },
+    {
+      "canonical_bytes_hex": "7b226263223a2242432d303033222c22637572223a22555344222c22656964223a2245512d414d4f2d303033222c226d696e6f72223a32353030302c22726566223a6e756c6c2c2274223a313733303030303138303030307d",
+      "case_id": "EQ-AMO-003",
+      "expected_valid": true,
+      "leaf_hash": "f5e1d73dfc8d00a914d72be0443bdf502a02fc212919b4ecf5ad566fb02c8ce8",
+      "pid_sem_hex": "ad4cb3a4abbe05116e6ab3e35d53b0f8a253ba21ca327418e188d390b19b3afb",
+      "proof_path": [
+        [
+          "L",
+          "0b30c1cd7491d63b5b004b9f0f53bc3554889768912285c896db35333ac78ae7"
+        ],
+        [
+          "L",
+          "edf826aaf7798ea87ce7bf6fdb1083c93f6b691b4741f38aaf6c2a65cdce994d"
+        ],
+        [
+          "R",
+          "b0db614d154ddaf925905065f3b123ff1f306687b1cbc487ae41ada5bcef4765"
+        ],
+        [
+          "R",
+          "58c4f13fa47a7fefc0ee186cbe80085c659e28de97924421b0cbb044e32a3a50"
+        ],
+        [
+          "R",
+          "43f3d7bb9418ea6648a4c7aeca5ed229c1dec27707d66c7aa88c72c7c688aa34"
+        ],
+        [
+          "R",
+          "9ae9c4b011c11d39f79fd1f5f78d6dc7cc8f61f80bae46ef6c3de18e5243dc50"
+        ],
+        [
+          "R",
+          "5eb4dad9c44749c63fa4096e4b0293e072f3a2fef23200d5d50f750e379668b5"
+        ]
+      ],
+      "root_hash": "5673efd330bb772bfa80de486a1d6f0974144c372f9f4d760e40993d22d3ef89",
+      "v_commit_hex": "cdcba657"
+    },
+    {
+      "canonical_bytes_hex": "7b226263223a2242432d303034222c22637572223a22555344222c22656964223a2245512d414d4f2d303034222c226d696e6f72223a32353030302c22726566223a6e756c6c2c2274223a313733303030303234303030307d",
+      "case_id": "EQ-AMO-004",
+      "expected_valid": true,
+      "leaf_hash": "3b0cc97ba2be485b165a26d3c9906ba43284fe1bf02495def32e48fd1410f018",
+      "pid_sem_hex": "ad4cb3a4abbe05116e6ab3e35d53b0f8a253ba21ca327418e188d390b19b3afb",
+      "proof_path": [
+        [
+          "R",
+          "dd0131b69b4a5279b020c64f0c7c2c9008a0042923cc15a76d21b3a440806480"
+        ],
+        [
+          "R",
+          "47304e4ad4ba4fb6491bc03b0229208e33a141656f06ac92ada999d851772f54"
+        ],
+        [
+          "L",
+          "1374554fe80464705980c9808efe0460626558c9ac94a4494159d4ebde194a9a"
+        ],
+        [
+          "R",
+          "58c4f13fa47a7fefc0ee186cbe80085c659e28de97924421b0cbb044e32a3a50"
+        ],
+        [
+          "R",
+          "43f3d7bb9418ea6648a4c7aeca5ed229c1dec27707d66c7aa88c72c7c688aa34"
+        ],
+        [
+          "R",
+          "9ae9c4b011c11d39f79fd1f5f78d6dc7cc8f61f80bae46ef6c3de18e5243dc50"
+        ],
+        [
+          "R",
+          "5eb4dad9c44749c63fa4096e4b0293e072f3a2fef23200d5d50f750e379668b5"
+        ]
+      ],
+      "root_hash": "5673efd330bb772bfa80de486a1d6f0974144c372f9f4d760e40993d22d3ef89",
+      "v_commit_hex": "cdcba657"
+    },
+    {
+      "canonical_bytes_hex": "7b226263223a2242432d303035222c22637572223a22555344222c22656964223a2245512d414d4f2d303035222c226d696e6f72223a32353030302c22726566223a6e756c6c2c2274223a313733303030303330303030307d",
+      "case_id": "EQ-AMO-005",
+      "expected_valid": true,
+      "leaf_hash": "dd0131b69b4a5279b020c64f0c7c2c9008a0042923cc15a76d21b3a440806480",
+      "pid_sem_hex": "ad4cb3a4abbe05116e6ab3e35d53b0f8a253ba21ca327418e188d390b19b3afb",
+      "proof_path": [
+        [
+          "L",
+          "3b0cc97ba2be485b165a26d3c9906ba43284fe1bf02495def32e48fd1410f018"
+        ],
+        [
+          "R",
+          "47304e4ad4ba4fb6491bc03b0229208e33a141656f06ac92ada999d851772f54"
+        ],
+        [
+          "L",
+          "1374554fe80464705980c9808efe0460626558c9ac94a4494159d4ebde194a9a"
+        ],
+        [
+          "R",
+          "58c4f13fa47a7fefc0ee186cbe80085c659e28de97924421b0cbb044e32a3a50"
+        ],
+        [
+          "R",
+          "43f3d7bb9418ea6648a4c7aeca5ed229c1dec27707d66c7aa88c72c7c688aa34"
+        ],
+        [
+          "R",
+          "9ae9c4b011c11d39f79fd1f5f78d6dc7cc8f61f80bae46ef6c3de18e5243dc50"
+        ],
+        [
+          "R",
+          "5eb4dad9c44749c63fa4096e4b0293e072f3a2fef23200d5d50f750e379668b5"
+        ]
+      ],
+      "root_hash": "5673efd330bb772bfa80de486a1d6f0974144c372f9f4d760e40993d22d3ef89",
+      "v_commit_hex": "cdcba657"
+    },
+    {
+      "canonical_bytes_hex": "7b226263223a2242432d303036222c22637572223a22555344222c22656964223a2245512d414d4f2d303036222c226d696e6f72223a32353030302c22726566223a6e756c6c2c2274223a313733303030303336303030307d",
+      "case_id": "EQ-AMO-006",
+      "expected_valid": true,
+      "leaf_hash": "1248ef2ed0d736c68a1771004f8b9f0c7d1e8e09e977a0cd74526817eaa99eb2",
+      "pid_sem_hex": "ad4cb3a4abbe05116e6ab3e35d53b0f8a253ba21ca327418e188d390b19b3afb",
+      "proof_path": [
+        [
+          "R",
+          "8ca1836adc0f00e5b87648639664f97be6b4a9f8972f44325ab5106b232787cf"
+        ],
+        [
+          "L",
+          "8fcf64502c1324458a5142aeeeb0dee823b8376677b774005e0dbd520a37a4c2"
+        ],
+        [
+          "L",
+          "1374554fe80464705980c9808efe0460626558c9ac94a4494159d4ebde194a9a"
+        ],
+        [
+          "R",
+          "58c4f13fa47a7fefc0ee186cbe80085c659e28de97924421b0cbb044e32a3a50"
+        ],
+        [
+          "R",
+          "43f3d7bb9418ea6648a4c7aeca5ed229c1dec27707d66c7aa88c72c7c688aa34"
+        ],
+        [
+          "R",
+          "9ae9c4b011c11d39f79fd1f5f78d6dc7cc8f61f80bae46ef6c3de18e5243dc50"
+        ],
+        [
+          "R",
+          "5eb4dad9c44749c63fa4096e4b0293e072f3a2fef23200d5d50f750e379668b5"
+        ]
+      ],
+      "root_hash": "5673efd330bb772bfa80de486a1d6f0974144c372f9f4d760e40993d22d3ef89",
+      "v_commit_hex": "cdcba657"
+    },
+    {
+      "canonical_bytes_hex": "7b226263223a2242432d303037222c22637572223a22555344222c22656964223a2245512d414d4f2d303037222c226d696e6f72223a32353030302c22726566223a6e756c6c2c2274223a313733303030303432303030307d",
+      "case_id": "EQ-AMO-007",
+      "expected_valid": true,
+      "leaf_hash": "8ca1836adc0f00e5b87648639664f97be6b4a9f8972f44325ab5106b232787cf",
+      "pid_sem_hex": "ad4cb3a4abbe05116e6ab3e35d53b0f8a253ba21ca327418e188d390b19b3afb",
+      "proof_path": [
+        [
+          "L",
+          "1248ef2ed0d736c68a1771004f8b9f0c7d1e8e09e977a0cd74526817eaa99eb2"
+        ],
+        [
+          "L",
+          "8fcf64502c1324458a5142aeeeb0dee823b8376677b774005e0dbd520a37a4c2"
+        ],
+        [
+          "L",
+          "1374554fe80464705980c9808efe0460626558c9ac94a4494159d4ebde194a9a"
+        ],
+        [
+          "R",
+          "58c4f13fa47a7fefc0ee186cbe80085c659e28de97924421b0cbb044e32a3a50"
+        ],
+        [
+          "R",
+          "43f3d7bb9418ea6648a4c7aeca5ed229c1dec27707d66c7aa88c72c7c688aa34"
+        ],
+        [
+          "R",
+          "9ae9c4b011c11d39f79fd1f5f78d6dc7cc8f61f80bae46ef6c3de18e5243dc50"
+        ],
+        [
+          "R",
+          "5eb4dad9c44749c63fa4096e4b0293e072f3a2fef23200d5d50f750e379668b5"
+        ]
+      ],
+      "root_hash": "5673efd330bb772bfa80de486a1d6f0974144c372f9f4d760e40993d22d3ef89",
+      "v_commit_hex": "cdcba657"
+    },
+    {
+      "canonical_bytes_hex": "7b226263223a2242432d303038222c22637572223a22555344222c22656964223a2245512d414d4f2d303038222c226d696e6f72223a32353030302c22726566223a6e756c6c2c2274223a313733303030303438303030307d",
+      "case_id": "EQ-AMO-008",
+      "expected_valid": true,
+      "leaf_hash": "b6c5305ea5f06fd66b48da73709390d5bab655d6bf7acaa5beaf4972cb272e07",
+      "pid_sem_hex": "ad4cb3a4abbe05116e6ab3e35d53b0f8a253ba21ca327418e188d390b19b3afb",
+      "proof_path": [
+        [
+          "R",
+          "f6b1152606acee8e2402589d97201029b0723ad23b343f603914d2ab65636203"
+        ],
+        [
+          "R",
+          "2fa3a48f1d2dd607a060dbd3a078f99b89c8fd3e0b2e5f9459d6d4d8fa79bb83"
+        ],
+        [
+          "R",
+          "1b73c9da6371234161d26180ab5c8378514ad794bdb2ca07cd53b3891c8490a8"
+        ],
+        [
+          "L",
+          "b75e27b41cd70398e0fbac8965692394396c96896ea96c055d0fa91e2b07161f"
+        ],
+        [
+          "R",
+          "43f3d7bb9418ea6648a4c7aeca5ed229c1dec27707d66c7aa88c72c7c688aa34"
+        ],
+        [
+          "R",
+          "9ae9c4b011c11d39f79fd1f5f78d6dc7cc8f61f80bae46ef6c3de18e5243dc50"
+        ],
+        [
+          "R",
+          "5eb4dad9c44749c63fa4096e4b0293e072f3a2fef23200d5d50f750e379668b5"
+        ]
+      ],
+      "root_hash": "5673efd330bb772bfa80de486a1d6f0974144c372f9f4d760e40993d22d3ef89",
+      "v_commit_hex": "cdcba657"
+    },
+    {
+      "canonical_bytes_hex": "7b226263223a2242432d303039222c22637572223a22555344222c22656964223a2245512d414d4f2d303039222c226d696e6f72223a32353030302c22726566223a6e756c6c2c2274223a313733303030303534303030307d",
+      "case_id": "EQ-AMO-009",
+      "expected_valid": true,
+      "leaf_hash": "f6b1152606acee8e2402589d97201029b0723ad23b343f603914d2ab65636203",
+      "pid_sem_hex": "ad4cb3a4abbe05116e6ab3e35d53b0f8a253ba21ca327418e188d390b19b3afb",
+      "proof_path": [
+        [
+          "L",
+          "b6c5305ea5f06fd66b48da73709390d5bab655d6bf7acaa5beaf4972cb272e07"
+        ],
+        [
+          "R",
+          "2fa3a48f1d2dd607a060dbd3a078f99b89c8fd3e0b2e5f9459d6d4d8fa79bb83"
+        ],
+        [
+          "R",
+          "1b73c9da6371234161d26180ab5c8378514ad794bdb2ca07cd53b3891c8490a8"
+        ],
+        [
+          "L",
+          "b75e27b41cd70398e0fbac8965692394396c96896ea96c055d0fa91e2b07161f"
+        ],
+        [
+          "R",
+          "43f3d7bb9418ea6648a4c7aeca5ed229c1dec27707d66c7aa88c72c7c688aa34"
+        ],
+        [
+          "R",
+          "9ae9c4b011c11d39f79fd1f5f78d6dc7cc8f61f80bae46ef6c3de18e5243dc50"
+        ],
+        [
+          "R",
+          "5eb4dad9c44749c63fa4096e4b0293e072f3a2fef23200d5d50f750e379668b5"
+        ]
+      ],
+      "root_hash": "5673efd330bb772bfa80de486a1d6f0974144c372f9f4d760e40993d22d3ef89",
+      "v_commit_hex": "cdcba657"
+    },
+    {
+      "canonical_bytes_hex": "7b226263223a2242432d303130222c22637572223a22555344222c22656964223a2245512d414d4f2d303130222c226d696e6f72223a32353030302c22726566223a6e756c6c2c2274223a313733303030303630303030307d",
+      "case_id": "EQ-AMO-010",
+      "expected_valid": true,
+      "leaf_hash": "f4e78f195f67fe2d91292931151a1e8623a5cdcae526e3b0e0187c67afb62fd2",
+      "pid_sem_hex": "ad4cb3a4abbe05116e6ab3e35d53b0f8a253ba21ca327418e188d390b19b3afb",
+      "proof_path": [
+        [
+          "R",
+          "6e2e263d216a9ebf504018205b9880c5fe373f9f691dba905edb5c0d5cb846fc"
+        ],
+        [
+          "L",
+          "edfe2eb4581d524b4f2e14423222b00b54a1ac07df69aee78fb6d66b16677ff5"
+        ],
+        [
+          "R",
+          "1b73c9da6371234161d26180ab5c8378514ad794bdb2ca07cd53b3891c8490a8"
+        ],
+        [
+          "L",
+          "b75e27b41cd70398e0fbac8965692394396c96896ea96c055d0fa91e2b07161f"
+        ],
+        [
+          "R",
+          "43f3d7bb9418ea6648a4c7aeca5ed229c1dec27707d66c7aa88c72c7c688aa34"
+        ],
+        [
+          "R",
+          "9ae9c4b011c11d39f79fd1f5f78d6dc7cc8f61f80bae46ef6c3de18e5243dc50"
+        ],
+        [
+          "R",
+          "5eb4dad9c44749c63fa4096e4b0293e072f3a2fef23200d5d50f750e379668b5"
+        ]
+      ],
+      "root_hash": "5673efd330bb772bfa80de486a1d6f0974144c372f9f4d760e40993d22d3ef89",
+      "v_commit_hex": "cdcba657"
+    },
+    {
+      "canonical_bytes_hex": "7b226263223a2242432d303131222c22637572223a22555344222c22656964223a2245512d414d4f2d303131222c226d696e6f72223a32353030302c22726566223a6e756c6c2c2274223a313733303030303636303030307d",
+      "case_id": "EQ-AMO-011",
+      "expected_valid": true,
+      "leaf_hash": "6e2e263d216a9ebf504018205b9880c5fe373f9f691dba905edb5c0d5cb846fc",
+      "pid_sem_hex": "ad4cb3a4abbe05116e6ab3e35d53b0f8a253ba21ca327418e188d390b19b3afb",
+      "proof_path": [
+        [
+          "L",
+          "f4e78f195f67fe2d91292931151a1e8623a5cdcae526e3b0e0187c67afb62fd2"
+        ],
+        [
+          "L",
+          "edfe2eb4581d524b4f2e14423222b00b54a1ac07df69aee78fb6d66b16677ff5"
+        ],
+        [
+          "R",
+          "1b73c9da6371234161d26180ab5c8378514ad794bdb2ca07cd53b3891c8490a8"
+        ],
+        [
+          "L",
+          "b75e27b41cd70398e0fbac8965692394396c96896ea96c055d0fa91e2b07161f"
+        ],
+        [
+          "R",
+          "43f3d7bb9418ea6648a4c7aeca5ed229c1dec27707d66c7aa88c72c7c688aa34"
+        ],
+        [
+          "R",
+          "9ae9c4b011c11d39f79fd1f5f78d6dc7cc8f61f80bae46ef6c3de18e5243dc50"
+        ],
+        [
+          "R",
+          "5eb4dad9c44749c63fa4096e4b0293e072f3a2fef23200d5d50f750e379668b5"
+        ]
+      ],
+      "root_hash": "5673efd330bb772bfa80de486a1d6f0974144c372f9f4d760e40993d22d3ef89",
+      "v_commit_hex": "cdcba657"
+    },
+    {
+      "canonical_bytes_hex": "7b226263223a2242432d303132222c22637572223a22555344222c22656964223a2245512d414d4f2d303132222c226d696e6f72223a32353030302c22726566223a6e756c6c2c2274223a313733303030303732303030307d",
+      "case_id": "EQ-AMO-012",
+      "expected_valid": true,
+      "leaf_hash": "388a0c52f078496f187ebaf0bb3db1ba11f6ecb4ef01da028684fcddb837a140",
+      "pid_sem_hex": "ad4cb3a4abbe05116e6ab3e35d53b0f8a253ba21ca327418e188d390b19b3afb",
+      "proof_path": [
+        [
+          "R",
+          "54430705a2c37dc4d5ceb7b54757185e40d545c4afdf5771a87f5e709a1eeccd"
+        ],
+        [
+          "R",
+          "efadff293c36f009a4246e673310cf99dce42fdfef066f0ae05d511bbcd3cec4"
+        ],
+        [
+          "L",
+          "2ddee40c85090b450cfd367ea230e7104deb3fe7c3a4843ca30f99c2ecea0bfa"
+        ],
+        [
+          "L",
+          "b75e27b41cd70398e0fbac8965692394396c96896ea96c055d0fa91e2b07161f"
+        ],
+        [
+          "R",
+          "43f3d7bb9418ea6648a4c7aeca5ed229c1dec27707d66c7aa88c72c7c688aa34"
+        ],
+        [
+          "R",
+          "9ae9c4b011c11d39f79fd1f5f78d6dc7cc8f61f80bae46ef6c3de18e5243dc50"
+        ],
+        [
+          "R",
+          "5eb4dad9c44749c63fa4096e4b0293e072f3a2fef23200d5d50f750e379668b5"
+        ]
+      ],
+      "root_hash": "5673efd330bb772bfa80de486a1d6f0974144c372f9f4d760e40993d22d3ef89",
+      "v_commit_hex": "cdcba657"
+    },
+    {
+      "canonical_bytes_hex": "7b226263223a2242432d303133222c22637572223a22555344222c22656964223a2245512d414d4f2d303133222c226d696e6f72223a32353030302c22726566223a6e756c6c2c2274223a313733303030303738303030307d",
+      "case_id": "EQ-AMO-013",
+      "expected_valid": true,
+      "leaf_hash": "54430705a2c37dc4d5ceb7b54757185e40d545c4afdf5771a87f5e709a1eeccd",
+      "pid_sem_hex": "ad4cb3a4abbe05116e6ab3e35d53b0f8a253ba21ca327418e188d390b19b3afb",
+      "proof_path": [
+        [
+          "L",
+          "388a0c52f078496f187ebaf0bb3db1ba11f6ecb4ef01da028684fcddb837a140"
+        ],
+        [
+          "R",
+          "efadff293c36f009a4246e673310cf99dce42fdfef066f0ae05d511bbcd3cec4"
+        ],
+        [
+          "L",
+          "2ddee40c85090b450cfd367ea230e7104deb3fe7c3a4843ca30f99c2ecea0bfa"
+        ],
+        [
+          "L",
+          "b75e27b41cd70398e0fbac8965692394396c96896ea96c055d0fa91e2b07161f"
+        ],
+        [
+          "R",
+          "43f3d7bb9418ea6648a4c7aeca5ed229c1dec27707d66c7aa88c72c7c688aa34"
+        ],
+        [
+          "R",
+          "9ae9c4b011c11d39f79fd1f5f78d6dc7cc8f61f80bae46ef6c3de18e5243dc50"
+        ],
+        [
+          "R",
+          "5eb4dad9c44749c63fa4096e4b0293e072f3a2fef23200d5d50f750e379668b5"
+        ]
+      ],
+      "root_hash": "5673efd330bb772bfa80de486a1d6f0974144c372f9f4d760e40993d22d3ef89",
+      "v_commit_hex": "cdcba657"
+    },
+    {
+      "canonical_bytes_hex": "7b226263223a2242432d303134222c22637572223a22555344222c22656964223a2245512d414d4f2d303134222c226d696e6f72223a32353030302c22726566223a6e756c6c2c2274223a313733303030303834303030307d",
+      "case_id": "EQ-AMO-014",
+      "expected_valid": true,
+      "leaf_hash": "00f49113ea72f54e91481b88e4b50d840f31a9aa4fe6c8f6769889566b975e53",
+      "pid_sem_hex": "ad4cb3a4abbe05116e6ab3e35d53b0f8a253ba21ca327418e188d390b19b3afb",
+      "proof_path": [
+        [
+          "R",
+          "0d14028936a45090c3a01533463bebc924b04b0c0913be3e43af0ca15357f657"
+        ],
+        [
+          "L",
+          "e749f5384250b25d29a3c3e017a0cd055225e1c33aaaef32e216537106a9f8ac"
+        ],
+        [
+          "L",
+          "2ddee40c85090b450cfd367ea230e7104deb3fe7c3a4843ca30f99c2ecea0bfa"
+        ],
+        [
+          "L",
+          "b75e27b41cd70398e0fbac8965692394396c96896ea96c055d0fa91e2b07161f"
+        ],
+        [
+          "R",
+          "43f3d7bb9418ea6648a4c7aeca5ed229c1dec27707d66c7aa88c72c7c688aa34"
+        ],
+        [
+          "R",
+          "9ae9c4b011c11d39f79fd1f5f78d6dc7cc8f61f80bae46ef6c3de18e5243dc50"
+        ],
+        [
+          "R",
+          "5eb4dad9c44749c63fa4096e4b0293e072f3a2fef23200d5d50f750e379668b5"
+        ]
+      ],
+      "root_hash": "5673efd330bb772bfa80de486a1d6f0974144c372f9f4d760e40993d22d3ef89",
+      "v_commit_hex": "cdcba657"
+    },
+    {
+      "canonical_bytes_hex": "7b226263223a2242432d303135222c22637572223a22555344222c22656964223a2245512d414d4f2d303135222c226d696e6f72223a32353030302c22726566223a6e756c6c2c2274223a313733303030303930303030307d",
+      "case_id": "EQ-AMO-015",
+      "expected_valid": true,
+      "leaf_hash": "0d14028936a45090c3a01533463bebc924b04b0c0913be3e43af0ca15357f657",
+      "pid_sem_hex": "ad4cb3a4abbe05116e6ab3e35d53b0f8a253ba21ca327418e188d390b19b3afb",
+      "proof_path": [
+        [
+          "L",
+          "00f49113ea72f54e91481b88e4b50d840f31a9aa4fe6c8f6769889566b975e53"
+        ],
+        [
+          "L",
+          "e749f5384250b25d29a3c3e017a0cd055225e1c33aaaef32e216537106a9f8ac"
+        ],
+        [
+          "L",
+          "2ddee40c85090b450cfd367ea230e7104deb3fe7c3a4843ca30f99c2ecea0bfa"
+        ],
+        [
+          "L",
+          "b75e27b41cd70398e0fbac8965692394396c96896ea96c055d0fa91e2b07161f"
+        ],
+        [
+          "R",
+          "43f3d7bb9418ea6648a4c7aeca5ed229c1dec27707d66c7aa88c72c7c688aa34"
+        ],
+        [
+          "R",
+          "9ae9c4b011c11d39f79fd1f5f78d6dc7cc8f61f80bae46ef6c3de18e5243dc50"
+        ],
+        [
+          "R",
+          "5eb4dad9c44749c63fa4096e4b0293e072f3a2fef23200d5d50f750e379668b5"
+        ]
+      ],
+      "root_hash": "5673efd330bb772bfa80de486a1d6f0974144c372f9f4d760e40993d22d3ef89",
+      "v_commit_hex": "cdcba657"
+    },
+    {
+      "canonical_bytes_hex": "7b226263223a2242432d303136222c22637572223a22555344222c22656964223a2245512d414d4f2d303136222c226d696e6f72223a32353030302c22726566223a6e756c6c2c2274223a313733303030303936303030307d",
+      "case_id": "EQ-AMO-016",
+      "expected_valid": true,
+      "leaf_hash": "b501be0d1a3cad0f674eae95e0a67dd72db6e8681d9deb00505b9915fdb9a091",
+      "pid_sem_hex": "ad4cb3a4abbe05116e6ab3e35d53b0f8a253ba21ca327418e188d390b19b3afb",
+      "proof_path": [
+        [
+          "R",
+          "173b0606a6e015451dfa4cde961362fed3d0992c69b3a5fa2c6e140d03562551"
+        ],
+        [
+          "R",
+          "470e0da749b858cd2a7f5332a0f3d1249a1aefebee2dfa9dff8c0c68869f5990"
+        ],
+        [
+          "R",
+          "4fd8726d09f425a41b3cf868eab9da0c8b0fb0405a91ba8dae76b68d82cd06fb"
+        ],
+        [
+          "R",
+          "6e6b878a80b2723ed9faffc690d251e23f083b4cb761aeb8a44bc83335a07958"
+        ],
+        [
+          "L",
+          "342f0d8cceb6062adf94cd9d87d77724b1be60b40bc5ba58c7b9c6cf02698107"
+        ],
+        [
+          "R",
+          "9ae9c4b011c11d39f79fd1f5f78d6dc7cc8f61f80bae46ef6c3de18e5243dc50"
+        ],
+        [
+          "R",
+          "5eb4dad9c44749c63fa4096e4b0293e072f3a2fef23200d5d50f750e379668b5"
+        ]
+      ],
+      "root_hash": "5673efd330bb772bfa80de486a1d6f0974144c372f9f4d760e40993d22d3ef89",
+      "v_commit_hex": "cdcba657"
+    },
+    {
+      "canonical_bytes_hex": "7b226263223a2242432d303137222c22637572223a22555344222c22656964223a2245512d414d4f2d303137222c226d696e6f72223a32353030302c22726566223a6e756c6c2c2274223a313733303030313032303030307d",
+      "case_id": "EQ-AMO-017",
+      "expected_valid": true,
+      "leaf_hash": "173b0606a6e015451dfa4cde961362fed3d0992c69b3a5fa2c6e140d03562551",
+      "pid_sem_hex": "ad4cb3a4abbe05116e6ab3e35d53b0f8a253ba21ca327418e188d390b19b3afb",
+      "proof_path": [
+        [
+          "L",
+          "b501be0d1a3cad0f674eae95e0a67dd72db6e8681d9deb00505b9915fdb9a091"
+        ],
+        [
+          "R",
+          "470e0da749b858cd2a7f5332a0f3d1249a1aefebee2dfa9dff8c0c68869f5990"
+        ],
+        [
+          "R",
+          "4fd8726d09f425a41b3cf868eab9da0c8b0fb0405a91ba8dae76b68d82cd06fb"
+        ],
+        [
+          "R",
+          "6e6b878a80b2723ed9faffc690d251e23f083b4cb761aeb8a44bc83335a07958"
+        ],
+        [
+          "L",
+          "342f0d8cceb6062adf94cd9d87d77724b1be60b40bc5ba58c7b9c6cf02698107"
+        ],
+        [
+          "R",
+          "9ae9c4b011c11d39f79fd1f5f78d6dc7cc8f61f80bae46ef6c3de18e5243dc50"
+        ],
+        [
+          "R",
+          "5eb4dad9c44749c63fa4096e4b0293e072f3a2fef23200d5d50f750e379668b5"
+        ]
+      ],
+      "root_hash": "5673efd330bb772bfa80de486a1d6f0974144c372f9f4d760e40993d22d3ef89",
+      "v_commit_hex": "cdcba657"
+    },
+    {
+      "canonical_bytes_hex": "7b226263223a2242432d303030222c22637572223a22555344222c22656964223a2245512d54494d2d303030222c226d696e6f72223a32353030302c22726566223a6e756c6c2c2274223a313733303030303030303030307d",
+      "case_id": "EQ-TIM-000",
+      "expected_valid": true,
+      "leaf_hash": "966970bf2cefac5510c6ca9f3fe3318a3f20d6195f1d93b8630c694c1cd93f70",
+      "pid_sem_hex": "ad4cb3a4abbe05116e6ab3e35d53b0f8a253ba21ca327418e188d390b19b3afb",
+      "proof_path": [
+        [
+          "R",
+          "2671cfdada66838f4b3e90a0194d129dab261b67eb3e0d5a220558bac59cab4e"
+        ],
+        [
+          "L",
+          "c5e3c996bb2c4301cd21a7b8290a15e2bb7a167b4fd41cc50e41f3d3cdf1357c"
+        ],
+        [
+          "R",
+          "4fd8726d09f425a41b3cf868eab9da0c8b0fb0405a91ba8dae76b68d82cd06fb"
+        ],
+        [
+          "R",
+          "6e6b878a80b2723ed9faffc690d251e23f083b4cb761aeb8a44bc83335a07958"
+        ],
+        [
+          "L",
+          "342f0d8cceb6062adf94cd9d87d77724b1be60b40bc5ba58c7b9c6cf02698107"
+        ],
+        [
+          "R",
+          "9ae9c4b011c11d39f79fd1f5f78d6dc7cc8f61f80bae46ef6c3de18e5243dc50"
+        ],
+        [
+          "R",
+          "5eb4dad9c44749c63fa4096e4b0293e072f3a2fef23200d5d50f750e379668b5"
+        ]
+      ],
+      "root_hash": "5673efd330bb772bfa80de486a1d6f0974144c372f9f4d760e40993d22d3ef89",
+      "v_commit_hex": "cdcba657"
+    },
+    {
+      "canonical_bytes_hex": "7b226263223a2242432d303031222c22637572223a22555344222c22656964223a2245512d54494d2d303031222c226d696e6f72223a32353030302c22726566223a6e756c6c2c2274223a313733303030303036303030307d",
+      "case_id": "EQ-TIM-001",
+      "expected_valid": true,
+      "leaf_hash": "2671cfdada66838f4b3e90a0194d129dab261b67eb3e0d5a220558bac59cab4e",
+      "pid_sem_hex": "ad4cb3a4abbe05116e6ab3e35d53b0f8a253ba21ca327418e188d390b19b3afb",
+      "proof_path": [
+        [
+          "L",
+          "966970bf2cefac5510c6ca9f3fe3318a3f20d6195f1d93b8630c694c1cd93f70"
+        ],
+        [
+          "L",
+          "c5e3c996bb2c4301cd21a7b8290a15e2bb7a167b4fd41cc50e41f3d3cdf1357c"
+        ],
+        [
+          "R",
+          "4fd8726d09f425a41b3cf868eab9da0c8b0fb0405a91ba8dae76b68d82cd06fb"
+        ],
+        [
+          "R",
+          "6e6b878a80b2723ed9faffc690d251e23f083b4cb761aeb8a44bc83335a07958"
+        ],
+        [
+          "L",
+          "342f0d8cceb6062adf94cd9d87d77724b1be60b40bc5ba58c7b9c6cf02698107"
+        ],
+        [
+          "R",
+          "9ae9c4b011c11d39f79fd1f5f78d6dc7cc8f61f80bae46ef6c3de18e5243dc50"
+        ],
+        [
+          "R",
+          "5eb4dad9c44749c63fa4096e4b0293e072f3a2fef23200d5d50f750e379668b5"
+        ]
+      ],
+      "root_hash": "5673efd330bb772bfa80de486a1d6f0974144c372f9f4d760e40993d22d3ef89",
+      "v_commit_hex": "cdcba657"
+    },
+    {
+      "canonical_bytes_hex": "7b226263223a2242432d303032222c22637572223a22555344222c22656964223a2245512d54494d2d303032222c226d696e6f72223a32353030302c22726566223a6e756c6c2c2274223a313733303030303132303030307d",
+      "case_id": "EQ-TIM-002",
+      "expected_valid": true,
+      "leaf_hash": "5c7d55228e1b67c4f4e4c44c1c2e2bf36e80cd89cd3365794b7aa72e33ea7417",
+      "pid_sem_hex": "ad4cb3a4abbe05116e6ab3e35d53b0f8a253ba21ca327418e188d390b19b3afb",
+      "proof_path": [
+        [
+          "R",
+          "16b579884062459da52b0b4b8b2947aad412a227e0597585d025cae507e55e47"
+        ],
+        [
+          "R",
+          "25c6aa78ce263405bf834db66ab4805ed44e01876fa04dc32d9b418679b7aee2"
+        ],
+        [
+          "L",
+          "b9e5505341c8757c94f159dde79e2a553a58a0cb98bd731febd7f4af427d9a9c"
+        ],
+        [
+          "R",
+          "6e6b878a80b2723ed9faffc690d251e23f083b4cb761aeb8a44bc83335a07958"
+        ],
+        [
+          "L",
+          "342f0d8cceb6062adf94cd9d87d77724b1be60b40bc5ba58c7b9c6cf02698107"
+        ],
+        [
+          "R",
+          "9ae9c4b011c11d39f79fd1f5f78d6dc7cc8f61f80bae46ef6c3de18e5243dc50"
+        ],
+        [
+          "R",
+          "5eb4dad9c44749c63fa4096e4b0293e072f3a2fef23200d5d50f750e379668b5"
+        ]
+      ],
+      "root_hash": "5673efd330bb772bfa80de486a1d6f0974144c372f9f4d760e40993d22d3ef89",
+      "v_commit_hex": "cdcba657"
+    },
+    {
+      "canonical_bytes_hex": "7b226263223a2242432d303033222c22637572223a22555344222c22656964223a2245512d54494d2d303033222c226d696e6f72223a32353030302c22726566223a6e756c6c2c2274223a313733303030303138303030307d",
+      "case_id": "EQ-TIM-003",
+      "expected_valid": true,
+      "leaf_hash": "16b579884062459da52b0b4b8b2947aad412a227e0597585d025cae507e55e47",
+      "pid_sem_hex": "ad4cb3a4abbe05116e6ab3e35d53b0f8a253ba21ca327418e188d390b19b3afb",
+      "proof_path": [
+        [
+          "L",
+          "5c7d55228e1b67c4f4e4c44c1c2e2bf36e80cd89cd3365794b7aa72e33ea7417"
+        ],
+        [
+          "R",
+          "25c6aa78ce263405bf834db66ab4805ed44e01876fa04dc32d9b418679b7aee2"
+        ],
+        [
+          "L",
+          "b9e5505341c8757c94f159dde79e2a553a58a0cb98bd731febd7f4af427d9a9c"
+        ],
+        [
+          "R",
+          "6e6b878a80b2723ed9faffc690d251e23f083b4cb761aeb8a44bc83335a07958"
+        ],
+        [
+          "L",
+          "342f0d8cceb6062adf94cd9d87d77724b1be60b40bc5ba58c7b9c6cf02698107"
+        ],
+        [
+          "R",
+          "9ae9c4b011c11d39f79fd1f5f78d6dc7cc8f61f80bae46ef6c3de18e5243dc50"
+        ],
+        [
+          "R",
+          "5eb4dad9c44749c63fa4096e4b0293e072f3a2fef23200d5d50f750e379668b5"
+        ]
+      ],
+      "root_hash": "5673efd330bb772bfa80de486a1d6f0974144c372f9f4d760e40993d22d3ef89",
+      "v_commit_hex": "cdcba657"
+    },
+    {
+      "canonical_bytes_hex": "7b226263223a2242432d303034222c22637572223a22555344222c22656964223a2245512d54494d2d303034222c226d696e6f72223a32353030302c22726566223a6e756c6c2c2274223a313733303030303234303030307d",
+      "case_id": "EQ-TIM-004",
+      "expected_valid": true,
+      "leaf_hash": "927c34c68654c3eede24582a6b63065b9d76f9b2c3b039dab3b3803d5a71bd41",
+      "pid_sem_hex": "ad4cb3a4abbe05116e6ab3e35d53b0f8a253ba21ca327418e188d390b19b3afb",
+      "proof_path": [
+        [
+          "R",
+          "4d18be62984ebd51b54ee0ad572ba42e7d9caf4dc5d63ab909b03bc21b17949c"
+        ],
+        [
+          "L",
+          "99ee703a49be567a5d7fffaa0f970bb76d65b5df23cc0e37f61af17e93792566"
+        ],
+        [
+          "L",
+          "b9e5505341c8757c94f159dde79e2a553a58a0cb98bd731febd7f4af427d9a9c"
+        ],
+        [
+          "R",
+          "6e6b878a80b2723ed9faffc690d251e23f083b4cb761aeb8a44bc83335a07958"
+        ],
+        [
+          "L",
+          "342f0d8cceb6062adf94cd9d87d77724b1be60b40bc5ba58c7b9c6cf02698107"
+        ],
+        [
+          "R",
+          "9ae9c4b011c11d39f79fd1f5f78d6dc7cc8f61f80bae46ef6c3de18e5243dc50"
+        ],
+        [
+          "R",
+          "5eb4dad9c44749c63fa4096e4b0293e072f3a2fef23200d5d50f750e379668b5"
+        ]
+      ],
+      "root_hash": "5673efd330bb772bfa80de486a1d6f0974144c372f9f4d760e40993d22d3ef89",
+      "v_commit_hex": "cdcba657"
+    },
+    {
+      "canonical_bytes_hex": "7b226263223a2242432d303035222c22637572223a22555344222c22656964223a2245512d54494d2d303035222c226d696e6f72223a32353030302c22726566223a6e756c6c2c2274223a313733303030303330303030307d",
+      "case_id": "EQ-TIM-005",
+      "expected_valid": true,
+      "leaf_hash": "4d18be62984ebd51b54ee0ad572ba42e7d9caf4dc5d63ab909b03bc21b17949c",
+      "pid_sem_hex": "ad4cb3a4abbe05116e6ab3e35d53b0f8a253ba21ca327418e188d390b19b3afb",
+      "proof_path": [
+        [
+          "L",
+          "927c34c68654c3eede24582a6b63065b9d76f9b2c3b039dab3b3803d5a71bd41"
+        ],
+        [
+          "L",
+          "99ee703a49be567a5d7fffaa0f970bb76d65b5df23cc0e37f61af17e93792566"
+        ],
+        [
+          "L",
+          "b9e5505341c8757c94f159dde79e2a553a58a0cb98bd731febd7f4af427d9a9c"
+        ],
+        [
+          "R",
+          "6e6b878a80b2723ed9faffc690d251e23f083b4cb761aeb8a44bc83335a07958"
+        ],
+        [
+          "L",
+          "342f0d8cceb6062adf94cd9d87d77724b1be60b40bc5ba58c7b9c6cf02698107"
+        ],
+        [
+          "R",
+          "9ae9c4b011c11d39f79fd1f5f78d6dc7cc8f61f80bae46ef6c3de18e5243dc50"
+        ],
+        [
+          "R",
+          "5eb4dad9c44749c63fa4096e4b0293e072f3a2fef23200d5d50f750e379668b5"
+        ]
+      ],
+      "root_hash": "5673efd330bb772bfa80de486a1d6f0974144c372f9f4d760e40993d22d3ef89",
+      "v_commit_hex": "cdcba657"
+    },
+    {
+      "canonical_bytes_hex": "7b226263223a2242432d303036222c22637572223a22555344222c22656964223a2245512d54494d2d303036222c226d696e6f72223a32353030302c22726566223a6e756c6c2c2274223a313733303030303336303030307d",
+      "case_id": "EQ-TIM-006",
+      "expected_valid": true,
+      "leaf_hash": "2c9a2ecd80433b4923aaf3d76fd2b6951bfaf6b568af33596d8ff113504719d4",
+      "pid_sem_hex": "ad4cb3a4abbe05116e6ab3e35d53b0f8a253ba21ca327418e188d390b19b3afb",
+      "proof_path": [
+        [
+          "R",
+          "bd9997918d95ea430fc4f8f05257583ac69b60e2b9fd48710cea0d8cd3da8129"
+        ],
+        [
+          "R",
+          "e68f78fe7ce44193a79245cf00bd954b9e4c1aa28648cbc46746baa22f02e104"
+        ],
+        [
+          "R",
+          "c274f3be6e478c04406c0e661ab699967a9e2dcd3ded238baad28f8e9612a867"
+        ],
+        [
+          "L",
+          "c7a4d298bad672f52af6d405a4fdf7e55d18ed6217f294c3d043d0a81995f49d"
+        ],
+        [
+          "L",
+          "342f0d8cceb6062adf94cd9d87d77724b1be60b40bc5ba58c7b9c6cf02698107"
+        ],
+        [
+          "R",
+          "9ae9c4b011c11d39f79fd1f5f78d6dc7cc8f61f80bae46ef6c3de18e5243dc50"
+        ],
+        [
+          "R",
+          "5eb4dad9c44749c63fa4096e4b0293e072f3a2fef23200d5d50f750e379668b5"
+        ]
+      ],
+      "root_hash": "5673efd330bb772bfa80de486a1d6f0974144c372f9f4d760e40993d22d3ef89",
+      "v_commit_hex": "cdcba657"
+    },
+    {
+      "canonical_bytes_hex": "7b226263223a2242432d303037222c22637572223a22555344222c22656964223a2245512d54494d2d303037222c226d696e6f72223a32353030302c22726566223a6e756c6c2c2274223a313733303030303432303030307d",
+      "case_id": "EQ-TIM-007",
+      "expected_valid": true,
+      "leaf_hash": "bd9997918d95ea430fc4f8f05257583ac69b60e2b9fd48710cea0d8cd3da8129",
+      "pid_sem_hex": "ad4cb3a4abbe05116e6ab3e35d53b0f8a253ba21ca327418e188d390b19b3afb",
+      "proof_path": [
+        [
+          "L",
+          "2c9a2ecd80433b4923aaf3d76fd2b6951bfaf6b568af33596d8ff113504719d4"
+        ],
+        [
+          "R",
+          "e68f78fe7ce44193a79245cf00bd954b9e4c1aa28648cbc46746baa22f02e104"
+        ],
+        [
+          "R",
+          "c274f3be6e478c04406c0e661ab699967a9e2dcd3ded238baad28f8e9612a867"
+        ],
+        [
+          "L",
+          "c7a4d298bad672f52af6d405a4fdf7e55d18ed6217f294c3d043d0a81995f49d"
+        ],
+        [
+          "L",
+          "342f0d8cceb6062adf94cd9d87d77724b1be60b40bc5ba58c7b9c6cf02698107"
+        ],
+        [
+          "R",
+          "9ae9c4b011c11d39f79fd1f5f78d6dc7cc8f61f80bae46ef6c3de18e5243dc50"
+        ],
+        [
+          "R",
+          "5eb4dad9c44749c63fa4096e4b0293e072f3a2fef23200d5d50f750e379668b5"
+        ]
+      ],
+      "root_hash": "5673efd330bb772bfa80de486a1d6f0974144c372f9f4d760e40993d22d3ef89",
+      "v_commit_hex": "cdcba657"
+    },
+    {
+      "canonical_bytes_hex": "7b226263223a2242432d303038222c22637572223a22555344222c22656964223a2245512d54494d2d303038222c226d696e6f72223a32353030302c22726566223a6e756c6c2c2274223a313733303030303438303030307d",
+      "case_id": "EQ-TIM-008",
+      "expected_valid": true,
+      "leaf_hash": "8bc896b436b172120cc3df1001334f222eed891371692ba97b2c9c3c935daf4a",
+      "pid_sem_hex": "ad4cb3a4abbe05116e6ab3e35d53b0f8a253ba21ca327418e188d390b19b3afb",
+      "proof_path": [
+        [
+          "R",
+          "a3bc853707524d7942403057233e3dc3370ea5db0ac8e20b0d5c7ac7265f90a5"
+        ],
+        [
+          "L",
+          "a3cf231047a3137ea77747a5684d5c96fc64ec23048cf8f2838f81fdb851d892"
+        ],
+        [
+          "R",
+          "c274f3be6e478c04406c0e661ab699967a9e2dcd3ded238baad28f8e9612a867"
+        ],
+        [
+          "L",
+          "c7a4d298bad672f52af6d405a4fdf7e55d18ed6217f294c3d043d0a81995f49d"
+        ],
+        [
+          "L",
+          "342f0d8cceb6062adf94cd9d87d77724b1be60b40bc5ba58c7b9c6cf02698107"
+        ],
+        [
+          "R",
+          "9ae9c4b011c11d39f79fd1f5f78d6dc7cc8f61f80bae46ef6c3de18e5243dc50"
+        ],
+        [
+          "R",
+          "5eb4dad9c44749c63fa4096e4b0293e072f3a2fef23200d5d50f750e379668b5"
+        ]
+      ],
+      "root_hash": "5673efd330bb772bfa80de486a1d6f0974144c372f9f4d760e40993d22d3ef89",
+      "v_commit_hex": "cdcba657"
+    },
+    {
+      "canonical_bytes_hex": "7b226263223a2242432d303039222c22637572223a22555344222c22656964223a2245512d54494d2d303039222c226d696e6f72223a32353030302c22726566223a6e756c6c2c2274223a313733303030303534303030307d",
+      "case_id": "EQ-TIM-009",
+      "expected_valid": true,
+      "leaf_hash": "a3bc853707524d7942403057233e3dc3370ea5db0ac8e20b0d5c7ac7265f90a5",
+      "pid_sem_hex": "ad4cb3a4abbe05116e6ab3e35d53b0f8a253ba21ca327418e188d390b19b3afb",
+      "proof_path": [
+        [
+          "L",
+          "8bc896b436b172120cc3df1001334f222eed891371692ba97b2c9c3c935daf4a"
+        ],
+        [
+          "L",
+          "a3cf231047a3137ea77747a5684d5c96fc64ec23048cf8f2838f81fdb851d892"
+        ],
+        [
+          "R",
+          "c274f3be6e478c04406c0e661ab699967a9e2dcd3ded238baad28f8e9612a867"
+        ],
+        [
+          "L",
+          "c7a4d298bad672f52af6d405a4fdf7e55d18ed6217f294c3d043d0a81995f49d"
+        ],
+        [
+          "L",
+          "342f0d8cceb6062adf94cd9d87d77724b1be60b40bc5ba58c7b9c6cf02698107"
+        ],
+        [
+          "R",
+          "9ae9c4b011c11d39f79fd1f5f78d6dc7cc8f61f80bae46ef6c3de18e5243dc50"
+        ],
+        [
+          "R",
+          "5eb4dad9c44749c63fa4096e4b0293e072f3a2fef23200d5d50f750e379668b5"
+        ]
+      ],
+      "root_hash": "5673efd330bb772bfa80de486a1d6f0974144c372f9f4d760e40993d22d3ef89",
+      "v_commit_hex": "cdcba657"
+    },
+    {
+      "canonical_bytes_hex": "7b226263223a2242432d303130222c22637572223a22555344222c22656964223a2245512d54494d2d303130222c226d696e6f72223a32353030302c22726566223a6e756c6c2c2274223a313733303030303630303030307d",
+      "case_id": "EQ-TIM-010",
+      "expected_valid": true,
+      "leaf_hash": "1557c879be093afe04f1292f1d48515ce7a5b9c5a0fc57f1e2e679a5985b0f4d",
+      "pid_sem_hex": "ad4cb3a4abbe05116e6ab3e35d53b0f8a253ba21ca327418e188d390b19b3afb",
+      "proof_path": [
+        [
+          "R",
+          "e730f00a3e5692ea4e4d125809e782109c7cbf2bce6d8fca2ad080e69b041dc0"
+        ],
+        [
+          "R",
+          "b81e19224e59a9a1931237a757b1df12eb99cf246c4c33a85536d7b2e50f25f0"
+        ],
+        [
+          "L",
+          "c3bffa351ea63c84b7e2df5289b3fbd5cb11bdea7031feae46e4e5771ff4a6f8"
+        ],
+        [
+          "L",
+          "c7a4d298bad672f52af6d405a4fdf7e55d18ed6217f294c3d043d0a81995f49d"
+        ],
+        [
+          "L",
+          "342f0d8cceb6062adf94cd9d87d77724b1be60b40bc5ba58c7b9c6cf02698107"
+        ],
+        [
+          "R",
+          "9ae9c4b011c11d39f79fd1f5f78d6dc7cc8f61f80bae46ef6c3de18e5243dc50"
+        ],
+        [
+          "R",
+          "5eb4dad9c44749c63fa4096e4b0293e072f3a2fef23200d5d50f750e379668b5"
+        ]
+      ],
+      "root_hash": "5673efd330bb772bfa80de486a1d6f0974144c372f9f4d760e40993d22d3ef89",
+      "v_commit_hex": "cdcba657"
+    },
+    {
+      "canonical_bytes_hex": "7b226263223a2242432d303131222c22637572223a22555344222c22656964223a2245512d54494d2d303131222c226d696e6f72223a32353030302c22726566223a6e756c6c2c2274223a313733303030303636303030307d",
+      "case_id": "EQ-TIM-011",
+      "expected_valid": true,
+      "leaf_hash": "e730f00a3e5692ea4e4d125809e782109c7cbf2bce6d8fca2ad080e69b041dc0",
+      "pid_sem_hex": "ad4cb3a4abbe05116e6ab3e35d53b0f8a253ba21ca327418e188d390b19b3afb",
+      "proof_path": [
+        [
+          "L",
+          "1557c879be093afe04f1292f1d48515ce7a5b9c5a0fc57f1e2e679a5985b0f4d"
+        ],
+        [
+          "R",
+          "b81e19224e59a9a1931237a757b1df12eb99cf246c4c33a85536d7b2e50f25f0"
+        ],
+        [
+          "L",
+          "c3bffa351ea63c84b7e2df5289b3fbd5cb11bdea7031feae46e4e5771ff4a6f8"
+        ],
+        [
+          "L",
+          "c7a4d298bad672f52af6d405a4fdf7e55d18ed6217f294c3d043d0a81995f49d"
+        ],
+        [
+          "L",
+          "342f0d8cceb6062adf94cd9d87d77724b1be60b40bc5ba58c7b9c6cf02698107"
+        ],
+        [
+          "R",
+          "9ae9c4b011c11d39f79fd1f5f78d6dc7cc8f61f80bae46ef6c3de18e5243dc50"
+        ],
+        [
+          "R",
+          "5eb4dad9c44749c63fa4096e4b0293e072f3a2fef23200d5d50f750e379668b5"
+        ]
+      ],
+      "root_hash": "5673efd330bb772bfa80de486a1d6f0974144c372f9f4d760e40993d22d3ef89",
+      "v_commit_hex": "cdcba657"
+    },
+    {
+      "canonical_bytes_hex": "7b226263223a2242432d303132222c22637572223a22555344222c22656964223a2245512d54494d2d303132222c226d696e6f72223a32353030302c22726566223a6e756c6c2c2274223a313733303030303732303030307d",
+      "case_id": "EQ-TIM-012",
+      "expected_valid": true,
+      "leaf_hash": "a6c156ed09824b03c3525c8fa78cb4f1629d808b3fc633b95cc521a6a1893ea0",
+      "pid_sem_hex": "ad4cb3a4abbe05116e6ab3e35d53b0f8a253ba21ca327418e188d390b19b3afb",
+      "proof_path": [
+        [
+          "R",
+          "c4f6c7ebdfc5f0877854b1b0c7881641e2f27054cfd3e3c16440fe871d8678e2"
+        ],
+        [
+          "L",
+          "97911f0cb3041a9c1ca88eeabcdd2915935041c29e383e95afaba651c501585f"
+        ],
+        [
+          "L",
+          "c3bffa351ea63c84b7e2df5289b3fbd5cb11bdea7031feae46e4e5771ff4a6f8"
+        ],
+        [
+          "L",
+          "c7a4d298bad672f52af6d405a4fdf7e55d18ed6217f294c3d043d0a81995f49d"
+        ],
+        [
+          "L",
+          "342f0d8cceb6062adf94cd9d87d77724b1be60b40bc5ba58c7b9c6cf02698107"
+        ],
+        [
+          "R",
+          "9ae9c4b011c11d39f79fd1f5f78d6dc7cc8f61f80bae46ef6c3de18e5243dc50"
+        ],
+        [
+          "R",
+          "5eb4dad9c44749c63fa4096e4b0293e072f3a2fef23200d5d50f750e379668b5"
+        ]
+      ],
+      "root_hash": "5673efd330bb772bfa80de486a1d6f0974144c372f9f4d760e40993d22d3ef89",
+      "v_commit_hex": "cdcba657"
+    },
+    {
+      "canonical_bytes_hex": "7b226263223a2242432d303133222c22637572223a22555344222c22656964223a2245512d54494d2d303133222c226d696e6f72223a32353030302c22726566223a6e756c6c2c2274223a313733303030303738303030307d",
+      "case_id": "EQ-TIM-013",
+      "expected_valid": true,
+      "leaf_hash": "c4f6c7ebdfc5f0877854b1b0c7881641e2f27054cfd3e3c16440fe871d8678e2",
+      "pid_sem_hex": "ad4cb3a4abbe05116e6ab3e35d53b0f8a253ba21ca327418e188d390b19b3afb",
+      "proof_path": [
+        [
+          "L",
+          "a6c156ed09824b03c3525c8fa78cb4f1629d808b3fc633b95cc521a6a1893ea0"
+        ],
+        [
+          "L",
+          "97911f0cb3041a9c1ca88eeabcdd2915935041c29e383e95afaba651c501585f"
+        ],
+        [
+          "L",
+          "c3bffa351ea63c84b7e2df5289b3fbd5cb11bdea7031feae46e4e5771ff4a6f8"
+        ],
+        [
+          "L",
+          "c7a4d298bad672f52af6d405a4fdf7e55d18ed6217f294c3d043d0a81995f49d"
+        ],
+        [
+          "L",
+          "342f0d8cceb6062adf94cd9d87d77724b1be60b40bc5ba58c7b9c6cf02698107"
+        ],
+        [
+          "R",
+          "9ae9c4b011c11d39f79fd1f5f78d6dc7cc8f61f80bae46ef6c3de18e5243dc50"
+        ],
+        [
+          "R",
+          "5eb4dad9c44749c63fa4096e4b0293e072f3a2fef23200d5d50f750e379668b5"
+        ]
+      ],
+      "root_hash": "5673efd330bb772bfa80de486a1d6f0974144c372f9f4d760e40993d22d3ef89",
+      "v_commit_hex": "cdcba657"
+    },
+    {
+      "canonical_bytes_hex": "7b226263223a2242432d303134222c22637572223a22555344222c22656964223a2245512d54494d2d303134222c226d696e6f72223a32353030302c22726566223a6e756c6c2c2274223a313733303030303834303030307d",
+      "case_id": "EQ-TIM-014",
+      "expected_valid": true,
+      "leaf_hash": "774226865643c8a4d004a317d0aefee4964f28a96b09ab8b17a84771c81dbe24",
+      "pid_sem_hex": "ad4cb3a4abbe05116e6ab3e35d53b0f8a253ba21ca327418e188d390b19b3afb",
+      "proof_path": [
+        [
+          "R",
+          "423f8dff780d3f8f1c8af8fde543978bd7402d2ddd88ce2e263f21fd4661cae2"
+        ],
+        [
+          "R",
+          "58e350e5105094dc66501ab284000d71521f0e463e41be55f0e7c0e1d759818b"
+        ],
+        [
+          "R",
+          "01839629df2289ff32ff0f17b683550ae44ef25a2d613828f569ec96ab65b07e"
+        ],
+        [
+          "R",
+          "c47f242422c100ef37b61588c57f12ae6eb2780f1655571c652554f60267f983"
+        ],
+        [
+          "R",
+          "a6de8335fcf68b5b6a274e5605ca701c87eda259dea37cefa36179f79bbba3e7"
+        ],
+        [
+          "L",
+          "8b3324d8c581701c3fdbde3609da7e81cc23752c5aafdc35c29fba9713213a55"
+        ],
+        [
+          "R",
+          "5eb4dad9c44749c63fa4096e4b0293e072f3a2fef23200d5d50f750e379668b5"
+        ]
+      ],
+      "root_hash": "5673efd330bb772bfa80de486a1d6f0974144c372f9f4d760e40993d22d3ef89",
+      "v_commit_hex": "cdcba657"
+    },
+    {
+      "canonical_bytes_hex": "7b226263223a2242432d303135222c22637572223a22555344222c22656964223a2245512d54494d2d303135222c226d696e6f72223a32353030302c22726566223a6e756c6c2c2274223a313733303030303930303030307d",
+      "case_id": "EQ-TIM-015",
+      "expected_valid": true,
+      "leaf_hash": "423f8dff780d3f8f1c8af8fde543978bd7402d2ddd88ce2e263f21fd4661cae2",
+      "pid_sem_hex": "ad4cb3a4abbe05116e6ab3e35d53b0f8a253ba21ca327418e188d390b19b3afb",
+      "proof_path": [
+        [
+          "L",
+          "774226865643c8a4d004a317d0aefee4964f28a96b09ab8b17a84771c81dbe24"
+        ],
+        [
+          "R",
+          "58e350e5105094dc66501ab284000d71521f0e463e41be55f0e7c0e1d759818b"
+        ],
+        [
+          "R",
+          "01839629df2289ff32ff0f17b683550ae44ef25a2d613828f569ec96ab65b07e"
+        ],
+        [
+          "R",
+          "c47f242422c100ef37b61588c57f12ae6eb2780f1655571c652554f60267f983"
+        ],
+        [
+          "R",
+          "a6de8335fcf68b5b6a274e5605ca701c87eda259dea37cefa36179f79bbba3e7"
+        ],
+        [
+          "L",
+          "8b3324d8c581701c3fdbde3609da7e81cc23752c5aafdc35c29fba9713213a55"
+        ],
+        [
+          "R",
+          "5eb4dad9c44749c63fa4096e4b0293e072f3a2fef23200d5d50f750e379668b5"
+        ]
+      ],
+      "root_hash": "5673efd330bb772bfa80de486a1d6f0974144c372f9f4d760e40993d22d3ef89",
+      "v_commit_hex": "cdcba657"
+    },
+    {
+      "canonical_bytes_hex": "7b226263223a2242432d303136222c22637572223a22555344222c22656964223a2245512d54494d2d303136222c226d696e6f72223a32353030302c22726566223a6e756c6c2c2274223a313733303030303936303030307d",
+      "case_id": "EQ-TIM-016",
+      "expected_valid": true,
+      "leaf_hash": "8ea11dd63f8934dc67406ab0382e19bda2bb5ff4d73b7a5a022fa1d1a4c39e28",
+      "pid_sem_hex": "ad4cb3a4abbe05116e6ab3e35d53b0f8a253ba21ca327418e188d390b19b3afb",
+      "proof_path": [
+        [
+          "R",
+          "505a8eab91d9e40ed1bac3c4e3078646709a76c2b74c557e74472f8cff21cba1"
+        ],
+        [
+          "L",
+          "5bd98d1d48468a8a194396127f72fb64b4e1da7e814928b1beb45f40b72ae1b2"
+        ],
+        [
+          "R",
+          "01839629df2289ff32ff0f17b683550ae44ef25a2d613828f569ec96ab65b07e"
+        ],
+        [
+          "R",
+          "c47f242422c100ef37b61588c57f12ae6eb2780f1655571c652554f60267f983"
+        ],
+        [
+          "R",
+          "a6de8335fcf68b5b6a274e5605ca701c87eda259dea37cefa36179f79bbba3e7"
+        ],
+        [
+          "L",
+          "8b3324d8c581701c3fdbde3609da7e81cc23752c5aafdc35c29fba9713213a55"
+        ],
+        [
+          "R",
+          "5eb4dad9c44749c63fa4096e4b0293e072f3a2fef23200d5d50f750e379668b5"
+        ]
+      ],
+      "root_hash": "5673efd330bb772bfa80de486a1d6f0974144c372f9f4d760e40993d22d3ef89",
+      "v_commit_hex": "cdcba657"
+    },
+    {
+      "canonical_bytes_hex": "7b226263223a2242432d303137222c22637572223a22555344222c22656964223a2245512d54494d2d303137222c226d696e6f72223a32353030302c22726566223a6e756c6c2c2274223a313733303030313032303030307d",
+      "case_id": "EQ-TIM-017",
+      "expected_valid": true,
+      "leaf_hash": "505a8eab91d9e40ed1bac3c4e3078646709a76c2b74c557e74472f8cff21cba1",
+      "pid_sem_hex": "ad4cb3a4abbe05116e6ab3e35d53b0f8a253ba21ca327418e188d390b19b3afb",
+      "proof_path": [
+        [
+          "L",
+          "8ea11dd63f8934dc67406ab0382e19bda2bb5ff4d73b7a5a022fa1d1a4c39e28"
+        ],
+        [
+          "L",
+          "5bd98d1d48468a8a194396127f72fb64b4e1da7e814928b1beb45f40b72ae1b2"
+        ],
+        [
+          "R",
+          "01839629df2289ff32ff0f17b683550ae44ef25a2d613828f569ec96ab65b07e"
+        ],
+        [
+          "R",
+          "c47f242422c100ef37b61588c57f12ae6eb2780f1655571c652554f60267f983"
+        ],
+        [
+          "R",
+          "a6de8335fcf68b5b6a274e5605ca701c87eda259dea37cefa36179f79bbba3e7"
+        ],
+        [
+          "L",
+          "8b3324d8c581701c3fdbde3609da7e81cc23752c5aafdc35c29fba9713213a55"
+        ],
+        [
+          "R",
+          "5eb4dad9c44749c63fa4096e4b0293e072f3a2fef23200d5d50f750e379668b5"
+        ]
+      ],
+      "root_hash": "5673efd330bb772bfa80de486a1d6f0974144c372f9f4d760e40993d22d3ef89",
+      "v_commit_hex": "cdcba657"
+    },
+    {
+      "canonical_bytes_hex": "7b226263223a224a6f73c3a9222c22637572223a22555344222c22656964223a2245512d554e492d303030222c226d696e6f72223a32353030302c22726566223a6e756c6c2c2274223a313733303030303030303030307d",
+      "case_id": "EQ-UNI-000",
+      "expected_valid": true,
+      "leaf_hash": "7932d2491d3d38196b7b4800021c43d3c7f50130947f06f21d97f25e615a18a1",
+      "pid_sem_hex": "ad4cb3a4abbe05116e6ab3e35d53b0f8a253ba21ca327418e188d390b19b3afb",
+      "proof_path": [
+        [
+          "R",
+          "589e4d9586efdcb5968bc9ebe9ce770d57f7a99a4d56725d6fc95a0f8d4fa99d"
+        ],
+        [
+          "R",
+          "7da33710a703b0efb90c32318559e9a18bd6cd32a358e039826b5c684a1d4e65"
+        ],
+        [
+          "L",
+          "372c1bd83f926b04bc382f570ed7e29042c9221786f0750effa5a42ca8396f49"
+        ],
+        [
+          "R",
+          "c47f242422c100ef37b61588c57f12ae6eb2780f1655571c652554f60267f983"
+        ],
+        [
+          "R",
+          "a6de8335fcf68b5b6a274e5605ca701c87eda259dea37cefa36179f79bbba3e7"
+        ],
+        [
+          "L",
+          "8b3324d8c581701c3fdbde3609da7e81cc23752c5aafdc35c29fba9713213a55"
+        ],
+        [
+          "R",
+          "5eb4dad9c44749c63fa4096e4b0293e072f3a2fef23200d5d50f750e379668b5"
+        ]
+      ],
+      "root_hash": "5673efd330bb772bfa80de486a1d6f0974144c372f9f4d760e40993d22d3ef89",
+      "v_commit_hex": "cdcba657"
+    },
+    {
+      "canonical_bytes_hex": "7b226263223a224a6f73c3a9222c22637572223a22555344222c22656964223a2245512d554e492d303031222c226d696e6f72223a32353030302c22726566223a6e756c6c2c2274223a313733303030303036303030307d",
+      "case_id": "EQ-UNI-001",
+      "expected_valid": true,
+      "leaf_hash": "589e4d9586efdcb5968bc9ebe9ce770d57f7a99a4d56725d6fc95a0f8d4fa99d",
+      "pid_sem_hex": "ad4cb3a4abbe05116e6ab3e35d53b0f8a253ba21ca327418e188d390b19b3afb",
+      "proof_path": [
+        [
+          "L",
+          "7932d2491d3d38196b7b4800021c43d3c7f50130947f06f21d97f25e615a18a1"
+        ],
+        [
+          "R",
+          "7da33710a703b0efb90c32318559e9a18bd6cd32a358e039826b5c684a1d4e65"
+        ],
+        [
+          "L",
+          "372c1bd83f926b04bc382f570ed7e29042c9221786f0750effa5a42ca8396f49"
+        ],
+        [
+          "R",
+          "c47f242422c100ef37b61588c57f12ae6eb2780f1655571c652554f60267f983"
+        ],
+        [
+          "R",
+          "a6de8335fcf68b5b6a274e5605ca701c87eda259dea37cefa36179f79bbba3e7"
+        ],
+        [
+          "L",
+          "8b3324d8c581701c3fdbde3609da7e81cc23752c5aafdc35c29fba9713213a55"
+        ],
+        [
+          "R",
+          "5eb4dad9c44749c63fa4096e4b0293e072f3a2fef23200d5d50f750e379668b5"
+        ]
+      ],
+      "root_hash": "5673efd330bb772bfa80de486a1d6f0974144c372f9f4d760e40993d22d3ef89",
+      "v_commit_hex": "cdcba657"
+    },
+    {
+      "canonical_bytes_hex": "7b226263223a224a6f73c3a9222c22637572223a22555344222c22656964223a2245512d554e492d303032222c226d696e6f72223a32353030302c22726566223a6e756c6c2c2274223a313733303030303132303030307d",
+      "case_id": "EQ-UNI-002",
+      "expected_valid": true,
+      "leaf_hash": "162f842170e218cfaa6bf354a505fbfc78c4074f523e66d2bbee499802246d51",
+      "pid_sem_hex": "ad4cb3a4abbe05116e6ab3e35d53b0f8a253ba21ca327418e188d390b19b3afb",
+      "proof_path": [
+        [
+          "R",
+          "d2bc21a745ef2da1fdb16047b4815b7aa5ac13ad3250f205894ab6aae8c55568"
+        ],
+        [
+          "L",
+          "4a2073e94a8fc439c99a4ae39cbd0647765dc31e164cbf90076ff0f3c3e616e4"
+        ],
+        [
+          "L",
+          "372c1bd83f926b04bc382f570ed7e29042c9221786f0750effa5a42ca8396f49"
+        ],
+        [
+          "R",
+          "c47f242422c100ef37b61588c57f12ae6eb2780f1655571c652554f60267f983"
+        ],
+        [
+          "R",
+          "a6de8335fcf68b5b6a274e5605ca701c87eda259dea37cefa36179f79bbba3e7"
+        ],
+        [
+          "L",
+          "8b3324d8c581701c3fdbde3609da7e81cc23752c5aafdc35c29fba9713213a55"
+        ],
+        [
+          "R",
+          "5eb4dad9c44749c63fa4096e4b0293e072f3a2fef23200d5d50f750e379668b5"
+        ]
+      ],
+      "root_hash": "5673efd330bb772bfa80de486a1d6f0974144c372f9f4d760e40993d22d3ef89",
+      "v_commit_hex": "cdcba657"
+    },
+    {
+      "canonical_bytes_hex": "7b226263223a224a6f73c3a9222c22637572223a22555344222c22656964223a2245512d554e492d303033222c226d696e6f72223a32353030302c22726566223a6e756c6c2c2274223a313733303030303138303030307d",
+      "case_id": "EQ-UNI-003",
+      "expected_valid": true,
+      "leaf_hash": "d2bc21a745ef2da1fdb16047b4815b7aa5ac13ad3250f205894ab6aae8c55568",
+      "pid_sem_hex": "ad4cb3a4abbe05116e6ab3e35d53b0f8a253ba21ca327418e188d390b19b3afb",
+      "proof_path": [
+        [
+          "L",
+          "162f842170e218cfaa6bf354a505fbfc78c4074f523e66d2bbee499802246d51"
+        ],
+        [
+          "L",
+          "4a2073e94a8fc439c99a4ae39cbd0647765dc31e164cbf90076ff0f3c3e616e4"
+        ],
+        [
+          "L",
+          "372c1bd83f926b04bc382f570ed7e29042c9221786f0750effa5a42ca8396f49"
+        ],
+        [
+          "R",
+          "c47f242422c100ef37b61588c57f12ae6eb2780f1655571c652554f60267f983"
+        ],
+        [
+          "R",
+          "a6de8335fcf68b5b6a274e5605ca701c87eda259dea37cefa36179f79bbba3e7"
+        ],
+        [
+          "L",
+          "8b3324d8c581701c3fdbde3609da7e81cc23752c5aafdc35c29fba9713213a55"
+        ],
+        [
+          "R",
+          "5eb4dad9c44749c63fa4096e4b0293e072f3a2fef23200d5d50f750e379668b5"
+        ]
+      ],
+      "root_hash": "5673efd330bb772bfa80de486a1d6f0974144c372f9f4d760e40993d22d3ef89",
+      "v_commit_hex": "cdcba657"
+    },
+    {
+      "canonical_bytes_hex": "7b226263223a224a6f73c3a9222c22637572223a22555344222c22656964223a2245512d554e492d303034222c226d696e6f72223a32353030302c22726566223a6e756c6c2c2274223a313733303030303234303030307d",
+      "case_id": "EQ-UNI-004",
+      "expected_valid": true,
+      "leaf_hash": "1f022a676be2fb5ce99f1c22f68e721b7b90ef62f7531e8526f1b019ede38047",
+      "pid_sem_hex": "ad4cb3a4abbe05116e6ab3e35d53b0f8a253ba21ca327418e188d390b19b3afb",
+      "proof_path": [
+        [
+          "R",
+          "58ca8a0c2e1611c3ecce024353ba0ef53d6553f5eba9e58afcbad9e709f55f42"
+        ],
+        [
+          "R",
+          "2eef69cecb6158b2a22326c4eeca2e505b526d7db41239ba3c8e4f162dfcbd17"
+        ],
+        [
+          "R",
+          "067f513ce296b2e289ec787d72b3aa2f2ef6ba59cd054d05717ef8e677dd70a1"
+        ],
+        [
+          "L",
+          "b4e362f61461a111a598642a50b0962dcde711c1337fe79570f025ba23f3f583"
+        ],
+        [
+          "R",
+          "a6de8335fcf68b5b6a274e5605ca701c87eda259dea37cefa36179f79bbba3e7"
+        ],
+        [
+          "L",
+          "8b3324d8c581701c3fdbde3609da7e81cc23752c5aafdc35c29fba9713213a55"
+        ],
+        [
+          "R",
+          "5eb4dad9c44749c63fa4096e4b0293e072f3a2fef23200d5d50f750e379668b5"
+        ]
+      ],
+      "root_hash": "5673efd330bb772bfa80de486a1d6f0974144c372f9f4d760e40993d22d3ef89",
+      "v_commit_hex": "cdcba657"
+    },
+    {
+      "canonical_bytes_hex": "7b226263223a224a6f73c3a9222c22637572223a22555344222c22656964223a2245512d554e492d303035222c226d696e6f72223a32353030302c22726566223a6e756c6c2c2274223a313733303030303330303030307d",
+      "case_id": "EQ-UNI-005",
+      "expected_valid": true,
+      "leaf_hash": "58ca8a0c2e1611c3ecce024353ba0ef53d6553f5eba9e58afcbad9e709f55f42",
+      "pid_sem_hex": "ad4cb3a4abbe05116e6ab3e35d53b0f8a253ba21ca327418e188d390b19b3afb",
+      "proof_path": [
+        [
+          "L",
+          "1f022a676be2fb5ce99f1c22f68e721b7b90ef62f7531e8526f1b019ede38047"
+        ],
+        [
+          "R",
+          "2eef69cecb6158b2a22326c4eeca2e505b526d7db41239ba3c8e4f162dfcbd17"
+        ],
+        [
+          "R",
+          "067f513ce296b2e289ec787d72b3aa2f2ef6ba59cd054d05717ef8e677dd70a1"
+        ],
+        [
+          "L",
+          "b4e362f61461a111a598642a50b0962dcde711c1337fe79570f025ba23f3f583"
+        ],
+        [
+          "R",
+          "a6de8335fcf68b5b6a274e5605ca701c87eda259dea37cefa36179f79bbba3e7"
+        ],
+        [
+          "L",
+          "8b3324d8c581701c3fdbde3609da7e81cc23752c5aafdc35c29fba9713213a55"
+        ],
+        [
+          "R",
+          "5eb4dad9c44749c63fa4096e4b0293e072f3a2fef23200d5d50f750e379668b5"
+        ]
+      ],
+      "root_hash": "5673efd330bb772bfa80de486a1d6f0974144c372f9f4d760e40993d22d3ef89",
+      "v_commit_hex": "cdcba657"
+    },
+    {
+      "canonical_bytes_hex": "7b226263223a224a6f73c3a9222c22637572223a22555344222c22656964223a2245512d554e492d303036222c226d696e6f72223a32353030302c22726566223a6e756c6c2c2274223a313733303030303336303030307d",
+      "case_id": "EQ-UNI-006",
+      "expected_valid": true,
+      "leaf_hash": "50b1a2b1a2019bdb8fe5e6eb1bc1560a0f94f129b0f7d604f121f989634a206b",
+      "pid_sem_hex": "ad4cb3a4abbe05116e6ab3e35d53b0f8a253ba21ca327418e188d390b19b3afb",
+      "proof_path": [
+        [
+          "R",
+          "0f251390302f440f2c01922cf9ab1184d69aa4dc756e8c2da2e887c6cd9ae164"
+        ],
+        [
+          "L",
+          "d06820afc49c871a15420d3a1451ae250797c3c9ec8c435c08c06fcb8dbfa9d8"
+        ],
+        [
+          "R",
+          "067f513ce296b2e289ec787d72b3aa2f2ef6ba59cd054d05717ef8e677dd70a1"
+        ],
+        [
+          "L",
+          "b4e362f61461a111a598642a50b0962dcde711c1337fe79570f025ba23f3f583"
+        ],
+        [
+          "R",
+          "a6de8335fcf68b5b6a274e5605ca701c87eda259dea37cefa36179f79bbba3e7"
+        ],
+        [
+          "L",
+          "8b3324d8c581701c3fdbde3609da7e81cc23752c5aafdc35c29fba9713213a55"
+        ],
+        [
+          "R",
+          "5eb4dad9c44749c63fa4096e4b0293e072f3a2fef23200d5d50f750e379668b5"
+        ]
+      ],
+      "root_hash": "5673efd330bb772bfa80de486a1d6f0974144c372f9f4d760e40993d22d3ef89",
+      "v_commit_hex": "cdcba657"
+    },
+    {
+      "canonical_bytes_hex": "7b226263223a224a6f73c3a9222c22637572223a22555344222c22656964223a2245512d554e492d303037222c226d696e6f72223a32353030302c22726566223a6e756c6c2c2274223a313733303030303432303030307d",
+      "case_id": "EQ-UNI-007",
+      "expected_valid": true,
+      "leaf_hash": "0f251390302f440f2c01922cf9ab1184d69aa4dc756e8c2da2e887c6cd9ae164",
+      "pid_sem_hex": "ad4cb3a4abbe05116e6ab3e35d53b0f8a253ba21ca327418e188d390b19b3afb",
+      "proof_path": [
+        [
+          "L",
+          "50b1a2b1a2019bdb8fe5e6eb1bc1560a0f94f129b0f7d604f121f989634a206b"
+        ],
+        [
+          "L",
+          "d06820afc49c871a15420d3a1451ae250797c3c9ec8c435c08c06fcb8dbfa9d8"
+        ],
+        [
+          "R",
+          "067f513ce296b2e289ec787d72b3aa2f2ef6ba59cd054d05717ef8e677dd70a1"
+        ],
+        [
+          "L",
+          "b4e362f61461a111a598642a50b0962dcde711c1337fe79570f025ba23f3f583"
+        ],
+        [
+          "R",
+          "a6de8335fcf68b5b6a274e5605ca701c87eda259dea37cefa36179f79bbba3e7"
+        ],
+        [
+          "L",
+          "8b3324d8c581701c3fdbde3609da7e81cc23752c5aafdc35c29fba9713213a55"
+        ],
+        [
+          "R",
+          "5eb4dad9c44749c63fa4096e4b0293e072f3a2fef23200d5d50f750e379668b5"
+        ]
+      ],
+      "root_hash": "5673efd330bb772bfa80de486a1d6f0974144c372f9f4d760e40993d22d3ef89",
+      "v_commit_hex": "cdcba657"
+    },
+    {
+      "canonical_bytes_hex": "7b226263223a224a6f73c3a9222c22637572223a22555344222c22656964223a2245512d554e492d303038222c226d696e6f72223a32353030302c22726566223a6e756c6c2c2274223a313733303030303438303030307d",
+      "case_id": "EQ-UNI-008",
+      "expected_valid": true,
+      "leaf_hash": "213a1ec192cda949a840d13edde4669a0bc3da29ed5a7978aca9dbef5b85eb72",
+      "pid_sem_hex": "ad4cb3a4abbe05116e6ab3e35d53b0f8a253ba21ca327418e188d390b19b3afb",
+      "proof_path": [
+        [
+          "R",
+          "e5ee1bf3ee2e1d720102c48c5f157fa32135e2481d9028cfc324c9c6915564ca"
+        ],
+        [
+          "R",
+          "ab90999f94035581a664eb7b87d02b59582668c692406e99a87d2a3684b3a718"
+        ],
+        [
+          "L",
+          "a3a9f90ea6ac9dadbe9a677412c1aece7b0060b5b8806edda7fd3ccc0f52645f"
+        ],
+        [
+          "L",
+          "b4e362f61461a111a598642a50b0962dcde711c1337fe79570f025ba23f3f583"
+        ],
+        [
+          "R",
+          "a6de8335fcf68b5b6a274e5605ca701c87eda259dea37cefa36179f79bbba3e7"
+        ],
+        [
+          "L",
+          "8b3324d8c581701c3fdbde3609da7e81cc23752c5aafdc35c29fba9713213a55"
+        ],
+        [
+          "R",
+          "5eb4dad9c44749c63fa4096e4b0293e072f3a2fef23200d5d50f750e379668b5"
+        ]
+      ],
+      "root_hash": "5673efd330bb772bfa80de486a1d6f0974144c372f9f4d760e40993d22d3ef89",
+      "v_commit_hex": "cdcba657"
+    },
+    {
+      "canonical_bytes_hex": "7b226263223a224a6f73c3a9222c22637572223a22555344222c22656964223a2245512d554e492d303039222c226d696e6f72223a32353030302c22726566223a6e756c6c2c2274223a313733303030303534303030307d",
+      "case_id": "EQ-UNI-009",
+      "expected_valid": true,
+      "leaf_hash": "e5ee1bf3ee2e1d720102c48c5f157fa32135e2481d9028cfc324c9c6915564ca",
+      "pid_sem_hex": "ad4cb3a4abbe05116e6ab3e35d53b0f8a253ba21ca327418e188d390b19b3afb",
+      "proof_path": [
+        [
+          "L",
+          "213a1ec192cda949a840d13edde4669a0bc3da29ed5a7978aca9dbef5b85eb72"
+        ],
+        [
+          "R",
+          "ab90999f94035581a664eb7b87d02b59582668c692406e99a87d2a3684b3a718"
+        ],
+        [
+          "L",
+          "a3a9f90ea6ac9dadbe9a677412c1aece7b0060b5b8806edda7fd3ccc0f52645f"
+        ],
+        [
+          "L",
+          "b4e362f61461a111a598642a50b0962dcde711c1337fe79570f025ba23f3f583"
+        ],
+        [
+          "R",
+          "a6de8335fcf68b5b6a274e5605ca701c87eda259dea37cefa36179f79bbba3e7"
+        ],
+        [
+          "L",
+          "8b3324d8c581701c3fdbde3609da7e81cc23752c5aafdc35c29fba9713213a55"
+        ],
+        [
+          "R",
+          "5eb4dad9c44749c63fa4096e4b0293e072f3a2fef23200d5d50f750e379668b5"
+        ]
+      ],
+      "root_hash": "5673efd330bb772bfa80de486a1d6f0974144c372f9f4d760e40993d22d3ef89",
+      "v_commit_hex": "cdcba657"
+    },
+    {
+      "canonical_bytes_hex": "7b226263223a224a6f73c3a9222c22637572223a22555344222c22656964223a2245512d554e492d303130222c226d696e6f72223a32353030302c22726566223a6e756c6c2c2274223a313733303030303630303030307d",
+      "case_id": "EQ-UNI-010",
+      "expected_valid": true,
+      "leaf_hash": "44ffe9ba80b8160a865ba8653f70f3fcc73935d37030fb9d4856b20013788b9e",
+      "pid_sem_hex": "ad4cb3a4abbe05116e6ab3e35d53b0f8a253ba21ca327418e188d390b19b3afb",
+      "proof_path": [
+        [
+          "R",
+          "eb9841f60a5021f34d5aaf490d5df706e8a0f5c8b04ec339faba08e648e0e9b9"
+        ],
+        [
+          "L",
+          "1abef86a844af8b16997c1db469bb05a96a66edaa24a08071744e2d5e929307b"
+        ],
+        [
+          "L",
+          "a3a9f90ea6ac9dadbe9a677412c1aece7b0060b5b8806edda7fd3ccc0f52645f"
+        ],
+        [
+          "L",
+          "b4e362f61461a111a598642a50b0962dcde711c1337fe79570f025ba23f3f583"
+        ],
+        [
+          "R",
+          "a6de8335fcf68b5b6a274e5605ca701c87eda259dea37cefa36179f79bbba3e7"
+        ],
+        [
+          "L",
+          "8b3324d8c581701c3fdbde3609da7e81cc23752c5aafdc35c29fba9713213a55"
+        ],
+        [
+          "R",
+          "5eb4dad9c44749c63fa4096e4b0293e072f3a2fef23200d5d50f750e379668b5"
+        ]
+      ],
+      "root_hash": "5673efd330bb772bfa80de486a1d6f0974144c372f9f4d760e40993d22d3ef89",
+      "v_commit_hex": "cdcba657"
+    },
+    {
+      "canonical_bytes_hex": "7b226263223a224a6f73c3a9222c22637572223a22555344222c22656964223a2245512d554e492d303131222c226d696e6f72223a32353030302c22726566223a6e756c6c2c2274223a313733303030303636303030307d",
+      "case_id": "EQ-UNI-011",
+      "expected_valid": true,
+      "leaf_hash": "eb9841f60a5021f34d5aaf490d5df706e8a0f5c8b04ec339faba08e648e0e9b9",
+      "pid_sem_hex": "ad4cb3a4abbe05116e6ab3e35d53b0f8a253ba21ca327418e188d390b19b3afb",
+      "proof_path": [
+        [
+          "L",
+          "44ffe9ba80b8160a865ba8653f70f3fcc73935d37030fb9d4856b20013788b9e"
+        ],
+        [
+          "L",
+          "1abef86a844af8b16997c1db469bb05a96a66edaa24a08071744e2d5e929307b"
+        ],
+        [
+          "L",
+          "a3a9f90ea6ac9dadbe9a677412c1aece7b0060b5b8806edda7fd3ccc0f52645f"
+        ],
+        [
+          "L",
+          "b4e362f61461a111a598642a50b0962dcde711c1337fe79570f025ba23f3f583"
+        ],
+        [
+          "R",
+          "a6de8335fcf68b5b6a274e5605ca701c87eda259dea37cefa36179f79bbba3e7"
+        ],
+        [
+          "L",
+          "8b3324d8c581701c3fdbde3609da7e81cc23752c5aafdc35c29fba9713213a55"
+        ],
+        [
+          "R",
+          "5eb4dad9c44749c63fa4096e4b0293e072f3a2fef23200d5d50f750e379668b5"
+        ]
+      ],
+      "root_hash": "5673efd330bb772bfa80de486a1d6f0974144c372f9f4d760e40993d22d3ef89",
+      "v_commit_hex": "cdcba657"
+    },
+    {
+      "canonical_bytes_hex": "7b226263223a224a6f73c3a9222c22637572223a22555344222c22656964223a2245512d554e492d303132222c226d696e6f72223a32353030302c22726566223a6e756c6c2c2274223a313733303030303732303030307d",
+      "case_id": "EQ-UNI-012",
+      "expected_valid": true,
+      "leaf_hash": "ffab4c2e2956c9300af0de0697f91f1e4ed4b35ac0cdad1f8f40f8acbb65487d",
+      "pid_sem_hex": "ad4cb3a4abbe05116e6ab3e35d53b0f8a253ba21ca327418e188d390b19b3afb",
+      "proof_path": [
+        [
+          "R",
+          "921455f3a758c61a178cd4ac8bfb28838f75e0f0166c9f8a8e542712e9d38164"
+        ],
+        [
+          "R",
+          "edf826aaf7798ea87ce7bf6fdb1083c93f6b691b4741f38aaf6c2a65cdce994d"
+        ],
+        [
+          "R",
+          "ca8b0ca2c6be3a48e88d28ced2961bbfe822e3a1ba132e2baded9bf169cc4f0b"
+        ],
+        [
+          "R",
+          "be8b8340cd18991a63127680a4915c9943ea00b78bf026db44d4e88263c71ebf"
+        ],
+        [
+          "L",
+          "f2bd22002567139736df16f18152e73fdf5278e13342bc60cfdfdcb735fdb0b4"
+        ],
+        [
+          "L",
+          "8b3324d8c581701c3fdbde3609da7e81cc23752c5aafdc35c29fba9713213a55"
+        ],
+        [
+          "R",
+          "5eb4dad9c44749c63fa4096e4b0293e072f3a2fef23200d5d50f750e379668b5"
+        ]
+      ],
+      "root_hash": "5673efd330bb772bfa80de486a1d6f0974144c372f9f4d760e40993d22d3ef89",
+      "v_commit_hex": "cdcba657"
+    },
+    {
+      "canonical_bytes_hex": "7b226263223a224a6f73c3a9222c22637572223a22555344222c22656964223a2245512d554e492d303133222c226d696e6f72223a32353030302c22726566223a6e756c6c2c2274223a313733303030303738303030307d",
+      "case_id": "EQ-UNI-013",
+      "expected_valid": true,
+      "leaf_hash": "921455f3a758c61a178cd4ac8bfb28838f75e0f0166c9f8a8e542712e9d38164",
+      "pid_sem_hex": "ad4cb3a4abbe05116e6ab3e35d53b0f8a253ba21ca327418e188d390b19b3afb",
+      "proof_path": [
+        [
+          "L",
+          "ffab4c2e2956c9300af0de0697f91f1e4ed4b35ac0cdad1f8f40f8acbb65487d"
+        ],
+        [
+          "R",
+          "edf826aaf7798ea87ce7bf6fdb1083c93f6b691b4741f38aaf6c2a65cdce994d"
+        ],
+        [
+          "R",
+          "ca8b0ca2c6be3a48e88d28ced2961bbfe822e3a1ba132e2baded9bf169cc4f0b"
+        ],
+        [
+          "R",
+          "be8b8340cd18991a63127680a4915c9943ea00b78bf026db44d4e88263c71ebf"
+        ],
+        [
+          "L",
+          "f2bd22002567139736df16f18152e73fdf5278e13342bc60cfdfdcb735fdb0b4"
+        ],
+        [
+          "L",
+          "8b3324d8c581701c3fdbde3609da7e81cc23752c5aafdc35c29fba9713213a55"
+        ],
+        [
+          "R",
+          "5eb4dad9c44749c63fa4096e4b0293e072f3a2fef23200d5d50f750e379668b5"
+        ]
+      ],
+      "root_hash": "5673efd330bb772bfa80de486a1d6f0974144c372f9f4d760e40993d22d3ef89",
+      "v_commit_hex": "cdcba657"
+    },
+    {
+      "canonical_bytes_hex": "7b226263223a2242432d303030222c22637572223a22555344222c22656964223a2245512d414d4f2d303030222c226d696e6f72223a32353030302c22726566223a6e756c6c2c2274223a313733303030303030303030307d",
+      "case_id": "PM-00",
+      "expected_valid": true,
+      "leaf_hash": "daeeb6ba82fb5b836e3a35cb0da1a63895b2bd6b081d9a7112d8d82a27869da5",
+      "pid_sem_hex": "ad4cb3a4abbe05116e6ab3e35d53b0f8a253ba21ca327418e188d390b19b3afb",
+      "proof_path": [
+        [
+          "R",
+          "ec4cafe832f9fd5a4a0e7a50cad48984b0d98a9d1b18e3eaffe7d66f858e90c2"
+        ],
+        [
+          "L",
+          "7887c2efed6dc04f5699448d4f60967220126623b5c0858efc97669dea414066"
+        ],
+        [
+          "R",
+          "ca8b0ca2c6be3a48e88d28ced2961bbfe822e3a1ba132e2baded9bf169cc4f0b"
+        ],
+        [
+          "R",
+          "be8b8340cd18991a63127680a4915c9943ea00b78bf026db44d4e88263c71ebf"
+        ],
+        [
+          "L",
+          "f2bd22002567139736df16f18152e73fdf5278e13342bc60cfdfdcb735fdb0b4"
+        ],
+        [
+          "L",
+          "8b3324d8c581701c3fdbde3609da7e81cc23752c5aafdc35c29fba9713213a55"
+        ],
+        [
+          "R",
+          "5eb4dad9c44749c63fa4096e4b0293e072f3a2fef23200d5d50f750e379668b5"
+        ]
+      ],
+      "root_hash": "5673efd330bb772bfa80de486a1d6f0974144c372f9f4d760e40993d22d3ef89",
+      "v_commit_hex": "cdcba657"
+    },
+    {
+      "canonical_bytes_hex": "7b226263223a2242432d303031222c22637572223a22555344222c22656964223a2245512d414d4f2d303031222c226d696e6f72223a32353030302c22726566223a6e756c6c2c2274223a313733303030303036303030307d",
+      "case_id": "PM-01",
+      "expected_valid": true,
+      "leaf_hash": "ec4cafe832f9fd5a4a0e7a50cad48984b0d98a9d1b18e3eaffe7d66f858e90c2",
+      "pid_sem_hex": "ad4cb3a4abbe05116e6ab3e35d53b0f8a253ba21ca327418e188d390b19b3afb",
+      "proof_path": [
+        [
+          "L",
+          "daeeb6ba82fb5b836e3a35cb0da1a63895b2bd6b081d9a7112d8d82a27869da5"
+        ],
+        [
+          "L",
+          "7887c2efed6dc04f5699448d4f60967220126623b5c0858efc97669dea414066"
+        ],
+        [
+          "R",
+          "ca8b0ca2c6be3a48e88d28ced2961bbfe822e3a1ba132e2baded9bf169cc4f0b"
+        ],
+        [
+          "R",
+          "be8b8340cd18991a63127680a4915c9943ea00b78bf026db44d4e88263c71ebf"
+        ],
+        [
+          "L",
+          "f2bd22002567139736df16f18152e73fdf5278e13342bc60cfdfdcb735fdb0b4"
+        ],
+        [
+          "L",
+          "8b3324d8c581701c3fdbde3609da7e81cc23752c5aafdc35c29fba9713213a55"
+        ],
+        [
+          "R",
+          "5eb4dad9c44749c63fa4096e4b0293e072f3a2fef23200d5d50f750e379668b5"
+        ]
+      ],
+      "root_hash": "5673efd330bb772bfa80de486a1d6f0974144c372f9f4d760e40993d22d3ef89",
+      "v_commit_hex": "cdcba657"
+    },
+    {
+      "canonical_bytes_hex": "7b226263223a2242432d303032222c22637572223a22555344222c22656964223a2245512d414d4f2d303032222c226d696e6f72223a32353030302c22726566223a6e756c6c2c2274223a313733303030303132303030307d",
+      "case_id": "PM-02",
+      "expected_valid": true,
+      "leaf_hash": "0b30c1cd7491d63b5b004b9f0f53bc3554889768912285c896db35333ac78ae7",
+      "pid_sem_hex": "ad4cb3a4abbe05116e6ab3e35d53b0f8a253ba21ca327418e188d390b19b3afb",
+      "proof_path": [
+        [
+          "R",
+          "f5e1d73dfc8d00a914d72be0443bdf502a02fc212919b4ecf5ad566fb02c8ce8"
+        ],
+        [
+          "R",
+          "8fcf64502c1324458a5142aeeeb0dee823b8376677b774005e0dbd520a37a4c2"
+        ],
+        [
+          "L",
+          "a1aacce3b418da5af090cb6190325929ba3783ba209dae57770d66453fc57d86"
+        ],
+        [
+          "R",
+          "be8b8340cd18991a63127680a4915c9943ea00b78bf026db44d4e88263c71ebf"
+        ],
+        [
+          "L",
+          "f2bd22002567139736df16f18152e73fdf5278e13342bc60cfdfdcb735fdb0b4"
+        ],
+        [
+          "L",
+          "8b3324d8c581701c3fdbde3609da7e81cc23752c5aafdc35c29fba9713213a55"
+        ],
+        [
+          "R",
+          "5eb4dad9c44749c63fa4096e4b0293e072f3a2fef23200d5d50f750e379668b5"
+        ]
+      ],
+      "root_hash": "5673efd330bb772bfa80de486a1d6f0974144c372f9f4d760e40993d22d3ef89",
+      "v_commit_hex": "cdcba657"
+    },
+    {
+      "canonical_bytes_hex": "7b226263223a2242432d303033222c22637572223a22555344222c22656964223a2245512d414d4f2d303033222c226d696e6f72223a32353030302c22726566223a6e756c6c2c2274223a313733303030303138303030307d",
+      "case_id": "PM-03",
+      "expected_valid": true,
+      "leaf_hash": "f5e1d73dfc8d00a914d72be0443bdf502a02fc212919b4ecf5ad566fb02c8ce8",
+      "pid_sem_hex": "ad4cb3a4abbe05116e6ab3e35d53b0f8a253ba21ca327418e188d390b19b3afb",
+      "proof_path": [
+        [
+          "L",
+          "0b30c1cd7491d63b5b004b9f0f53bc3554889768912285c896db35333ac78ae7"
+        ],
+        [
+          "R",
+          "8fcf64502c1324458a5142aeeeb0dee823b8376677b774005e0dbd520a37a4c2"
+        ],
+        [
+          "L",
+          "a1aacce3b418da5af090cb6190325929ba3783ba209dae57770d66453fc57d86"
+        ],
+        [
+          "R",
+          "be8b8340cd18991a63127680a4915c9943ea00b78bf026db44d4e88263c71ebf"
+        ],
+        [
+          "L",
+          "f2bd22002567139736df16f18152e73fdf5278e13342bc60cfdfdcb735fdb0b4"
+        ],
+        [
+          "L",
+          "8b3324d8c581701c3fdbde3609da7e81cc23752c5aafdc35c29fba9713213a55"
+        ],
+        [
+          "R",
+          "5eb4dad9c44749c63fa4096e4b0293e072f3a2fef23200d5d50f750e379668b5"
+        ]
+      ],
+      "root_hash": "5673efd330bb772bfa80de486a1d6f0974144c372f9f4d760e40993d22d3ef89",
+      "v_commit_hex": "cdcba657"
+    },
+    {
+      "canonical_bytes_hex": "7b226263223a2242432d303034222c22637572223a22555344222c22656964223a2245512d414d4f2d303034222c226d696e6f72223a32353030302c22726566223a6e756c6c2c2274223a313733303030303234303030307d",
+      "case_id": "PM-04",
+      "expected_valid": true,
+      "leaf_hash": "3b0cc97ba2be485b165a26d3c9906ba43284fe1bf02495def32e48fd1410f018",
+      "pid_sem_hex": "ad4cb3a4abbe05116e6ab3e35d53b0f8a253ba21ca327418e188d390b19b3afb",
+      "proof_path": [
+        [
+          "R",
+          "dd0131b69b4a5279b020c64f0c7c2c9008a0042923cc15a76d21b3a440806480"
+        ],
+        [
+          "L",
+          "e3e7d54b8b920d79a7e25cacc48788bbae900db12cf231bb9e399e3ab6b70376"
+        ],
+        [
+          "L",
+          "a1aacce3b418da5af090cb6190325929ba3783ba209dae57770d66453fc57d86"
+        ],
+        [
+          "R",
+          "be8b8340cd18991a63127680a4915c9943ea00b78bf026db44d4e88263c71ebf"
+        ],
+        [
+          "L",
+          "f2bd22002567139736df16f18152e73fdf5278e13342bc60cfdfdcb735fdb0b4"
+        ],
+        [
+          "L",
+          "8b3324d8c581701c3fdbde3609da7e81cc23752c5aafdc35c29fba9713213a55"
+        ],
+        [
+          "R",
+          "5eb4dad9c44749c63fa4096e4b0293e072f3a2fef23200d5d50f750e379668b5"
+        ]
+      ],
+      "root_hash": "5673efd330bb772bfa80de486a1d6f0974144c372f9f4d760e40993d22d3ef89",
+      "v_commit_hex": "cdcba657"
+    },
+    {
+      "canonical_bytes_hex": "7b226263223a2242432d303035222c22637572223a22555344222c22656964223a2245512d414d4f2d303035222c226d696e6f72223a32353030302c22726566223a6e756c6c2c2274223a313733303030303330303030307d",
+      "case_id": "PM-05",
+      "expected_valid": true,
+      "leaf_hash": "dd0131b69b4a5279b020c64f0c7c2c9008a0042923cc15a76d21b3a440806480",
+      "pid_sem_hex": "ad4cb3a4abbe05116e6ab3e35d53b0f8a253ba21ca327418e188d390b19b3afb",
+      "proof_path": [
+        [
+          "L",
+          "3b0cc97ba2be485b165a26d3c9906ba43284fe1bf02495def32e48fd1410f018"
+        ],
+        [
+          "L",
+          "e3e7d54b8b920d79a7e25cacc48788bbae900db12cf231bb9e399e3ab6b70376"
+        ],
+        [
+          "L",
+          "a1aacce3b418da5af090cb6190325929ba3783ba209dae57770d66453fc57d86"
+        ],
+        [
+          "R",
+          "be8b8340cd18991a63127680a4915c9943ea00b78bf026db44d4e88263c71ebf"
+        ],
+        [
+          "L",
+          "f2bd22002567139736df16f18152e73fdf5278e13342bc60cfdfdcb735fdb0b4"
+        ],
+        [
+          "L",
+          "8b3324d8c581701c3fdbde3609da7e81cc23752c5aafdc35c29fba9713213a55"
+        ],
+        [
+          "R",
+          "5eb4dad9c44749c63fa4096e4b0293e072f3a2fef23200d5d50f750e379668b5"
+        ]
+      ],
+      "root_hash": "5673efd330bb772bfa80de486a1d6f0974144c372f9f4d760e40993d22d3ef89",
+      "v_commit_hex": "cdcba657"
+    },
+    {
+      "canonical_bytes_hex": "7b226263223a2242432d303036222c22637572223a22555344222c22656964223a2245512d414d4f2d303036222c226d696e6f72223a32353030302c22726566223a6e756c6c2c2274223a313733303030303336303030307d",
+      "case_id": "PM-06",
+      "expected_valid": true,
+      "leaf_hash": "1248ef2ed0d736c68a1771004f8b9f0c7d1e8e09e977a0cd74526817eaa99eb2",
+      "pid_sem_hex": "ad4cb3a4abbe05116e6ab3e35d53b0f8a253ba21ca327418e188d390b19b3afb",
+      "proof_path": [
+        [
+          "R",
+          "8ca1836adc0f00e5b87648639664f97be6b4a9f8972f44325ab5106b232787cf"
+        ],
+        [
+          "R",
+          "edfe2eb4581d524b4f2e14423222b00b54a1ac07df69aee78fb6d66b16677ff5"
+        ],
+        [
+          "R",
+          "01839629df2289ff32ff0f17b683550ae44ef25a2d613828f569ec96ab65b07e"
+        ],
+        [
+          "L",
+          "49939246c09ee7a4e2ecc098aced044f776d6a1ba06bb4777acd74c61b93bcb3"
+        ],
+        [
+          "L",
+          "f2bd22002567139736df16f18152e73fdf5278e13342bc60cfdfdcb735fdb0b4"
+        ],
+        [
+          "L",
+          "8b3324d8c581701c3fdbde3609da7e81cc23752c5aafdc35c29fba9713213a55"
+        ],
+        [
+          "R",
+          "5eb4dad9c44749c63fa4096e4b0293e072f3a2fef23200d5d50f750e379668b5"
+        ]
+      ],
+      "root_hash": "5673efd330bb772bfa80de486a1d6f0974144c372f9f4d760e40993d22d3ef89",
+      "v_commit_hex": "cdcba657"
+    },
+    {
+      "canonical_bytes_hex": "7b226263223a2242432d303037222c22637572223a22555344222c22656964223a2245512d414d4f2d303037222c226d696e6f72223a32353030302c22726566223a6e756c6c2c2274223a313733303030303432303030307d",
+      "case_id": "PM-07",
+      "expected_valid": true,
+      "leaf_hash": "8ca1836adc0f00e5b87648639664f97be6b4a9f8972f44325ab5106b232787cf",
+      "pid_sem_hex": "ad4cb3a4abbe05116e6ab3e35d53b0f8a253ba21ca327418e188d390b19b3afb",
+      "proof_path": [
+        [
+          "L",
+          "1248ef2ed0d736c68a1771004f8b9f0c7d1e8e09e977a0cd74526817eaa99eb2"
+        ],
+        [
+          "R",
+          "edfe2eb4581d524b4f2e14423222b00b54a1ac07df69aee78fb6d66b16677ff5"
+        ],
+        [
+          "R",
+          "01839629df2289ff32ff0f17b683550ae44ef25a2d613828f569ec96ab65b07e"
+        ],
+        [
+          "L",
+          "49939246c09ee7a4e2ecc098aced044f776d6a1ba06bb4777acd74c61b93bcb3"
+        ],
+        [
+          "L",
+          "f2bd22002567139736df16f18152e73fdf5278e13342bc60cfdfdcb735fdb0b4"
+        ],
+        [
+          "L",
+          "8b3324d8c581701c3fdbde3609da7e81cc23752c5aafdc35c29fba9713213a55"
+        ],
+        [
+          "R",
+          "5eb4dad9c44749c63fa4096e4b0293e072f3a2fef23200d5d50f750e379668b5"
+        ]
+      ],
+      "root_hash": "5673efd330bb772bfa80de486a1d6f0974144c372f9f4d760e40993d22d3ef89",
+      "v_commit_hex": "cdcba657"
+    },
+    {
+      "canonical_bytes_hex": "7b226263223a2242432d303038222c22637572223a22555344222c22656964223a2245512d414d4f2d303038222c226d696e6f72223a32353030302c22726566223a6e756c6c2c2274223a313733303030303438303030307d",
+      "case_id": "PM-08",
+      "expected_valid": true,
+      "leaf_hash": "b6c5305ea5f06fd66b48da73709390d5bab655d6bf7acaa5beaf4972cb272e07",
+      "pid_sem_hex": "ad4cb3a4abbe05116e6ab3e35d53b0f8a253ba21ca327418e188d390b19b3afb",
+      "proof_path": [
+        [
+          "R",
+          "f6b1152606acee8e2402589d97201029b0723ad23b343f603914d2ab65636203"
+        ],
+        [
+          "L",
+          "47304e4ad4ba4fb6491bc03b0229208e33a141656f06ac92ada999d851772f54"
+        ],
+        [
+          "R",
+          "01839629df2289ff32ff0f17b683550ae44ef25a2d613828f569ec96ab65b07e"
+        ],
+        [
+          "L",
+          "49939246c09ee7a4e2ecc098aced044f776d6a1ba06bb4777acd74c61b93bcb3"
+        ],
+        [
+          "L",
+          "f2bd22002567139736df16f18152e73fdf5278e13342bc60cfdfdcb735fdb0b4"
+        ],
+        [
+          "L",
+          "8b3324d8c581701c3fdbde3609da7e81cc23752c5aafdc35c29fba9713213a55"
+        ],
+        [
+          "R",
+          "5eb4dad9c44749c63fa4096e4b0293e072f3a2fef23200d5d50f750e379668b5"
+        ]
+      ],
+      "root_hash": "5673efd330bb772bfa80de486a1d6f0974144c372f9f4d760e40993d22d3ef89",
+      "v_commit_hex": "cdcba657"
+    },
+    {
+      "canonical_bytes_hex": "7b226263223a2242432d303039222c22637572223a22555344222c22656964223a2245512d414d4f2d303039222c226d696e6f72223a32353030302c22726566223a6e756c6c2c2274223a313733303030303534303030307d",
+      "case_id": "PM-09",
+      "expected_valid": true,
+      "leaf_hash": "f6b1152606acee8e2402589d97201029b0723ad23b343f603914d2ab65636203",
+      "pid_sem_hex": "ad4cb3a4abbe05116e6ab3e35d53b0f8a253ba21ca327418e188d390b19b3afb",
+      "proof_path": [
+        [
+          "L",
+          "b6c5305ea5f06fd66b48da73709390d5bab655d6bf7acaa5beaf4972cb272e07"
+        ],
+        [
+          "L",
+          "47304e4ad4ba4fb6491bc03b0229208e33a141656f06ac92ada999d851772f54"
+        ],
+        [
+          "R",
+          "01839629df2289ff32ff0f17b683550ae44ef25a2d613828f569ec96ab65b07e"
+        ],
+        [
+          "L",
+          "49939246c09ee7a4e2ecc098aced044f776d6a1ba06bb4777acd74c61b93bcb3"
+        ],
+        [
+          "L",
+          "f2bd22002567139736df16f18152e73fdf5278e13342bc60cfdfdcb735fdb0b4"
+        ],
+        [
+          "L",
+          "8b3324d8c581701c3fdbde3609da7e81cc23752c5aafdc35c29fba9713213a55"
+        ],
+        [
+          "R",
+          "5eb4dad9c44749c63fa4096e4b0293e072f3a2fef23200d5d50f750e379668b5"
+        ]
+      ],
+      "root_hash": "5673efd330bb772bfa80de486a1d6f0974144c372f9f4d760e40993d22d3ef89",
+      "v_commit_hex": "cdcba657"
+    },
+    {
+      "canonical_bytes_hex": "7b226263223a224a6f73c3a9222c22637572223a22555344222c22656964223a2245512d554e492d303030222c226d696e6f72223a32353030302c22726566223a6e756c6c2c2274223a313733303030303030303030307d",
+      "case_id": "RG-00",
+      "expected_valid": true,
+      "leaf_hash": "7932d2491d3d38196b7b4800021c43d3c7f50130947f06f21d97f25e615a18a1",
+      "pid_sem_hex": "ad4cb3a4abbe05116e6ab3e35d53b0f8a253ba21ca327418e188d390b19b3afb",
+      "proof_path": [
+        [
+          "R",
+          "589e4d9586efdcb5968bc9ebe9ce770d57f7a99a4d56725d6fc95a0f8d4fa99d"
+        ],
+        [
+          "R",
+          "7da33710a703b0efb90c32318559e9a18bd6cd32a358e039826b5c684a1d4e65"
+        ],
+        [
+          "L",
+          "227a37cb11a5a183d6123b516efc355b4e76eb278d8998e61f9a47fe2abb064b"
+        ],
+        [
+          "L",
+          "49939246c09ee7a4e2ecc098aced044f776d6a1ba06bb4777acd74c61b93bcb3"
+        ],
+        [
+          "L",
+          "f2bd22002567139736df16f18152e73fdf5278e13342bc60cfdfdcb735fdb0b4"
+        ],
+        [
+          "L",
+          "8b3324d8c581701c3fdbde3609da7e81cc23752c5aafdc35c29fba9713213a55"
+        ],
+        [
+          "R",
+          "5eb4dad9c44749c63fa4096e4b0293e072f3a2fef23200d5d50f750e379668b5"
+        ]
+      ],
+      "root_hash": "5673efd330bb772bfa80de486a1d6f0974144c372f9f4d760e40993d22d3ef89",
+      "v_commit_hex": "cdcba657"
+    },
+    {
+      "canonical_bytes_hex": "7b226263223a224a6f73c3a9222c22637572223a22555344222c22656964223a2245512d554e492d303031222c226d696e6f72223a32353030302c22726566223a6e756c6c2c2274223a313733303030303036303030307d",
+      "case_id": "RG-01",
+      "expected_valid": true,
+      "leaf_hash": "589e4d9586efdcb5968bc9ebe9ce770d57f7a99a4d56725d6fc95a0f8d4fa99d",
+      "pid_sem_hex": "ad4cb3a4abbe05116e6ab3e35d53b0f8a253ba21ca327418e188d390b19b3afb",
+      "proof_path": [
+        [
+          "L",
+          "7932d2491d3d38196b7b4800021c43d3c7f50130947f06f21d97f25e615a18a1"
+        ],
+        [
+          "R",
+          "7da33710a703b0efb90c32318559e9a18bd6cd32a358e039826b5c684a1d4e65"
+        ],
+        [
+          "L",
+          "227a37cb11a5a183d6123b516efc355b4e76eb278d8998e61f9a47fe2abb064b"
+        ],
+        [
+          "L",
+          "49939246c09ee7a4e2ecc098aced044f776d6a1ba06bb4777acd74c61b93bcb3"
+        ],
+        [
+          "L",
+          "f2bd22002567139736df16f18152e73fdf5278e13342bc60cfdfdcb735fdb0b4"
+        ],
+        [
+          "L",
+          "8b3324d8c581701c3fdbde3609da7e81cc23752c5aafdc35c29fba9713213a55"
+        ],
+        [
+          "R",
+          "5eb4dad9c44749c63fa4096e4b0293e072f3a2fef23200d5d50f750e379668b5"
+        ]
+      ],
+      "root_hash": "5673efd330bb772bfa80de486a1d6f0974144c372f9f4d760e40993d22d3ef89",
+      "v_commit_hex": "cdcba657"
+    },
+    {
+      "canonical_bytes_hex": "7b226263223a224a6f73c3a9222c22637572223a22555344222c22656964223a2245512d554e492d303032222c226d696e6f72223a32353030302c22726566223a6e756c6c2c2274223a313733303030303132303030307d",
+      "case_id": "RG-02",
+      "expected_valid": true,
+      "leaf_hash": "162f842170e218cfaa6bf354a505fbfc78c4074f523e66d2bbee499802246d51",
+      "pid_sem_hex": "ad4cb3a4abbe05116e6ab3e35d53b0f8a253ba21ca327418e188d390b19b3afb",
+      "proof_path": [
+        [
+          "R",
+          "d2bc21a745ef2da1fdb16047b4815b7aa5ac13ad3250f205894ab6aae8c55568"
+        ],
+        [
+          "L",
+          "4a2073e94a8fc439c99a4ae39cbd0647765dc31e164cbf90076ff0f3c3e616e4"
+        ],
+        [
+          "L",
+          "227a37cb11a5a183d6123b516efc355b4e76eb278d8998e61f9a47fe2abb064b"
+        ],
+        [
+          "L",
+          "49939246c09ee7a4e2ecc098aced044f776d6a1ba06bb4777acd74c61b93bcb3"
+        ],
+        [
+          "L",
+          "f2bd22002567139736df16f18152e73fdf5278e13342bc60cfdfdcb735fdb0b4"
+        ],
+        [
+          "L",
+          "8b3324d8c581701c3fdbde3609da7e81cc23752c5aafdc35c29fba9713213a55"
+        ],
+        [
+          "R",
+          "5eb4dad9c44749c63fa4096e4b0293e072f3a2fef23200d5d50f750e379668b5"
+        ]
+      ],
+      "root_hash": "5673efd330bb772bfa80de486a1d6f0974144c372f9f4d760e40993d22d3ef89",
+      "v_commit_hex": "cdcba657"
+    },
+    {
+      "canonical_bytes_hex": "7b226263223a224a6f73c3a9222c22637572223a22555344222c22656964223a2245512d554e492d303033222c226d696e6f72223a32353030302c22726566223a6e756c6c2c2274223a313733303030303138303030307d",
+      "case_id": "RG-03",
+      "expected_valid": true,
+      "leaf_hash": "d2bc21a745ef2da1fdb16047b4815b7aa5ac13ad3250f205894ab6aae8c55568",
+      "pid_sem_hex": "ad4cb3a4abbe05116e6ab3e35d53b0f8a253ba21ca327418e188d390b19b3afb",
+      "proof_path": [
+        [
+          "L",
+          "162f842170e218cfaa6bf354a505fbfc78c4074f523e66d2bbee499802246d51"
+        ],
+        [
+          "L",
+          "4a2073e94a8fc439c99a4ae39cbd0647765dc31e164cbf90076ff0f3c3e616e4"
+        ],
+        [
+          "L",
+          "227a37cb11a5a183d6123b516efc355b4e76eb278d8998e61f9a47fe2abb064b"
+        ],
+        [
+          "L",
+          "49939246c09ee7a4e2ecc098aced044f776d6a1ba06bb4777acd74c61b93bcb3"
+        ],
+        [
+          "L",
+          "f2bd22002567139736df16f18152e73fdf5278e13342bc60cfdfdcb735fdb0b4"
+        ],
+        [
+          "L",
+          "8b3324d8c581701c3fdbde3609da7e81cc23752c5aafdc35c29fba9713213a55"
+        ],
+        [
+          "R",
+          "5eb4dad9c44749c63fa4096e4b0293e072f3a2fef23200d5d50f750e379668b5"
+        ]
+      ],
+      "root_hash": "5673efd330bb772bfa80de486a1d6f0974144c372f9f4d760e40993d22d3ef89",
+      "v_commit_hex": "cdcba657"
+    },
+    {
+      "canonical_bytes_hex": "7b226263223a224a6f73c3a9222c22637572223a22555344222c22656964223a2245512d554e492d303034222c226d696e6f72223a32353030302c22726566223a6e756c6c2c2274223a313733303030303234303030307d",
+      "case_id": "RG-04",
+      "expected_valid": true,
+      "leaf_hash": "1f022a676be2fb5ce99f1c22f68e721b7b90ef62f7531e8526f1b019ede38047",
+      "pid_sem_hex": "ad4cb3a4abbe05116e6ab3e35d53b0f8a253ba21ca327418e188d390b19b3afb",
+      "proof_path": [
+        [
+          "R",
+          "58ca8a0c2e1611c3ecce024353ba0ef53d6553f5eba9e58afcbad9e709f55f42"
+        ],
+        [
+          "R",
+          "2eef69cecb6158b2a22326c4eeca2e505b526d7db41239ba3c8e4f162dfcbd17"
+        ],
+        [
+          "R",
+          "a325df25b90c01adbb803e7de685a3da52227ef37c8d1f173ce46fce67a179a4"
+        ],
+        [
+          "R",
+          "34c25965055d8d569aba0454b4b721c703a18d1cf3b21d9fe2096985788a88eb"
+        ],
+        [
+          "R",
+          "7edf601a96dd52f158158781d9dc34621083f7537fc039458673c75558802a70"
+        ],
+        [
+          "R",
+          "42215e404a5322f9835b86ae1767373701d07c3fcdefe16dcb9f616cdff8f8e5"
+        ],
+        [
+          "L",
+          "592badbe79b42754b4281b1a60db281b897b6c53328c5cd9e697b391ae050d8e"
+        ]
+      ],
+      "root_hash": "5673efd330bb772bfa80de486a1d6f0974144c372f9f4d760e40993d22d3ef89",
+      "v_commit_hex": "cdcba657"
+    },
+    {
+      "canonical_bytes_hex": "7b226263223a224a6f73c3a9222c22637572223a22555344222c22656964223a2245512d554e492d303035222c226d696e6f72223a32353030302c22726566223a6e756c6c2c2274223a313733303030303330303030307d",
+      "case_id": "RG-05",
+      "expected_valid": true,
+      "leaf_hash": "58ca8a0c2e1611c3ecce024353ba0ef53d6553f5eba9e58afcbad9e709f55f42",
+      "pid_sem_hex": "ad4cb3a4abbe05116e6ab3e35d53b0f8a253ba21ca327418e188d390b19b3afb",
+      "proof_path": [
+        [
+          "L",
+          "1f022a676be2fb5ce99f1c22f68e721b7b90ef62f7531e8526f1b019ede38047"
+        ],
+        [
+          "R",
+          "2eef69cecb6158b2a22326c4eeca2e505b526d7db41239ba3c8e4f162dfcbd17"
+        ],
+        [
+          "R",
+          "a325df25b90c01adbb803e7de685a3da52227ef37c8d1f173ce46fce67a179a4"
+        ],
+        [
+          "R",
+          "34c25965055d8d569aba0454b4b721c703a18d1cf3b21d9fe2096985788a88eb"
+        ],
+        [
+          "R",
+          "7edf601a96dd52f158158781d9dc34621083f7537fc039458673c75558802a70"
+        ],
+        [
+          "R",
+          "42215e404a5322f9835b86ae1767373701d07c3fcdefe16dcb9f616cdff8f8e5"
+        ],
+        [
+          "L",
+          "592badbe79b42754b4281b1a60db281b897b6c53328c5cd9e697b391ae050d8e"
+        ]
+      ],
+      "root_hash": "5673efd330bb772bfa80de486a1d6f0974144c372f9f4d760e40993d22d3ef89",
+      "v_commit_hex": "cdcba657"
+    },
+    {
+      "canonical_bytes_hex": "7b226263223a224a6f73c3a9222c22637572223a22555344222c22656964223a2245512d554e492d303036222c226d696e6f72223a32353030302c22726566223a6e756c6c2c2274223a313733303030303336303030307d",
+      "case_id": "RG-06",
+      "expected_valid": true,
+      "leaf_hash": "50b1a2b1a2019bdb8fe5e6eb1bc1560a0f94f129b0f7d604f121f989634a206b",
+      "pid_sem_hex": "ad4cb3a4abbe05116e6ab3e35d53b0f8a253ba21ca327418e188d390b19b3afb",
+      "proof_path": [
+        [
+          "R",
+          "0f251390302f440f2c01922cf9ab1184d69aa4dc756e8c2da2e887c6cd9ae164"
+        ],
+        [
+          "L",
+          "d06820afc49c871a15420d3a1451ae250797c3c9ec8c435c08c06fcb8dbfa9d8"
+        ],
+        [
+          "R",
+          "a325df25b90c01adbb803e7de685a3da52227ef37c8d1f173ce46fce67a179a4"
+        ],
+        [
+          "R",
+          "34c25965055d8d569aba0454b4b721c703a18d1cf3b21d9fe2096985788a88eb"
+        ],
+        [
+          "R",
+          "7edf601a96dd52f158158781d9dc34621083f7537fc039458673c75558802a70"
+        ],
+        [
+          "R",
+          "42215e404a5322f9835b86ae1767373701d07c3fcdefe16dcb9f616cdff8f8e5"
+        ],
+        [
+          "L",
+          "592badbe79b42754b4281b1a60db281b897b6c53328c5cd9e697b391ae050d8e"
+        ]
+      ],
+      "root_hash": "5673efd330bb772bfa80de486a1d6f0974144c372f9f4d760e40993d22d3ef89",
+      "v_commit_hex": "cdcba657"
+    },
+    {
+      "canonical_bytes_hex": "7b226263223a224a6f73c3a9222c22637572223a22555344222c22656964223a2245512d554e492d303037222c226d696e6f72223a32353030302c22726566223a6e756c6c2c2274223a313733303030303432303030307d",
+      "case_id": "RG-07",
+      "expected_valid": true,
+      "leaf_hash": "0f251390302f440f2c01922cf9ab1184d69aa4dc756e8c2da2e887c6cd9ae164",
+      "pid_sem_hex": "ad4cb3a4abbe05116e6ab3e35d53b0f8a253ba21ca327418e188d390b19b3afb",
+      "proof_path": [
+        [
+          "L",
+          "50b1a2b1a2019bdb8fe5e6eb1bc1560a0f94f129b0f7d604f121f989634a206b"
+        ],
+        [
+          "L",
+          "d06820afc49c871a15420d3a1451ae250797c3c9ec8c435c08c06fcb8dbfa9d8"
+        ],
+        [
+          "R",
+          "a325df25b90c01adbb803e7de685a3da52227ef37c8d1f173ce46fce67a179a4"
+        ],
+        [
+          "R",
+          "34c25965055d8d569aba0454b4b721c703a18d1cf3b21d9fe2096985788a88eb"
+        ],
+        [
+          "R",
+          "7edf601a96dd52f158158781d9dc34621083f7537fc039458673c75558802a70"
+        ],
+        [
+          "R",
+          "42215e404a5322f9835b86ae1767373701d07c3fcdefe16dcb9f616cdff8f8e5"
+        ],
+        [
+          "L",
+          "592badbe79b42754b4281b1a60db281b897b6c53328c5cd9e697b391ae050d8e"
+        ]
+      ],
+      "root_hash": "5673efd330bb772bfa80de486a1d6f0974144c372f9f4d760e40993d22d3ef89",
+      "v_commit_hex": "cdcba657"
+    },
+    {
+      "canonical_bytes_hex": "7b226263223a224a6f73c3a9222c22637572223a22555344222c22656964223a2245512d554e492d303038222c226d696e6f72223a32353030302c22726566223a6e756c6c2c2274223a313733303030303438303030307d",
+      "case_id": "RG-08",
+      "expected_valid": true,
+      "leaf_hash": "213a1ec192cda949a840d13edde4669a0bc3da29ed5a7978aca9dbef5b85eb72",
+      "pid_sem_hex": "ad4cb3a4abbe05116e6ab3e35d53b0f8a253ba21ca327418e188d390b19b3afb",
+      "proof_path": [
+        [
+          "R",
+          "e5ee1bf3ee2e1d720102c48c5f157fa32135e2481d9028cfc324c9c6915564ca"
+        ],
+        [
+          "R",
+          "1abef86a844af8b16997c1db469bb05a96a66edaa24a08071744e2d5e929307b"
+        ],
+        [
+          "L",
+          "a3a9f90ea6ac9dadbe9a677412c1aece7b0060b5b8806edda7fd3ccc0f52645f"
+        ],
+        [
+          "R",
+          "34c25965055d8d569aba0454b4b721c703a18d1cf3b21d9fe2096985788a88eb"
+        ],
+        [
+          "R",
+          "7edf601a96dd52f158158781d9dc34621083f7537fc039458673c75558802a70"
+        ],
+        [
+          "R",
+          "42215e404a5322f9835b86ae1767373701d07c3fcdefe16dcb9f616cdff8f8e5"
+        ],
+        [
+          "L",
+          "592badbe79b42754b4281b1a60db281b897b6c53328c5cd9e697b391ae050d8e"
+        ]
+      ],
+      "root_hash": "5673efd330bb772bfa80de486a1d6f0974144c372f9f4d760e40993d22d3ef89",
+      "v_commit_hex": "cdcba657"
+    },
+    {
+      "canonical_bytes_hex": "7b226263223a224a6f73c3a9222c22637572223a22555344222c22656964223a2245512d554e492d303039222c226d696e6f72223a32353030302c22726566223a6e756c6c2c2274223a313733303030303534303030307d",
+      "case_id": "RG-09",
+      "expected_valid": true,
+      "leaf_hash": "e5ee1bf3ee2e1d720102c48c5f157fa32135e2481d9028cfc324c9c6915564ca",
+      "pid_sem_hex": "ad4cb3a4abbe05116e6ab3e35d53b0f8a253ba21ca327418e188d390b19b3afb",
+      "proof_path": [
+        [
+          "L",
+          "213a1ec192cda949a840d13edde4669a0bc3da29ed5a7978aca9dbef5b85eb72"
+        ],
+        [
+          "R",
+          "1abef86a844af8b16997c1db469bb05a96a66edaa24a08071744e2d5e929307b"
+        ],
+        [
+          "L",
+          "a3a9f90ea6ac9dadbe9a677412c1aece7b0060b5b8806edda7fd3ccc0f52645f"
+        ],
+        [
+          "R",
+          "34c25965055d8d569aba0454b4b721c703a18d1cf3b21d9fe2096985788a88eb"
+        ],
+        [
+          "R",
+          "7edf601a96dd52f158158781d9dc34621083f7537fc039458673c75558802a70"
+        ],
+        [
+          "R",
+          "42215e404a5322f9835b86ae1767373701d07c3fcdefe16dcb9f616cdff8f8e5"
+        ],
+        [
+          "L",
+          "592badbe79b42754b4281b1a60db281b897b6c53328c5cd9e697b391ae050d8e"
+        ]
+      ],
+      "root_hash": "5673efd330bb772bfa80de486a1d6f0974144c372f9f4d760e40993d22d3ef89",
+      "v_commit_hex": "cdcba657"
+    }
+  ],
+  "root_hash": "5673efd330bb772bfa80de486a1d6f0974144c372f9f4d760e40993d22d3ef89"
+}

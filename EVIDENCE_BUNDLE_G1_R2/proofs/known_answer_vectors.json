@@ -1,0 +1,41 @@
+{
+  "vectors": [
+    {
+      "canonical_bytes_hex": "7b226d696e6f72223a32353030307d",
+      "id": "KAT-1",
+      "leaf_hash": "9cd8f29791638b3c861d99c666cf90544fead6e06f7b250d6cda3711df5f0c0e",
+      "pid_sem_hex": "ad4cb3a4abbe05116e6ab3e35d53b0f8a253ba21ca327418e188d390b19b3afb",
+      "proof_path": [],
+      "root_hash": "9cd8f29791638b3c861d99c666cf90544fead6e06f7b250d6cda3711df5f0c0e",
+      "v_commit_hex": "cdcba657"
+    },
+    {
+      "canonical_bytes_hex": "7b22637572223a22555344227d",
+      "id": "KAT-2",
+      "leaf_hash": "d47c2e6f118b4cb6b38e1a0e5acbc3e51536392ad9ef92df114777c97e8537da",
+      "pid_sem_hex": "ad4cb3a4abbe05116e6ab3e35d53b0f8a253ba21ca327418e188d390b19b3afb",
+      "proof_path": [
+        [
+          "R",
+          "55faca0e9919e5d24d3a461c89ef8209243767f7e7389083f64fc00270fd7a13"
+        ]
+      ],
+      "root_hash": "d69e83477cef3e0ffec04e7a0abf06ca2ef5a22612729a03198ca2ffbd78573a",
+      "v_commit_hex": "cdcba657"
+    },
+    {
+      "canonical_bytes_hex": "7b22637572223a22564e44227d",
+      "id": "KAT-3",
+      "leaf_hash": "55faca0e9919e5d24d3a461c89ef8209243767f7e7389083f64fc00270fd7a13",
+      "pid_sem_hex": "ad4cb3a4abbe05116e6ab3e35d53b0f8a253ba21ca327418e188d390b19b3afb",
+      "proof_path": [
+        [
+          "L",
+          "c8352fa6dafe0fa0d9411e6c3e60816985989e472e1199faabfd88add663c19c"
+        ]
+      ],
+      "root_hash": "a3b4b45f6ff1ef41ca26059105a659e0af1de4f574ab38c30b31442bd73bf1ab",
+      "v_commit_hex": "cdcba657"
+    }
+  ]
+}

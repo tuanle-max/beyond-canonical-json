@@ -29,9 +29,12 @@ RES = ROOT / "derived" / "results"
 # P0-02 (R4 audit): pid_sem_32 and v_commit_4 are derived from canonical domain-separation
 # manifests, not from ad-hoc hardcoded strings. For these ASCII manifests RFC 8785 JCS equals
 # strict json.dumps(sort_keys=True, separators=(",", ":")), so plain json.dumps is used (Lead
-# directive).
+# directive). The normative manifest M_sem is:
+# {"rules":["timestamp-iso8601-utc-required","amount-decimal-2-round-half-up","unicode-nfc"],
+#  "schema":"drtea-payment","version":"1.0"}
 SEM_MANIFEST = {"schema": "drtea-payment", "version": "1.0",
-                "rules": ["timestamp-iso8601", "amount-decimal-2"]}
+                "rules": ["timestamp-iso8601-utc-required",
+                          "amount-decimal-2-round-half-up", "unicode-nfc"]}
 VC_MANIFEST = {"algorithm": "sha256", "tree": "binary", "domain_sep": "0x0002"}
 
 

@@ -27,7 +27,8 @@ B = ROOT / "EVIDENCE_BUNDLE_G1_R2"
 FIX = ROOT / "derived" / "results"
 
 SEM_MANIFEST = {"schema": "drtea-payment", "version": "1.0",
-                "rules": ["timestamp-iso8601", "amount-decimal-2"]}
+                "rules": ["timestamp-iso8601-utc-required",
+                          "amount-decimal-2-round-half-up", "unicode-nfc"]}
 VC_MANIFEST = {"algorithm": "sha256", "tree": "binary", "domain_sep": "0x0002"}
 
 

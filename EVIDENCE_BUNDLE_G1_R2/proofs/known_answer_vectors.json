@@ -3,38 +3,38 @@
     {
       "canonical_bytes_hex": "7b226d696e6f72223a32353030307d",
       "id": "KAT-1",
-      "leaf_hash": "8da1e97cc3bed9bded53872438171bc6f7153a1458bb16f42d2ef28cf8e4261d",
-      "pid_sem_hex": "29f513b337564efd76394b6877d3334a19d17dc08f6c7a7c776119036f39d876",
+      "leaf_hash": "31e90a8d40c2680265c0ac3bd4399a1b0ae7860483ccb8136f3aba250c661564",
+      "pid_sem_hex": "d7deab479d10601d1bd5b483e64f5889b97479aa6125f7b08cda8db7e30bd0ab",
       "proof_path": [],
-      "root_hash": "8da1e97cc3bed9bded53872438171bc6f7153a1458bb16f42d2ef28cf8e4261d",
+      "root_hash": "31e90a8d40c2680265c0ac3bd4399a1b0ae7860483ccb8136f3aba250c661564",
       "v_commit_hex": "b5642feb"
     },
     {
       "canonical_bytes_hex": "7b22637572223a22555344227d",
       "id": "KAT-2",
-      "leaf_hash": "c8f4968ef1d73a17830090fb5af08d51d6be36a9991435e34d4a3a12609a0cfa",
-      "pid_sem_hex": "29f513b337564efd76394b6877d3334a19d17dc08f6c7a7c776119036f39d876",
+      "leaf_hash": "b1463e3150a7abd0d66a6ea899ded11035dc5c9c5bc0605af5fbdd6f5cf93819",
+      "pid_sem_hex": "d7deab479d10601d1bd5b483e64f5889b97479aa6125f7b08cda8db7e30bd0ab",
       "proof_path": [
         [
           "R",
-          "eccabdc6f8c82bdbd25210f521952582a7f7cdbdc2056b83d031afc28642739c"
+          "185af348424e10d91d6a36681a5d48c413a29932dc707cb832a03b410e990cc4"
         ]
       ],
-      "root_hash": "2d62faf3fca815ffb0ad33836ea91f140af96f06b956e53cf4903d051a4ad459",
+      "root_hash": "bc0a9d812f7281afb13f4d6fe3c291d3e70c873dc6e77bc06a0204caa4fc1119",
       "v_commit_hex": "b5642feb"
     },
     {
       "canonical_bytes_hex": "7b22637572223a22564e44227d",
       "id": "KAT-3",
-      "leaf_hash": "eccabdc6f8c82bdbd25210f521952582a7f7cdbdc2056b83d031afc28642739c",
-      "pid_sem_hex": "29f513b337564efd76394b6877d3334a19d17dc08f6c7a7c776119036f39d876",
+      "leaf_hash": "185af348424e10d91d6a36681a5d48c413a29932dc707cb832a03b410e990cc4",
+      "pid_sem_hex": "d7deab479d10601d1bd5b483e64f5889b97479aa6125f7b08cda8db7e30bd0ab",
       "proof_path": [
         [
           "L",
-          "0f80e2e879843b6b6796d7237898347d0b0401023e744785bc77e0b90b0c0fdb"
+          "e3665dc336069f4c18f178b905f2da08c8f03083c0f86a184c50eca5eb65eb62"
         ]
       ],
-      "root_hash": "da96d7059b1b4e9cf36c928b21944b9e759e0f6f1e9356b1071ccab9624122c6",
+      "root_hash": "873e3d1306000eaef948ad4c3df7e8525f67a1587d10bc9f67bc7adf3d146f83",
       "v_commit_hex": "b5642feb"
     }
   ]

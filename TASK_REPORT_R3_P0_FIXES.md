@@ -42,9 +42,10 @@ canonical manifests (Lead directive):
 
 ```python
 SEM_MANIFEST = {"schema": "drtea-payment", "version": "1.0",
-                "rules": ["timestamp-iso8601", "amount-decimal-2"]}
+                "rules": ["timestamp-iso8601-utc-required",
+                          "amount-decimal-2-round-half-up", "unicode-nfc"]}
 VC_MANIFEST  = {"algorithm": "sha256", "tree": "binary", "domain_sep": "0x0002"}
-PID_SEM_32   = sha256(canonical(SEM_MANIFEST))          # = 29f513b3…
+PID_SEM_32   = sha256(canonical(SEM_MANIFEST))          # = d7deab47…
 V_COMMIT_4   = sha256(canonical(VC_MANIFEST))[:4]       # = b5642feb
 ```
 `canonical()` = `json.dumps(sort_keys=True, separators=(",", ":"))` (byte-identical to RFC 8785 JCS
@@ -52,8 +53,8 @@ for these ASCII manifests). The `profile_mismatch` negative control re-derives t
 `SEM_MANIFEST` with `version: "2.0"`.
 
 ### Impact (values only, not outcomes)
-- Merkle root: `5673efd330bb772bfa80de486a1d6f0974144c372f9f4d760e40993d22d3ef89`
-  → **`13eb20419d5a2622b6506a02be8bb338ae38b761360a6eeb8bc28e66deaae66b`**.
+- Merkle root: `13eb20419d5a2622b6506a02be8bb338ae38b761360a6eeb8bc28e66deaae66b`
+  → **`4d487975a0e42cef151fade8cdd1836fa1db519b92ebb573847b50b6cdbb4758`**.
 - All behavioural metrics unchanged in `derived/results/g2_actual_replay_results.json`:
   220/220 canonical, 50/50 identical, 50/50 distinct, 20/20 fail-closed, 10/10 rejected,
   10/10 detected, 70/70 proof-valid.

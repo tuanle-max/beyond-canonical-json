@@ -846,7 +846,7 @@
     "commitment": "sha256 domain-separated leaf (0x00||0x02||pid_sem_32||v_commit_4||F_Pi) + binary Merkle",
     "defined_value_comparisons": 220,
     "generated_by": "scripts/g2_actual_pipeline.py",
-    "merkle_root_hex": "13eb20419d5a2622b6506a02be8bb338ae38b761360a6eeb8bc28e66deaae66b",
+    "merkle_root_hex": "4d487975a0e42cef151fade8cdd1836fa1db519b92ebb573847b50b6cdbb4758",
     "metrics": {
       "ambiguous_fail_closed": [
         20,

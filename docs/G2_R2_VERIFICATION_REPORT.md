@@ -19,7 +19,7 @@ vectors, and run positive/negative tests.
 | profile-mismatch (valid commitments, rejected under binding check) | 10 |
 | regression (valid commitments, detected) | 10 |
 | **total exported** | **70** |
-| Merkle root | `13eb20419d5a2622b6506a02be8bb338ae38b761360a6eeb8bc28e66deaae66b` |
+| Merkle root | `4d487975a0e42cef151fade8cdd1836fa1db519b92ebb573847b50b6cdbb4758` |
 
 > **Note on the prompt's "20 ambiguous":** the G2 actual pipeline is fail-closed, so **ambiguous cases
 > produce no leaf** and are therefore absent from the traced set. The 70 traces are exactly the 70 leaves
@@ -68,10 +68,12 @@ Each vector verifies both its proof (`-proof`) and its recomputed leaf (`-leaf`)
 
 ## R3-B (P0-02) re-derivation note
 At R3-B the commitment domain-separation parameters were re-derived from canonical manifests
-(`pid_sem_32 = sha256(JCS({schema:"drtea-payment",version:"1.0",rules:[...]}))` = `29f513b3…`,
+(`pid_sem_32 = sha256(JCS({schema:"drtea-payment",version:"1.0",
+rules:["timestamp-iso8601-utc-required","amount-decimal-2-round-half-up","unicode-nfc"]}))` =
+`d7deab479d10601d1bd5b483e64f5889b97479aa6125f7b08cda8db7e30bd0ab`,
 `v_commit_4 = sha256(JCS({algorithm:"sha256",tree:"binary",domain_sep:"0x0002"}))[:4]` =
 `b5642feb`), replacing the ad-hoc hardcoded strings `sha256("sem-profile-v1")` /
 `sha256("v-commit-1")[:4]`. This changes only the commitment **values** (the Merkle root moved
-`5673efd3…` → `13eb2041…`); every behavioural metric in `derived/results/g2_actual_replay_results.json`
+`13eb2041…` → `4d487975…`); every behavioural metric in `derived/results/g2_actual_replay_results.json`
 is unchanged (220/220 canonical, 50/50 identical, 50/50 distinct, 20/20 fail-closed, 10/10 rejected,
 10/10 detected, 70/70 proofs). Verified positive 70/70, negative 0/5, known-answer 6/6.

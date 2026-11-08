@@ -15,7 +15,8 @@ import rfc8785  # noqa: E402
 B = pathlib.Path(__file__).resolve().parents[1]
 FIX = B / "fixtures"
 SEM_MANIFEST = {"schema": "drtea-payment", "version": "1.0",
-                "rules": ["timestamp-iso8601", "amount-decimal-2"]}
+                "rules": ["timestamp-iso8601-utc-required",
+                          "amount-decimal-2-round-half-up", "unicode-nfc"]}
 VC_MANIFEST = {"algorithm": "sha256", "tree": "binary", "domain_sep": "0x0002"}
 
 

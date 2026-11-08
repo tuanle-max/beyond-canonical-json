@@ -7,6 +7,7 @@ reads the manuscript; the manuscript is compared against what this code produces
 from __future__ import annotations
 
 import datetime as _dt
+import decimal
 import hashlib
 import json
 import random
@@ -58,13 +59,25 @@ def parse_ts(value):
 
 
 def parse_minor(value, scale):
-    """Integer minor units = round(value * 10**scale), or None when undefined."""
-    if value is None or scale is None:
+    """Integer minor units = value * 10**scale under ROUND_HALF_UP, or None when undefined.
+
+    P0-01 (R4 audit): use decimal.Decimal to remove binary-float drift and the ambiguity of Python's
+    built-in round() (banker's rounding). Fails closed (None) on non-finite inputs (NaN, +/-Infinity),
+    on malformed strings (Decimal InvalidOperation) and on overflow.
+    """
+    if value is None or scale is None or isinstance(value, bool):
         return None
     try:
-        num = float(value)
-        return int(round(num * (10 ** int(scale))))
-    except (ValueError, TypeError, OverflowError):
+        factor = decimal.Decimal(10) ** int(scale)
+    except (decimal.InvalidOperation, decimal.Overflow, ValueError, TypeError):
+        return None
+    try:
+        dec = decimal.Decimal(str(value).strip())
+        if not dec.is_finite():
+            return None
+        minor = (dec * factor).to_integral_value(rounding=decimal.ROUND_HALF_UP)
+        return int(minor)
+    except (decimal.InvalidOperation, decimal.Overflow, ValueError, TypeError):
         return None
 
 

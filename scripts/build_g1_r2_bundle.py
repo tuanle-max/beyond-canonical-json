@@ -26,10 +26,17 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 B = ROOT / "EVIDENCE_BUNDLE_G1_R2"
 FIX = ROOT / "derived" / "results"
 
-PID = "sem-profile-v1"
-PID32 = hashlib.sha256(PID.encode()).digest()
-VCOMMIT = "v-commit-1"
-VC4 = hashlib.sha256(VCOMMIT.encode()).digest()[:4]
+SEM_MANIFEST = {"schema": "drtea-payment", "version": "1.0",
+                "rules": ["timestamp-iso8601", "amount-decimal-2"]}
+VC_MANIFEST = {"algorithm": "sha256", "tree": "binary", "domain_sep": "0x0002"}
+
+
+def _manifest_bytes(manifest):
+    return json.dumps(manifest, sort_keys=True, separators=(",", ":")).encode("utf-8")
+
+
+PID32 = hashlib.sha256(_manifest_bytes(SEM_MANIFEST)).digest()
+VC4 = hashlib.sha256(_manifest_bytes(VC_MANIFEST)).digest()[:4]
 DOMAIN = b"\x00\x02"
 
 

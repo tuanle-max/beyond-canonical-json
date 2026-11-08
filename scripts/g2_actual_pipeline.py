@@ -26,10 +26,21 @@ import rfc8785  # noqa: E402  -- actual third-party RFC 8785 canonicalization
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 RES = ROOT / "derived" / "results"
-PIDSEM = "sem-profile-v1"
-PID_SEM_32 = hashlib.sha256(PIDSEM.encode()).digest()          # 32 bytes
-VCOMMIT = "v-commit-1"
-V_COMMIT_4 = hashlib.sha256(VCOMMIT.encode()).digest()[:4]      # 4 bytes
+# P0-02 (R4 audit): pid_sem_32 and v_commit_4 are derived from canonical domain-separation
+# manifests, not from ad-hoc hardcoded strings. For these ASCII manifests RFC 8785 JCS equals
+# strict json.dumps(sort_keys=True, separators=(",", ":")), so plain json.dumps is used (Lead
+# directive).
+SEM_MANIFEST = {"schema": "drtea-payment", "version": "1.0",
+                "rules": ["timestamp-iso8601", "amount-decimal-2"]}
+VC_MANIFEST = {"algorithm": "sha256", "tree": "binary", "domain_sep": "0x0002"}
+
+
+def _manifest_bytes(manifest):
+    return json.dumps(manifest, sort_keys=True, separators=(",", ":")).encode("utf-8")
+
+
+PID_SEM_32 = hashlib.sha256(_manifest_bytes(SEM_MANIFEST)).digest()     # 32 bytes
+V_COMMIT_4 = hashlib.sha256(_manifest_bytes(VC_MANIFEST)).digest()[:4]  # 4 bytes
 DOMAIN = b"\x00\x02"
 
 
@@ -136,7 +147,8 @@ def replay():
             row["expected"], row["actual"] = "reject / abstain", \
                 ("fail_closed" if la is None else "accepted")
         elif kind == "profile_mismatch":
-            wrong_pid32 = hashlib.sha256(b"sem-profile-v2").digest()
+            wrong_pid32 = hashlib.sha256(
+                _manifest_bytes({**SEM_MANIFEST, "version": "2.0"})).digest()
             wrong = hashlib.sha256(DOMAIN + wrong_pid32 + V_COMMIT_4 + fa).hexdigest()
             row["expected"], row["actual"] = "verifier rejects incompatible profile", \
                 ("rejected" if la != wrong else "accepted")

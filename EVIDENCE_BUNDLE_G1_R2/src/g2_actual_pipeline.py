@@ -14,8 +14,17 @@ import rfc8785  # noqa: E402
 
 B = pathlib.Path(__file__).resolve().parents[1]
 FIX = B / "fixtures"
-PID32 = hashlib.sha256(b"sem-profile-v1").digest()
-VC4 = hashlib.sha256(b"v-commit-1").digest()[:4]
+SEM_MANIFEST = {"schema": "drtea-payment", "version": "1.0",
+                "rules": ["timestamp-iso8601", "amount-decimal-2"]}
+VC_MANIFEST = {"algorithm": "sha256", "tree": "binary", "domain_sep": "0x0002"}
+
+
+def _mbytes(m):
+    return json.dumps(m, sort_keys=True, separators=(",", ":")).encode("utf-8")
+
+
+PID32 = hashlib.sha256(_mbytes(SEM_MANIFEST)).digest()
+VC4 = hashlib.sha256(_mbytes(VC_MANIFEST)).digest()[:4]
 DOM = b"\x00\x02"
 
 
@@ -74,7 +83,7 @@ def resolve():
 
 
 def main() -> int:
-    wrong = hashlib.sha256(b"sem-profile-v2").digest()
+    wrong = hashlib.sha256(_mbytes({**SEM_MANIFEST, "version": "2.0"})).digest()
     cases = resolve()
     rows, cmps = [], []
     for cid, kind, a, b in cases:

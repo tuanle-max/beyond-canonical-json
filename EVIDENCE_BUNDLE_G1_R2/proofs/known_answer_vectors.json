@@ -3,39 +3,39 @@
     {
       "canonical_bytes_hex": "7b226d696e6f72223a32353030307d",
       "id": "KAT-1",
-      "leaf_hash": "9cd8f29791638b3c861d99c666cf90544fead6e06f7b250d6cda3711df5f0c0e",
-      "pid_sem_hex": "ad4cb3a4abbe05116e6ab3e35d53b0f8a253ba21ca327418e188d390b19b3afb",
+      "leaf_hash": "8da1e97cc3bed9bded53872438171bc6f7153a1458bb16f42d2ef28cf8e4261d",
+      "pid_sem_hex": "29f513b337564efd76394b6877d3334a19d17dc08f6c7a7c776119036f39d876",
       "proof_path": [],
-      "root_hash": "9cd8f29791638b3c861d99c666cf90544fead6e06f7b250d6cda3711df5f0c0e",
-      "v_commit_hex": "cdcba657"
+      "root_hash": "8da1e97cc3bed9bded53872438171bc6f7153a1458bb16f42d2ef28cf8e4261d",
+      "v_commit_hex": "b5642feb"
     },
     {
       "canonical_bytes_hex": "7b22637572223a22555344227d",
       "id": "KAT-2",
-      "leaf_hash": "d47c2e6f118b4cb6b38e1a0e5acbc3e51536392ad9ef92df114777c97e8537da",
-      "pid_sem_hex": "ad4cb3a4abbe05116e6ab3e35d53b0f8a253ba21ca327418e188d390b19b3afb",
+      "leaf_hash": "c8f4968ef1d73a17830090fb5af08d51d6be36a9991435e34d4a3a12609a0cfa",
+      "pid_sem_hex": "29f513b337564efd76394b6877d3334a19d17dc08f6c7a7c776119036f39d876",
       "proof_path": [
         [
           "R",
-          "55faca0e9919e5d24d3a461c89ef8209243767f7e7389083f64fc00270fd7a13"
+          "eccabdc6f8c82bdbd25210f521952582a7f7cdbdc2056b83d031afc28642739c"
         ]
       ],
-      "root_hash": "d69e83477cef3e0ffec04e7a0abf06ca2ef5a22612729a03198ca2ffbd78573a",
-      "v_commit_hex": "cdcba657"
+      "root_hash": "2d62faf3fca815ffb0ad33836ea91f140af96f06b956e53cf4903d051a4ad459",
+      "v_commit_hex": "b5642feb"
     },
     {
       "canonical_bytes_hex": "7b22637572223a22564e44227d",
       "id": "KAT-3",
-      "leaf_hash": "55faca0e9919e5d24d3a461c89ef8209243767f7e7389083f64fc00270fd7a13",
-      "pid_sem_hex": "ad4cb3a4abbe05116e6ab3e35d53b0f8a253ba21ca327418e188d390b19b3afb",
+      "leaf_hash": "eccabdc6f8c82bdbd25210f521952582a7f7cdbdc2056b83d031afc28642739c",
+      "pid_sem_hex": "29f513b337564efd76394b6877d3334a19d17dc08f6c7a7c776119036f39d876",
       "proof_path": [
         [
           "L",
-          "c8352fa6dafe0fa0d9411e6c3e60816985989e472e1199faabfd88add663c19c"
+          "0f80e2e879843b6b6796d7237898347d0b0401023e744785bc77e0b90b0c0fdb"
         ]
       ],
-      "root_hash": "a3b4b45f6ff1ef41ca26059105a659e0af1de4f574ab38c30b31442bd73bf1ab",
-      "v_commit_hex": "cdcba657"
+      "root_hash": "da96d7059b1b4e9cf36c928b21944b9e759e0f6f1e9356b1071ccab9624122c6",
+      "v_commit_hex": "b5642feb"
     }
   ]
 }

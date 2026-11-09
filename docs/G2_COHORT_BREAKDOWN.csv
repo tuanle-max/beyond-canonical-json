@@ -1,0 +1,7 @@
+cohort_type,trace_count,verification_method,notes
+equivalent,50,Merkle inclusion proof + leaf binding,1 trace per pair (T_S normalizes both legs to identical canonical bytes)
+profile-mismatch,10,Merkle proof + profile-binding check,commitment valid; binding rejects incompatible profile
+regression,10,Merkle proof + regression detection,commitment valid; divergence detected
+ambiguous,0,none,fail-closed before leaf generation (no commitment)
+non-equivalent,0,"canonical byte comparison (distinctness), not proof",100 distinct canonical digests over 100 legs (50 pairs x 2) = expected 100
+TOTAL,70,"independent verifier: 70/70 positive, 5/5 negative rejected, 6/6 KAT",ambiguous/non-equivalent produce no proof traces

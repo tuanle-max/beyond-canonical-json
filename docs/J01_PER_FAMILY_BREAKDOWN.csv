@@ -1,0 +1,8 @@
+fault_family,equiv_pairs,non_eq_pairs,equiv_failures,unsafe_collapses,ambiguous_rejected
+Timestamp/Precision,30,30,0,0,0
+Amount/Units,30,30,0,0,0
+Unicode/IDs,30,30,0,0,0
+Null/Defaults,30,30,0,0,0
+Schema Aliases,30,30,0,0,0
+Ambiguous (separate cohort),0,0,0,0,30
+TOTAL (5 fault families),150,150,0,0,0

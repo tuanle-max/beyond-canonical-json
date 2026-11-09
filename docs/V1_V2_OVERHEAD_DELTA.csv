@@ -1,0 +1,4 @@
+profile,batch_size,mean_s,us_per_event,peak_MiB
+v1,5000,0.892937774,178.588,2.782
+v2,5000,1.184002628,236.801,2.782
+summary,5000,,delta_us_per_event=58.213,pct_increase=32.5963

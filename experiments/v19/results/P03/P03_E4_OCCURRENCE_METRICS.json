@@ -1,0 +1,37 @@
+{
+  "batches": 18,
+  "python": {
+    "leaf_occ": 131,
+    "leaf_tot": 131,
+    "node_occ": 114,
+    "node_tot": 114,
+    "batch_all_leaves": 18,
+    "batch_all_nodes": 18,
+    "root_ok": 18,
+    "status_ok": 18
+  },
+  "go": {
+    "leaf_occ": 131,
+    "leaf_tot": 131,
+    "node_occ": 114,
+    "node_tot": 114,
+    "batch_all_leaves": 18,
+    "batch_all_nodes": 18,
+    "root_ok": 18,
+    "status_ok": 18
+  },
+  "cross": {
+    "leaf_agree": [
+      131,
+      131
+    ],
+    "root_agree": [
+      18,
+      18
+    ]
+  },
+  "verify_totals": {
+    "expected_leaves": 131,
+    "expected_nodes": 114
+  }
+}

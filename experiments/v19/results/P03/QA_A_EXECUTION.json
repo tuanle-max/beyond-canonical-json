@@ -1,0 +1,11 @@
+{
+  "session": "QA-A",
+  "candidate_sha256": "2b76004840ff9b9abc5522f0f81e9842b4d8822c3e3b04547158ee13302e8417",
+  "extraction": "C:\\Users\\lemin\\AppData\\Local\\Temp\\p03repro_0kpf8l0p",
+  "command": "run_reproduction.py run-all (verify-inputs, run-e1, run-e2-e3, run-e4, run-controls, run-attribution)",
+  "final_exit": 0,
+  "completed_suites": ["verify-inputs","E1","E2","E3_R4","E3_R4a","E4","R3-B","WP1(+U)","sentinel","D3","attribution"],
+  "results": {"E1":"630 both", "E2":"31/31", "R4":"71/71", "R4a":"21/21", "E4":"18/18 0 failures", "controls":"genuine_missing BATCH_FAILED; M/U/D3/safe all ok", "attribution":"11/10/9 original; 2/2 corrective"},
+  "blockers_fixed": ["run_reproduction exe() path concat (WindowsPath+str) fixed", "run_controls path concat fixed"],
+  "output_logs": "extraction: runall_stdout.log, resume_stdout.log; outputs under extraction/results/P03 and results/P02 where harnesses wrote"
+}

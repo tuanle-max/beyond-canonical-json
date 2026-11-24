@@ -53,13 +53,13 @@ def run_e1(args):
 
 def exe(name, *args):
     def f(_args):
-        return subprocess.run([sys.executable, str(V19 / "scripts/" + name)] + list(args), timeout=3600).returncode
+        return subprocess.run([sys.executable, str(V19 / "scripts" / name)] + list(args), timeout=3600).returncode
     return f
 
 
 def run_controls(_args):
     for n, a in (("p03_r3b.py", []), ("p03_wp1.py", ["post"]), ("p03_collision.py", ["post"]), ("p03_d3_test.py", [])):
-        rc = subprocess.run([sys.executable, str(V19 / "scripts/" + n)] + a).returncode
+        rc = subprocess.run([sys.executable, str(V19 / "scripts" / n)] + a).returncode
         if rc:
             return rc
     return 0

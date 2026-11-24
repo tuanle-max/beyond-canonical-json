@@ -1,11 +1,9 @@
 {
-  "session": "CLOSURE-B3",
+  "session": "CLOSURE-B4",
   "source_verified": {"python": "2b692401...", "go": "493102b2..."},
-  "executed": [
-    {"suite": "WP1-U", "result": "U01-U06 all safe_ok (malformed non-admitted; valid accepted)"},
-    {"suite": "sentinel-collision", "result": "COLLISION_U01/REVERSE -> UNICODE_MALFORMED both impls; VALID_LITERAL ACCEPT; S05 ok"},
-    {"suite": "D3", "result": "7 targets: all_admission_ok, all_reason_ok, s05_reason_ok, safety_all = true"}
-  ],
-  "remaining": ["attribution original + R3-C"],
-  "next_command": "python experiments/v19/scripts/p03_stage_attr.py && python experiments/v19/scripts/p03_r3c.py"
+  "attribution_original": {"perturbations": 11, "diverged": 10, "matched": 9, "unresolved": 1},
+  "attribution_corrective": {"L3_pos_control": "pass", "L5_L6": "pass", "total": 2, "pass": 2},
+  "runner": "run-attribution wired; run-e2-e3/run-e4/run-controls still stubs",
+  "all_suites_executed":["E1","E2","E3_R4","E3_R4a","E4","R3-B","WP1","sentinel","D3","attribution"],
+  "gaps":"all required suites now executed; package-level fresh-extraction gap remains (harness runs in repo, not a fresh extracted copy)"
 }

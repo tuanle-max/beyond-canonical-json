@@ -58,6 +58,12 @@ def not_ready(name):
     return f
 
 
+def run_attribution(args):
+    r1 = subprocess.run([sys.executable, str(V19 / "scripts/p03_stage_attr.py")]).returncode
+    r2 = subprocess.run([sys.executable, str(V19 / "scripts/p03_r3c.py")]).returncode
+    return 1 if (r1 or r2) else 0
+
+
 def run_all(args):
     verify_inputs(args); run_e1(args)
     print("run-all: verify-inputs + run-e1 executed; remaining suites (e2-e3/e4/controls/attribution) pending Session B")
@@ -72,7 +78,7 @@ def main():
     s.add_parser("run-e2-e3").set_defaults(f=not_ready("run-e2-e3"))
     s.add_parser("run-e4").set_defaults(f=not_ready("run-e4"))
     s.add_parser("run-controls").set_defaults(f=not_ready("run-controls"))
-    s.add_parser("run-attribution").set_defaults(f=not_ready("run-attribution"))
+    s.add_parser("run-attribution").set_defaults(f=run_attribution)
     s.add_parser("run-all").set_defaults(f=run_all)
     a = p.parse_args()
     sys.exit(a.f(a))

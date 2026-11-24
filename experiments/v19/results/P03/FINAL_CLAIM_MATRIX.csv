@@ -1,0 +1,9 @@
+claim,status,limitation
+Corrected impls normative correctness E1-E4,SUPPORTED,historical/regression not unseen
+E4 commitment traces 131/131 leaves 114/114 nodes 18/18 roots,SUPPORTED (archived),EL independently recomputed
+Duplicate multiplicity + sentinel collision closure,SUPPORTED,targeted controls
+Package-level reproduction,NOT CLAIMED,inside this session NOT executed
+Offline reproducibility,NOT CLAIMED,dependency downloads not demonstrated
+Third-party replication,NOT CLAIMED,fresh extraction on same host at best
+Exhaustive Unicode,NOT CLAIMED,listed-record only 95370/95370
+Held-out generalization,NOT CLAIMED,P04 not run

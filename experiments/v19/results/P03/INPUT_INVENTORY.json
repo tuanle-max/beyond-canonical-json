@@ -1,0 +1,99 @@
+{
+  "note": "curated inputs; recursively named *_go_go*.json excluded as historical generated artifacts, not experiment inputs",
+  "inventory": {
+    "E1_records": [
+      "implementations/python-dev/_e1_records.jsonl",
+      "implementations/go-dev/_e1_records.jsonl"
+    ],
+    "E2_records": [
+      "results/P03/E2_records.jsonl"
+    ],
+    "E3R4_records": [
+      "results/P03/E3_R4_records.jsonl"
+    ],
+    "E3R4A_records": [
+      "results/P03/E3_R4A_records.jsonl"
+    ],
+    "E4_descriptors": [
+      "results/P03/P03_E4_BATCH_DESCRIPTORS.jsonl"
+    ],
+    "R3B_batches": [
+      "r3b_complete.json",
+      "r3b_duplicate_mult.json",
+      "r3b_genuine_missing.json",
+      "r3b_supplied_abstained.json",
+      "r3b_supplied_invalid.json"
+    ],
+    "WP1_multiplicity": [
+      "results/P03/wp1m_M01.json",
+      "results/P03/wp1m_M02.json",
+      "results/P03/wp1m_M03.json",
+      "results/P03/wp1m_duplicate_mult.json"
+    ],
+    "WP1_sentinel": [
+      "results/P03/wp1u_pre_records.jsonl"
+    ],
+    "sentinel_collision": [
+      "results/P03/coll_pre_records.jsonl"
+    ],
+    "D3": [
+      "results/P03/d3_records.jsonl"
+    ],
+    "excluded_generated_historical": [
+      "e4_batch_changed_cd_go_go.json",
+      "e4_batch_changed_cd_go_go_go.json",
+      "e4_batch_changed_cd_go_go_go_go.json",
+      "e4_batch_changed_pid_go_go.json",
+      "e4_batch_changed_pid_go_go_go.json",
+      "e4_batch_changed_pid_go_go_go_go.json",
+      "e4_batch_duplicate_go_go.json",
+      "e4_batch_duplicate_go_go_go.json",
+      "e4_batch_duplicate_go_go_go_go.json",
+      "e4_batch_empty_go_go.json",
+      "e4_batch_empty_go_go_go.json",
+      "e4_batch_empty_go_go_go_go.json",
+      "e4_batch_missing_go_go.json",
+      "e4_batch_missing_go_go_go.json",
+      "e4_batch_missing_go_go_go_go.json",
+      "e4_batch_mixed_go_go.json",
+      "e4_batch_mixed_go_go_go.json",
+      "e4_batch_mixed_go_go_go_go.json",
+      "e4_batch_reorder_a_go_go.json",
+      "e4_batch_reorder_a_go_go_go.json",
+      "e4_batch_reorder_a_go_go_go_go.json",
+      "e4_batch_reorder_b_go_go.json",
+      "e4_batch_reorder_b_go_go_go.json",
+      "e4_batch_reorder_b_go_go_go_go.json",
+      "e4_batch_size_16_go_go.json",
+      "e4_batch_size_16_go_go_go.json",
+      "e4_batch_size_16_go_go_go_go.json",
+      "e4_batch_size_1_go_go.json",
+      "e4_batch_size_1_go_go_go.json",
+      "e4_batch_size_1_go_go_go_go.json",
+      "e4_batch_size_2_go_go.json",
+      "e4_batch_size_2_go_go_go.json",
+      "e4_batch_size_2_go_go_go_go.json",
+      "e4_batch_size_31_go_go.json",
+      "e4_batch_size_31_go_go_go.json",
+      "e4_batch_size_31_go_go_go_go.json",
+      "e4_batch_size_32_go_go.json",
+      "e4_batch_size_32_go_go_go.json",
+      "e4_batch_size_32_go_go_go_go.json",
+      "e4_batch_size_3_go_go.json",
+      "e4_batch_size_3_go_go_go.json",
+      "e4_batch_size_3_go_go_go_go.json",
+      "e4_batch_size_4_go_go.json",
+      "e4_batch_size_4_go_go_go.json",
+      "e4_batch_size_4_go_go_go_go.json",
+      "e4_batch_size_5_go_go.json",
+      "e4_batch_size_5_go_go_go.json",
+      "e4_batch_size_5_go_go_go_go.json",
+      "e4_batch_size_7_go_go.json",
+      "e4_batch_size_7_go_go_go.json",
+      "e4_batch_size_7_go_go_go_go.json",
+      "e4_batch_size_8_go_go.json",
+      "e4_batch_size_8_go_go_go.json",
+      "e4_batch_size_8_go_go_go_go.json"
+    ]
+  }
+}

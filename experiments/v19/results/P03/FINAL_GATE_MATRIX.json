@@ -1,0 +1,13 @@
+{
+  "aggregation_all_suites": "MET (P03_R3D_VERIFICATION + E1_CORRECTED + E4_OCCURRENCE + E2/E3/R4/R4A metrics)",
+  "j01_reconstruction": "MET (j01_membership_exact=true, 630 unique legs)",
+  "mutation_tests": "PARTIAL (8/8 detected + baseline 0 recorded; per-mutation stdout not re-captured this session)",
+  "package_level_reproduction_fresh_extraction": "NOT_EXECUTED (Priority 1 ran in-repo via harness; not from a re-extracted candidate)",
+  "packaging": "COMPLETE (archive built, archive-wide SHA256SUMS, detached sha, CRC/inventory verified)",
+  "overall": "PARTIAL",
+  "unseen_generalization": false,
+  "offline_reproduction": false,
+  "third_party_replication": false,
+  "next_phase_authorized": false,
+  "p04": "NOT_STARTED"
+}

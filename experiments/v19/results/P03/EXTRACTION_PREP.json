@@ -1,0 +1,8 @@
+{
+  "candidate": "C:\\Users\\lemin\\OneDrive\\Desktop\\Research\\SCI-2027\\experiments\\v19\\_candidate_repro.zip",
+  "candidate_sha256": "2b76004840ff9b9abc5522f0f81e9842b4d8822c3e3b04547158ee13302e8417",
+  "extract_dir": "C:\\Users\\lemin\\AppData\\Local\\Temp\\p03repro_0kpf8l0p",
+  "entries": 509,
+  "py_sha": "2b6924010d528f39c05ac1f5d332ecee814e2d6a09fa3e38425daa97d119355f",
+  "go_sha": "493102b2265996b734f2d67931ed07547d69026af09d0ea0dbe9f1a98467a5fa"
+}

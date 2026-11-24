@@ -53,7 +53,7 @@ def run_e1(args):
 
 def exe(name, *args):
     def f(_args):
-        return subprocess.run([sys.executable, str(V19 / "scripts/" + name)] + list(args)).returncode
+        return subprocess.run([sys.executable, str(V19 / "scripts/" + name)] + list(args), timeout=3600).returncode
     return f
 
 

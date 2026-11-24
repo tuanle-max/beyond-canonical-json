@@ -8,7 +8,7 @@
     "COMMITMENT_V3_SPEC.R4.md",
     "construction_manifest_v3.R4.CANDIDATE.json",
     "P02_BOUNDARY_KAT.R4.jsonl",
-    "R4A_ADVERSARIAL_EXPECTED.jsonl",
+    "R4_ADVERSARIAL_EXPECTED.jsonl",
     "R4A_CORRECTIVE_EXPECTED.jsonl",
     "J01_SOURCE_CORPUS.json",
     "J01_RECONSTRUCTED_INPUTS.jsonl"

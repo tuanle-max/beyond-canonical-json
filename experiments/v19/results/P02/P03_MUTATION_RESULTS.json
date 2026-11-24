@@ -1,0 +1,13 @@
+{
+  "mutations": {
+    "missing_lock": "DETECTED",
+    "empty_artifact_map": "DETECTED",
+    "wrong_locked_pid": "DETECTED",
+    "commitment_preimage": "DETECTED",
+    "raw_numeric_lexeme": "DETECTED",
+    "incorrect_expected_canonical": "DETECTED",
+    "checksum_regenerated": "DETECTED"
+  },
+  "detected": 7,
+  "total": 7
+}

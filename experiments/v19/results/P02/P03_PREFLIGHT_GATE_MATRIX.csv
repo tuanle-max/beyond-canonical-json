@@ -1,0 +1,13 @@
+gate,requirement,evidence,result,limitation
+PF-G01,Pinned Python/Go deps,PYTHON_REQUIREMENTS_LOCK.txt + GO_DEPENDENCY_LOCK.md,PASS_WITH_LIMITATION,Go module pins declared not go-get-verified (no build in Stage 0)
+PF-G02,Verified Unicode compatibility,UNICODE_RUNTIME_VERIFICATION.json (unidata 15.0.0),PASS,conformance is partial spot-check not full UCD
+PF-G03,Consistent normative artifacts,ERROR_TAXONOMY.yaml synced + FINAL_NORMATIVE_CONSISTENCY_REPORT.md,PASS,-
+PF-G04,Correct final candidate identifiers,FINAL_CANDIDATE_IDENTIFIER_REPORT.json (pid caa2f3e5),PASS,not authoritative
+PF-G05,Complete commitment preimages/recomputed roots,verify_preflight_package.py commitment_roots_recomputed,PASS,-
+PF-G06,Actual R4/R4a/J01 verification in pinned env,verifier r4_replay_71 + r4a_replay_21 + J01 digests,PASS,-
+PF-G07,Complete detached lock,ORACLE_LOCK.P03FINAL.CANDIDATE.json,PASS,-
+PF-G08,Mutation tests detected,"P03_MUTATION_RESULTS.json 7/7 incl checksum-regenerated",PASS,-
+PF-G09,Correct P03 allowlists,P03_IMPLEMENTATION_ALLOWLIST.json + P03_EVALUATOR_ALLOWLIST.json,PASS,-
+PF-G10,Fresh-extraction verification,verify_preflight_package.py exit 0 in temp,PASS,-
+PF-G11,Historical+manuscript preserved,git status; v18.tex @40376da,PASS,-
+PF-G12,P03 impl+P04 unexecuted,results/P03 empty; results/P04 empty,PASS,-

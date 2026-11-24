@@ -1,0 +1,5 @@
+# Pinned development dependencies (Agent A)
+python==3.12.9
+unicodedata==15.0.0
+rfc8785==0.1.3
+decimal=python-stdlib(C)

@@ -1,0 +1,9 @@
+{
+  "partial": true,
+  "full_ucd_conformance": false,
+  "n_cases": 5,
+  "all_pass": true,
+  "corpus_sha256": "e21fdd17c762eb3e1178af06bcaef137a6f82ad77976c5a09a8fd3828db7d181",
+  "unicode_version": "15.0.0",
+  "note": "Partial NFC spot-check on digest-verified mini corpus; NOT full NormalizationTest.txt conformance."
+}

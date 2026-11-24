@@ -1,0 +1,15 @@
+{
+  "allowed": [
+    "P03_PYTHON_PER_INPUT.jsonl",
+    "P03_GO_PER_INPUT.jsonl",
+    "J01_INDEPENDENT_EXPECTED.R4A.jsonl",
+    "R4_REGRESSION_REPLAY_RESULTS.jsonl",
+    "R4A_CORRECTIVE_RESULTS.jsonl",
+    "P02_BOUNDARY_KAT.R4.jsonl",
+    "COMMITMENT_V3_KAT.R4.jsonl",
+    "P03_BATCH_DESCRIPTORS.jsonl"
+  ],
+  "prohibited": [
+    "P04 held-out evidence"
+  ]
+}

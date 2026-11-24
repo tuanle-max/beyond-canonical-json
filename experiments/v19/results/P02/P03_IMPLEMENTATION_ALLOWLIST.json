@@ -1,0 +1,26 @@
+{
+  "allowed": [
+    "NORMATIVE_CONTRACT.R4.md",
+    "FIELD_SEMANTICS.csv",
+    "ERROR_TAXONOMY.yaml",
+    "SUPPORTED_CURRENCY_SCALE_REGISTRY.json",
+    "semantic_manifest_v2.R4.CANDIDATE.json",
+    "COMMITMENT_V3_SPEC.R4.md",
+    "construction_manifest_v3.R4.CANDIDATE.json",
+    "P02_BOUNDARY_KAT.R4.jsonl",
+    "R4A_ADVERSARIAL_EXPECTED.jsonl",
+    "R4A_CORRECTIVE_EXPECTED.jsonl",
+    "J01_SOURCE_CORPUS.json",
+    "J01_RECONSTRUCTED_INPUTS.jsonl"
+  ],
+  "prohibited": [
+    "scripts/r3_oracle.py",
+    "scripts/r4_oracle.py",
+    "scripts/r4a_oracle.py",
+    "scripts/r4a_j01_independent.py",
+    "J01_INDEPENDENT_EXPECTED.R4A.jsonl",
+    "J01_INDEPENDENT_PAIR_REGISTER.R4A.csv",
+    "other implementation source",
+    "P04 held-out"
+  ]
+}

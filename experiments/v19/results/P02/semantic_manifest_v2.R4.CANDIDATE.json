@@ -12,7 +12,7 @@
     },
     "error_taxonomy": {
       "path": "ERROR_TAXONOMY.yaml",
-      "sha256": "5b3196560abc84c73c24c74357103b325ee8a5bee7002c90776d78fce344dcac"
+      "sha256": "474f8ebd28bbc9ba0ae58887014d7d04da4a88fc1a17001de3438fa1baeeb939"
     },
     "currency_scale_registry": {
       "path": "SUPPORTED_CURRENCY_SCALE_REGISTRY.json",

@@ -1,0 +1,25 @@
+{"case_id": "K08", "rationale": "267", "rule": "R3"}
+{"case_id": "K09", "rationale": "268", "rule": "R3"}
+{"case_id": "K10", "rationale": "268", "rule": "R3"}
+{"case_id": "K11", "rationale": "1", "rule": "R3"}
+{"case_id": "K12", "rationale": "0", "rule": "R3"}
+{"case_id": "K13", "rationale": "exact token 250.0 -> 25000", "rule": "R3"}
+{"case_id": "K14", "rationale": "string 250.00 -> 25000", "rule": "R3"}
+{"case_id": "K15", "rationale": "negative prohibited", "rule": "R3"}
+{"case_id": "K16", "rationale": "monetary overflow (valid USD scale 2)", "rule": "R3"}
+{"case_id": "K17", "rationale": "USD scale must be 2 (scale mismatch)", "rule": "R3"}
+{"case_id": "K18", "rationale": "same instant as Z", "rule": "R3"}
+{"case_id": "K19", "rationale": "sub-ms same class", "rule": "R3"}
+{"case_id": "K20", "rationale": "missing tz abstain", "rule": "R3"}
+{"case_id": "K21", "rationale": "leap second reject", "rule": "R3"}
+{"case_id": "K22", "rationale": "MAX_SAFE+1 timestamp out of range", "rule": "R3"}
+{"case_id": "K23", "rationale": "NFC", "rule": "R3"}
+{"case_id": "K24", "rationale": "NFD->NFC equal", "rule": "R3"}
+{"case_id": "K25", "rationale": "fullwidth A distinct", "rule": "R3"}
+{"case_id": "K26", "rationale": "null==absent -> ref null", "rule": "R3"}
+{"case_id": "K27", "rationale": "present ref", "rule": "R3"}
+{"case_id": "K28", "rationale": "equal alias", "rule": "R3"}
+{"case_id": "K29", "rationale": "conflict reject", "rule": "R3"}
+{"case_id": "K30", "rationale": "duplicate key", "rule": "R3"}
+{"case_id": "K31", "rationale": "invalid UTF-8", "rule": "R3"}
+{"case_id": "K32", "rationale": "MAX boundary rounding ok", "rule": "R3"}

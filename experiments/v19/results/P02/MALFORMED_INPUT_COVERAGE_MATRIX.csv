@@ -1,8 +1,6 @@
-group,D_K+,D_K-,D_K?,total,status
-Alias,1,1,0,2,DRAFT
-Monetary,6,5,0,11,DRAFT
-Null/default,2,0,1,3,DRAFT
-Parser,0,4,0,4,DRAFT
-Timestamp,2,2,1,5,DRAFT
-Unicode,3,1,0,4,DRAFT
-TOTAL,14,13,2,29,DRAFT
+metric,value
+unique_case_records,25
+D_K+,16
+D_K-,8
+D_K?,1
+pairs,12

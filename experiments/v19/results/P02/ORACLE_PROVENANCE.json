@@ -1,0 +1,12 @@
+{
+  "adjudicator": "experiments/v19/scripts/r3_oracle.py (independent K-v2 transform)",
+  "spec_version": "NORMATIVE_CONTRACT.R3.md",
+  "libraries": ["rfc8785 (JCS, pinned 0.1.3)", "python decimal", "datetime", "unicodedata", "re", "json", "hashlib"],
+  "prohibited_executable_semantic_logic": ["scripts/jcommon.py (beta/typed)", "P01 observed outputs as ground truth", "P03 Implementation A", "P03 Implementation B"],
+  "prepared_before_implementation": true,
+  "external_human_adjudication": false,
+  "performed_by": "AI agents under the same research team (correlated-specification risk disclosed)",
+  "files_visible": ["derived/results/j01_cases.json (inputs only)", "NORMATIVE_CONTRACT.R3.md", "FIELD_SEMANTICS.csv"],
+  "result": {"equivalent": [150, 150], "distinct": [150, 150], "ambiguous": [30, 30]},
+  "note": "Labels are candidate; final freeze pending Experiment Lead approval."
+}

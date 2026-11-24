@@ -1,0 +1,12 @@
+{
+  "V01_artifacts_exist": true,
+  "V02_digests_match": true,
+  "V03_rfc8785_eligible": true,
+  "V04_deterministic": true,
+  "V05_no_self_reference": true,
+  "V06_mutation_detected": true,
+  "V07_pid_changes": true,
+  "V08_workflow_excluded": true,
+  "_candidate_pid_sem_v2": "fe5bb956dfefa947f69b1bc7062d6abda7bb711c7ba5cc07a44bc35c47413a46",
+  "_note": "CANDIDATE only; not published as authoritative"
+}

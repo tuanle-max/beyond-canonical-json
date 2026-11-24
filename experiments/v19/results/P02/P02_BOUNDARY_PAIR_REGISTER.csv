@@ -1,0 +1,13 @@
+pair_id,leg_a,leg_b,expected_equivalence,expected_canonical,rationale
+P01,K13,K14,business-equal,canonical-equal,token 250.0 == string 250.00
+P02,K09,K10,business-equal,canonical-equal,2.675 == 2.6750 same payable 268
+P03,K09,K11,business-distinct,canonical-distinct,268 vs 1
+P04,K12,K11,business-distinct,canonical-distinct,0 vs 1
+P05,K18,K19,same-ms-class(may differ sub-ms),canonical-equal-if-same-ms,offset vs Z same instant
+P06,K23,K24,business-equal,canonical-equal,NFC==NFD
+P07,K23,K25,business-distinct,canonical-distinct,é vs fullwidth A
+P08,K26,K27,business-distinct,canonical-distinct,null vs present ref
+P09,K28,K29,n/a,n/a,alias equal vs conflict (one rejected)
+P10,K19,K20,n/a,n/a,sub-ms admit vs missing-tz abstain
+P11,K08,K09,business-distinct,canonical-distinct,267 vs 268
+P12,K09,K32,business-equal,canonical-equal,2.675 == 2.675

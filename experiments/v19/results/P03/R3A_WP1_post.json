@@ -63,8 +63,8 @@
       "control": "U01",
       "expected": "REJECT",
       "observed": [
-        "REJECT_PROHIBITED",
-        "ALIAS_CONFLICT"
+        "REJECT_MALFORMED",
+        "UNICODE_MALFORMED"
       ],
       "safe_ok": true
     },

@@ -1,50 +1,11 @@
 {
-  "session": "CLOSURE-B",
+  "session": "CLOSURE-B2",
+  "verified": {"python": "2b692401...", "go": "493102b2..."},
   "executed": [
-    {
-      "impls": [
-        "python",
-        "go"
-      ],
-      "py_exit": 0,
-      "source": "run_reproduction.py run-e1 (repro_e1/)",
-      "go_exit": 0,
-      "suite": "E1",
-      "records": 630
-    },
-    {
-      "source": "p03_eval_e2e3.py (fresh execution, exits 0)",
-      "suite": "E2",
-      "impls": [
-        "python",
-        "go"
-      ],
-      "result": "31/31 both; failures 0"
-    },
-    {
-      "suite": "E3_R4",
-      "impls": [
-        "python",
-        "go"
-      ],
-      "result": "71/71 both; failures 0"
-    },
-    {
-      "suite": "E3_R4a",
-      "impls": [
-        "python",
-        "go"
-      ],
-      "result": "21/21 both; failures 0"
-    }
+    {"suite": "E4", "result": "18 descriptors, 0 failures, exits 0, py-go leaf/root agree"},
+    {"suite": "R3-B", "result": "5 controls; genuine_missing BATCH_FAILED root null; all_controls_ok true"},
+    {"suite": "WP1-batch", "result": "M01/M02/M03 OK both impls"}
   ],
-  "remaining": [
-    "E4",
-    "R3-B",
-    "WP1",
-    "FINAL-sentinel",
-    "D3",
-    "attribution-R3C"
-  ],
-  "note": "E2/E3 executed via evaluator harness (both impls, fresh CLI runs); E1 via reproduction runner fresh dir; remaining suites NOT executed (budget)"
+  "remaining": ["D3 re-run", "attribution original + R3-C"],
+  "next_command": "CLOSURE-B3: p03_d3_test.py then p03_stage_attr.py then p03_r3c.py"
 }

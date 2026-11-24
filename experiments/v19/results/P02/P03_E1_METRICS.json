@@ -1,0 +1,59 @@
+{
+  "E1_occurrences": 630,
+  "python_exit": 0,
+  "go_exit": 0,
+  "python_records": 630,
+  "go_records": 630,
+  "admission_correct": [
+    630,
+    630
+  ],
+  "reason_correct": [
+    630,
+    630
+  ],
+  "valid_coverage_accepted": [
+    600,
+    600
+  ],
+  "typed_object_correct": [
+    600,
+    600
+  ],
+  "eligible_json_correct": [
+    600,
+    600
+  ],
+  "canonical_correct": [
+    600,
+    600
+  ],
+  "abstention_correct": [
+    30,
+    30
+  ],
+  "unsafe_admission": [
+    0,
+    600
+  ],
+  "false_rejection": [
+    0,
+    30
+  ],
+  "equivalent_pair_success": [
+    150,
+    150
+  ],
+  "distinct_pair_success": [
+    150,
+    150
+  ],
+  "conditional_canonical_agreement": [
+    600,
+    600
+  ],
+  "unconditional_canonical_agreement": [
+    600,
+    600
+  ]
+}

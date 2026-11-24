@@ -1,0 +1,16 @@
+gate,requirement,status,evidence,note
+EG01,Correct commitment KAT cardinalities,PASS,COMMITMENT_V3_KAT.P03FINAL.jsonl (0/1/2/3/5/3/5/5/2/2),WP-A
+EG02,Complete leaf+root recomputation,PASS,p03_kat_fix.py VERIFY all true,recomputed from preimages
+EG03,Valid one-factor commitment comparisons,PASS,permutation same multiset diff root; changed_pid/cd differ,-
+EG04,Package checksums and all detached bindings,BLOCKED,verifier not yet extended to P03FINAL artifacts,needs WP-B extension
+EG05,Actual J01 replay and pair verification,PARTIAL,preflight verifier replays 630 oracle agreement,per-field/pair breakdown not in verifier
+EG06,Actual boundary replay and pair verification,PARTIAL,31 cases counted, pair relationships from r4 script not verifier
+EG07,R4/R4a regression replay,PASS,verifier r4_replay_71 + r4a_replay_21,-
+EG08,Go modules resolved and pinned,PASS_MODULES_BUILD_BLOCKED,go.mod/go.sum/GO_MODULE_RESOLUTION.log,go compile.exe blocked by Application Control policy
+EG09,Python/Go Unicode 15.0 compatibility,BLOCKED,UNICODE_RUNTIME_VERIFICATION.json (Py ok),Go norm.Version unverifiable (build blocked)
+EG10,Applicable NFC conformance assertions pass,FAIL,UNICODE_CONFORMANCE_RESULTS.json full_conformance=false,clause-set under revision; Go N/A
+EG11,Targeted mutations detected,NOT_EXECUTED,P03_MUTATION_RESULTS.json has 7 prior; 7 new not run,-
+EG12,Implementation access scopes corrected,PASS,P03_IMPLEMENTATION_ALLOWLIST.json (J01 corpus removed),-
+EG13,Fresh-extraction verifier succeeds,PARTIAL,exit 0 on preflight set,new KAT/taxonomy not yet wired
+EG14,Historical evidence and manuscript preserved,PASS,v18.tex @40376da; prior archives intact,-
+EG15,Normative policies unchanged,PASS,ERROR_TAXONOMY sync only; pid unchanged caa2f3e5,-

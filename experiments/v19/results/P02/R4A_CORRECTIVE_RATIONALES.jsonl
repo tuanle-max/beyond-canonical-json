@@ -1,0 +1,21 @@
+{"case_id": "S01", "expected_decision": "REJECT_MALFORMED", "expected_reason": "UNICODE_MALFORMED", "fault_family": "unicode", "rule": "escaped unpaired high surrogate"}
+{"case_id": "S02", "expected_decision": "REJECT_MALFORMED", "expected_reason": "UNICODE_MALFORMED", "fault_family": "unicode", "rule": "escaped unpaired low surrogate"}
+{"case_id": "S03", "expected_decision": "ACCEPT", "expected_reason": null, "fault_family": "unicode", "rule": "valid astral direct UTF-8"}
+{"case_id": "S04", "expected_decision": "REJECT_MALFORMED", "expected_reason": "UNICODE_MALFORMED", "fault_family": "unicode", "rule": "previous sentinel string"}
+{"case_id": "S05", "expected_decision": "REJECT_MALFORMED", "expected_reason": "EVENT_ID_MALFORMED", "fault_family": "unicode", "rule": "surrogate in event_id"}
+{"case_id": "L01", "expected_decision": "REJECT_MALFORMED", "expected_reason": "EVENT_ID_MALFORMED", "fault_family": "lexical", "rule": "event_id trailing newline"}
+{"case_id": "L02", "expected_decision": "REJECT_MALFORMED", "expected_reason": "FIELD_TYPE_MALFORMED", "fault_family": "lexical", "rule": "obligation_ref trailing newline"}
+{"case_id": "L03", "expected_decision": "REJECT_MALFORMED", "expected_reason": "AMOUNT_MALFORMED", "fault_family": "lexical", "rule": "monetary trailing newline"}
+{"case_id": "L04", "expected_decision": "REJECT_MALFORMED", "expected_reason": "TIMESTAMP_MALFORMED", "fault_family": "lexical", "rule": "timestamp trailing newline"}
+{"case_id": "L05", "expected_decision": "REJECT_MALFORMED", "expected_reason": "TIMESTAMP_MALFORMED", "fault_family": "lexical", "rule": "non-ASCII digits timestamp"}
+{"case_id": "M01", "expected_decision": "REJECT_MALFORMED", "expected_reason": "AMOUNT_MALFORMED", "fault_family": "multi", "rule": "malformed amount + missing scale"}
+{"case_id": "M02", "expected_decision": "REJECT_MALFORMED", "expected_reason": "SCALE_MALFORMED", "fault_family": "multi", "rule": "malformed amount + invalid scale type"}
+{"case_id": "M03", "expected_decision": "REJECT_MALFORMED", "expected_reason": "AMOUNT_MALFORMED", "fault_family": "multi", "rule": "invalid amount + unsupported currency"}
+{"case_id": "M04", "expected_decision": "REJECT_PROHIBITED", "expected_reason": "SCALE_MISMATCH", "fault_family": "multi", "rule": "extremely large scale"}
+{"case_id": "M05", "expected_decision": "REJECT_PROHIBITED", "expected_reason": "SCALE_MISMATCH", "fault_family": "multi", "rule": "negative scale"}
+{"case_id": "M06", "expected_decision": "REJECT_MALFORMED", "expected_reason": "FIELD_TYPE_MALFORMED", "fault_family": "multi", "rule": "malformed alias + conflicting alias"}
+{"case_id": "T01", "expected_decision": "ACCEPT", "expected_reason": null, "fault_family": "tsbound", "rule": "earliest year + offset"}
+{"case_id": "T02", "expected_decision": "ACCEPT", "expected_reason": null, "fault_family": "tsbound", "rule": "latest year + offset"}
+{"case_id": "T03", "expected_decision": "REJECT_MALFORMED", "expected_reason": "TIMESTAMP_MALFORMED", "fault_family": "tsbound", "rule": "invalid calendar without tz"}
+{"case_id": "T04", "expected_decision": "ACCEPT", "expected_reason": null, "fault_family": "tsbound", "rule": "pre-epoch fractional floor"}
+{"case_id": "T05", "expected_decision": "REJECT_PROHIBITED", "expected_reason": "TIMESTAMP_OUT_OF_RANGE", "fault_family": "tsbound", "rule": "integer outside safe range"}

@@ -1,0 +1,119 @@
+{
+  "note": "Reaggregated from preserved first-pass outputs; corrected denominators; independent per-impl vs locked expected.",
+  "python_vs_expected": {
+    "occurrences": 630,
+    "admission_correct": [
+      630,
+      630
+    ],
+    "reason_correct": [
+      630,
+      630
+    ],
+    "valid_coverage": [
+      600,
+      600
+    ],
+    "typed_object_correct": [
+      600,
+      600
+    ],
+    "eligible_json_correct": [
+      600,
+      600
+    ],
+    "canonical_bytes_correct": [
+      600,
+      600
+    ],
+    "unsafe_admission": [
+      0,
+      30
+    ],
+    "false_rejection": [
+      0,
+      600
+    ],
+    "false_non_admission": [
+      0,
+      600
+    ],
+    "abstention_correct": [
+      30,
+      30
+    ],
+    "equivalent_pair_success": [
+      150,
+      150
+    ],
+    "distinct_pair_success": [
+      150,
+      150
+    ]
+  },
+  "go_vs_expected": {
+    "occurrences": 630,
+    "admission_correct": [
+      630,
+      630
+    ],
+    "reason_correct": [
+      630,
+      630
+    ],
+    "valid_coverage": [
+      600,
+      600
+    ],
+    "typed_object_correct": [
+      600,
+      600
+    ],
+    "eligible_json_correct": [
+      600,
+      600
+    ],
+    "canonical_bytes_correct": [
+      600,
+      600
+    ],
+    "unsafe_admission": [
+      0,
+      30
+    ],
+    "false_rejection": [
+      0,
+      600
+    ],
+    "false_non_admission": [
+      0,
+      600
+    ],
+    "abstention_correct": [
+      30,
+      30
+    ],
+    "equivalent_pair_success": [
+      150,
+      150
+    ],
+    "distinct_pair_success": [
+      150,
+      150
+    ]
+  },
+  "python_vs_go_canonical_bytes": [
+    600,
+    600
+  ],
+  "preserved_outputs": {
+    "python": {
+      "path": "implementations/python-dev/_e1_py.jsonl",
+      "sha256": "6b966e7b8978865335e233d277014ca19cf1e18776a38083f23ce43b9f8aa640"
+    },
+    "go": {
+      "path": "implementations/go-dev/_e1_go.jsonl",
+      "sha256": "b96aa152d71037cff5d555c27f50444ef7215e5161cfb46c936ffca4c8538018"
+    }
+  }
+}

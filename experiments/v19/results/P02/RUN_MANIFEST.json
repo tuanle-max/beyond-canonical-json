@@ -1,0 +1,11 @@
+{
+  "phase": "P02",
+  "run_id": "P02-R2",
+  "manuscript_freeze_commit": "40376dad1f0cf9ed75838aad84695a1cbfd139f5",
+  "manuscript_sha256": "68d8c56078d8342785d882301e0703f4116d6c71381de1518a5afe099a85abf7",
+  "seed": null,
+  "generated_by": ["p02r2_data.py", "p02r2_boundary.py", "p01_closure_mutation.py"],
+  "contract_digest": "PENDING (pid_sem_v2 not published)",
+  "construction_digest": "PENDING (COMMITMENT_V3_SPEC.DRAFT candidate)",
+  "note": "git commit of the P02-R2 deliverable is the commit that adds this file; see git log."
+}

@@ -1,0 +1,8 @@
+field,aliases,required,accepted_raw_types,lexical_grammar,business_meaning,null_policy,missing_policy,default_policy,normalization,output_field,output_type,valid_range,equivalence_rule,reject_reason,abstain_reason
+event_id,,required,string,"[A-Za-z0-9_-]{1,256}",payment event identity,REJECT,ABSTAIN,none,exact,eid,string,non-empty,exact identity,EVENT_ID_MALFORMED,MISSING_EVENT_ID
+timestamp,,required,int epoch-ms | ISO string,ISO YYYY-MM-DD[T ]HH:MM[:SS][.f]{1..6}(Z|+hh:mm),business instant,ABSTAIN,ABSTAIN,none,UTC->ms,t,int,int64 ms,same ms class,TIMESTAMP_MALFORMED,TIMESTAMP_MISSING_TZ
+amount,,required,decimal string | int | decimal token,grouped or plain decimal,payable amount,ABSTAIN,ABSTAIN,none,exact decimal,minor,int,non-negative,quantized class,AMOUNT_MALFORMED,AMOUNT_MISSING
+currency,cur,required,string,3-letter,currency code,ABSTAIN,ABSTAIN,none,upper; alias compare,cur,string,registry,equal code+scale,CURRENCY_CONFLICT,MISSING_CURRENCY
+scale,,required,int,0..6,minor-unit exponent,ABSTAIN,ABSTAIN,none,must match registry,(implicit),int,registry,fixed per currency,SCALE_MISMATCH,MISSING_SCALE
+beneficiary_code,beneficiary,optional,string,unicode text,human-readable beneficiary,ABSTAIN,ABSTAIN,none,NFC,bc,string,text,NFC equal,FIELD_MALFORMED,MISSING_FIELD
+obligation_ref,,optional,string|null,unicode text,obligation reference (opaque),null==absent,null==absent,none,exact,ref,string|null,text,exact/null==absent,FIELD_MALFORMED,MISSING_FIELD

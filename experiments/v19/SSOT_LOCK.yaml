@@ -5,9 +5,12 @@
 ssot:
   manuscript_v18: "tex/v18.tex"
   manuscript_v18_sha256: "68d8c56078d8342785d882301e0703f4116d6c71381de1518a5afe099a85abf7"
+  manuscript_freeze_commit: "40376dad1f0cf9ed75838aad84695a1cbfd139f5"
+  manuscript_frozen: true
+  oi_01: "CLOSED (verified from git blob at freeze commit)"
   note: >-
-    tex/v18.tex is currently UNTRACKED and tex/MANUSCRIPT_SSOT.tex is MODIFIED (uncommitted).
-    Author Lead must resolve SSOT drift before P01 (OPEN-ISSUES OI-01).
+    tex/v18.tex is now git-tracked at 40376da and its git blob hashes to the approved digest.
+    tex/MANUSCRIPT_SSOT.tex modifications are preserved uncommitted for later reconciliation.
 
 freeze:
   git_commit: "afe99dc4576391c032473df076e89f12e1304c55"

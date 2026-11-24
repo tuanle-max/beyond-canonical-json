@@ -1,21 +1,23 @@
-# EXECUTION STATUS — v19 campaign (P01-R2 / P02-R1)
-# Generated 2026-11-24. Human approval states are NEVER auto-flipped by scripts.
+# EXECUTION STATUS — v19 campaign (P02-R2)
+# Updated after Author Lead approvals. Human approval is recorded, never auto-flipped by scripts.
 
 phase_status:
   P00:
     execution_state: COMPLETED
-    review_state: RECONCILIATION_REQUIRED
+    review_state: RECONCILED
     prior_execution_authorized: false
   P01:
     execution_state: COMPLETED
-    scientific_review: CONDITIONAL
+    scientific_review: APPROVED
+    retrospective_acceptance: APPROVED_LEVEL_S
     prior_execution_authorized: false
-    retrospective_acceptance: PENDING_REVIEW
-    independent_metrics_verified: true
-    evidence_classification: Level S (legacy replay; self-referential oracle)
+    process_deviation_recorded: true
+    independent_semantic_correctness_established: false
+    invalid_input_rejection_evaluated: false
     M4_status: NOT_EVALUATED
   P02:
     draft_preparation_authorized: true
+    r2_correction_authorized: true
     normative_contract_approved: false
     contract_frozen: false
     pid_sem_v2_frozen: false
@@ -28,10 +30,23 @@ phase_status:
   P07: { execution_authorized: false }
 
 open_issues:
-  OI-01_msuscript_ssot: OPEN_BLOCKING  # authoritative manuscript digest needs Author Lead confirm
-  OI-02_per_leg_admission_logs: MITIGATED  # P01 NEW_LEGACY_REPLAY produced per-leg logs
-  OI-06_k_v2_contract: OPEN_BLOCKING_AUTHOR  # draft prepared; not approved
-  governance_deviation: DOCUMENTED  # P01 run before gate; PROCESS_DEVIATION_REPORT.md
-  malformed_input_coverage: DEFERRED  # P02 boundary suite drafted (40 units); not executed
+  OI-01_manuscript_ssot: CLOSED  # v18.tex frozen at 40376da; git blob == 68d8c560
+  OI-02_per_leg_admission_logs: MITIGATED
+  OI-06_k_v2_contract: OPEN  # R2 draft complete; Author Lead approvals recorded; freeze pending EL review
+  governance_deviation: RECORDED
+  malformed_input_coverage: DRAFTED_R2  # complete-input boundary suite; not executed
 
-approval_authority: "separate approval from execution; scripts must not change approval states"
+author_lead_approved_policies:
+  D-02_leap_second: REJECT
+  D-03_negative_amounts: PROHIBIT
+  D-04_monetary_equivalence: QUANTIZED_PAYABLE
+  D-05_unicode: FIELD_SCOPED_NFC (intentional change from NFKC)
+  D-06_null_absence: FIELD_SPECIFIC (obligation_ref null==absent)
+  D-07_alias_conflict: REJECT
+  D-08_duplicate_keys: REJECT
+  D-09_numeric_lexical: ACCEPT_EXACT_DECIMAL_TOKENS
+  D-10_timestamp_resolution: INTEGER_EPOCH_MS
+  D-11_currency_scale: FIXED_PER_CURRENCY
+  D-12_unknown_fields: CLOSED_SCHEMA
+
+approval_authority: "approvals recorded manually; scripts must not change approval states; P03/P04 unauthorized"

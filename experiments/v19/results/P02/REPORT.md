@@ -1,31 +1,25 @@
-# P02-R1 — Normative Contract Preparation (REPORT, DRAFT)
+# P02-R2 — Normative Contract Closure (REPORT, DRAFT)
 
-Status: **DRAFT — Author Lead review required; NOT frozen.**
+Status: **DRAFT — corrective pass complete; contract NOT frozen; `pid_sem_v2` NOT published; P03/P04 unauthorized.**
 
-## Scope
-Prepared the K-v2 draft contract, decision register, compatibility audit, and a 40-unit malformed-input
-boundary suite to close the P01 M4 coverage gap. Nothing was executed against P03/P04; no K-v2 label is
-frozen; no `pid_sem_v2` computed as authoritative.
+## Corrective work completed
+- Monetary arithmetic corrected (2.674999->267; normative KAT table); exact-decimal lexical policy (no float64).
+- 30 float-valued legacy legs reconciled under D-09; legacy-reconstruction boundary documented.
+- Timestamp `t` = integer epoch ms; sub-ms clamped to ms class; leap-second reject; int64 range.
+- Currency-scale registry (USD/EUR/VND) fixes the 100-vs-100 distinction risk.
+- Unicode reclassified as intentional NFKC->NFC (field-scoped; opaque preserved).
+- FIELD_SEMANTICS.csv + admission precedence + ERROR_TAXONOMY.yaml.
+- Decision register regenerated (uniform 16 cols, D-01..D-12, quoted) — schema valid.
+- Complete semantic manifest candidate without self-digest; binding audit documented.
+- Boundary suite rebuilt from complete base records (29 units: 13 D_K- / 2 D_K? / 14 D_K+) + parser raw-byte cases.
+- Oracle independence & legacy-adjudication plans (Layer A/B) for P03.
+- Commitment-v3 spec (design-level) resolves the P03 construction dependency; v2 unchanged.
+- P01 closure: revision checksum manifest, raw-digest boundary disclosed, added incorrect-pair-relationship test.
+- Manuscript SSOT: tex/v18.tex frozen at commit 40376da; git blob == 68d8c560; OI-01 CLOSED.
 
-## Deliverables (draft)
-- `NORMATIVE_CONTRACT.DRAFT.md` — timestamp / monetary / unicode / null / alias / parser rules (F1–F5).
-- `semantic_manifest_v2.DRAFT.json` — `contract_version: 2.0-DRAFT`, `pid_sem_v2: DRAFT-NOT-COMPUTED`.
-- `CONTRACT_DECISION_REGISTER.csv` — 8 decisions (D-01..D-08), grouped PRESERVE / CLARIFY / INTENTIONAL / UNRESOLVED.
-- `CONTRACT_APPROVAL_SHEET.md` — 4 substantive decisions requiring Author Lead.
-- `ERROR_TAXONOMY.DRAFT.yaml`, `CONTRACT_COMPATIBILITY_MATRIX.DRAFT.csv`, `K_V1_TO_K_V2_IMPACT_REPORT.md`.
-- `P02_BOUNDARY_VECTORS.DRAFT.jsonl` (40 units), `P02_BOUNDARY_ORACLE_RATIONALES.DRAFT.jsonl`,
-  `MALFORMED_INPUT_COVERAGE_MATRIX.csv`.
+## Gate matrix
+See `P02_GATE_MATRIX.csv` (G01–G20). Every gate cites an evidence path + actual result + limitation.
 
-## Substantive decisions awaiting Author Lead
-1. D-03 negative amounts (prohibit vs accept).
-2. D-04 monetary equivalence (exact vs quantized payable).
-3. D-07 alias conflict (reject vs canonical-first).
-4. D-02 leap second (reject vs accept).
-
-## Compatibility
-J01 330 units are expected unchanged under the recommended (PRESERVE/CLARIFY) decisions; negative-amount
-and equivalence changes affect only NEW boundary cases. No historical label was changed.
-
-## Gate
-P02-R1 ready for Author Lead review. Contract is NOT approved; `pid_sem_v2` is NOT published; P03/P04
-are NOT authorized.
+## Remaining before freeze
+Experiment Lead review of the completed R2 contract; then optional `pid_sem_v2` publication. P03 requires
+frozen construction + locked independent labels.

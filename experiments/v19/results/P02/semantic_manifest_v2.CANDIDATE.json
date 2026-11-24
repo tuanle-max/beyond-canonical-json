@@ -1,0 +1,25 @@
+{
+  "schema": "drtea-payment",
+  "contract_version": "2.0-R2-CANDIDATE",
+  "input_model": {
+    "required": ["event_id", "timestamp", "amount", "currency", "scale"],
+    "optional": ["beneficiary_code", "obligation_ref"],
+    "aliases": {"currency": ["cur"], "beneficiary_code": ["beneficiary"]}
+  },
+  "field_semantics_digest": "see FIELD_SEMANTICS.csv",
+  "admission_partitions": {"D_K+": "admissible", "D_K-": "malformed/prohibited", "D_K?": "underspecified"},
+  "parser_behavior": {"duplicate_keys": "REJECT_MALFORMED", "floats_as_tokens": "exact_decimal_no_float64",
+    "scientific_notation": "REJECT_MALFORMED", "unknown_fields": "REJECT_PROHIBITED (closed schema)",
+    "malformed_json": "REJECT_MALFORMED", "invalid_utf8": "REJECT_MALFORMED"},
+  "timestamp_rules": {"resolution": "integer_epoch_ms", "tz_required_for_text": true, "sub_ms": "clamped_to_ms",
+    "leap_second": "REJECT_MALFORMED", "epoch_range": "int64", "output": "int"},
+  "monetary_rules": {"arithmetic": "exact_decimal", "rounding": "ROUND_HALF_UP", "max_fraction": 6,
+    "negative": "REJECT_PROHIBITED", "negative_zero": "REJECT_PROHIBITED", "scientific": "REJECT_MALFORMED",
+    "equivalence": "quantized_payable_amount_plus_currency"},
+  "currency_scale_registry": {"USD": 2, "EUR": 2, "VND": 0},
+  "unicode_policy": {"nfc_fields": ["beneficiary_code"], "opaque_fields": ["event_id", "obligation_ref", "payer_id", "ingestion_auth_tag"],
+    "unicode_version": "pin-in-provenance"},
+  "null_absent_rules": {"obligation_ref": "null_equals_absent", "global_null_removal": false},
+  "alias_rules": {"conflict": "REJECT_PROHIBITED", "compare": "after_uppercase_for_currency"},
+  "output_model": {"fields": ["eid", "t", "minor", "cur", "bc", "ref"], "t_type": "int", "minor_type": "int"},
+  "error_taxonomy_digest": "see ERROR_TAXONOMY.yaml (precedence: MALFORMED>PROHIBITED>ABSTAIN>INTERNAL>TIMEOUT)"

@@ -1,12 +1,14 @@
 {
   "phase": "P02",
-  "run_id": "P02-R1 (draft preparation)",
+  "run_id": "P02-R2 (corrective)",
   "status": "DRAFT",
-  "draft_preparation_authorized": true,
+  "r2_correction_authorized": true,
   "normative_contract_approved": false,
   "contract_frozen": false,
   "pid_sem_v2_frozen": false,
-  "unresolved_issues": ["D-03 negative amounts", "D-04 monetary equivalence", "D-07 alias conflict", "D-02 leap second"],
-  "review_package": "results/P02/",
+  "author_lead_policies_approved": ["D-02","D-03","D-04","D-05","D-06","D-07","D-08","D-09","D-10","D-11","D-12"],
+  "manuscript_frozen_commit": "40376dad1f0cf9ed75838aad84695a1cbfd139f5",
+  "manuscript_sha256": "68d8c56078d8342785d882301e0703f4116d6c71381de1518a5afe099a85abf7",
+  "unresolved": ["contract freeze pending EL review", "pid_sem_v2 not published"],
   "next_phase_authorized": false
 }

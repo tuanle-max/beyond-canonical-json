@@ -1,0 +1,9 @@
+requirement,phase,evidence_artifact,verifier,owner,acceptance_criterion,status
+R1 Admission-aware metrics,P01,J01_PER_LEG_RESULTS.jsonl + J01_METRICS.json,independent metric recalculation script,Experiment Lead,Coverage/pair-success/rejection partitions computed exactly,NOT_STARTED
+R2 Complete contract,P02,semantic_manifest_v2.json + NORMATIVE_CONTRACT.md,manifest digest recompute + oracle rationale review,Author Lead,All five families specified; no blocking ambiguity; K-v2 approved,NOT_STARTED
+R3 Independent semantic replay,P03,CROSS_IMPLEMENTATION_RESULTS.csv + P03_*_TRACES.jsonl,stage divergence verifier,Implementation Agent,100% byte+root agreement on conformant cohort; earliest-stage attribution correct,NOT_STARTED
+R4 Strong matched comparator,P04,BASELINE_CONFIGURATION_MATRIX.csv + HOLDOUT faults,detector confusion-matrix verifier,Experiment Lead,Same-contract A1 vs A2; matched interface; vector separation documented,NOT_STARTED
+R5 Trusted verification,P05,AUTHENTICATED_CHECKPOINT_VECTORS + V1_V2_DECISION_MATRIX,trusted-policy verifier,QA Lead,30/30 negative rejected; coordinated substitution rejected by V2,NOT_STARTED
+R5 Full construction binding,P05,construction_manifest_v3 + FULL_DIGEST_KAV,byte-layout freeze + known-answer verifier,Experiment Lead,leaf-v3 reproduced independently; v2 unchanged,NOT_STARTED
+R6 Construction reproduction,P06,CR0006_INDEPENDENT_REPLAY.csv,independent replay script,QA Lead,0/30 and 30/30 reproduced or BLOCKED,NOT_STARTED
+R6 Clean reproducibility,P00/P07,REPRODUCIBILITY_STATEMENT + artifact verifier,clean-room Docker harness,QA Lead,clean replay completes; mutation tests detected,NOT_STARTED

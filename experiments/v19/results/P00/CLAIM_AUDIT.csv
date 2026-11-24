@@ -1,0 +1,25 @@
+claim_id,manuscript_section,reported_value,numerator,denominator,counting_unit,source_artifact,recalculation_method,verification_status,limitations
+C01,Results RQ1,20/20 three-backend JCS agreement,20,20,common documents,scripts/fixtures/smoke_docs.json (+ smoke_py/js/go),cross-backend replay,ARCHIVED,not re-run in P00; smoke fixture present
+C02,Results RQ1,200/200 golden vectors,200,200,vectors,vectors/golden_v1.json,count recomputed (170 os-hash + 30 manifest),VERIFIED,count-level only
+C03,Results RQ2,150 equivalent pairs,150,150,pairs,derived/results/j01_summary.json,field '.equivalent',VERIFIED,summary aggregate
+C04,Results RQ2,0/150 unequal equivalent outputs,0,150,pairs,derived/results/j01_summary.json,field '.equiv_failures',VERIFIED,no per-leg admission logs
+C05,Results RQ2,150 distinct pairs,150,150,pairs,derived/results/j01_summary.json,field '.non_equivalent',VERIFIED,summary aggregate
+C06,Results RQ2,0/150 collapsed distinct outputs,0,150,pairs,derived/results/j01_summary.json,field '.unsafe_collapses',VERIFIED,no per-leg logs
+C07,Results RQ2,30/30 ambiguous rejected,30,30,single records,derived/results/j01_summary.json,fields '.ambiguous_fail_closed'/'.ambiguous_accepted',VERIFIED,fail-closed cohort
+C08,Results RQ2,330 test units,330,1,units,J01 fixtures+summary,total_cases,VERIFIED,600 legs + 30 singles != 330 units
+C09,Results RQ3,20/20 profile mismatch flagged,20,20,cases,derived/results/j02_ablation.json,field 'profile_assurance.mismatch_detect',VERIFIED,designated harness mismatches
+C10,Results RQ3,10/10 regression detected,10,10,cases,derived/results/j02_ablation.json,field 'regression_assurance.regression_detect',VERIFIED,injected frozen-vector regressions
+C11,Results RQ3,0/20 benign per guard cohort,0,20,cases,derived/results/j02_ablation.json,fields 'benign_false_positive',VERIFIED,per-cohort
+C12,Results G2,140 replay units,140,140,units,derived/results/g2_actual_replay_results.json,total_cases,VERIFIED,selection: 50+50+20+10+10
+C13,Results G2,220/220 canonical digest match,220,220,comparisons,derived/results/g2_actual_replay_results.json,canonical_byte_match,VERIFIED,comparisons not independent business judgments
+C14,Results G2,70/70 structural proofs accepted,70,70,proofs,derived/results/g2_actual_replay_results.json,merkle_proof_validity,VERIFIED,V1 structural only
+C15,Results G2,5/5 tampered proofs rejected,5,5,tampered traces,EVIDENCE_BUNDLE_G1_R2/proofs/verification_results.json,negative suite,VERIFIED,reported as 0/5 accepted
+C16,Results G2,6/6 known-answer checks,6,6,checks,EVIDENCE_BUNDLE_G1_R2/proofs/verification_results.json,known_answer,VERIFIED,proof + leaf recompute
+C17,Results Monetary,8/8 boundary checks,8,8,tests,tests/test_decimal_boundaries.py,pytest run,VERIFIED,targeted parser path only
+C18,Results CR-0006,0/30 (spec) and 30/30 (repo) roots,0/30 and 30/30,30,archived logs,docs/CR-0006-OPEN.md + derived/legacy_validation_real*.csv,construction replay,ARCHIVED,raw 30-log byte reconstruction deferred to P06
+C19,Results G2,Merkle root 4d487975...,1,1,root,EVIDENCE_BUNDLE_G1_R2/proofs/merkle_proof_traces.json,root_hash,VERIFIED,recomputed
+C20,Sec.4,pidsem prefix d7deab47...,1,1,identifier,scripts/g2_actual_pipeline.py SEM_MANIFEST,JCS(SEM_MANIFEST) sha256,VERIFIED,minimal 3-rule manifest
+C21,Sec.4,vcommit b5642feb,1,1,identifier,scripts/g2_actual_pipeline.py VC_MANIFEST,JCS(VC_MANIFEST)[:4],VERIFIED,4-byte (32-bit) value space
+C22,Sec.5,corpus 7900/7750/7250/150/500,7900,1,events,derived/corpus_v1.1.json,field 'funnel',VERIFIED,synthetic not field prevalence
+C23,Appendix-B,E5 v1 0.893s/178.6us; v2 1.184s/236.8us,8,8,cells,derived/stats_results.json,e5_overhead_scalability cells,VERIFIED,descriptive not causal
+C24,Appendix-B,cluster bound ~7.49% (ICC=0.1),1,1,bound,docs/CLUSTER_ADJUSTED_BOUND.md,recompute 1-0.05^(1/38.46),VERIFIED,assumed ICC; not measured

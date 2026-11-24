@@ -1,0 +1,24 @@
+# METRIC_DICTIONARY — v19 (DRAFT)
+# Defines the admission-aware + detector metrics. Denominators must be reported exactly; N/A when 0.
+
+admission:
+  M1_coverage_U: "unique admissible inputs accepted / total unique admissible inputs (also occurrence-weighted)"
+  M2_equiv_pair_success: "equiv pairs with both legs accepted AND equal bytes / total labelled admissible equiv pairs"
+  M3_distinct_pair_success: "distinct pairs with both legs accepted AND differing bytes / total labelled admissible distinct pairs"
+  M4_invalid_rejection: "correctly rejected D_K- inputs / total D_K- inputs"
+  M5_ambiguous_abstention: "correctly abstained D_K? inputs / total D_K? inputs"
+  M6_unsafe_admission: "accepted inputs in D_K- U D_K? / total inputs in those partitions"
+  M7_false_rejection: "admissible inputs rejected/abstained / total admissible inputs"
+
+pair_accounting:
+  outcomes: ["both accepted equal", "both accepted unequal", "only left", "only right", "neither", "execution error"]
+  invariant: "sum of outcome counts == cohort size"
+
+detector:
+  rates: ["TP", "FP", "TN", "FN", "detection", "fpr", "precision", "F1", "attribution_accuracy", "unresolved_attribution"]
+
+performance:
+  stats: ["median", "IQR", "paired overhead per component"]
+  components: ["semantic normalization", "JCS serialization", "commitment construction", "profile check", "regression guard", "end-to-end"]
+
+evidence_levels: ["S (simulator)", "I (implementation)", "E (independent/trusted end-to-end)"]

@@ -1,0 +1,15 @@
+phase,category,fault_cases,benign_controls,total,expected_first_divergent_stage,notes
+P04,wrong_semantic_profile,15,10,25,ADMISSION_OR_SEMANTIC,profile selection/pid mismatch
+P04,construction_config_mismatch,15,10,25,CONSTRUCTION,changed construction params/domain separator
+P04,semantic_transformation_regression,15,10,25,SEMANTIC_OR_ENCODING,mutated parse/normalize behaviour
+P04,encoding_or_batch_context_regression,15,10,25,ENCODING_OR_BATCH,ordering/auxiliary-input change
+P04,TOTAL,60,40,100,,proposed counts (not achieved results)
+P05,correct_proof_checkpoint,10,0,10,NONE,valid + authenticated
+P05,coordinated_substitution,6,0,6,ROOT,self-consistent replacement envelope
+P05,wrong_semantic_profile,4,0,4,PROFILE,pid_sem mismatch
+P05,wrong_construction_config,4,0,4,CONSTRUCTION,construction_digest mismatch
+P05,wrong_auth_root_relationship,4,0,4,ROOT,checkpoint root mismatch
+P05,invalid_checkpoint_signature_or_key,4,0,4,CHECKPOINT,bad sig/key
+P05,missing_trusted_reference,4,0,4,CHECKPOINT,no expected policy
+P05,stale_or_rollback_checkpoint,4,0,4,CHECKPOINT,preregistered freshness policy
+P05,TOTAL,40,0,40,,(final 4 require preregistered freshness policy or substitution)

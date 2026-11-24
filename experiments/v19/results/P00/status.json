@@ -1,0 +1,28 @@
+{
+  "phase": "P00",
+  "run_id": "P00-R1",
+  "status": "RUNNING",
+  "process_gate": "PARTIAL",
+  "scientific_target": "NOT_EVALUATED",
+  "historical_artifacts_preserved": true,
+  "input_integrity_verified": true,
+  "protocol_frozen": false,
+  "required_tests": null,
+  "executed_tests": null,
+  "passed_tests": null,
+  "failed_tests": null,
+  "blocked_tests": null,
+  "unresolved_issues": [
+    "OI-01 SSOT drift (v18.tex untracked; MANUSCRIPT_SSOT.tex modified)",
+    "OI-02 per-leg admission logs absent",
+    "OI-03 JS/Go JCS pins not consolidated",
+    "OI-04 G2 100/100 distinct counting-unit ambiguity",
+    "OI-05 CR-0006 raw reconstruction completeness",
+    "OI-06 K-v2 normative contract not approved",
+    "OI-07 correlated-specification risk",
+    "OI-08 four-byte v_commit not collision-resistant"
+  ],
+  "artifact_manifest": "results/P00/ARTIFACT_INVENTORY.csv",
+  "review_package": "results/P00/",
+  "next_phase_authorized": false
+}

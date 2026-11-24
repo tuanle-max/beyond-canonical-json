@@ -1,0 +1,9 @@
+metric,p01_reported,independent_recomputed,match
+M1_unique_valid_input_coverage,"[600, 600]","[600, 600]",MATCH
+M1_occurrence_weighted_coverage,"[600, 600]","[600, 600]",MATCH
+M2_equivalent_pair_success,"[150, 150]","[150, 150]",MATCH
+M3_distinct_pair_success,"[150, 150]","[150, 150]",MATCH
+M5_underspecified_abstention,"[30, 30]","[30, 30]",MATCH
+M6_unsafe_admission,"[0, 30]","[0, 30]",MATCH
+M7_false_rejection,"[0, 600]","[0, 600]",MATCH
+M4_invalid_rejection,N/A,NOT_EVALUATED (0 D_K-),MATCH (both NOT_EVALUATED)

@@ -1,0 +1,7 @@
+fault_family,historical_fixture_count,proposed_k_v2_expectation,admission_change,numeric_change,equivalence_change,distinction_change,unresolved_decisions
+Timestamp / precision,60 pairs,preserved (tz required + UTC),no change,no change,no change,no change,D-02 leap second
+Amount / units,60 pairs,preserved (decimal scale 2 half-up),no change,no change,no change,no change,D-03 negatives + D-04 equivalence
+Unicode / identifiers,60 pairs,preserved (NFC beneficiary only),no change,no change,no change,no change,D-05 scope
+Null / defaults,60 pairs,preserved (obligation_ref null==absent),no change,no change,no change,no change,(none)
+Schema aliases,60 pairs,preserved but alias conflict now explicit reject,future new cases only,no change,no change,no change,D-07 conflict
+Ambiguous,30 records,preserved (abstain on missing currency/scale),no change,no change,no change,N/A,(none)

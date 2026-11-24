@@ -1,0 +1,15 @@
+{
+  "schema": "drtea-payment",
+  "contract_version": "2.0-DRAFT",
+  "status": "DRAFT (non-authoritative; not frozen)",
+  "pid_sem_v2": "DRAFT-NOT-COMPUTED",
+  "input_model": {"fields": ["event_id", "timestamp", "amount", "currency", "scale", "beneficiary_code", "obligation_ref"]},
+  "field_rules": {},
+  "admission_rules": {"D_K+": "admissible; output required", "D_K-": "malformed/prohibited; reject", "D_K?": "underspecified; abstain"},
+  "timestamp_rules": {"required_tz": true, "utc_normalized": true, "max_fraction": 6, "leap_second": "UNRESOLVED"},
+  "monetary_rules": {"scale_bounds": [0, 6], "rounding": "ROUND_HALF_UP", "negative_policy": "UNRESOLVED", "equivalence": "UNRESOLVED_A_or_B"},
+  "unicode_rules": {"nfc_fields": ["beneficiary_code"], "opaque_fields": ["event_id", "payer_id", "ingestion_auth_tag"]},
+  "null_absent_rules": {"obligation_ref_null_equals_absent": true, "global_null_removal": false},
+  "alias_rules": {"currency": ["cur"], "beneficiary_code": ["beneficiary"], "conflict": "REJECT"},
+  "parser_requirements": {"duplicate_keys": "REJECT", "floats": "REJECT", "scientific_notation": "REJECT"}
+}

@@ -1,0 +1,7 @@
+group,invalid_or_prohibited,valid_controls,total,status
+Timestamp,5,2,7,DRAFT
+Monetary,7,4,11,DRAFT
+Unicode,2,4,6,DRAFT
+Null/default,0,3,3,DRAFT
+Alias/parser,3,6,9,DRAFT
+TOTAL,17,19,40,DRAFT

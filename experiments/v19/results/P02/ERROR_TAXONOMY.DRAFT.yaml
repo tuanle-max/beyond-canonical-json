@@ -1,0 +1,20 @@
+error_taxonomy:
+  REJECT_MALFORMED:
+    - "impossible calendar date"
+    - "timezone offset out of range"
+    - "non-finite amount (NaN/Infinity)"
+    - "invalid decimal syntax"
+    - "invalid UTF-8 / unpaired surrogate"
+    - "control characters in text field"
+    - "duplicate JSON keys"
+    - "malformed JSON syntax"
+    - "conflicting schema aliases"
+    - "unsupported numeric representation (scientific notation)"
+  ABSTAIN_UNDERSPECIFIED:
+    - "missing timezone"
+    - "missing currency or scale"
+    - "missing mandatory field"
+  INTERNAL_ERROR:
+    - "arithmetic overflow not caught"
+    - "unhandled exception"
+  # D_K- maps to REJECT_MALFORMED / REJECT_PROHIBITED; D_K? maps to ABSTAIN_UNDERSPECIFIED.

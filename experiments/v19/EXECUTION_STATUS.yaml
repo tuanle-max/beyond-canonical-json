@@ -1,0 +1,37 @@
+# EXECUTION STATUS — v19 campaign (P01-R2 / P02-R1)
+# Generated 2026-11-24. Human approval states are NEVER auto-flipped by scripts.
+
+phase_status:
+  P00:
+    execution_state: COMPLETED
+    review_state: RECONCILIATION_REQUIRED
+    prior_execution_authorized: false
+  P01:
+    execution_state: COMPLETED
+    scientific_review: CONDITIONAL
+    prior_execution_authorized: false
+    retrospective_acceptance: PENDING_REVIEW
+    independent_metrics_verified: true
+    evidence_classification: Level S (legacy replay; self-referential oracle)
+    M4_status: NOT_EVALUATED
+  P02:
+    draft_preparation_authorized: true
+    normative_contract_approved: false
+    contract_frozen: false
+    pid_sem_v2_frozen: false
+  P03:
+    execution_authorized: false
+  P04:
+    heldout_execution_authorized: false
+  P05: { execution_authorized: false }
+  P06: { execution_authorized: false }
+  P07: { execution_authorized: false }
+
+open_issues:
+  OI-01_msuscript_ssot: OPEN_BLOCKING  # authoritative manuscript digest needs Author Lead confirm
+  OI-02_per_leg_admission_logs: MITIGATED  # P01 NEW_LEGACY_REPLAY produced per-leg logs
+  OI-06_k_v2_contract: OPEN_BLOCKING_AUTHOR  # draft prepared; not approved
+  governance_deviation: DOCUMENTED  # P01 run before gate; PROCESS_DEVIATION_REPORT.md
+  malformed_input_coverage: DEFERRED  # P02 boundary suite drafted (40 units); not executed
+
+approval_authority: "separate approval from execution; scripts must not change approval states"

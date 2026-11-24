@@ -1,0 +1,12 @@
+{
+  "phase": "P02",
+  "run_id": "P02-R1 (draft preparation)",
+  "status": "DRAFT",
+  "draft_preparation_authorized": true,
+  "normative_contract_approved": false,
+  "contract_frozen": false,
+  "pid_sem_v2_frozen": false,
+  "unresolved_issues": ["D-03 negative amounts", "D-04 monetary equivalence", "D-07 alias conflict", "D-02 leap second"],
+  "review_package": "results/P02/",
+  "next_phase_authorized": false
+}

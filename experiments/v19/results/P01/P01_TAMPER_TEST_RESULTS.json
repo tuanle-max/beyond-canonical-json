@@ -1,0 +1,86 @@
+{
+  "missing_occurrence": {
+    "detected": true,
+    "flags": [
+      "occurrence_count",
+      "duplicate_or_missing_occurrence",
+      "unsafe_admission_denominator"
+    ]
+  },
+  "duplicate_occurrence": {
+    "detected": true,
+    "flags": [
+      "occurrence_count",
+      "incorrect_partition",
+      "modified_admission"
+    ]
+  },
+  "incorrect_partition": {
+    "detected": true,
+    "flags": [
+      "incorrect_partition",
+      "modified_admission",
+      "unsafe_admission_denominator"
+    ]
+  },
+  "modified_admission": {
+    "detected": true,
+    "flags": [
+      "modified_admission",
+      "equiv_pair_success",
+      "modified_summary_numerator"
+    ]
+  },
+  "modified_canonical_digest": {
+    "detected": true,
+    "flags": [
+      "equiv_pair_success",
+      "modified_summary_numerator"
+    ]
+  },
+  "pair_success_despite_rejection": {
+    "detected": true,
+    "flags": [
+      "modified_admission",
+      "equiv_pair_success",
+      "modified_summary_numerator"
+    ]
+  },
+  "incorrect_coverage_denominator": {
+    "detected": true,
+    "flags": [
+      "incorrect_coverage_denominator"
+    ]
+  },
+  "M4_reported_100pct": {
+    "detected": true,
+    "flags": [
+      "M4_reported_100pct"
+    ]
+  },
+  "incorrect_unsafe_denominator": {
+    "detected": true,
+    "flags": [
+      "unsafe_admission_denominator"
+    ]
+  },
+  "modified_summary_numerator": {
+    "detected": true,
+    "flags": [
+      "modified_summary_numerator"
+    ]
+  },
+  "incorrect_degenerate_baseline": {
+    "detected": true,
+    "flags": [
+      "incorrect_degenerate_baseline"
+    ]
+  },
+  "checksum_regenerated_modified_numerator": {
+    "detected": true,
+    "note": "semantic detection, not digest-based",
+    "flags": [
+      "modified_summary_numerator"
+    ]
+  }
+}

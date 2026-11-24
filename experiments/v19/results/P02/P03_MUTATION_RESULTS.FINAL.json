@@ -1,4 +1,5 @@
 {
+  "baseline_exit": 0,
   "mutations": {
     "wrong_pair_relationship": "DETECTED",
     "incorrect_cardinality": "DETECTED",

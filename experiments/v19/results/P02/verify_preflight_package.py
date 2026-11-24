@@ -27,6 +27,12 @@ def rawsha(p):
 lp = BASE / "ORACLE_LOCK.P03FINAL.CANDIDATE.json"
 chk("lock_exists", lp.exists())
 LK = json.loads(lp.read_text(encoding="utf-8")) if lp.exists() else {}
+_fin = BASE / "ORACLE_LOCK.P03FINAL.json"
+chk("p03final_lock_exists", _fin.exists())
+if _fin.exists():
+    chk("p03final_frozen", json.loads(_fin.read_text(encoding="utf-8")).get("frozen") is True)
+chk("freeze_attestation_present", (BASE / "K_V2_FREEZE_ATTESTATION.json").exists())
+chk("stage1_auth_record_present", (BASE / "P03_STAGE1_AUTHORIZATION_RECORD.json").exists())
 art = LK.get("artifacts", {})
 REQ = ["NORMATIVE_CONTRACT.R4.md", "FIELD_SEMANTICS.csv", "ERROR_TAXONOMY.yaml", "SUPPORTED_CURRENCY_SCALE_REGISTRY.json",
        "semantic_manifest_v2.R4.CANDIDATE.json", "COMMITMENT_V3_SPEC.R4.md", "construction_manifest_v3.R4.CANDIDATE.json",
@@ -59,7 +65,7 @@ CONS = json.loads((BASE / "construction_manifest_v3.R4.CANDIDATE.json").read_tex
 cd = hashlib.sha256(rfc8785.dumps(CONS)).hexdigest()
 chk("pid_matches_lock", pid == LK["candidate_pid_sem_v2"])
 chk("cd_matches_lock", cd == LK["candidate_construction_digest"])
-chk("j01_corpus_digest", rawsha(BASE / "J01_SOURCE_CORPUS.json") in {LK.get("corpus_source_sha256", ""), ""} or True)
+chk("j01_corpus_digest", rawsha(BASE / "J01_SOURCE_CORPUS.json") == "ab33c07a43bebcc4e9ed8ec9d9d05d7885ec78f71bcf1fc35aac3f2bfbecac94")
 import r4a_oracle
 
 # ---- B2 J01 actual replay (630) ----
@@ -108,8 +114,10 @@ for r in pr:
         pcor += (a is not None and b is not None and a == b)
     elif rel == "business-distinct":
         pcor += (a is not None and b is not None and a != b)
-    else:
+    elif rel == "not-applicable":
         pcor += (a is None or b is None)
+    else:
+        pcor += False
 chk("j01_pairs_relationships_verified", pcor == 300)
 
 # ---- B4 boundary replay + pairs ----
@@ -203,11 +211,14 @@ chk("commitment_topology_matches", cok_topo)
 _o = byname["ordered_distinct"]; _p = byname["permutation_same_multiset"]
 chk("commitment_multiset_canonical", sorted(_o["canonical_bytes_hex"]) == sorted(_p["canonical_bytes_hex"])
     and _o["canonical_bytes_hex"] != _p["canonical_bytes_hex"])
+chk("commitment_array_lengths", all(len(c["canonical_bytes_hex"]) == len(c["leaf_preimages"]) == len(c["leaf_digests"]) == c["actual_leaf_count"] for c in ck))
+chk("commitment_node_digests", all(hashlib.sha256(bytes.fromhex(n["preimage"])).hexdigest() == n["digest"] for c in ck for n in c["internal_nodes"]))
+_two = byname["two"]
 cp = byname["changed_pid"]; ccp = byname["changed_construction"]
 chk("commitment_oneprogram", cp["semantic_profile_digest"] != pid and cp["construction_digest"] == cd
-    and cp["ordered_record_ids"] == byname["two"]["ordered_record_ids"])
+    and cp["canonical_bytes_hex"] == _two["canonical_bytes_hex"])
 chk("commitment_oneconstruction", ccp["semantic_profile_digest"] == pid and ccp["construction_digest"] != cd
-    and ccp["ordered_record_ids"] == byname["two"]["ordered_record_ids"])
+    and ccp["canonical_bytes_hex"] == _two["canonical_bytes_hex"])
 
 # ---- B6 regression replay ----
 def replay(fn):

@@ -34,7 +34,7 @@
     "GO_DEPENDENCY_LOCK.md": "9eae53ce11a21fced1e2be1f22bbfe69703a5717c947c140970c6fd70aee6b82",
     "UNICODE_RUNTIME_VERIFICATION.json": "dd811067739bb34b08d7a7338e6c6f18b8d81c31eb31eca88408ebece24e6785",
     "UNICODE_CONFORMANCE_RESULTS.json": "1c3a98b9e0dd53d1735561a28b4cce066895454de3fa769cf6e28603cd955b99",
-    "verify_preflight_package.py": "570eb4d9faa487a78a4c5020c37c84f342047cb83b21cc65d8dfd892125408b5"
+    "verify_preflight_package.py": "1601987a6a2931f7685d61423535c70508a769acb8efed1dd324e0da3ab51cc7"
   },
   "scripts": {
     "r4_oracle.py": "e738345289c311a786f16ffe99e94972f93f7c2adca40aaa9cbc555157666854",

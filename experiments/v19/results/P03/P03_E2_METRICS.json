@@ -1,0 +1,136 @@
+{
+  "tag": "E2",
+  "python_exit": 0,
+  "go_exit": 0,
+  "python_records": 31,
+  "go_records": 31,
+  "python_vs_expected": {
+    "N": 31,
+    "admission_correct": [
+      31,
+      31
+    ],
+    "reason_correct": [
+      31,
+      31
+    ],
+    "valid_coverage": [
+      20,
+      20
+    ],
+    "typed_correct": [
+      20,
+      20
+    ],
+    "eligible_correct": [
+      20,
+      20
+    ],
+    "canonical_bytes_correct": [
+      20,
+      20
+    ],
+    "canonical_digest_recomputed": [
+      20,
+      20
+    ],
+    "leaf_correct": [
+      20,
+      20
+    ],
+    "correct_malformed_rejection": [
+      4,
+      4
+    ],
+    "correct_prohibited_rejection": [
+      6,
+      6
+    ],
+    "correct_abstention": [
+      1,
+      11
+    ],
+    "unsafe_admission": [
+      0,
+      11
+    ],
+    "false_rejection": [
+      0,
+      20
+    ],
+    "false_non_admission": [
+      0,
+      20
+    ],
+    "internal_errors": 0
+  },
+  "go_vs_expected": {
+    "N": 31,
+    "admission_correct": [
+      30,
+      31
+    ],
+    "reason_correct": [
+      30,
+      31
+    ],
+    "valid_coverage": [
+      20,
+      20
+    ],
+    "typed_correct": [
+      20,
+      20
+    ],
+    "eligible_correct": [
+      20,
+      20
+    ],
+    "canonical_bytes_correct": [
+      20,
+      20
+    ],
+    "canonical_digest_recomputed": [
+      20,
+      20
+    ],
+    "leaf_correct": [
+      20,
+      20
+    ],
+    "correct_malformed_rejection": [
+      4,
+      4
+    ],
+    "correct_prohibited_rejection": [
+      5,
+      6
+    ],
+    "correct_abstention": [
+      1,
+      11
+    ],
+    "unsafe_admission": [
+      1,
+      11
+    ],
+    "false_rejection": [
+      0,
+      20
+    ],
+    "false_non_admission": [
+      0,
+      20
+    ],
+    "internal_errors": 0
+  },
+  "python_vs_go_canonical": {
+    "jointly_admitted": 20,
+    "canonical_agree": 20
+  },
+  "pairs": {
+    "n": 12,
+    "pass": 12,
+    "fail": 0
+  }
+}

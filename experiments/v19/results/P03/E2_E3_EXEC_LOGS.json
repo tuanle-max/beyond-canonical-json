@@ -1,0 +1,17 @@
+[
+  {
+    "suite": "E2",
+    "python_exit": 0,
+    "go_exit": 0
+  },
+  {
+    "suite": "E3_R4",
+    "python_exit": 0,
+    "go_exit": 0
+  },
+  {
+    "suite": "E3_R4A",
+    "python_exit": 0,
+    "go_exit": 0
+  }
+]

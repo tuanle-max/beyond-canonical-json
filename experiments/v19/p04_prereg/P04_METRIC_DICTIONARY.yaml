@@ -1,0 +1,22 @@
+admission:
+  admission_rate: admitted / presented (per arm)
+  valid_coverage: correctly admitted admissible / admissible
+unsafe:
+  unsafe_admission: non-admissible admitted / non-admissible
+  false_non_admission: admissible not admitted / admissible
+semantics:
+  equivalence_preserved: equivalent pairs both admitted AND equal-parity / equivalent pairs
+  distinction_preserved: distinct pairs both admitted AND distinct-parity / distinct pairs
+detection:
+  TP FP TN FN: per fault family and aggregate
+  precision: TP/(TP+FP); recall: TP/(TP+FN); F1; false_positive_rate: FP/(FP+TN)
+  detector_applicability: family-specific detector hits / family faults
+  earliest_divergence: first differing stage L0-L7 (or UNRESOLVED)
+assurance:
+  common_end_to_end: admitted / admitted-with-alarm / blocked-with-alarm / blocked-no-alarm / silent-failure
+  paired_improvement_A1_A2: per-unit A2-detected minus A1-detected (paired)
+perf:
+  median_ms IQR_ms memory_bytes: 3 warmup + 10 measured per applicable arm, batch 100/1000/5000
+notes: |
+  N/A when denominator zero. Purposive fault proportions are NOT production prevalence.
+  reject-all is not rewarded. Passive divergence != emitted alarm.

@@ -1,0 +1,9 @@
+requirement,metric,hypothesis,test
+Detect wrong profile,detection+detector_applicability,H2,group1
+Detect construction mismatch,detection+earliest_divergence,H3,group2
+Detect transformation regression,detection+semantics,H4,group3
+Detect encoding/batch regression,detection+admission,H5,group4
+Incremental over A1,paired_improvement_A1_A2,H1,all groups
+Alarm validity,TP/FP/common_end_to_end,H6,all groups
+Usefulness vs reject-all,precision/recall/F1,H7,all groups
+Benchmark fairness,perf,,batch 100/1000/5000

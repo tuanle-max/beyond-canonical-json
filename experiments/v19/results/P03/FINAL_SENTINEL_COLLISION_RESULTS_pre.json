@@ -1,0 +1,58 @@
+{
+  "phase": "pre",
+  "go_exit": 0,
+  "rows": [
+    {
+      "control": "COLLISION_U01",
+      "py": [
+        "REJECT_PROHIBITED",
+        "ALIAS_CONFLICT",
+        true
+      ],
+      "go": [
+        "ACCEPT",
+        null,
+        false
+      ]
+    },
+    {
+      "control": "REVERSE",
+      "py": [
+        "REJECT_PROHIBITED",
+        "ALIAS_CONFLICT",
+        true
+      ],
+      "go": [
+        "REJECT_MALFORMED",
+        "UNICODE_MALFORMED",
+        true
+      ]
+    },
+    {
+      "control": "VALID_LITERAL",
+      "py": [
+        "ACCEPT",
+        null,
+        true
+      ],
+      "go": [
+        "ACCEPT",
+        null,
+        true
+      ]
+    },
+    {
+      "control": "S05",
+      "py": [
+        "REJECT_MALFORMED",
+        "EVENT_ID_MALFORMED",
+        true
+      ],
+      "go": [
+        "REJECT_MALFORMED",
+        "EVENT_ID_MALFORMED",
+        true
+      ]
+    }
+  ]
+}

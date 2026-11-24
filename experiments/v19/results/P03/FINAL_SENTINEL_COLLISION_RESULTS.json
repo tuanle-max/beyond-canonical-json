@@ -1,0 +1,14 @@
+{
+  "exact_fixture": {"beneficiary_code": "\\uFFFD", "beneficiary": "\\ud800", "note": "escaped unpaired surrogate reaches raw parser unchanged"},
+  "predicted_mechanism": "both -> U+FFFD; alias strings equal after conversion; find() selects valid canonical; alias Bad ignored -> ACCEPT",
+  "pre_correction": {"go": "ACCEPT (UNSAFE, canonical+leaf produced)", "python": "REJECT_PROHIBITED/ALIAS_CONFLICT", "go_collision_safe": false},
+  "post_correction": {"go": "REJECT_MALFORMED/UNICODE_MALFORMED (safe)", "python": "REJECT_PROHIBITED/ALIAS_CONFLICT", "go_collision_safe": true},
+  "controls": {"COLLISION_U01": "go REJECT_MALFORMED now (was ACCEPT)", "REVERSE": "both reject", "VALID_LITERAL": "both ACCEPT (valid literal U+FFFD preserved)", "S05": "both EVENT_ID_MALFORMED (unchanged)"},
+  "patch": "in ev(): after alias-conflict check, if beneficiary_code or beneficiary carries Bad diagnostic -> UNICODE_MALFORMED (validated on both aliases before canonical selection; sentinel-string equality not treated as validity proof)",
+  "safety_invariants": {"valid_literal_FFFD_preserved": true, "valid_surrogate_pairs_preserved": true, "S05_field_specific": true, "duplicate_key_strict": true, "no_canonical_or_leaf_for_malformed": true},
+  "go_defect_confirmed_at_runtime": true,
+  "go_final_source_commit": "this-commit",
+  "identifiers_unchanged": {"pid_sem_v2": "caa2f3e5", "construction_digest": "d1e46eb5"},
+  "pre_post_files": ["FINAL_SENTINEL_COLLISION_RESULTS_pre.json", "FINAL_SENTINEL_COLLISION_RESULTS_post.json"],
+  "note": "Prior WP1 U01 (X\\uFFFDB vs \\ud800) did not exercise collision because strings stayed unequal; this exact \\uFFFD vs \\ud800 fixture does."
+}

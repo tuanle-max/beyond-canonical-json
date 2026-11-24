@@ -453,6 +453,12 @@ func ev(o map[string]V) result {
 			add("ALIAS_CONFLICT")
 		}
 	}
+	if b1, ok := o["beneficiary_code"]; ok && b1.Bad {
+		add("UNICODE_MALFORMED")
+	}
+	if b2, ok := o["beneficiary"]; ok && b2.Bad {
+		add("UNICODE_MALFORMED")
+	}
 	eid := ""
 	if evv, ok := o["event_id"]; !ok || evv.K == 0 {
 		add("MISSING_EVENT_ID")

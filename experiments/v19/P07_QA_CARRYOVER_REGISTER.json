@@ -1,0 +1,51 @@
+{
+  "register": "P07_QA_CARRYOVER",
+  "source_phase": "P03",
+  "source_commit": "deac7e74b643adac229e877a5a20c723909b9ba0",
+  "source_archive_sha256": "45053224dc25c314a0e305324ccb087020f3832b4fa00b569833aad18c122761",
+  "status": "OPEN_MANDATORY",
+  "note": "Transferred residual QA obligations. NOT resolved. Consolidated remedy required in P07.",
+  "obligations": [
+    {
+      "id": "F01",
+      "title": "Independent reaggregation from raw observations",
+      "issue": "p03_qa_b.py consolidates existing metric JSON files rather than independently reaggregating raw observations.",
+      "required_in_p07": "Reaggregate admission/reason/joint/coverage/unsafe/false-rejection/false-non-admission/canonical/pair/leaf metrics directly from raw per-input output files (not from precomputed metric JSON); return A1..An per implementation.",
+      "mandatory": true
+    },
+    {
+      "id": "F02",
+      "title": "Per-mutation execution evidence and detection semantics",
+      "issue": "p03_mutations3.py retains return codes rather than individual stdout/stderr and rejection reasons, suppresses mutation exceptions, treats any nonzero exit as detection, and targets a historical preflight archive.",
+      "required_in_p07": "Capture actual command, exit code, stdout, stderr and observed rejection reason per mutation; do not suppress exceptions; do not treat unrelated nonzero exit as detection; target the current verifier, not a historical preflight archive; require structural-recomputation rejection for checksum-regenerated mutation.",
+      "mandatory": true
+    },
+    {
+      "id": "F03",
+      "title": "Complete provenance artifact coverage",
+      "issue": "The 15-artifact provenance comparison omits both E4 raw implementation output files and all corrective attribution raw traces.",
+      "required_in_p07": "Extend byte-level provenance comparison to include E4 raw per-implementation outputs (both files) and all corrective attribution raw traces; report sizes, SHA-256, byte-equal and deterministic-field comparison.",
+      "mandatory": true
+    },
+    {
+      "id": "F04",
+      "title": "Exact immutable final-source commit + complete digest bindings",
+      "issue": "Final evidence attestation contains descriptive source-commit references rather than exact immutable final-source commit identifiers and lacks complete artifact digest bindings.",
+      "required_in_p07": "Replace descriptive references with exact immutable commit hashes for initial and final sources; bind complete artifact digests in the attestation.",
+      "mandatory": true
+    },
+    {
+      "id": "F05",
+      "title": "Missing referenced logs in archive inventory",
+      "issue": "runall_stdout.log and resume_stdout.log are referenced but absent from the final archive inventory.",
+      "required_in_p07": "Either include the actual referenced execution logs in the packaged inventory or correct references so every cited artifact exists; verify inventory-vs-reference completeness.",
+      "mandatory": true
+    }
+  ],
+  "constraints": {
+    "do_not_rebuild_p03_archive": true,
+    "do_not_rerun_p03_experiments": true,
+    "p03_implementations_frozen": true,
+    "p04_measured_execution": "NOT_AUTHORIZED_PENDING_PROTOCOL_APPROVAL"
+  }
+}

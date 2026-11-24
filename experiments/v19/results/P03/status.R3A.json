@@ -1,0 +1,10 @@
+{
+  "phase": "P03",
+  "revision": "STAGE1-R3A-FINAL",
+  "next_phase_authorized": false,
+  "p04": "NOT_AUTHORIZED",
+  "process": "COMPLETE (evidence+package)",
+  "scientific_targets": "MET on locked suites",
+  "reproduction": "NOT_EXECUTED",
+  "manuscript": "40376da untouched"
+}

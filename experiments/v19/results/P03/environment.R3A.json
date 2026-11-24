@@ -1,0 +1,9 @@
+{
+  "python": "3.12.9",
+  "unicodedata": "15.0.0",
+  "rfc8785": "0.1.3",
+  "go_current": "go1.23.12 linux/amd64",
+  "go_historical": "go1.27.3 windows/amd64 (historical; compile blocked by host policy)",
+  "docker_image": "golang@sha256:167053a2bb901972bf2c1611f8f52c44d5fe7e762e5cab213708d82c421614db",
+  "norm": "15.0.0"
+}

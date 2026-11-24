@@ -1,0 +1,20 @@
+{
+  "session": "Q-only isolated pass (same agent); inputs: NORMATIVE_CONTRACT.R4.md, FIELD_SEMANTICS.csv, ERROR_TAXONOMY.yaml, registry, j01_cases.json (inputs only)",
+  "prohibited": [
+    "r3_oracle.py",
+    "r4_oracle.py",
+    "r4a_oracle.py",
+    "P01 observed outputs",
+    "R4 observed business objects",
+    "R4 labels"
+  ],
+  "libraries": [
+    "rfc8785",
+    "decimal",
+    "datetime",
+    "unicodedata",
+    "re"
+  ],
+  "imports_oracle": false,
+  "independence_limitation": "AI-assisted; same agent sequential; no external human adjudication; correlated-specification risk remains"
+}

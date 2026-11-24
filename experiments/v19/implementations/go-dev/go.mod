@@ -1,8 +1,8 @@
-module p03smoke
+module boo
 
-go 1.27.3
+go 1.23.12
 
 require (
-	github.com/gowebpki/jcs v1.0.1 // indirect
-	golang.org/x/text v0.19.0 // indirect
+	github.com/gowebpki/jcs v1.0.1
+	golang.org/x/text v0.19.0
 )

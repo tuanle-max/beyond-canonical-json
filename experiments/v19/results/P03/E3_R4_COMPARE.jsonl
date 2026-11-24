@@ -12,9 +12,9 @@
 {"case_id": "B01", "expected": ["ACCEPT", null], "go": ["ACCEPT", null], "py": ["ACCEPT", null]}
 {"case_id": "B02", "expected": ["ACCEPT", null], "go": ["ACCEPT", null], "py": ["ACCEPT", null]}
 {"case_id": "B03", "expected": ["ACCEPT", null], "go": ["ACCEPT", null], "py": ["ACCEPT", null]}
-{"case_id": "B04", "expected": ["REJECT_PROHIBITED", "ALIAS_CONFLICT"], "go": ["ACCEPT", null], "py": ["REJECT_PROHIBITED", "ALIAS_CONFLICT"]}
+{"case_id": "B04", "expected": ["REJECT_PROHIBITED", "ALIAS_CONFLICT"], "go": ["REJECT_PROHIBITED", "ALIAS_CONFLICT"], "py": ["REJECT_PROHIBITED", "ALIAS_CONFLICT"]}
 {"case_id": "B05", "expected": ["ACCEPT", null], "go": ["ACCEPT", null], "py": ["ACCEPT", null]}
-{"case_id": "B06", "expected": ["REJECT_PROHIBITED", "ALIAS_CONFLICT"], "go": ["ACCEPT", null], "py": ["REJECT_PROHIBITED", "ALIAS_CONFLICT"]}
+{"case_id": "B06", "expected": ["REJECT_PROHIBITED", "ALIAS_CONFLICT"], "go": ["REJECT_PROHIBITED", "ALIAS_CONFLICT"], "py": ["REJECT_PROHIBITED", "ALIAS_CONFLICT"]}
 {"case_id": "C01", "expected": ["ACCEPT", null], "go": ["ACCEPT", null], "py": ["ACCEPT", null]}
 {"case_id": "C02", "expected": ["ACCEPT", null], "go": ["ACCEPT", null], "py": ["ACCEPT", null]}
 {"case_id": "C03", "expected": ["ACCEPT", null], "go": ["ACCEPT", null], "py": ["ACCEPT", null]}

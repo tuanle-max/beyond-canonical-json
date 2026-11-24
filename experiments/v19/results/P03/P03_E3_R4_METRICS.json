@@ -67,11 +67,11 @@
   "go_vs_expected": {
     "N": 71,
     "admission_correct": [
-      69,
+      71,
       71
     ],
     "reason_correct": [
-      69,
+      71,
       71
     ],
     "valid_coverage": [
@@ -103,7 +103,7 @@
       27
     ],
     "correct_prohibited_rejection": [
-      12,
+      14,
       14
     ],
     "correct_abstention": [
@@ -111,7 +111,7 @@
       45
     ],
     "unsafe_admission": [
-      2,
+      0,
       45
     ],
     "false_rejection": [

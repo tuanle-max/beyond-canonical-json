@@ -1,6 +1,6 @@
 {
   "go_exit": 0,
-  "go_err": "go: downloading golang.org/x/text v0.19.0\ngo: downloading github.com/gowebpki/jcs v1.0.1\n",
+  "go_err": "go: downloading github.com/gowebpki/jcs v1.0.1\ngo: downloading golang.org/x/text v0.19.0\n",
   "cases": [
     {
       "case": "S05",

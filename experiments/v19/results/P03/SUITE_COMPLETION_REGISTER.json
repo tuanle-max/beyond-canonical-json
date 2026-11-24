@@ -1,11 +1,11 @@
 {
-  "session": "CLOSURE-B2",
-  "verified": {"python": "2b692401...", "go": "493102b2..."},
+  "session": "CLOSURE-B3",
+  "source_verified": {"python": "2b692401...", "go": "493102b2..."},
   "executed": [
-    {"suite": "E4", "result": "18 descriptors, 0 failures, exits 0, py-go leaf/root agree"},
-    {"suite": "R3-B", "result": "5 controls; genuine_missing BATCH_FAILED root null; all_controls_ok true"},
-    {"suite": "WP1-batch", "result": "M01/M02/M03 OK both impls"}
+    {"suite": "WP1-U", "result": "U01-U06 all safe_ok (malformed non-admitted; valid accepted)"},
+    {"suite": "sentinel-collision", "result": "COLLISION_U01/REVERSE -> UNICODE_MALFORMED both impls; VALID_LITERAL ACCEPT; S05 ok"},
+    {"suite": "D3", "result": "7 targets: all_admission_ok, all_reason_ok, s05_reason_ok, safety_all = true"}
   ],
-  "remaining": ["D3 re-run", "attribution original + R3-C"],
-  "next_command": "CLOSURE-B3: p03_d3_test.py then p03_stage_attr.py then p03_r3c.py"
+  "remaining": ["attribution original + R3-C"],
+  "next_command": "python experiments/v19/scripts/p03_stage_attr.py && python experiments/v19/scripts/p03_r3c.py"
 }

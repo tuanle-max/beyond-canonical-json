@@ -1,0 +1,16 @@
+{
+  "go_initial_commit": "f34220d7",
+  "go_corrected_commit": "this-commit (immutable; corrected Go)",
+  "post_evaluation": true,
+  "evaluator_blind": false,
+  "defects": {
+    "D1_alias_conflict": {"status": "FIXED", "cases": ["R4-29", "B04", "B06"], "result": "3/3 pass"},
+    "D2_negative_scale": {"status": "FIXED", "cases": ["M05"], "result": "1/1 pass"},
+    "D3_surrogate_reason_precedence": {"status": "FIXED", "cases": ["S05"], "result": "S05 -> EVENT_ID_MALFORMED"}
+  },
+  "d3_patch": "field-aware Bad sentinel: unpaired surrogate sets V.Bad + FFFD placeholder (never admitted); event_id.Bad->EVENT_ID_MALFORMED, beneficiary.Bad->UNICODE_MALFORMED; currency/ref/amount/timestamp naturally reject on placeholder",
+  "d3_targeted_results": "D3_RESOLUTION_RESULTS.json",
+  "d3_checks": {"S05": "pass", "S01": "pass", "S02": "pass", "F02_valid_nfd": "ACCEPT (canonical+leaf present)", "H01_dupkey": "pass", "H05_json": "pass", "MULTI": "pass"},
+  "safety_invariants": {"malformed_never_admitted": true, "no_replacement_coercion_of_admitted": true, "no_canonical_bytes_for_malformed": true, "no_leaf_for_malformed": true, "duplicate_key_and_malformed_json_strict": true, "precedence_unchanged": true},
+  "note": "Locked expected evidence and normative identifiers unchanged (pid caa2f3e5, cd d1e46eb5). Not full E1-E4 regression."
+}

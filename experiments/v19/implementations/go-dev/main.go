@@ -30,11 +30,12 @@ type Num struct {
 
 // K: 0 null, 1 bool, 2 num, 3 str, 4 obj
 type V struct {
-	K int
-	S string
-	N Num
-	B bool
-	O map[string]V
+	K   int
+	S   string
+	N   Num
+	B   bool
+	O   map[string]V
+	Bad bool
 }
 
 type pem struct{ code string }
@@ -42,8 +43,9 @@ type pem struct{ code string }
 func (e *pem) Error() string { return e.code }
 
 type ps struct {
-	b []byte
-	i int
+	b   []byte
+	i   int
+	bad bool
 }
 
 func (p *ps) ws() {
@@ -66,8 +68,9 @@ func (p *ps) val() (V, error) {
 	case '{':
 		return p.obj()
 	case '"':
+		p.bad = false
 		s, e := p.str()
-		return V{K: 3, S: s}, e
+		return V{K: 3, S: s, Bad: p.bad}, e
 	case 't':
 		return p.lit("true", V{K: 1, B: true})
 	case 'f':
@@ -189,10 +192,14 @@ func (p *ps) str() (string, error) {
 							continue
 						}
 					}
-					return "", &pem{"UNICODE_MALFORMED"}
+					p.bad = true
+					sb.WriteRune(0xFFFD)
+					continue
 				}
 				if r >= 0xDC00 && r <= 0xDFFF {
-					return "", &pem{"UNICODE_MALFORMED"}
+					p.bad = true
+					sb.WriteRune(0xFFFD)
+					continue
 				}
 				sb.WriteRune(r)
 			default:
@@ -449,7 +456,7 @@ func ev(o map[string]V) result {
 	eid := ""
 	if evv, ok := o["event_id"]; !ok || evv.K == 0 {
 		add("MISSING_EVENT_ID")
-	} else if evv.K != 3 || hasSurrogate(evv.S) || !RE_EID.MatchString(evv.S) {
+	} else if evv.Bad || evv.K != 3 || hasSurrogate(evv.S) || !RE_EID.MatchString(evv.S) {
 		add("EVENT_ID_MALFORMED")
 	} else {
 		eid = evv.S
@@ -535,7 +542,7 @@ func ev(o map[string]V) result {
 		add("MISSING_BENEFICIARY")
 	} else if bv.K != 3 {
 		add("FIELD_TYPE_MALFORMED")
-	} else if hasSurrogate(bv.S) {
+	} else if bv.Bad || hasSurrogate(bv.S) {
 		add("UNICODE_MALFORMED")
 	} else {
 		n := norm.NFC.String(bv.S)

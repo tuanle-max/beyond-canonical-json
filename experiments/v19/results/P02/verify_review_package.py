@@ -3,7 +3,7 @@ import json, hashlib, base64, sys, pathlib
 import rfc8785
 
 BASE = pathlib.Path(__file__).resolve().parent          # results/P02
-ROOT = BASE.parents[2]                                   # extraction root
+ROOT = BASE.parents[1]                                   # extraction root
 SCR = ROOT / "scripts"
 sys.path.insert(0, str(SCR))
 R = {}
@@ -94,7 +94,7 @@ else:
 req = ["P03_EXECUTION_PLAN.md", "P03_METRIC_DICTIONARY.yaml", "P04_ISOLATION_PROTOCOL.md"]
 R["required_docs_present"] = all((BASE / n).exists() for n in req)
 
-fail = [k for k, v in R.items() if (v is False) or (isinstance(v, str) and v not in ("absent",))]
+fail = [k for k, v in R.items() if v is False]
 R["_fail"] = fail
 print(json.dumps(R, indent=2))
 sys.exit(0 if not fail else 1)

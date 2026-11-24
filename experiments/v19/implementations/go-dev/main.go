@@ -722,15 +722,21 @@ func doCommit(in, out string) {
 	}
 	b, _ := os.ReadFile(in)
 	json.Unmarshal(b, &j)
-	suppliedSet := map[string]bool{}
+	suppliedCount := map[string]int{}
 	for _, r := range j.Records {
-		suppliedSet[r.RecordID] = true
+		suppliedCount[r.RecordID]++
 	}
 	var missing []string
 	if j.ExpectedIDs != nil {
+		need := map[string]int{}
 		for _, e := range j.ExpectedIDs {
-			if !suppliedSet[e] {
-				missing = append(missing, e)
+			need[e]++
+		}
+		for k, v := range need {
+			if d := v - suppliedCount[k]; d > 0 {
+				for i := 0; i < d; i++ {
+					missing = append(missing, k)
+				}
 			}
 		}
 	}

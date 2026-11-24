@@ -1,0 +1,119 @@
+{
+  "phase": "post",
+  "membership": [
+    {
+      "control": "M01",
+      "expected": "BATCH_FAILED",
+      "py": {
+        "status": "BATCH_FAILED",
+        "leaf_count": 0,
+        "ok": true
+      },
+      "go": {
+        "status": "BATCH_FAILED",
+        "leaf_count": 0,
+        "ok": true
+      }
+    },
+    {
+      "control": "M02",
+      "expected": "OK",
+      "py": {
+        "status": "OK",
+        "leaf_count": 3,
+        "ok": true
+      },
+      "go": {
+        "status": "OK",
+        "leaf_count": 3,
+        "ok": true
+      }
+    },
+    {
+      "control": "M03",
+      "expected": "BATCH_FAILED",
+      "py": {
+        "status": "BATCH_FAILED",
+        "leaf_count": 0,
+        "ok": true
+      },
+      "go": {
+        "status": "BATCH_FAILED",
+        "leaf_count": 0,
+        "ok": true
+      }
+    },
+    {
+      "control": "duplicate_mult",
+      "expected": "OK",
+      "py": {
+        "status": "OK",
+        "leaf_count": 3,
+        "ok": true
+      },
+      "go": {
+        "status": "OK",
+        "leaf_count": 3,
+        "ok": true
+      }
+    }
+  ],
+  "sentinel_go": [
+    {
+      "control": "U01",
+      "expected": "REJECT",
+      "observed": [
+        "REJECT_PROHIBITED",
+        "ALIAS_CONFLICT"
+      ],
+      "safe_ok": true
+    },
+    {
+      "control": "U02",
+      "expected": "REJECT",
+      "observed": [
+        "REJECT_MALFORMED",
+        "UNICODE_MALFORMED"
+      ],
+      "safe_ok": true
+    },
+    {
+      "control": "U03",
+      "expected": "REJECT",
+      "observed": [
+        "REJECT_PROHIBITED",
+        "UNKNOWN_FIELD"
+      ],
+      "safe_ok": true
+    },
+    {
+      "control": "U04",
+      "expected": "REJECT",
+      "observed": [
+        "REJECT_MALFORMED",
+        "FIELD_TYPE_MALFORMED"
+      ],
+      "safe_ok": true
+    },
+    {
+      "control": "U05",
+      "expected": "ACCEPT",
+      "observed": [
+        "ACCEPT",
+        null
+      ],
+      "safe_ok": true
+    },
+    {
+      "control": "U06",
+      "expected": "ACCEPT",
+      "observed": [
+        "ACCEPT",
+        null
+      ],
+      "safe_ok": true
+    }
+  ],
+  "go_exit": 0,
+  "ugo_exit": 0
+}

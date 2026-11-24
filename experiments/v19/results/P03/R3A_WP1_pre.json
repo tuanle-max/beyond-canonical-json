@@ -1,0 +1,119 @@
+{
+  "phase": "pre",
+  "membership": [
+    {
+      "control": "M01",
+      "expected": "BATCH_FAILED",
+      "py": {
+        "status": "OK",
+        "leaf_count": 2,
+        "ok": false
+      },
+      "go": {
+        "status": "OK",
+        "leaf_count": 2,
+        "ok": false
+      }
+    },
+    {
+      "control": "M02",
+      "expected": "OK",
+      "py": {
+        "status": "OK",
+        "leaf_count": 3,
+        "ok": true
+      },
+      "go": {
+        "status": "OK",
+        "leaf_count": 3,
+        "ok": true
+      }
+    },
+    {
+      "control": "M03",
+      "expected": "BATCH_FAILED",
+      "py": {
+        "status": "OK",
+        "leaf_count": 2,
+        "ok": false
+      },
+      "go": {
+        "status": "OK",
+        "leaf_count": 2,
+        "ok": false
+      }
+    },
+    {
+      "control": "duplicate_mult",
+      "expected": "OK",
+      "py": {
+        "status": "OK",
+        "leaf_count": 3,
+        "ok": true
+      },
+      "go": {
+        "status": "OK",
+        "leaf_count": 3,
+        "ok": true
+      }
+    }
+  ],
+  "sentinel_go": [
+    {
+      "control": "U01",
+      "expected": "REJECT",
+      "observed": [
+        "REJECT_PROHIBITED",
+        "ALIAS_CONFLICT"
+      ],
+      "safe_ok": true
+    },
+    {
+      "control": "U02",
+      "expected": "REJECT",
+      "observed": [
+        "REJECT_MALFORMED",
+        "UNICODE_MALFORMED"
+      ],
+      "safe_ok": true
+    },
+    {
+      "control": "U03",
+      "expected": "REJECT",
+      "observed": [
+        "REJECT_PROHIBITED",
+        "UNKNOWN_FIELD"
+      ],
+      "safe_ok": true
+    },
+    {
+      "control": "U04",
+      "expected": "REJECT",
+      "observed": [
+        "REJECT_MALFORMED",
+        "FIELD_TYPE_MALFORMED"
+      ],
+      "safe_ok": true
+    },
+    {
+      "control": "U05",
+      "expected": "ACCEPT",
+      "observed": [
+        "ACCEPT",
+        null
+      ],
+      "safe_ok": true
+    },
+    {
+      "control": "U06",
+      "expected": "ACCEPT",
+      "observed": [
+        "ACCEPT",
+        null
+      ],
+      "safe_ok": true
+    }
+  ],
+  "go_exit": 0,
+  "ugo_exit": 0
+}

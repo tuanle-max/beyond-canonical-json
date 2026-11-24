@@ -291,7 +291,13 @@ def cmd_commit(ns):
     exp = b.get("expected_ids")
     supplied = [r["record_id"] for r in b["records"]]
     if exp is not None:
-        missing = [e for e in exp if e not in supplied]
+        from collections import Counter as _C
+        _need = _C(exp); _have = _C(supplied)
+        missing = []
+        for _k in _need:
+            _d = _need[_k] - _have.get(_k, 0)
+            if _d > 0:
+                missing += [_k] * _d
         if missing:
             open(ns.out, "w", encoding="utf-8").write(json.dumps({"batch_id": b.get("batch_id"), "status": "BATCH_FAILED",
                 "missing_required": missing, "admitted": [], "rejected": [], "abstained": [], "leaf_count": 0,

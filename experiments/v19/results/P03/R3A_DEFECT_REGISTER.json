@@ -1,0 +1,20 @@
+{
+  "targeted_post_evaluation": true,
+  "membership_defect": {
+    "description": "Both impls used set membership, ignoring required occurrence multiplicity.",
+    "pre_correction": {"M01": "OK (wrong, 2 leaves)", "M03": "OK (wrong, 2 leaves)", "impls": ["python", "go"]},
+    "correction": "count-based multiplicity: need Counter vs supplied Counter; missing += [id]*deficit",
+    "post_correction": {"M01": "BATCH_FAILED", "M02": "OK 3 leaves", "M03": "BATCH_FAILED", "duplicate_mult": "OK 3 leaves", "impls": ["python", "go"]},
+    "status": "FIXED"
+  },
+  "sentinel_safety": {
+    "controls": {"U01": "REJECT_PROHIBITED/ALIAS_CONFLICT", "U02": "REJECT_MALFORMED/UNICODE_MALFORMED", "U03": "REJECT_PROHIBITED/UNKNOWN_FIELD", "U04": "REJECT_MALFORMED/FIELD_TYPE_MALFORMED", "U05": "ACCEPT", "U06": "ACCEPT"},
+    "observed_pre_and_post": "all safe; malformed -> non-admission, no canonical bytes/leaves",
+    "status": "NO_PATCH_REQUIRED_BY_EVIDENCE",
+    "residual_note": "Object-key Bad flag not explicitly propagated and alias Bad not separately flagged, but controls U01-U06 all reject malformed and accept valid literal U+FFFD / valid surrogate pair. A narrow unexplored edge (canonical and alias both equal-but-malformed) remains theoretically unpatched; not observed here; documented, not concealed."
+  },
+  "interface_semantics": "expected_ids enforces required-membership completeness (count-based), NOT exact inventory equality; unexpected extra supplied records are not rejected (no supported policy) — documented.",
+  "identifiers_unchanged": {"pid_sem_v2": "caa2f3e5", "construction_digest": "d1e46eb5"},
+  "leaf_tree_construction_unchanged": true,
+  "results_files": ["R3A_WP1_pre.json", "R3A_WP1_post.json"]
+}

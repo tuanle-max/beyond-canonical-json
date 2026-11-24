@@ -1,0 +1,50 @@
+{
+  "session": "CLOSURE-B",
+  "executed": [
+    {
+      "impls": [
+        "python",
+        "go"
+      ],
+      "py_exit": 0,
+      "source": "run_reproduction.py run-e1 (repro_e1/)",
+      "go_exit": 0,
+      "suite": "E1",
+      "records": 630
+    },
+    {
+      "source": "p03_eval_e2e3.py (fresh execution, exits 0)",
+      "suite": "E2",
+      "impls": [
+        "python",
+        "go"
+      ],
+      "result": "31/31 both; failures 0"
+    },
+    {
+      "suite": "E3_R4",
+      "impls": [
+        "python",
+        "go"
+      ],
+      "result": "71/71 both; failures 0"
+    },
+    {
+      "suite": "E3_R4a",
+      "impls": [
+        "python",
+        "go"
+      ],
+      "result": "21/21 both; failures 0"
+    }
+  ],
+  "remaining": [
+    "E4",
+    "R3-B",
+    "WP1",
+    "FINAL-sentinel",
+    "D3",
+    "attribution-R3C"
+  ],
+  "note": "E2/E3 executed via evaluator harness (both impls, fresh CLI runs); E1 via reproduction runner fresh dir; remaining suites NOT executed (budget)"
+}

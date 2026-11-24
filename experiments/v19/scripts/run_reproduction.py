@@ -37,7 +37,7 @@ def run_e1(args):
     repro = V19 / "results/P03/repro_e1"
     if repro.exists(): shutil.rmtree(repro)
     repro.mkdir(parents=True)
-    rec = repro / "e1_records.jsonl"; rec.write_text(CANON_E1.read_bytes(), encoding="utf-8")
+    rec = repro / "e1_records.jsonl"; rec.write_bytes(CANON_E1.read_bytes())
     py_out = repro / "e1_py.jsonl"; go_out = repro / "e1_go.jsonl"
     py = subprocess.run([sys.executable, str(PYD / "boo.py"), "adjudicate", "--in", str(rec), "--out", str(py_out)], capture_output=True, text=True)
     go = subprocess.run(["docker", "run", "--rm", "-v", str(GOD) + ":/work", "-v", str(repro) + ":/data", "-w", "/work", IMG, "bash", "-c",

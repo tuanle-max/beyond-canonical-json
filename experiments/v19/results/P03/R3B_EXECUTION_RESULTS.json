@@ -1,0 +1,74 @@
+{
+  "python_exit_all0": true,
+  "go_exit": 0,
+  "go_err": "go: downloading github.com/gowebpki/jcs v1.0.1\ngo: downloading golang.org/x/text v0.19.0\n",
+  "rows": [
+    {
+      "batch": "genuine_missing",
+      "python": {
+        "status": "BATCH_FAILED",
+        "root": null,
+        "ok": true
+      },
+      "go": {
+        "status": "BATCH_FAILED",
+        "root": null,
+        "ok": true
+      }
+    },
+    {
+      "batch": "complete",
+      "python": {
+        "status": "OK",
+        "root": "9679558f8168ac5e0593394287f61e68f3694e2aed379636437d0456b863549e",
+        "ok": true
+      },
+      "go": {
+        "status": "OK",
+        "root": "9679558f8168ac5e0593394287f61e68f3694e2aed379636437d0456b863549e",
+        "ok": true
+      }
+    },
+    {
+      "batch": "duplicate_mult",
+      "python": {
+        "status": "OK",
+        "root": "528b5fd22c7553c63e5af99021069510df49024e53f8bd6eb515a477eacc2d42",
+        "ok": true
+      },
+      "go": {
+        "status": "OK",
+        "root": "528b5fd22c7553c63e5af99021069510df49024e53f8bd6eb515a477eacc2d42",
+        "ok": true
+      }
+    },
+    {
+      "batch": "supplied_invalid",
+      "python": {
+        "status": "OK",
+        "root": "966c4b0ee9d3bd2b12e9d29a2c9060cc3bdc6682076f8316c7635d2ab8608008",
+        "ok": true
+      },
+      "go": {
+        "status": "OK",
+        "root": "966c4b0ee9d3bd2b12e9d29a2c9060cc3bdc6682076f8316c7635d2ab8608008",
+        "ok": true
+      }
+    },
+    {
+      "batch": "supplied_abstained",
+      "python": {
+        "status": "OK",
+        "root": "966c4b0ee9d3bd2b12e9d29a2c9060cc3bdc6682076f8316c7635d2ab8608008",
+        "ok": true
+      },
+      "go": {
+        "status": "OK",
+        "root": "966c4b0ee9d3bd2b12e9d29a2c9060cc3bdc6682076f8316c7635d2ab8608008",
+        "ok": true
+      }
+    }
+  ],
+  "genuine_missing_correct": true,
+  "all_controls_ok": true
+}

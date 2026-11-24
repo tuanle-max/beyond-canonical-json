@@ -714,6 +714,7 @@ func doCommit(in, out string) {
 		BatchID string `json:"batch_id"`
 		Pid     string `json:"pid_sem"`
 		Cd      string `json:"construction_digest"`
+		ExpectedIDs []string `json:"expected_ids"`
 		Records []struct {
 			RecordID string `json:"record_id"`
 			RawB64   string `json:"raw_b64"`
@@ -721,6 +722,27 @@ func doCommit(in, out string) {
 	}
 	b, _ := os.ReadFile(in)
 	json.Unmarshal(b, &j)
+	suppliedSet := map[string]bool{}
+	for _, r := range j.Records {
+		suppliedSet[r.RecordID] = true
+	}
+	var missing []string
+	if j.ExpectedIDs != nil {
+		for _, e := range j.ExpectedIDs {
+			if !suppliedSet[e] {
+				missing = append(missing, e)
+			}
+		}
+	}
+	if len(missing) > 0 {
+		outj := map[string]interface{}{"batch_id": j.BatchID, "status": "BATCH_FAILED", "missing_required": missing,
+			"admitted": []string{}, "rejected": []string{}, "abstained": []string{}, "leaf_count": 0,
+			"leaf_digests": []string{}, "internal_nodes": []map[string]string{}, "root": nil,
+			"semantic_profile_digest": j.Pid, "construction_digest": j.Cd}
+		ob, _ := json.Marshal(outj)
+		os.WriteFile(out, append(ob, '\n'), 0644)
+		return
+	}
 	var leaves [][]byte
 	var acc, rej, abst []string
 	for _, r := range j.Records {
@@ -740,7 +762,7 @@ func doCommit(in, out string) {
 	for _, l := range leaves {
 		ls = append(ls, hexEnc(l))
 	}
-	outj := map[string]interface{}{"batch_id": j.BatchID, "admitted": acc, "rejected": rej, "abstained": abst,
+	outj := map[string]interface{}{"batch_id": j.BatchID, "status": "OK", "admitted": acc, "rejected": rej, "abstained": abst,
 		"leaf_count": len(leaves), "leaf_digests": ls, "internal_nodes": nodes, "root": hexEnc(rt),
 		"semantic_profile_digest": j.Pid, "construction_digest": j.Cd}
 	ob, _ := json.Marshal(outj)

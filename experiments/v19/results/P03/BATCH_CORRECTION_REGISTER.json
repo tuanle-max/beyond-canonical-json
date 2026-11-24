@@ -1,0 +1,12 @@
+{
+  "python_initial_commit": "8bcad291",
+  "go_initial_commit": "f34220d7",
+  "corrected": {"python": "this-commit (expected_ids precheck)", "go": "this-commit (expected_ids precheck)"},
+  "post_evaluation": true,
+  "interface_adaptation": "batch descriptor gains optional expected_ids; pre-commit membership precheck. Ordering/duplicate multiplicity preserved; expected derived only from expected_ids (never from supplied). No new normative reason code; failure uses implementation status 'BATCH_FAILED' with missing_required list and no root.",
+  "genuine_missing": {"expected_ids": ["EV-1", "EV-2", "EV-3"], "supplied": ["EV-1", "EV-2"], "missing": ["EV-3"], "outcome": "BATCH_FAILED, root null (both impls)"},
+  "controls": {"complete": "OK root (both, equal)", "duplicate_mult": "OK, admitted [EV-1,EV-1,EV-2], leaf_count 3", "supplied_invalid": "OK, admitted [EV-1], rejected [INVALID-1]", "supplied_abstained": "OK, admitted [EV-1], abstained [ABSTAIN-1]"},
+  "leaf_tree_construction_unchanged": true,
+  "identifiers_unchanged": {"pid_sem_v2": "caa2f3e5", "construction_digest": "d1e46eb5"},
+  "original_E4_missing_descriptor": "preserved (supplied-invalid accounting; NOT genuine absence); not reinterpreted"
+}

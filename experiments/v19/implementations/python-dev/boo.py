@@ -288,6 +288,16 @@ def cmd_adj(ns):
 def cmd_commit(ns):
     b = json.load(open(ns.inp, encoding="utf-8"))
     pid = b["pid_sem"]; cd = b["construction_digest"]
+    exp = b.get("expected_ids")
+    supplied = [r["record_id"] for r in b["records"]]
+    if exp is not None:
+        missing = [e for e in exp if e not in supplied]
+        if missing:
+            open(ns.out, "w", encoding="utf-8").write(json.dumps({"batch_id": b.get("batch_id"), "status": "BATCH_FAILED",
+                "missing_required": missing, "admitted": [], "rejected": [], "abstained": [], "leaf_count": 0,
+                "leaf_digests": [], "internal_nodes": [], "root": None, "semantic_profile_digest": pid,
+                "construction_digest": cd}, sort_keys=True) + "\n")
+            return
     leaves = []; acc = []; rej = []; abst = []
     for r in b["records"]:
         res = adjudicate(_b(r["raw_b64"]))
@@ -299,7 +309,7 @@ def cmd_commit(ns):
             rej.append(r["record_id"])
     rt, nodes = root(leaves)
     open(ns.out, "w", encoding="utf-8").write(json.dumps({
-        "batch_id": b.get("batch_id"), "admitted": acc, "rejected": rej, "abstained": abst,
+        "batch_id": b.get("batch_id"), "status": "OK", "admitted": acc, "rejected": rej, "abstained": abst,
         "leaf_count": len(leaves), "leaf_digests": [l.hex() for l in leaves], "internal_nodes": nodes,
         "root": rt.hex(), "semantic_profile_digest": pid, "construction_digest": cd}, sort_keys=True) + "\n")
 

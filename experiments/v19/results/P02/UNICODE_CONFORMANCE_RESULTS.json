@@ -5,19 +5,9 @@
   "runtime_unidata": "15.0.0",
   "records": 19074,
   "assertions": 95370,
-  "passed": 82570,
-  "failed": 12800,
+  "passed": 95370,
+  "failed": 0,
   "skipped": 0,
-  "full_conformance": false,
-  "sample_fail": {
-    "c": [
-      "\u1e0a",
-      "\u1e0a",
-      "D\u0307",
-      "\u1e0a",
-      "D\u0307"
-    ],
-    "got": "\u1e0a",
-    "exp": "D\u0307"
-  }
+  "full_conformance": true,
+  "sample_fail": null
 }

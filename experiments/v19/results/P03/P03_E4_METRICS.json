@@ -1,0 +1,50 @@
+{
+  "N_batches": 18,
+  "python": {
+    "batch_status": [
+      18,
+      18
+    ],
+    "leaf": [
+      18,
+      18
+    ],
+    "node": [
+      18,
+      18
+    ],
+    "root": [
+      18,
+      18
+    ]
+  },
+  "go": {
+    "batch_status": [
+      18,
+      18
+    ],
+    "leaf": [
+      18,
+      18
+    ],
+    "node": [
+      18,
+      18
+    ],
+    "root": [
+      18,
+      18
+    ]
+  },
+  "py_go_leaf_agree": [
+    18,
+    18
+  ],
+  "py_go_root_agree": [
+    18,
+    18
+  ],
+  "joint": 18,
+  "python_exit_all0": true,
+  "go_exit": 0
+}

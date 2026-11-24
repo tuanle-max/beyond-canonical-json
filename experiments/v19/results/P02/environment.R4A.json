@@ -1,0 +1,9 @@
+{
+  "python": "see runtime",
+  "platform": "Windows",
+  "unicodedata.unidata_version": "14.0.0 (recorded at runtime; normative NFC target Unicode 15.0.0 -- compatibility boundary disclosed)",
+  "rfc8785": "pinned (see environment.json R4)",
+  "decimal": "python stdlib",
+  "datetime": "python stdlib",
+  "note": "Runtime Unicode version is recorded separately from normative version; discrepancy is a disclosed limitation."
+}

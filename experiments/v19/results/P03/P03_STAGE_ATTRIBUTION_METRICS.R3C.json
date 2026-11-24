@@ -1,0 +1,15 @@
+{
+  "original_preserved": {
+    "perturbations": 11,
+    "diverged": 10,
+    "matched": 9,
+    "no_effect_canonical": 1,
+    "L5_L6_mismatch": 1
+  },
+  "corrective": {
+    "total": 2,
+    "pass": 2,
+    "L3_positive_control_pass": true,
+    "L5_L6_corrected_pass": true
+  }
+}

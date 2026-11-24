@@ -1,0 +1,8 @@
+claim,evidence,status,limitation
+Corrected E1 correctness,"{""py"": [[630, 630], [600, 600]], ""go"": [[630, 630], [600, 600]]}",SUPPORTED,historical regression
+Corrected E2/E3 admission,"{""E2"": [[31, 31], [31, 31]], ""R4"": [[71, 71], [71, 71]], ""R4a"": [[21, 21], [21, 21]]}",SUPPORTED,regression not unseen
+E4 batch-root interop,18/18 both vs independent,SUPPORTED,18 purposive batches
+Attribution L3/L6 corrective,2/2,SUPPORTED,python-only
+Exhaustive Unicode,listed-record 95370/95370 both,NOT CLAIMED,scope amendment
+Full clean-room reproduction,NOT EXECUTED,NOT CLAIMED,budget
+Held-out generalization,P04 not run,NOT CLAIMED,-

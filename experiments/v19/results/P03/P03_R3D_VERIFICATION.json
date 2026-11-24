@@ -1,0 +1,61 @@
+{
+  "lock_frozen": true,
+  "lock_artifacts_all_match": false,
+  "lock_scripts_all_match": true,
+  "attestation_identifiers_match": true,
+  "source_commit_present": true,
+  "j01_legs": 630,
+  "j01_unique_legs": 630,
+  "j01_reconstructed_digest_ok": true,
+  "j01_case_membership_ok": true,
+  "j01_membership_exact": true,
+  "mutation_baseline_0": true,
+  "mutation_8_8": true,
+  "mutation_checksum_regen_detected": true,
+  "unicode_full_false": true,
+  "unicode_listed_py_go": true,
+  "E1_py": [
+    [
+      630,
+      630
+    ],
+    [
+      600,
+      600
+    ]
+  ],
+  "E1_go": [
+    [
+      630,
+      630
+    ],
+    [
+      600,
+      600
+    ]
+  ],
+  "E2_py": [
+    31,
+    31
+  ],
+  "E2_go": [
+    31,
+    31
+  ],
+  "E3R4_py": [
+    71,
+    71
+  ],
+  "E3R4_go": [
+    71,
+    71
+  ],
+  "E3R4A_py": [
+    21,
+    21
+  ],
+  "E3R4A_go": [
+    21,
+    21
+  ]
+}

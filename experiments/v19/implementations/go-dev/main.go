@@ -436,6 +436,16 @@ func ev(o map[string]V) result {
 			add("UNKNOWN_FIELD")
 		}
 	}
+	if cv, ok1 := o["currency"]; ok1 && cv.K == 3 {
+		if av, ok2 := o["cur"]; ok2 && av.K == 3 && av.S != cv.S {
+			add("ALIAS_CONFLICT")
+		}
+	}
+	if bv, ok1 := o["beneficiary_code"]; ok1 && bv.K == 3 {
+		if av, ok2 := o["beneficiary"]; ok2 && av.K == 3 && norm.NFC.String(av.S) != norm.NFC.String(bv.S) {
+			add("ALIAS_CONFLICT")
+		}
+	}
 	eid := ""
 	if evv, ok := o["event_id"]; !ok || evv.K == 0 {
 		add("MISSING_EVENT_ID")
@@ -472,19 +482,21 @@ func ev(o map[string]V) result {
 		cur = cv.S
 	}
 	scal := -1
+	hasScale := false
 	if sv, ok := o["scale"]; !ok || sv.K == 0 {
 		add("MISSING_SCALE")
 	} else if sv.K != 2 || !sv.N.Int || !RE_INT.MatchString(sv.N.Lex) {
 		add("SCALE_MALFORMED")
 	} else {
 		scal, _ = strconv.Atoi(sv.N.Lex)
+		hasScale = true
 	}
-	if scal >= 0 {
+	if hasScale {
 		if cur != "" {
 			if scal != REG[cur] {
 				add("SCALE_MISMATCH")
 			}
-		} else if scal > 6 {
+		} else if scal < 0 || scal > 6 {
 			add("SCALE_MISMATCH")
 		}
 	}

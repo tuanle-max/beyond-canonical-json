@@ -1,0 +1,87 @@
+{
+  "go_exit": 0,
+  "go_err": "go: downloading github.com/gowebpki/jcs v1.0.1\ngo: downloading golang.org/x/text v0.19.0\n",
+  "cases": [
+    {
+      "case": "R4-29",
+      "defect": "D1",
+      "expected": [
+        "REJECT_PROHIBITED",
+        "ALIAS_CONFLICT"
+      ],
+      "observed": [
+        "REJECT_PROHIBITED",
+        "ALIAS_CONFLICT"
+      ],
+      "admission_ok": true,
+      "reason_ok": true,
+      "pass": true
+    },
+    {
+      "case": "B04",
+      "defect": "D1",
+      "expected": [
+        "REJECT_PROHIBITED",
+        "ALIAS_CONFLICT"
+      ],
+      "observed": [
+        "REJECT_PROHIBITED",
+        "ALIAS_CONFLICT"
+      ],
+      "admission_ok": true,
+      "reason_ok": true,
+      "pass": true
+    },
+    {
+      "case": "B06",
+      "defect": "D1",
+      "expected": [
+        "REJECT_PROHIBITED",
+        "ALIAS_CONFLICT"
+      ],
+      "observed": [
+        "REJECT_PROHIBITED",
+        "ALIAS_CONFLICT"
+      ],
+      "admission_ok": true,
+      "reason_ok": true,
+      "pass": true
+    },
+    {
+      "case": "M05",
+      "defect": "D2",
+      "expected": [
+        "REJECT_PROHIBITED",
+        "SCALE_MISMATCH"
+      ],
+      "observed": [
+        "REJECT_PROHIBITED",
+        "SCALE_MISMATCH"
+      ],
+      "admission_ok": true,
+      "reason_ok": true,
+      "pass": true
+    },
+    {
+      "case": "S05",
+      "defect": "D3",
+      "expected": [
+        "REJECT_MALFORMED",
+        "EVENT_ID_MALFORMED"
+      ],
+      "observed": [
+        "REJECT_MALFORMED",
+        "UNICODE_MALFORMED"
+      ],
+      "admission_ok": true,
+      "reason_ok": false,
+      "pass": false
+    }
+  ],
+  "summary": {
+    "D1_fixed": true,
+    "D2_fixed": true,
+    "D3_status": "ESCALATED (frozen parser-vs-field reason precedence ambiguity; not corrected)"
+  },
+  "note": "Initial Go snapshot f34220d7 preserved; this is a post-evaluation corrected source (not evaluator-blind)."
+}

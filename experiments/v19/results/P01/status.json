@@ -1,0 +1,20 @@
+{
+  "phase": "P01",
+  "run_id": "P01-R1",
+  "status": "PASS",
+  "process_gate": "PASS",
+  "scientific_target": "PASS",
+  "historical_artifacts_preserved": true,
+  "input_integrity_verified": true,
+  "protocol_frozen": true,
+  "required_tests": 8,
+  "executed_tests": 8,
+  "passed_tests": 8,
+  "failed_tests": 0,
+  "blocked_tests": 0,
+  "unresolved_issues": ["M4 invalid-rejection N/A: zero D_K- cases in frozen J01 set"],
+  "artifact_manifest": "results/P01/SHA256SUMS",
+  "review_package": "results/P01/",
+  "next_phase_authorized": false,
+  "note": "P02 (K-v2 normative contract) requires Author-Lead approval (OI-06); not yet authorized."
+}

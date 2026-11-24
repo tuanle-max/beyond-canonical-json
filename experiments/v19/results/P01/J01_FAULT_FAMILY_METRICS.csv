@@ -1,0 +1,7 @@
+fault_family,equiv_pairs,non_eq_pairs,equiv_equal,distinct_unequal,unsafe_collapse,ambiguous_rejected
+Timestamp/Precision,30,30,30,30,0,0
+Amount/Units,30,30,30,30,0,0
+Unicode/IDs,30,30,30,30,0,0
+Null/Defaults,30,30,30,30,0,0
+Schema Aliases,30,30,30,30,0,0
+Ambiguous,0,0,0,0,0,30

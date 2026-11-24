@@ -1,0 +1,21 @@
+{
+  "detected_over_total": {
+    "decision": [
+      71,
+      71
+    ],
+    "reason": [
+      71,
+      71
+    ],
+    "canonical": [
+      26,
+      26
+    ],
+    "struct_regen_canonical": [
+      26,
+      26
+    ]
+  },
+  "note": "detection = checker reports mismatch; structural regen still detected"
+}

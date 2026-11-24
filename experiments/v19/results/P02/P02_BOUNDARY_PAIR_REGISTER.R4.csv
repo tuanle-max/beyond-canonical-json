@@ -1,0 +1,13 @@
+pair_id,leg_a,leg_b,expected_equivalence,expected_canonical,rationale,verified
+R4-P01,R4-13,R4-14,business-equal,canonical-equal,token 250.0 == string 250.00,True
+R4-P02,R4-09,R4-10,business-equal,canonical-equal,2.675 == 2.6750 -> 268,True
+R4-P03,R4-09,R4-11,business-distinct,canonical-distinct,268 vs 1,True
+R4-P04,R4-12,R4-11,business-distinct,canonical-distinct,0 vs 1,True
+R4-P05,R4-18,R4-01,business-equal,canonical-equal,+07:00 same instant as Z,True
+R4-P06,R4-19,R4-19b,business-equal,canonical-equal,.123456 vs .123000 same ms,True
+R4-P07,R4-19,R4-19c,business-distinct,canonical-distinct,.123 vs .124 adjacent ms,True
+R4-P08,R4-23,R4-24,business-equal,canonical-equal,NFC == NFD Jose,True
+R4-P09,R4-25a,R4-25,business-distinct,canonical-distinct,ASCII A vs fullwidth A,True
+R4-P10,R4-26,R4-27,business-distinct,canonical-distinct,null ref vs present ref,True
+R4-P11,R4-28,R4-29,admission-differs,n/a,equal alias vs conflict,True
+R4-P12,R4-08,R4-09,business-distinct,canonical-distinct,267 vs 268,True

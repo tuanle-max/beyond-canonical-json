@@ -1,0 +1,82 @@
+"""RUN_REPRODUCTION — executable reproduction entry point (Portable). Session A: prepare; Session B: run-all."""
+import argparse, base64, hashlib, json, pathlib, subprocess, sys, shutil, os
+V19 = pathlib.Path(__file__).resolve().parents[1]
+PYD = V19 / "implementations/python-dev"; GOD = V19 / "implementations/go-dev"
+IMG = "golang@sha256:167053a2bb901972bf2c1611f8f52c44d5fe7e762e5cab213708d82c421614db"
+PID = "caa2f3e561edbac1f73ec2926bea8009cce176ba8b8c7f900ebc7e8de454b429"; CD = "d1e46eb5c6e0688b03c085ce5ed83ba134fffc6638a5fc0df8ed143b12aaf91d"
+def bsha(b): return hashlib.sha256(b).hexdigest()
+def raw(p): return hashlib.sha256(p.read_bytes()).hexdigest()
+CANON_E1 = V19 / "implementations/python-dev/_e1_records.jsonl"
+
+INV = {
+ "E1": {"path": str(CANON_E1), "sha256_placeholder": True, "expected_records": 630},
+ "E4": {"path": "results/P03/P03_E4_BATCH_DESCRIPTORS.jsonl", "expected": 18},
+ "R3B": {"path": "results/P03", "marker": "r3b_"},
+ "WP1": {"path": "results/P03", "marker": "wp1m_"},
+ "D3": {"path": "results/P03/d3_records.jsonl"},
+ "SENTINEL": {"path": "results/P03/coll_pre_records.jsonl"},
+}
+
+
+def verify_inputs(args):
+    r = {}
+    # E1 two-copy identical + cardinality
+    p1 = (V19 / "implementations/python-dev/_e1_records.jsonl").read_bytes()
+    p2 = (V19 / "implementations/go-dev/_e1_records.jsonl").read_bytes()
+    r["E1_copies_identical"] = p1 == p2
+    r["E1_records"] = sum(1 for l in p1.splitlines() if l.strip())
+    r["E1_sha256"] = bsha(p1)
+    r["E4_descriptors"] = sum(1 for l in (V19 / "results/P03/P03_E4_BATCH_DESCRIPTORS.jsonl").read_text(encoding="utf-8").splitlines() if l.strip())
+    out = json.dumps(r, indent=2, sort_keys=True)
+    (V19 / "results/P03/VERIFY_INPUTS.json").write_text(out + "\n", encoding="utf-8")
+    print(out)
+    return 0 if (r["E1_copies_identical"] and r["E1_records"] == 630) else 1
+
+
+def run_e1(args):
+    repro = V19 / "results/P03/repro_e1"
+    if repro.exists(): shutil.rmtree(repro)
+    repro.mkdir(parents=True)
+    rec = repro / "e1_records.jsonl"; rec.write_text(CANON_E1.read_bytes(), encoding="utf-8")
+    py_out = repro / "e1_py.jsonl"; go_out = repro / "e1_go.jsonl"
+    py = subprocess.run([sys.executable, str(PYD / "boo.py"), "adjudicate", "--in", str(rec), "--out", str(py_out)], capture_output=True, text=True)
+    go = subprocess.run(["docker", "run", "--rm", "-v", str(GOD) + ":/work", "-v", str(repro) + ":/data", "-w", "/work", IMG, "bash", "-c",
+                         "/usr/local/go/bin/go build -o /tmp/boo . && /tmp/boo adjudicate /data/e1_records.jsonl /data/e1_go.jsonl"], capture_output=True, text=True)
+    np_ = sum(1 for l in py_out.read_text(encoding="utf-8").splitlines() if l.strip()) if py_out.exists() else 0
+    ng_ = sum(1 for l in go_out.read_text(encoding="utf-8").splitlines() if l.strip()) if go_out.exists() else 0
+    res = {"py_exit": py.returncode, "go_exit": go.returncode, "py_records": np_, "go_records": ng_,
+           "py_err": py.stderr[-300:], "go_err": go.stderr[-300:]}
+    (repro / "RUN_E1.json").write_text(json.dumps(res, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps(res, indent=2))
+    return 0 if (py.returncode == 0 and go.returncode == 0 and np_ == 630 and ng_ == 630) else 1
+
+
+def not_ready(name):
+    def f(args):
+        print("NOT_IMPLEMENTED_IN_SESSION_A: %s (prepare inputs; execute in Session B)" % name)
+        return 2
+    return f
+
+
+def run_all(args):
+    verify_inputs(args); run_e1(args)
+    print("run-all: verify-inputs + run-e1 executed; remaining suites (e2-e3/e4/controls/attribution) pending Session B")
+    return 0
+
+
+def main():
+    p = argparse.ArgumentParser(prog="run_reproduction")
+    s = p.add_subparsers(dest="cmd", required=True)
+    s.add_parser("verify-inputs").set_defaults(f=verify_inputs)
+    s.add_parser("run-e1").set_defaults(f=run_e1)
+    s.add_parser("run-e2-e3").set_defaults(f=not_ready("run-e2-e3"))
+    s.add_parser("run-e4").set_defaults(f=not_ready("run-e4"))
+    s.add_parser("run-controls").set_defaults(f=not_ready("run-controls"))
+    s.add_parser("run-attribution").set_defaults(f=not_ready("run-attribution"))
+    s.add_parser("run-all").set_defaults(f=run_all)
+    a = p.parse_args()
+    sys.exit(a.f(a))
+
+
+if __name__ == "__main__":
+    main()

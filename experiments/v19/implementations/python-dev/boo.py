@@ -202,6 +202,10 @@ def evaluate(o):
         if me:
             iss.append(me)
     nfc = lambda x: unicodedata.normalize("NFC", x) if isinstance(x, str) else x
+    for _bn in ("beneficiary_code", "beneficiary"):
+        _av = o.get(_bn, _A)
+        if isinstance(_av, str) and any(0xD800 <= ord(c) <= 0xDFFF for c in _av):
+            iss.append("UNICODE_MALFORMED")
     bc = _al(o, "beneficiary_code", "beneficiary", nfc, iss); bcv = None
     if bc is _A or bc is None:
         iss.append("MISSING_BENEFICIARY")

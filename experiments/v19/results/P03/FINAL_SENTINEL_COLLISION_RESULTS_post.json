@@ -5,8 +5,8 @@
     {
       "control": "COLLISION_U01",
       "py": [
-        "REJECT_PROHIBITED",
-        "ALIAS_CONFLICT",
+        "REJECT_MALFORMED",
+        "UNICODE_MALFORMED",
         true
       ],
       "go": [
@@ -18,8 +18,8 @@
     {
       "control": "REVERSE",
       "py": [
-        "REJECT_PROHIBITED",
-        "ALIAS_CONFLICT",
+        "REJECT_MALFORMED",
+        "UNICODE_MALFORMED",
         true
       ],
       "go": [

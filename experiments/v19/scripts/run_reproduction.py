@@ -51,11 +51,18 @@ def run_e1(args):
     return 0 if (py.returncode == 0 and go.returncode == 0 and np_ == 630 and ng_ == 630) else 1
 
 
-def not_ready(name):
-    def f(args):
-        print("NOT_IMPLEMENTED_IN_SESSION_A: %s (prepare inputs; execute in Session B)" % name)
-        return 2
+def exe(name, *args):
+    def f(_args):
+        return subprocess.run([sys.executable, str(V19 / "scripts/" + name)] + list(args)).returncode
     return f
+
+
+def run_controls(_args):
+    for n, a in (("p03_r3b.py", []), ("p03_wp1.py", ["post"]), ("p03_collision.py", ["post"]), ("p03_d3_test.py", [])):
+        rc = subprocess.run([sys.executable, str(V19 / "scripts/" + n)] + a).returncode
+        if rc:
+            return rc
+    return 0
 
 
 def run_attribution(args):
@@ -65,8 +72,15 @@ def run_attribution(args):
 
 
 def run_all(args):
-    verify_inputs(args); run_e1(args)
-    print("run-all: verify-inputs + run-e1 executed; remaining suites (e2-e3/e4/controls/attribution) pending Session B")
+    steps = [("verify-inputs", verify_inputs), ("run-e1", run_e1),
+             ("run-e2-e3", exe("p03_eval_e2e3.py")), ("run-e4", exe("p03_eval_e4.py")),
+             ("run-controls", run_controls), ("run-attribution", run_attribution)]
+    for name, f in steps:
+        rc = f(args)
+        print("[run-all] %s rc=%s" % (name, rc))
+        if rc:
+            print("[run-all] STOPPED at %s (rc=%s)" % (name, rc))
+            return rc
     return 0
 
 
@@ -75,9 +89,9 @@ def main():
     s = p.add_subparsers(dest="cmd", required=True)
     s.add_parser("verify-inputs").set_defaults(f=verify_inputs)
     s.add_parser("run-e1").set_defaults(f=run_e1)
-    s.add_parser("run-e2-e3").set_defaults(f=not_ready("run-e2-e3"))
-    s.add_parser("run-e4").set_defaults(f=not_ready("run-e4"))
-    s.add_parser("run-controls").set_defaults(f=not_ready("run-controls"))
+    s.add_parser("run-e2-e3").set_defaults(f=exe("p03_eval_e2e3.py"))
+    s.add_parser("run-e4").set_defaults(f=exe("p03_eval_e4.py"))
+    s.add_parser("run-controls").set_defaults(f=run_controls)
     s.add_parser("run-attribution").set_defaults(f=run_attribution)
     s.add_parser("run-all").set_defaults(f=run_all)
     a = p.parse_args()

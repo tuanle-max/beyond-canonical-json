@@ -1,12 +1,9 @@
-claim,evidence,status,limitation
-E1 normative correctness both impls,"P03_E1_METRICS.CORRECTED.json (Py & Go 630/630, 600/600, 0/30 unsafe)","SUPPORTED","historical regression, not unseen; purposive corpus"
-E1 exact canonical interoperability,"_e1_py/_e1_go canonical_bytes 600/600","SUPPORTED","does not imply general correctness"
-E2 boundary correctness,"P03_E2_METRICS.json (Py 31/31; Go 30/31)","SUPPORTED (Py); Go DEFECT","Go alias-conflict defect"
-E3 R4/R4a correctness,"P03_E3_R4/R4A_METRICS.json (Py 71/71,21/21; Go 69/71,20/21)","SUPPORTED (Py); Go DEFECTS","Go negative-scale + alias + surrogate"
-E4 batch-root interoperability,"P03_E4_METRICS.json (both 18/18 vs independent; py-go 18/18)","SUPPORTED","18 purposive batches; not held-out"
-Stage attribution L0-L7,"P03_STAGE_ATTRIBUTION_METRICS.json (9/11 matched)","PARTIAL","2 honest mismatches; Python-only perturbation"
-Universal semantic correctness,"—","NOT CLAIMED","corpus-limited"
-Exhaustive Unicode conformance,"UNICODE_CONFORMANCE_RESULTS.FINAL.json (listed-record only)","NOT CLAIMED (scope amendment)","listed-record 95370/95370 both"
-Separate human organizations,"—","NOT CLAIMED","AI-assisted single-agent; procedural isolation"
-OS-enforced isolation,"—","NOT CLAIMED","filesystem scope only"
-Held-out generalization,"—","NOT CLAIMED","P04 not executed"
+claim,status,limitation
+Corrected impls normative correctness E1-E4,SUPPORTED,historical/regression not unseen
+Cross-lang canonical interop 600/600,SUPPORTED,E1 corpus
+E4 commitment 131/131 leaves 114/114 nodes 18/18 roots,SUPPORTED,18 purposive batches
+Fresh-extraction reproduction,SUPPORTED,completed after minimal orchestration recovery
+Byte-level fresh-output provenance,SUPPORTED,15 artifacts byte-equal
+Offline reproduction,NOT CLAIMED,go mod downloads occurred
+Independent third-party replication,NOT CLAIMED,same host
+Held-out generalization,NOT CLAIMED,P04 not run

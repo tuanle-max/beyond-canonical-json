@@ -1,0 +1,174 @@
+{
+  "extraction": "C:\\Users\\lemin\\AppData\\Local\\Temp\\p03repro_0kpf8l0p",
+  "extraction_exists": true,
+  "artifacts": [
+    {
+      "artifact": "results/P03/E2_py.jsonl",
+      "ext_exists": true,
+      "repo_exists": true,
+      "ext_size": 28889,
+      "repo_size": 28889,
+      "ext_sha256": "a65256a8e9e8f47ec0b61ce142c37dfe5d809cf465b01f736ed67ae58ba36f04",
+      "repo_sha256": "a65256a8e9e8f47ec0b61ce142c37dfe5d809cf465b01f736ed67ae58ba36f04",
+      "byte_equal": true,
+      "provenance": "QA-A fresh extraction (regenerated) vs committed corrected"
+    },
+    {
+      "artifact": "results/P03/E2_go.jsonl",
+      "ext_exists": true,
+      "repo_exists": true,
+      "ext_size": 26088,
+      "repo_size": 26088,
+      "ext_sha256": "521c4594b6952d314dc30ddf0125ef4bddc2dcd554d8d7305436c68487977759",
+      "repo_sha256": "521c4594b6952d314dc30ddf0125ef4bddc2dcd554d8d7305436c68487977759",
+      "byte_equal": true,
+      "provenance": "QA-A fresh extraction (regenerated) vs committed corrected"
+    },
+    {
+      "artifact": "results/P03/E3_R4_py.jsonl",
+      "ext_exists": true,
+      "repo_exists": true,
+      "ext_size": 51705,
+      "repo_size": 51705,
+      "ext_sha256": "eccea4713a44f040826886afd710ab998b7bf38a4e04c0b929bd73c04b912371",
+      "repo_sha256": "eccea4713a44f040826886afd710ab998b7bf38a4e04c0b929bd73c04b912371",
+      "byte_equal": true,
+      "provenance": "QA-A fresh extraction (regenerated) vs committed corrected"
+    },
+    {
+      "artifact": "results/P03/E3_R4_go.jsonl",
+      "ext_exists": true,
+      "repo_exists": true,
+      "ext_size": 42862,
+      "repo_size": 42862,
+      "ext_sha256": "bdfa749cd8d65c4ea2679e16edb590910d67a8ea82c4718765bb382494695dcf",
+      "repo_sha256": "bdfa749cd8d65c4ea2679e16edb590910d67a8ea82c4718765bb382494695dcf",
+      "byte_equal": true,
+      "provenance": "QA-A fresh extraction (regenerated) vs committed corrected"
+    },
+    {
+      "artifact": "results/P03/E3_R4A_py.jsonl",
+      "ext_exists": true,
+      "repo_exists": true,
+      "ext_size": 12553,
+      "repo_size": 12553,
+      "ext_sha256": "57f2a646e54bef857ad3b7c760099dffc15ccab97a20c329429c7b7837ac3fd9",
+      "repo_sha256": "57f2a646e54bef857ad3b7c760099dffc15ccab97a20c329429c7b7837ac3fd9",
+      "byte_equal": true,
+      "provenance": "QA-A fresh extraction (regenerated) vs committed corrected"
+    },
+    {
+      "artifact": "results/P03/E3_R4A_go.jsonl",
+      "ext_exists": true,
+      "repo_exists": true,
+      "ext_size": 9480,
+      "repo_size": 9480,
+      "ext_sha256": "99f64d80f01904cbf2cc521a67d5ed7f55e0fe90c907031ab02488acf20a45b5",
+      "repo_sha256": "99f64d80f01904cbf2cc521a67d5ed7f55e0fe90c907031ab02488acf20a45b5",
+      "byte_equal": true,
+      "provenance": "QA-A fresh extraction (regenerated) vs committed corrected"
+    },
+    {
+      "artifact": "results/P03/P03_E4_METRICS.json",
+      "ext_exists": true,
+      "repo_exists": true,
+      "ext_size": 587,
+      "repo_size": 587,
+      "ext_sha256": "c6025036549b3232c765a5f27f51503d566c6eff9726395178c6a0ac80ead927",
+      "repo_sha256": "c6025036549b3232c765a5f27f51503d566c6eff9726395178c6a0ac80ead927",
+      "byte_equal": true,
+      "provenance": "QA-A fresh extraction (regenerated) vs committed corrected"
+    },
+    {
+      "artifact": "results/P03/P03_E4_EXPECTED_ROOTS.jsonl",
+      "ext_exists": true,
+      "repo_exists": true,
+      "ext_size": 4110,
+      "repo_size": 4110,
+      "ext_sha256": "4644ea7070433707e0f3691a5b03a834c7697a2866bd490ca39b426291fafb68",
+      "repo_sha256": "4644ea7070433707e0f3691a5b03a834c7697a2866bd490ca39b426291fafb68",
+      "byte_equal": true,
+      "provenance": "QA-A fresh extraction (regenerated) vs committed corrected"
+    },
+    {
+      "artifact": "results/P03/repro_e1/e1_py.jsonl",
+      "ext_exists": true,
+      "repo_exists": true,
+      "ext_size": 762945,
+      "repo_size": 762945,
+      "ext_sha256": "6b966e7b8978865335e233d277014ca19cf1e18776a38083f23ce43b9f8aa640",
+      "repo_sha256": "6b966e7b8978865335e233d277014ca19cf1e18776a38083f23ce43b9f8aa640",
+      "byte_equal": true,
+      "provenance": "QA-A fresh extraction (regenerated) vs committed corrected"
+    },
+    {
+      "artifact": "results/P03/repro_e1/e1_go.jsonl",
+      "ext_exists": true,
+      "repo_exists": true,
+      "ext_size": 729555,
+      "repo_size": 729555,
+      "ext_sha256": "b96aa152d71037cff5d555c27f50444ef7215e5161cfb46c936ffca4c8538018",
+      "repo_sha256": "b96aa152d71037cff5d555c27f50444ef7215e5161cfb46c936ffca4c8538018",
+      "byte_equal": true,
+      "provenance": "QA-A fresh extraction (regenerated) vs committed corrected"
+    },
+    {
+      "artifact": "results/P03/R3B_EXECUTION_RESULTS.json",
+      "ext_exists": true,
+      "repo_exists": true,
+      "ext_size": 1948,
+      "repo_size": 1948,
+      "ext_sha256": "daa3936f3aa71f4b360205a6a3e0fa923346431095a4201c9e89df87b1180fc2",
+      "repo_sha256": "daa3936f3aa71f4b360205a6a3e0fa923346431095a4201c9e89df87b1180fc2",
+      "byte_equal": true,
+      "provenance": "QA-A fresh extraction (regenerated) vs committed corrected"
+    },
+    {
+      "artifact": "results/P03/R3A_WP1_post.json",
+      "ext_exists": true,
+      "repo_exists": true,
+      "ext_size": 2240,
+      "repo_size": 2240,
+      "ext_sha256": "702bca39a9baec56024cfa67154824fc22dcd54f3c2ca7eb43fa214cbbd53fe6",
+      "repo_sha256": "702bca39a9baec56024cfa67154824fc22dcd54f3c2ca7eb43fa214cbbd53fe6",
+      "byte_equal": true,
+      "provenance": "QA-A fresh extraction (regenerated) vs committed corrected"
+    },
+    {
+      "artifact": "results/P03/FINAL_SENTINEL_COLLISION_RESULTS_post.json",
+      "ext_exists": true,
+      "repo_exists": true,
+      "ext_size": 976,
+      "repo_size": 976,
+      "ext_sha256": "ec87d973a24797e3c5ee1657eb8a51748a63f1dbe7ab0e537e6f64743e85067c",
+      "repo_sha256": "ec87d973a24797e3c5ee1657eb8a51748a63f1dbe7ab0e537e6f64743e85067c",
+      "byte_equal": true,
+      "provenance": "QA-A fresh extraction (regenerated) vs committed corrected"
+    },
+    {
+      "artifact": "results/P03/D3_RESOLUTION_RESULTS.json",
+      "ext_exists": true,
+      "repo_exists": true,
+      "ext_size": 2512,
+      "repo_size": 2512,
+      "ext_sha256": "aba6119d0438a366d270ee81c564e1d17e2e3302afc4e1091f286a51927cf7bb",
+      "repo_sha256": "aba6119d0438a366d270ee81c564e1d17e2e3302afc4e1091f286a51927cf7bb",
+      "byte_equal": true,
+      "provenance": "QA-A fresh extraction (regenerated) vs committed corrected"
+    },
+    {
+      "artifact": "results/P03/P03_STAGE_ATTRIBUTION_RESULTS.jsonl",
+      "ext_exists": true,
+      "repo_exists": true,
+      "ext_size": 1566,
+      "repo_size": 1566,
+      "ext_sha256": "8ae021fd360325e2d7a8cd8a2d65d4da32e0161ca3019cf76fe7f56febdf73d9",
+      "repo_sha256": "8ae021fd360325e2d7a8cd8a2d65d4da32e0161ca3019cf76fe7f56febdf73d9",
+      "byte_equal": true,
+      "provenance": "QA-A fresh extraction (regenerated) vs committed corrected"
+    }
+  ],
+  "checked": 15,
+  "all_byte_equal": true,
+  "metadata_note": "If any differ only in ordering/formatting, deterministic scientific fields match; no aggregate-only claim."
+}

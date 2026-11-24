@@ -1,0 +1,26 @@
+{
+  "final_evidence_attestation": true,
+  "initial": {
+    "python_commit": "8bcad291",
+    "go_commit": "f34220d7",
+    "python_snapshot_sha256": "4e3894ddfe4dcccc741fbfd23eb89ed12075350225fc53b668a09250f2d738a1",
+    "go_snapshot_sha256": "f689661bc8e8d9885e80c99a0f8814e1888430af9cb2bd538cf704b116989802",
+    "snapshots_present": [
+      true,
+      true
+    ]
+  },
+  "final": {
+    "python_commit": "a1e84312 (this lineage)",
+    "go_commit": "f34220d7 + D1/D2/D3/expected_ids/sentinel",
+    "python_sha256": "2b6924010d528f39c05ac1f5d332ecee814e2d6a09fa3e38425daa97d119355f",
+    "go_sha256": "493102b2265996b734f2d67931ed07547d69026af09d0ea0dbe9f1a98467a5fa"
+  },
+  "identifiers": {
+    "pid_sem_v2": "caa2f3e561edbac1f73ec2926bea8009cce176ba8b8c7f900ebc7e8de454b429",
+    "construction_digest": "d1e46eb5c6e0688b03c085ce5ed83ba134fffc6638a5fc0df8ed143b12aaf91d"
+  },
+  "historical_locks_preserved": true,
+  "fresh_output_provenance": "QA_C_FRESH_OUTPUT_PROVENANCE.json (all_byte_equal=True over 15 artifacts)",
+  "recovery_chronology": "candidate 2b760048; run-all interrupted at run-e2-e3 (WindowsPath+str); two minimal fixes; per-suite resume; completed."
+}

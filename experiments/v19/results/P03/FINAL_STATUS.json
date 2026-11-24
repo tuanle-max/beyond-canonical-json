@@ -1,11 +1,19 @@
 {
-  "evidence_packaging": "COMPLETE (archive built, CRC/inventory/sha verified)",
-  "scientific_targets": "MET on locked suites (E1-E4, R3B, WP1) per preserved corrected runs",
-  "final_source_regression": "PRESERVED (corrected runs in prior commits); a fresh re-execution was NOT performed in this session",
-  "package_level_reproduction": "NOT_EXECUTED (fresh-extraction re-execution not run; no reproduced outputs)",
-  "overall": "PARTIAL",
-  "clean_room_claim": false,
-  "offline_reproducibility_claim": false,
-  "third_party_replication_claim": false,
-  "next_phase_authorized": false
+  "scientific_development": "COMPLETE (E1-E4 + controls accepted)",
+  "implementation_freeze": "COMPLETE (py 2b6924010d52, go 493102b22659)",
+  "final_source_regression": "COMPLETE (0 failures)",
+  "fresh_extraction_reproduction": "COMPLETE (QA-A run-all completed; per-suite resumes)",
+  "reconstruction_verification": "COMPLETE (630/630 unique; bytes+digests equal)",
+  "independent_aggregation": "COMPLETE",
+  "mutation_verification": "COMPLETE (baseline 0; 8/8)",
+  "evidence_provenance": "COMPLETE (all_byte_equal=True over 15)",
+  "packaging": "COMPLETE (this archive)",
+  "overall": "COMPLETE",
+  "next_phase_authorized": false,
+  "p04": "preregistration only (measured not authorized)",
+  "claims": {
+    "offline_reproduction": false,
+    "third_party_replication": false,
+    "unseen_generalization": false
+  }
 }

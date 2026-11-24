@@ -1,0 +1,22 @@
+{
+  "scripts": [
+    "p03_eval_e1.py",
+    "p03_e1_corrected.py",
+    "p03_eval_e2e3.py",
+    "p03_eval_e4.py",
+    "p03_r3a_regress.py",
+    "p03_d3_test.py",
+    "p03_r3b.py",
+    "p03_r3c.py",
+    "p03_stage_attr.py",
+    "p03_wp1.py",
+    "p03_collision.py",
+    "p03_wp2_e4occ.py",
+    "p03_qa_a.py",
+    "p03_qa_b.py",
+    "p03_qa_c.py",
+    "p03_qa_c_pkg.py",
+    "run_reproduction.py"
+  ],
+  "reproduction": "fresh-extraction run-all completed (recovery)"
+}

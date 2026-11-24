@@ -1,11 +1,1 @@
-# Executed commands (P03 R2 QA session)
-python experiments/v19/scripts/p03_lock.py            # rebuild P02 lock+SHA256SUMS, fresh-extraction verify exit 0
-python experiments/v19/scripts/p03_e1_corrected.py    # corrected E1 reaggregation (preserved outputs)
-python experiments/v19/scripts/p03_eval_e2e3.py       # E2/E3 both impls
-python experiments/v19/scripts/p03_eval_e4.py         # E4 batch both impls
-python experiments/v19/scripts/p03_stage_attr.py      # stage attribution L0-L7
-# archive build + detached sha (this session):
-#   Compress-Archive results/P02, results/P03, implementations, scripts -> BCJ_V19_P03_STAGE1_R2_REVIEW.zip
-#   Get-FileHash -> .zip.sha256
-# NOT executed: full clean-room reproduction of E1-E4 from extracted R2 archive (scripts provided);
-#               Go E2/E3 defect corrections (recorded, deferred).
+QA-A: candidate 2b760048; run-all interrupted at run-e2-e3 (WindowsPath+str); 2 fixes; per-suite resume rc0 all. QA-B: j01 recon 630; aggregation; mutations 8/8. QA-C: byte-equal 15/15; pkg.

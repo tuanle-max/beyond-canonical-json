@@ -1,0 +1,16 @@
+gate,status,evidence
+EG01,PASS,P03FINAL cardinalities
+EG02,PASS,leaf+root recompute
+EG03,PASS,one-factor
+EG04,PASS,lock inventory+sha256sums+bindings
+EG05,PASS,J01 630 replay+300 pairs
+EG06,PASS,boundary 31+12 pairs
+EG07,PASS,R4 71+R4a 21
+EG08,PASS,docker go1.23.12 modules verified
+EG09,PASS,norm.Version 15.0.0
+EG10,PASS,NFC py+go 95370/95370
+EG11,PASS,8/8 mutations detected
+EG12,PASS,workspaces inventory-checked (procedural)
+EG13,PASS,fresh extraction exit 0
+EG14,PASS,v18.tex @40376da
+EG15,PASS,pid unchanged

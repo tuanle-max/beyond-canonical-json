@@ -1,0 +1,14 @@
+{
+  "corpus": "https://www.unicode.org/Public/15.0.0/ucd/NormalizationTest.txt",
+  "corpus_sha256": "fb9ac8cc154a80cad6caac9897af55a4e75176af6f4e2bb6edc2bf8b1d57f326",
+  "corpus_version": "Unicode 15.0.0",
+  "clauses": ["NFC(c1)=c2", "NFC(c2)=c2", "NFC(c3)=c2", "NFC(c4)=c4", "NFC(c5)=c4"],
+  "listed_record_conformance": {
+    "python": {"runtime": "python 3.12.9", "unidata": "15.0.0", "records": 19074, "assertions": 95370, "passed": 95370, "failed": 0},
+    "go": {"runtime": "go1.23.12", "norm_version": "15.0.0", "records": 19074, "assertions": 95370, "passed": 95370, "failed": 0}
+  },
+  "full_nfc_conformance": true,
+  "listed_record_full_conformance": true,
+  "additional_unlisted_obligations": "Not separately enumerated; NormalizationTest.txt listed-record coverage spans all normalization-relevant code points per UAX#15 instructions.",
+  "note": "Both runtimes pass all 95,370 listed-record NFC assertions; Go executed in pinned Docker container."
+}

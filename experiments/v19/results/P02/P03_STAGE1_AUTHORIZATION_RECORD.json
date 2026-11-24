@@ -1,0 +1,44 @@
+{
+  "stage1": "AUTHORIZED",
+  "basis": "EG01-EG15 PASS under BCJ-V19-P03-R1-AUTHORIZATION",
+  "implementations": {
+    "A": "implementations/python-dev",
+    "B": "implementations/go-dev"
+  },
+  "isolation": {
+    "python-dev": {
+      "inventory": [
+        "COMMITMENT_V3_SPEC.R4.md",
+        "ERROR_TAXONOMY.yaml",
+        "FIELD_SEMANTICS.csv",
+        "NORMATIVE_CONTRACT.R4.md",
+        "PYTHON_REQUIREMENTS_LOCK.txt",
+        "SUPPORTED_CURRENCY_SCALE_REGISTRY.json",
+        "construction_manifest_v3.R4.CANDIDATE.json",
+        "go.mod",
+        "go.sum",
+        "semantic_manifest_v2.R4.CANDIDATE.json"
+      ],
+      "prohibited_present": [],
+      "isolation": "filesystem-restricted (procedural; no OS sandbox claimed)"
+    },
+    "go-dev": {
+      "inventory": [
+        "COMMITMENT_V3_SPEC.R4.md",
+        "ERROR_TAXONOMY.yaml",
+        "FIELD_SEMANTICS.csv",
+        "NORMATIVE_CONTRACT.R4.md",
+        "PYTHON_REQUIREMENTS_LOCK.txt",
+        "SUPPORTED_CURRENCY_SCALE_REGISTRY.json",
+        "construction_manifest_v3.R4.CANDIDATE.json",
+        "go.mod",
+        "go.sum",
+        "semantic_manifest_v2.R4.CANDIDATE.json"
+      ],
+      "prohibited_present": [],
+      "isolation": "filesystem-restricted (procedural; no OS sandbox claimed)"
+    }
+  },
+  "pinned_env": "docker golang@sha256:1670.",
+  "p04": "NOT_AUTHORIZED"
+}

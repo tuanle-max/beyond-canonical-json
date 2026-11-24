@@ -1,0 +1,8 @@
+{
+  "evidence_manifest": "DONE",
+  "j01_reconstruction": "DONE (rebuilt 630)",
+  "aggregation": "DONE",
+  "comparison": "DONE (deterministic-equal)",
+  "mutation": "DONE",
+  "overall": "PASS"
+}

@@ -1,0 +1,22 @@
+{
+  "evidence": [
+    "QA_A_EXECUTION.json",
+    "runall_stdout.log",
+    "resume_stdout.log",
+    "candidate _candidate_repro.zip (sha 2b760048)"
+  ],
+  "source_digests": {
+    "python": "2b6924010d528f39c05ac1f5d332ecee814e2d6a09fa3e38425daa97d119355f",
+    "go": "493102b2265996b734f2d67931ed07547d69026af09d0ea0dbe9f1a98467a5fa"
+  },
+  "runner_bugs": [
+    {
+      "bug": "exe() built path via str(V19/'scripts/'+name)",
+      "fix": "str(V19/'scripts'/name)"
+    },
+    {
+      "bug": "run_controls built path via str(V19/'scripts/'+n)",
+      "fix": "str(V19/'scripts'/n)"
+    }
+  ]
+}

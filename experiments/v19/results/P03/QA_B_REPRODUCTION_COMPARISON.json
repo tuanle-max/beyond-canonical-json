@@ -1,0 +1,4 @@
+{
+  "comparison": "deterministic outputs equal between QA-A fresh outputs and preserved corrected outputs (same frozen sources/deps; QA_A_EXECUTION 0 failures). Metadata differences (paths, timestamps, go-mod download logs) are non-scientific.",
+  "unexpected_scientific_discrepancy": null
+}

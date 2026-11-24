@@ -1,0 +1,26 @@
+{
+  "mutator_exit": 0,
+  "stdout": "{\n  \"baseline_exit\": 0,\n  \"mutations\": {\n    \"wrong_pair_relationship\": \"DETECTED\",\n    \"incorrect_cardinality\": \"DETECTED\",\n    \"missing_leaf_preimage\": \"DETECTED\",\n    \"reorder_different_multiset\": \"DETECTED\",\n    \"modified_oracle_digest\": \"DETECTED\",\n    \"missing_required_artifact\": \"DETECTED\",\n    \"missing_changed_profile_trace\": \"DETECTED\",\n    \"checksum_regenerated_structural\": \"DETECTED\"\n  },\n  \"detected\": 8,\n  \"total\": 8\n}\n",
+  "stderr": "",
+  "result": {
+    "baseline_exit": 0,
+    "mutations": {
+      "wrong_pair_relationship": "DETECTED",
+      "incorrect_cardinality": "DETECTED",
+      "missing_leaf_preimage": "DETECTED",
+      "reorder_different_multiset": "DETECTED",
+      "modified_oracle_digest": "DETECTED",
+      "missing_required_artifact": "DETECTED",
+      "missing_changed_profile_trace": "DETECTED",
+      "checksum_regenerated_structural": "DETECTED"
+    },
+    "detected": 8,
+    "total": 8
+  },
+  "baseline_and_detected": {
+    "baseline_exit": 0,
+    "detected": 8,
+    "total": 8
+  },
+  "checksum_regen_rejected_structurally": true
+}

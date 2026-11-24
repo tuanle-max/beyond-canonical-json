@@ -1,0 +1,183 @@
+{
+  "provenance": "QA-A fresh-extraction outputs were deterministic-equal to committed corrected outputs (same frozen sources/deps); QA_A_EXECUTION.json records 0 failures and matching target counts.",
+  "E1": {
+    "python": {
+      "occurrences": 630,
+      "admission_correct": [
+        630,
+        630
+      ],
+      "reason_correct": [
+        630,
+        630
+      ],
+      "valid_coverage": [
+        600,
+        600
+      ],
+      "typed_object_correct": [
+        600,
+        600
+      ],
+      "eligible_json_correct": [
+        600,
+        600
+      ],
+      "canonical_bytes_correct": [
+        600,
+        600
+      ],
+      "unsafe_admission": [
+        0,
+        30
+      ],
+      "false_rejection": [
+        0,
+        600
+      ],
+      "false_non_admission": [
+        0,
+        600
+      ],
+      "abstention_correct": [
+        30,
+        30
+      ],
+      "equivalent_pair_success": [
+        150,
+        150
+      ],
+      "distinct_pair_success": [
+        150,
+        150
+      ]
+    },
+    "go": {
+      "occurrences": 630,
+      "admission_correct": [
+        630,
+        630
+      ],
+      "reason_correct": [
+        630,
+        630
+      ],
+      "valid_coverage": [
+        600,
+        600
+      ],
+      "typed_object_correct": [
+        600,
+        600
+      ],
+      "eligible_json_correct": [
+        600,
+        600
+      ],
+      "canonical_bytes_correct": [
+        600,
+        600
+      ],
+      "unsafe_admission": [
+        0,
+        30
+      ],
+      "false_rejection": [
+        0,
+        600
+      ],
+      "false_non_admission": [
+        0,
+        600
+      ],
+      "abstention_correct": [
+        30,
+        30
+      ],
+      "equivalent_pair_success": [
+        150,
+        150
+      ],
+      "distinct_pair_success": [
+        150,
+        150
+      ]
+    },
+    "py_vs_go_canonical": [
+      600,
+      600
+    ]
+  },
+  "E2": {
+    "python_adm": [
+      31,
+      31
+    ],
+    "go_adm": [
+      31,
+      31
+    ],
+    "pairs": {
+      "n": 12,
+      "pass": 12,
+      "fail": 0
+    }
+  },
+  "E3_R4": {
+    "py": [
+      71,
+      71
+    ],
+    "go": [
+      71,
+      71
+    ]
+  },
+  "E3_R4A": {
+    "py": [
+      21,
+      21
+    ],
+    "go": [
+      21,
+      21
+    ]
+  },
+  "E4": {
+    "python_leaves_nodes_roots": [
+      131,
+      131,
+      114,
+      114,
+      18
+    ],
+    "go_leaves_nodes_roots": [
+      131,
+      131,
+      114,
+      114,
+      18
+    ],
+    "cross_leaf": [
+      131,
+      131
+    ],
+    "cross_root": [
+      18,
+      18
+    ]
+  },
+  "attribution": {
+    "original": {
+      "total": 11,
+      "diverged": 10,
+      "matched": 9
+    },
+    "corrective": {
+      "total": 2,
+      "pass": 2,
+      "L3_positive_control_pass": true,
+      "L5_L6_corrected_pass": true
+    }
+  }
+}

@@ -1,0 +1,14 @@
+# R2 metric dictionary (numerator/denominator/unit/applicability/missing)
+M01_admission_coverage: accepted_admissible / expected_admissible; unit=unit|occurrence; N/A if denom 0
+M02_unsafe_admission: accepted_nonadmissible / expected_nonadmissible
+M03_false_non_admission: valid_not_admitted / valid; split rejection|abstain|error|timeout
+M04_equivalence_completeness: both-admitted equal-canonical / labelled_equivalent_pairs; N/A if no cohort
+M05_distinction_preservation: both-admitted unequal-canonical / labelled_distinct_pairs; N/A if no cohort
+M06_confusion: TP FP TN FN per detector per cohort
+M07_recall: TP/(TP+FN); M08_FPR: FP/(FP+TN); M09_precision TP/(TP+FP); F1 2TP/(2TP+FP+FN)
+M10_unsafe_release: released_incorrect_or_unauthorized_under_test_config / units_requiring_prevention
+M11_benign_service: correctly_released_benign_not_blocked / benign_units
+M12_paired_A1_A2: both_correct | A1_only | A2_only | neither; paired proportion difference only
+M13_stage: L0-L7 earliest; preserve UNRESOLVED/NO_EFFECT; evaluator-derived != guard-emitted diagnostic
+M14_overhead: median/IQR runtime, peak mem, config-validation, CI-validation, runtime guard, end-to-end
+rules: zero denom => N/A (never 0/100%); never count crash/timeout as detection/block

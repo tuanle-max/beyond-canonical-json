@@ -1,0 +1,71 @@
+{
+  "arms": {
+    "A0": {
+      "semantic": "raw JCS only",
+      "guards": [],
+      "alarm": "none",
+      "role": "diagnostic only"
+    },
+    "A1": {
+      "semantic": "K-v2 typed + JCS",
+      "guards": [],
+      "alarm": "none"
+    },
+    "A1+PID": {
+      "semantic": "K-v2",
+      "guards": [
+        "identity"
+      ],
+      "identity_boundary": "config+batch time",
+      "alarm": "explicit alarm record + BLOCK/QUARANTINE on mismatch",
+      "provisioned_expected_identity": true
+    },
+    "A1+CI": {
+      "semantic": "K-v2",
+      "guards": [
+        "ci-regression"
+      ],
+      "ci_boundary": "build/deployment time",
+      "alarm": "build/deploy failure; NO per-record runtime alarm claim"
+    },
+    "A2": {
+      "semantic": "K-v2 (identical to A1)",
+      "guards": [
+        "identity",
+        "ci-regression"
+      ]
+    },
+    "N0": {
+      "policy": "reject-all"
+    },
+    "N1": {
+      "policy": "constant-output"
+    }
+  },
+  "outcome_schema": [
+    "admission_status",
+    "admission_reason",
+    "canonical_digest",
+    "leaf_digest",
+    "batch_status",
+    "root_digest",
+    "guard_applicable",
+    "alarm_emitted",
+    "alarm_type",
+    "alarm_stage",
+    "decision",
+    "decision_reason",
+    "artifact_released",
+    "runtime_error",
+    "timeout"
+  ],
+  "decision_vocabulary": [
+    "ALLOW",
+    "BLOCK",
+    "QUARANTINE",
+    "NOT_APPLICABLE",
+    "INTERNAL_ERROR",
+    "TIMEOUT"
+  ],
+  "rules": "alarm w/o release-prevention gets no blocking credit; crash/timeout != detection; passive divergence != alarm"
+}

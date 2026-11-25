@@ -1,0 +1,9 @@
+{
+  "phase": "P04",
+  "stage": "P04-A",
+  "preregistration_status": "READY_FOR_EXPERIMENT_LEAD_REVIEW",
+  "protocol_frozen": false,
+  "measured_execution_authorized": false,
+  "measured_execution_performed": false,
+  "next_stage_authorized": false
+}

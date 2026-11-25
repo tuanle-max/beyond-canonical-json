@@ -1,0 +1,9 @@
+requirement,metric,hypothesis
+Valid correctness,M01/M03,H1
+Unsafe prevention,M02/M10,H5
+Equivalence/distinction,M04/M05,H1
+Detector confusion/recall/FPR,M06-M09,H2-H4
+Benign preservation,M11,H6
+Paired improvement,M12,H5
+Stage attribution,M13,H7
+Overhead,M14,H7

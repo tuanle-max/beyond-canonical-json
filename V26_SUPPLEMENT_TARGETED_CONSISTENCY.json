@@ -1,0 +1,242 @@
+{
+  "document": "V26_SUPPLEMENT_TARGETED_CONSISTENCY",
+  "directive": "BCJ-V26R2-FINAL-RESEARCH-ARTIFACT-PUBLICATION / AL-CR-02",
+  "assessment_date": "2026-11-28",
+  "workspace": "C:\\Users\\lemin\\OneDrive\\Desktop\\Research\\SCI-2027",
+  "generator": "_write_sup_targeted.py",
+  "baseline_main": {
+    "filename": "paper/Beyond-Canonical-JSON-paper.tex",
+    "bytes": 99133,
+    "sha256": "d5c4de6dfbce71b4766d4f64e77856a1c4c572ffc0934150b50f530ba8b974b8",
+    "role": "SSOT_FOR_ARTIFACT"
+  },
+  "baseline_supplement": {
+    "filename": "tex/v26_supplement.tex",
+    "bytes": 28611,
+    "sha256": "0d067634daf0ffab81d187e554c626e557a775e1e167bbf277a440310615a96d"
+  },
+  "comparison_reference": {
+    "filename": "tex/v26r2.tex",
+    "bytes": 68193,
+    "sha256": "73c99f3e5e357f2bb36f91444bd135eb0830527cc27b3ab643a6ec93e7ce1064",
+    "role": "SUPERSEDED_BASELINE_FOR_V26R2_ARTIFACTS"
+  },
+  "checks": [
+    {
+      "id": "S01",
+      "name": "SUPPLEMENT_FILE_IDENTITY",
+      "file": "tex/v26_supplement.tex",
+      "measured": {
+        "bytes": 28611,
+        "sha256": "0d067634daf0ffab81d187e554c626e557a775e1e167bbf277a440310615a96d",
+        "lines": 162,
+        "crlf_count": 0,
+        "lf_count": 162,
+        "bom": false,
+        "final_newline": true
+      },
+      "expected": {
+        "bytes": 28611,
+        "sha256": "0d067634daf0ffab81d187e554c626e557a775e1e167bbf277a440310615a96d",
+        "encoding": "UTF-8",
+        "eol": "LF"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "S02",
+      "name": "MAIN_SUPPLEMENT_CROSS_REFERENCE",
+      "measured": {
+        "main_points_to_supplement_document": 0,
+        "main_uses_supplementary_as_corpus_adjective": 2,
+        "v26r2_points_to_supplement_document": 5,
+        "supplement_points_to_main": 0
+      },
+      "status": "REVIEW",
+      "note": "The SSOT manuscript uses 'supplementary' only as an adjective for the supplementary boundary corpus; it contains no pointer to the Supplementary Material document, whereas the superseded v26r2 baseline contains 5 such pointers. The selected supplement does not point back to the main text either. No numerical contradiction results, but a submission-ready pair should cross-reference both ways (author action, not an artifact defect)."
+    },
+    {
+      "id": "S03",
+      "name": "CONTRACT_AND_CONSTRUCTION_IDENTITY",
+      "measured": {
+        "main": {
+          "K-v2": 13,
+          "K-v1": 4,
+          "construction_v3": 16,
+          "five_obligations": 1,
+          "five_phrase_any": 1,
+          "admission": 53,
+          "canonical": 58
+        },
+        "supplement": {
+          "K-v2": 3,
+          "K-v1": 0,
+          "construction_v3": 1,
+          "five_obligations": 0,
+          "five_phrase_any": 1,
+          "admission": 12,
+          "canonical": 22
+        }
+      },
+      "status": "PASS",
+      "note": "The supplement names the contract 'K-v2' and construction v3, and refers to 'the five prescribed listed-record NFC equalities' rather than 'the five correctness obligations'. Same object, looser naming: terminology difference only, no semantic conflict."
+    },
+    {
+      "id": "S04",
+      "name": "POPULATION_COUNT_AGREEMENT",
+      "measured": {
+        "main": {
+          "630": 15,
+          "600": 11,
+          "150": 10,
+          "45_100": 2,
+          "85_100": 3,
+          "15_40": 3,
+          "40_40": 5,
+          "1576": 2,
+          "788": 2,
+          "1324": 2,
+          "139_158": 1,
+          "134_158": 1,
+          "252": 0
+        },
+        "supplement": {
+          "630": 10,
+          "600": 6,
+          "150": 4,
+          "45_100": 0,
+          "85_100": 0,
+          "15_40": 1,
+          "40_40": 3,
+          "1576": 1,
+          "788": 3,
+          "1324": 3,
+          "139_158": 1,
+          "134_158": 1,
+          "252": 1
+        },
+        "main_only_literal": [
+          "45_100",
+          "85_100"
+        ],
+        "resolved_as_tabular_form": [
+          "45_100",
+          "85_100"
+        ],
+        "guard_ablation_table_signature": 1,
+        "unresolved": []
+      },
+      "status": "REVIEW",
+      "note": "Every headline population count of the manuscript appears in the supplement. The two guard-ablation ratios 45/100 and 85/100 are not written in slash form there; the same quantities appear as table cells 'A1 &45&55&40&34&6&39--45' and 'A2&85&15&40&34&6&79--85' (unsafe/60 and the C-bounds column). '252' appears only in the supplement, consistent with 1576-1324. Presentation difference, no value conflict."
+    },
+    {
+      "id": "S05",
+      "name": "BATCH_DECOMPOSITION_RECOMPUTATION",
+      "measured": {
+        "per_path_components": {
+          "E1": 630,
+          "E2": 31,
+          "E3_R4": 71,
+          "E3_R4a": 21,
+          "E4_batch": 13,
+          "alias_groups": 18,
+          "supplemental_alias": 4
+        },
+        "recomputed_total_per_path": 788,
+        "recomputed_total_both_paths": 1576,
+        "recount_e1_records": 630,
+        "recount_comparator_raw": 788,
+        "supplement_admits_788": 3,
+        "supplement_states_662": 1,
+        "supplement_states_126": 2,
+        "supplement_states_1324": 3,
+        "supplement_states_252": 1
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "S06",
+      "name": "KAT_REFERENCE_AGREEMENT",
+      "measured": {
+        "reference_vectors": 10,
+        "reference_failures": 0,
+        "reference_leaves": 28,
+        "reference_internal_nodes": 19,
+        "trees_with_nodes_checked": 8,
+        "supplement_engine_level_kat_excluded": 1
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "S07",
+      "name": "AVAILABILITY_IDENTIFIER_AGREEMENT",
+      "measured": {
+        "main_github_urls": 3,
+        "supplement_github_urls": 1,
+        "supplement_artifact_tag": 0,
+        "supplement_zenodo": 0,
+        "main_zenodo": 0,
+        "legacy_supplement_zenodo": 14
+      },
+      "status": "REVIEW",
+      "note": "The selected supplement cites one repository URL but no artifact tag and no Zenodo DOI; the main text carries the authoritative availability statement (3 repository URLs). The legacy V25-derived supplement carried 14 Zenodo references. Identifiers are thus located in the main text, not duplicated in the supplement: recorded for the submission checklist, not blocking."
+    },
+    {
+      "id": "S08",
+      "name": "LIMITATION_STATEMENT_ALIGNMENT",
+      "measured": {
+        "main": {
+          "historical": 27,
+          "clean_room": 0,
+          "replication": 4,
+          "blind": 5,
+          "not_independent": 5,
+          "small_n": 0
+        },
+        "supplement": {
+          "historical": 30,
+          "clean_room": 2,
+          "replication": 1,
+          "blind": 2,
+          "not_independent": 8,
+          "small_n": 0
+        }
+      },
+      "status": "PASS",
+      "note": "Both documents qualify results as descriptive counts on frozen corpora and flag limited independence; the supplement additionally uses the explicit phrase 'clean-room' (2x) absent from the main text, and both state that P04/P05 evidence is historical rather than re-executed."
+    },
+    {
+      "id": "S09",
+      "name": "SUPERSEDED_ARTIFACT_ABSENCE",
+      "measured": {
+        "main": {
+          "golden_v1": 0,
+          "mutator_M_labels": 0,
+          "sdr_ucr": 0,
+          "canonlint": 0,
+          "schema_v1_1": 0,
+          "springer_lnns": 0
+        },
+        "supplement": {
+          "golden_v1": 0,
+          "mutator_M_labels": 0,
+          "sdr_ucr": 0,
+          "canonlint": 0,
+          "schema_v1_1": 0,
+          "springer_lnns": 0
+        }
+      },
+      "status": "PASS",
+      "note": "Neither the SSOT manuscript nor the selected supplement references the superseded canon-drift study artifacts (golden_v1.json, mutators M1-M10, SDR/UCR metrics, schema v1.1, Springer LNNS venue)."
+    }
+  ],
+  "summary": {
+    "total": 9,
+    "pass": 6,
+    "review": 3,
+    "fail": 0
+  },
+  "material_scientific_contradictions": [],
+  "frozen_source_modifications": 0,
+  "execution_scope": "READ_ONLY_TARGETED_CONSISTENCY_CHECK"
+}

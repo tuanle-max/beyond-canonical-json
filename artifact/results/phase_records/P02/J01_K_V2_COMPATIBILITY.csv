@@ -1,0 +1,4 @@
+kind,n,kv2_expected,kv2_ok,compatible
+equivalent,150,equal,150,True
+non_equivalent,150,distinct,150,True
+ambiguous,30,abstain,30,True

@@ -1,0 +1,16 @@
+gate,requirement,status,evidence,note
+EG01,Correct commitment KAT cardinalities,PASS,verifier kat_cardinalities_exact,0/1/2/3/5/3/5/5/2/2
+EG02,Complete leaf+root recomputation,PASS,verifier kat_leaf_from_preimage + kat_roots_recomputed,-
+EG03,Valid one-factor commitment comparisons,PASS,verifier kat_multiset_equal_sequence_differs + kat_one_factor_differs,-
+EG04,Package checksums and all detached bindings,PASS,verifier lock_artifacts_all_present_and_match + sha256sums_ok,-
+EG05,Actual J01 replay and pair verification,PASS,verifier 630 legs admission/reason/object/canonical + 300 pairs present,-
+EG06,Actual boundary replay and pair verification,PARTIAL,verifier boundary_31_unique; 12 pair relationships not recomputed in verifier,-
+EG07,R4/R4a regression replay,PASS,verifier r4_replay_71 + r4a_replay_21,-
+EG08,Go modules resolved and pinned,PARTIAL,launchable: modules verify on Windows; Docker Linux available but Go exec not yet run in container,-
+EG09,Python/Go Unicode 15.0 compatibility,PARTIAL,Python unidata 15.0.0 verified; Go norm.Version pending container,-
+EG10,Applicable NFC conformance assertions pass,PARTIAL,Python 95370/95370 PASS (UNICODE_CONFORMANCE_RESULTS.json full_conformance true); Go runner pending container,-
+EG11,Targeted mutations detected,PARTIAL,7 preflight mutations detected; WP-R4 seven new mutations not yet executed,-
+EG12,Implementation access scopes corrected,PASS,P03_IMPLEMENTATION_ALLOWLIST.json (J01 corpus removed),-
+EG13,Fresh-extraction verifier succeeds,PASS,verify_preflight_package.py exit 0 (_fail []),-
+EG14,Historical evidence and manuscript preserved,PASS,v18.tex @40376da; prior archives intact,-
+EG15,Normative policies unchanged,PASS,pid caa2f3e5 unchanged; taxonomy sync only,-

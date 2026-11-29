@@ -1,0 +1,5 @@
+claim,evidence,limitation
+"V2 rejects unauthorized-but-consistent evidence","V2_only=25, effect=0.625"
+"V1 structural contract competent","V1 structural 40/40"
+"Signature/key and missing-ref fail-closed","G6 4/4, G7 4/4"
+"No universal security / no compromised-signer protection","out of scope"

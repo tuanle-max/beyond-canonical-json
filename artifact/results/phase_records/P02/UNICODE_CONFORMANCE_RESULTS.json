@@ -1,0 +1,13 @@
+{
+  "source": "https://www.unicode.org/Public/15.0.0/ucd/NormalizationTest.txt",
+  "corpus_sha256": "fb9ac8cc154a80cad6caac9897af55a4e75176af6f4e2bb6edc2bf8b1d57f326",
+  "corpus_version": "Unicode 15.0.0",
+  "runtime_unidata": "15.0.0",
+  "records": 19074,
+  "assertions": 95370,
+  "passed": 95370,
+  "failed": 0,
+  "skipped": 0,
+  "full_conformance": true,
+  "sample_fail": null
+}

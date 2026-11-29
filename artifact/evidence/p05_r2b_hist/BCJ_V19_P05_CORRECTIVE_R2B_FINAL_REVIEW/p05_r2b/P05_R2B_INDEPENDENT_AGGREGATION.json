@@ -1,0 +1,106 @@
+{
+  "authorized_acceptance": {
+    "V1": 11,
+    "V2": 11
+  },
+  "authorized_n": 11,
+  "coordinated_substitution_accept": {
+    "V1": 6,
+    "V2": 0
+  },
+  "coordinated_substitution_n": 6,
+  "errors": 0,
+  "membership": {
+    "observations": 80,
+    "ok": true,
+    "unique_keys": 80,
+    "v1": 40,
+    "v2": 40
+  },
+  "paired": {
+    "N": 40,
+    "both_correct": 15,
+    "both_incorrect": 0,
+    "effect": 0.625,
+    "v1_only": 0,
+    "v2_only": 25
+  },
+  "per_arm": {
+    "V1": {
+      "correct": 15,
+      "n": 40
+    },
+    "V2": {
+      "correct": 40,
+      "n": 40
+    }
+  },
+  "per_group": {
+    "G1": {
+      "auth": 10,
+      "n": 10,
+      "v1": 10,
+      "v2": 10
+    },
+    "G2": {
+      "auth": 0,
+      "n": 6,
+      "v1": 0,
+      "v2": 6
+    },
+    "G3": {
+      "auth": 0,
+      "n": 4,
+      "v1": 0,
+      "v2": 4
+    },
+    "G4": {
+      "auth": 0,
+      "n": 4,
+      "v1": 0,
+      "v2": 4
+    },
+    "G5": {
+      "auth": 0,
+      "n": 4,
+      "v1": 4,
+      "v2": 4
+    },
+    "G6": {
+      "auth": 0,
+      "n": 4,
+      "v1": 0,
+      "v2": 4
+    },
+    "G7": {
+      "auth": 0,
+      "n": 4,
+      "v1": 0,
+      "v2": 4
+    },
+    "G8": {
+      "auth": 1,
+      "n": 4,
+      "v1": 1,
+      "v2": 4
+    }
+  },
+  "reason_exact": [
+    80,
+    80
+  ],
+  "state_transition": {
+    "applicable": 39,
+    "match": 39,
+    "na": 1
+  },
+  "structurally_valid_unauthorized_accept": {
+    "V1": 25,
+    "V2": 0
+  },
+  "structurally_valid_unauthorized_n": 25,
+  "v1_structural_contract": [
+    40,
+    40
+  ]
+}

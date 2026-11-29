@@ -1,0 +1,15 @@
+gate,requirement,command,result,evidence,limitation
+R4A-G01,Static findings tested+resolved,r4a_counterexample.py + r4a_run.py,PASS,R4A_COUNTEREXAMPLE_REPRO.json (12/21 repro) + 21/21 fixed,-
+R4A-G02,Corrective expectations committed before repair,git 6457fc12,PASS,R4A_EXPECTED_SHA256SUMS,prospective; sequential same agent
+R4A-G03,R4 regression passes,r4a_run.py,PASS,71/71 R4_REGRESSION_REPLAY_RESULTS.jsonl,-
+R4A-G04,Locked corrective suite passes,r4a_run.py,PASS,21/21 R4A_CORRECTIVE_RESULTS.jsonl,-
+R4A-G05,No unexplained exceptions,r4a_run.py,PASS,0 exceptions R4A_CORRECTIVE_RESULTS.jsonl,-
+R4A-G06,Independent J01 expected complete,r4a_j01_independent.py,PASS,630 legs J01_INDEPENDENT_EXPECTED.R4A.jsonl,AI-assisted same agent
+R4A-G07,Pair relationships locked before comparison,git 45cb5498,PASS,J01_INDEPENDENT_PAIR_REGISTER.R4A.csv,-
+R4A-G08,Expected-vs-observed reported,r4a_j01_compare.py,PASS,630/630 J01_EXPECTED_VS_OBSERVED.R4A.json,correlated-spec risk disclosed
+R4A-G09,Semantic+construction bindings verified,verify_review_package.py,PASS,manifest_artifacts_ok/pid/construction_digest,-
+R4A-G10,Commitment KAT verified,verify_review_package.py,PASS,commitment_roots_ok,-
+R4A-G11,Detached lock included+verified,verify_review_package.py,PASS,ORACLE_LOCK.R4A.CANDIDATE.json lock_ok,-
+R4A-G12,Complete fresh-extraction verification,verify_review_package.py in temp,PASS,exit code in REPORT,-
+R4A-G13,Historical + manuscript preserved,git status,PASS,v18.tex @40376da untouched,-
+R4A-G14,P03/P04 unexecuted,dir results/P03 P04,PASS,0 files each,-

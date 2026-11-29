@@ -1,0 +1,8 @@
+{
+  "units": 40,
+  "independent_agreement": 40,
+  "disagreements": 0,
+  "state_ok": 40,
+  "state_n": 39,
+  "note": "independent checker reimplements leaf/tree/proof/checkpoint/sig/freshness; reuses frozen P03 adapter for canonical only"
+}

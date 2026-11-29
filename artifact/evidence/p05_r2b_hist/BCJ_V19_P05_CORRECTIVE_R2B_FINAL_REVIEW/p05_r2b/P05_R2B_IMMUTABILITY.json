@@ -1,0 +1,27 @@
+{
+  "first_pass_commit": "9e9f952acaf3bf196306dc81b877d5583a25a185",
+  "checks": {
+    "corpus": {
+      "expected": "19a2e1268491a378a71f14aab6308cca3729eb390cb6b7faf8d36a1a4008472a",
+      "actual": "19a2e1268491a378a71f14aab6308cca3729eb390cb6b7faf8d36a1a4008472a",
+      "match": true
+    },
+    "oracle": {
+      "expected": "2a25019c297d506535588a0b48071ce03ce8ea45e27f59d308f594548d7cffea",
+      "actual": "2a25019c297d506535588a0b48071ce03ce8ea45e27f59d308f594548d7cffea",
+      "match": true
+    },
+    "verifier": {
+      "expected": "6ee00f221596b0e212feb87f17172bb6a59dddac6719097a56f9eb599825bcdf",
+      "actual": "6ee00f221596b0e212feb87f17172bb6a59dddac6719097a56f9eb599825bcdf",
+      "match": true
+    },
+    "raw": {
+      "expected": "a00d6dfcd41b6eafd73cdba3ddea8d96aa184e76f4abc8b09741942b2df6298c",
+      "actual": "a00d6dfcd41b6eafd73cdba3ddea8d96aa184e76f4abc8b09741942b2df6298c",
+      "match": true
+    }
+  },
+  "first_pass_archive_sha256": "719db8c483a40a437f7e7cfeb7797bfd1fdcd9ca1fb2bd28cd24cb4dd18a4834",
+  "all_match": true
+}

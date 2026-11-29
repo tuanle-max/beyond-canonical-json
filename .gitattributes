@@ -26,3 +26,9 @@ runs/** -text
 # Verbatim third-party artifact copies: never normalise their bytes, the provenance sha256 in
 # docs/drtea_mainnet_manifest_REAL.provenance.json must hold after checkout.
 docs/drtea_mainnet_manifest_REAL.json -text
+
+# Published reproducibility artifact: every shipped byte is quoted in
+# artifact/MANIFEST.sha256 (check C01), and several of the archived study files are CRLF.
+# Re-encoding them on checkout would break the manifest and the pinned closure/archival
+# checks, so git must store and restore these files exactly as they are.
+artifact/** -text

@@ -1,0 +1,3 @@
+baseline,coverage_num,S_E,S_D,unsafe_admission_num,unsafe_admission_den
+B-REJECT-ALL,0,0,0,0,30
+B-CONSTANT,600,150,0,30,30

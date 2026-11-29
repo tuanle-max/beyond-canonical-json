@@ -1,0 +1,252 @@
+{
+  "campaign": "BCJ-V24-R2C-R1-COMPARATOR",
+  "e1_pair_level": {
+    "ambiguous_abstained": 30,
+    "ambiguous_units": 30,
+    "distinct_pairs": [
+      150,
+      150
+    ],
+    "equivalent_pairs": [
+      150,
+      150
+    ],
+    "equivalent_pairs_canonical_equal": [
+      150,
+      150
+    ],
+    "units": 330,
+    "unsafe_semantic_collapse": [
+      0,
+      150
+    ]
+  },
+  "execution_lock_digest": "74578f2c10f84ce763145fade6048f08a3e87b5404f3c2e0a5c694c0b0863773",
+  "identities": {
+    "comparator": "f4fc33854bbb5027de30c455cfe862648a9c36db44f9987aaff6e5dcba41f59b",
+    "corrections_diff": "0bb8de5a8630d8d852fd1d05cfdb316271ad27eeb69adae2eb1054d288f35534",
+    "driver": "ba824c7c323ffedc9ed37252de2b4df7ba0be36f85384902e3de472d6e50d410",
+    "jcs": "rfc8785==0.1.3",
+    "jsonschema": "4.26.0",
+    "python": "3.12.9",
+    "reference_engine": "d9788bf5ce7b51095773e17574c8a8338f70c169f8608cc623c7055188ff1afe",
+    "unicode": "15.0.0"
+  },
+  "kat": {
+    "changed_construction": {
+      "computed_root": "2ebcea43b60acc22160811497bb93c146bb1a24becc7201f27e38f9707f82578",
+      "empty_root_normative": false,
+      "leaves_match": true,
+      "reference_root": "2ebcea43b60acc22160811497bb93c146bb1a24becc7201f27e38f9707f82578",
+      "root_match": true
+    },
+    "changed_pid": {
+      "computed_root": "3583aae03603478472acaea3ba98eb26f8e3683a78501aab1f99e6dc15b0ffb2",
+      "empty_root_normative": false,
+      "leaves_match": true,
+      "reference_root": "3583aae03603478472acaea3ba98eb26f8e3683a78501aab1f99e6dc15b0ffb2",
+      "root_match": true
+    },
+    "duplicate": {
+      "computed_root": "c7cafb72c87cf7e3a3d1f2c8d07dbace287b9ee7f6298237bdab51847a6bbf76",
+      "empty_root_normative": false,
+      "leaves_match": true,
+      "reference_root": "c7cafb72c87cf7e3a3d1f2c8d07dbace287b9ee7f6298237bdab51847a6bbf76",
+      "root_match": true
+    },
+    "empty": {
+      "computed_root": "99be5efb88ca2013bd8e4eb035fd42d5245468fe9afa70d8ba9c1c419a48c4e8",
+      "empty_root_normative": true,
+      "leaves_match": true,
+      "reference_root": "99be5efb88ca2013bd8e4eb035fd42d5245468fe9afa70d8ba9c1c419a48c4e8",
+      "root_match": true
+    },
+    "five": {
+      "computed_root": "95e7658e53ceb57fb32f25f6b05f9da2d484332f71051e32165418cc0ca4a49a",
+      "empty_root_normative": false,
+      "leaves_match": true,
+      "reference_root": "95e7658e53ceb57fb32f25f6b05f9da2d484332f71051e32165418cc0ca4a49a",
+      "root_match": true
+    },
+    "ordered_distinct": {
+      "computed_root": "95e7658e53ceb57fb32f25f6b05f9da2d484332f71051e32165418cc0ca4a49a",
+      "empty_root_normative": false,
+      "leaves_match": true,
+      "reference_root": "95e7658e53ceb57fb32f25f6b05f9da2d484332f71051e32165418cc0ca4a49a",
+      "root_match": true
+    },
+    "permutation_same_multiset": {
+      "computed_root": "3ab01ac349404d85310ede36625c33836154df37d0030d1925f168f70728f414",
+      "empty_root_normative": false,
+      "leaves_match": true,
+      "reference_root": "3ab01ac349404d85310ede36625c33836154df37d0030d1925f168f70728f414",
+      "root_match": true
+    },
+    "single": {
+      "computed_root": "534ae80ae7031e84dfdabd72e8d3fba3f49769b792b8dbd1f4030a02b757d2cd",
+      "empty_root_normative": false,
+      "leaves_match": true,
+      "reference_root": "534ae80ae7031e84dfdabd72e8d3fba3f49769b792b8dbd1f4030a02b757d2cd",
+      "root_match": true
+    },
+    "three": {
+      "computed_root": "1de4822f02c2a069ecc57a13f9abaf2c5b8f27894c381de0756d51d93beb6d08",
+      "empty_root_normative": false,
+      "leaves_match": true,
+      "reference_root": "1de4822f02c2a069ecc57a13f9abaf2c5b8f27894c381de0756d51d93beb6d08",
+      "root_match": true
+    },
+    "two": {
+      "computed_root": "c017d4602bb5f72ce11103480b1645394fde593c29cea4e0a15b1560d6d79a11",
+      "empty_root_normative": false,
+      "leaves_match": true,
+      "reference_root": "c017d4602bb5f72ce11103480b1645394fde593c29cea4e0a15b1560d6d79a11",
+      "root_match": true
+    }
+  },
+  "kat_summary": {
+    "empty_root": "99be5efb88ca2013bd8e4eb035fd42d5245468fe9afa70d8ba9c1c419a48c4e8",
+    "leaves_match": 10,
+    "root_matches": 10,
+    "vectors": 10
+  },
+  "measured": {
+    "canonical_recomputed_ok": 655,
+    "commitment_absent_when_not_admitted": true,
+    "disagreement_count": 19,
+    "id_set_matches_frozen": true,
+    "leaf_recomputed_ok": 655,
+    "observations": 788,
+    "per_suite": {
+      "E1": {
+        "admission_agreement": [
+          630,
+          630
+        ],
+        "canonical_agreement": [
+          600,
+          600
+        ],
+        "normative_oracle": true,
+        "occurrences": 630,
+        "reason_agreement": [
+          630,
+          630
+        ],
+        "reference_admission_agreement": [
+          630,
+          630
+        ],
+        "reference_canonical_agreement": 600,
+        "reference_typed_agreement": 600,
+        "typed_agreement": [
+          600,
+          600
+        ]
+      },
+      "E2": {
+        "normative_oracle": false,
+        "note": "no frozen normative oracle file exists for this suite; compared against the repaired-engine reference outputs only",
+        "occurrences": 31,
+        "reference_admission_agreement": [
+          25,
+          31
+        ],
+        "reference_canonical_agreement": 14,
+        "reference_typed_agreement": 14
+      },
+      "E3": {
+        "normative_oracle": false,
+        "note": "no frozen normative oracle file exists for this suite; compared against the repaired-engine reference outputs only",
+        "occurrences": 71,
+        "reference_admission_agreement": [
+          69,
+          71
+        ],
+        "reference_canonical_agreement": 24,
+        "reference_typed_agreement": 24
+      },
+      "E3A_R4a": {
+        "normative_oracle": false,
+        "note": "no frozen normative oracle file exists for this suite; compared against the repaired-engine reference outputs only",
+        "occurrences": 21,
+        "reference_admission_agreement": [
+          17,
+          21
+        ],
+        "reference_canonical_agreement": 4,
+        "reference_typed_agreement": 4
+      },
+      "R5": {
+        "normative_oracle": false,
+        "note": "no frozen normative oracle file exists for this suite; compared against the repaired-engine reference outputs only",
+        "occurrences": 18,
+        "reference_admission_agreement": [
+          15,
+          18
+        ],
+        "reference_canonical_agreement": 5,
+        "reference_typed_agreement": 5
+      },
+      "R5A": {
+        "normative_oracle": false,
+        "note": "no frozen normative oracle file exists for this suite; compared against the repaired-engine reference outputs only",
+        "occurrences": 4,
+        "reference_admission_agreement": [
+          2,
+          4
+        ],
+        "reference_canonical_agreement": 0,
+        "reference_typed_agreement": 0
+      },
+      "TEMPORAL": {
+        "normative_oracle": false,
+        "note": "no frozen normative oracle file exists for this suite; compared against the repaired-engine reference outputs only",
+        "occurrences": 13,
+        "reference_admission_agreement": [
+          11,
+          13
+        ],
+        "reference_canonical_agreement": 6,
+        "reference_typed_agreement": 6
+      }
+    },
+    "runtime_failures": 0,
+    "unique_occurrences": 788
+  },
+  "original_r2c": {
+    "archive_sha256": "1615c63333928ef1c734209d4a8256421db48e1eb191f108e6359f8bd705f0ff",
+    "expected": "1615c63333928ef1c734209d4a8256421db48e1eb191f108e6359f8bd705f0ff",
+    "lock_digest": "a961699c001c5b2fea389d432fdc4e3dfeb1abc89a51ddf0fca0551ffecbc739",
+    "match": true,
+    "raw_sha256": "0dbf7a813a12c7c40d4978aa8bba5cf658c2a2be81dbe167ae1fda2be71401f4"
+  },
+  "original_r2c_e1": {
+    "admission_agreement": [
+      630,
+      630
+    ],
+    "canonical_agreement": [
+      600,
+      600
+    ],
+    "occurrences": 630,
+    "source": "preserved R2C raw observations (read-only)"
+  },
+  "preflight": {
+    "occurrences": 788,
+    "ok": true,
+    "suites": {
+      "E1": 630,
+      "E2": 31,
+      "E3": 71,
+      "E3A_R4a": 21,
+      "R5": 18,
+      "R5A": 4,
+      "TEMPORAL": 13
+    }
+  },
+  "raw_sha256": "75d7d39a63d7bd16b8ee3574a5b5fa428ab90a9a6d4bf3c06419d7d5a61e0e1c",
+  "run_id": "BCJ-V24-R2C-R1-COMPARATOR",
+  "status": "MEASURED_FRESH_EXECUTION"
+}

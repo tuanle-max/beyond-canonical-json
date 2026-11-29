@@ -1,0 +1,20 @@
+# P03_METRIC_DICTIONARY (denominators must be reported exactly; N/A when denominator=0)
+admission:
+  valid_input_coverage: unique admissible accepted / unique admissible
+  invalid_rejection: correctly rejected D_K- / D_K-
+  underspecified_abstention: correctly abstained D_K? / D_K?
+  unsafe_admission: accepted in D_K- U D_K? / |D_K- U D_K?|
+  false_rejection: admissible rejected/abstained / admissible
+pair:
+  equivalent_pair_success: equiv pairs both accepted AND equal bytes / labelled equiv pairs
+  distinct_pair_success: distinct pairs both accepted AND differing bytes / labelled distinct pairs
+oracle_agreement:
+  per_implementation_oracle_agreement: cases matching normative oracle / cases
+cross_implementation:
+  canonical_byte_agreement: jointly-admitted inputs with identical JCS bytes / jointly-admitted
+  leaf_agreement: identical leaf / identical commitment context
+  root_agreement: identical root / identical ordered batch + ancillary
+execution:
+  internal_errors: count (NEVER counted as successful fail-closed admission)
+  timeouts: count
+reporting: "cross_implementation_agreement is NOT correctness; report separately from oracle agreement"

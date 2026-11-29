@@ -1,0 +1,26 @@
+{
+  "population_per_arm": 100,
+  "arms": {
+    "A1": {
+      "numerator": 45,
+      "denominator": 100,
+      "value": 0.45
+    },
+    "A1+PID": {
+      "numerator": 75,
+      "denominator": 100,
+      "value": 0.75
+    },
+    "A1+CI": {
+      "numerator": 55,
+      "denominator": 100,
+      "value": 0.55
+    },
+    "A2": {
+      "numerator": 85,
+      "denominator": 100,
+      "value": 0.85
+    }
+  },
+  "status": "VERIFIED"
+}

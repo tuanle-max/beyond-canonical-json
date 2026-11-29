@@ -1,0 +1,18 @@
+gate,requirement,evidence,result,limitation
+R3-G01,Complete normative artifact binding,NORMATIVE_ARTIFACT_BINDINGS.json (real sha256 of 4 artifacts),PASS,-
+R3-G02,Manifest binding tests executed,MANIFEST_BINDING_VERIFICATION.json V01-V08,PASS,-
+R3-G03,Safe integer boundary,NORMATIVE_CONTRACT.R3.md + KAT K22,PASS,no execution of impls
+R3-G04,Complete monetary lexical grammar,NORMATIVE_CONTRACT.R3.md F2 + FIELD_SEMANTICS.csv,PASS,-
+R3-G05,Consistent authoritative field model,FIELD_SEMANTICS.csv (beneficiary required;payer_id/auth_tag unsupported),PASS,-
+R3-G06,Deterministic admission + reason codes,ERROR_TAXONOMY.yaml + contract precedence,PASS,-
+R3-G07,Complete boundary KAT outputs,P02_BOUNDARY_KAT.R3.jsonl (25 units full outputs),PASS_DRAFT,25<40 but 40 not mandatory
+R3-G08,Explicit equivalence/distinction pairs,P02_BOUNDARY_PAIR_REGISTER.csv (12 pairs),PASS,-
+R3-G09,Legacy J01 normative adjudication,J01_K_V2_ADJUDICATION.jsonl (150/150/150/30),PASS,AI-adjudicated not external human
+R3-G10,Oracle provenance + candidate lock,ORACLE_PROVENANCE.json + ORACLE_LOCK.CANDIDATE.json,PASS,candidate not frozen
+R3-G11,Deterministic commitment-v3 construction,COMMITMENT_V3_SPEC.R3.md (RFC9162 recursive; 2 paths agree),PASS,-
+R3-G12,Commitment KAT roots,COMMITMENT_V3_KAT.jsonl,PASS,-
+R3-G13,Accurate compatibility accounting,J01_K_V2_COMPATIBILITY.csv + impact report,PASS,-
+R3-G14,Independent P03 plan,P03_EXECUTION_PLAN.md + P03_METRIC_DICTIONARY.yaml,PASS,plan not execution
+R3-G15,P04 isolation protocol,P04_ISOLATION_PROTOCOL.md,PASS,design only
+R3-G16,Complete archive verification,BCJ_V19_P02_R3_REVIEW.zip + .sha256 (verified),PASS,-
+R3-G17,No unauthorized P03/P04 execution,results/P03 empty; results/P04 empty,PASS,-

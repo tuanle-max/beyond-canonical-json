@@ -1,0 +1,60 @@
+{
+  "authorized": [
+    {
+      "V1": 11,
+      "V2": 11
+    },
+    11
+  ],
+  "compare": {
+    "differences": 0,
+    "keys": 80
+  },
+  "errors": 0,
+  "g2_accept": {
+    "V1": 6,
+    "V2": 0
+  },
+  "lock_digest": "f5eb6b589d06268d3fbd4b624b4d5bc2ec61c8f6b35bd26dd6c1d87055bd5d08",
+  "membership_ok": true,
+  "paired": {
+    "N": 40,
+    "both_correct": 15,
+    "both_incorrect": 0,
+    "effect": 0.625,
+    "v1_only": 0,
+    "v2_only": 25
+  },
+  "per_arm": {
+    "V1": {
+      "correct": 15,
+      "n": 40
+    },
+    "V2": {
+      "correct": 40,
+      "n": 40
+    }
+  },
+  "qa_passed": 24,
+  "qa_total": 24,
+  "reason_exact": [
+    80,
+    80
+  ],
+  "state": {
+    "applicable": 39,
+    "match": 39,
+    "na": 1
+  },
+  "suu": [
+    {
+      "V1": 25,
+      "V2": 0
+    },
+    25
+  ],
+  "v1_structural": [
+    40,
+    40
+  ]
+}

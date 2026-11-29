@@ -1,0 +1,10 @@
+{
+  "reviewed_manuscript_digest_available": false,
+  "candidate_hash": "68d8c56078d8342785d882301e0703f4116d6c71381de1518a5afe099a85abf7",
+  "parser_requires_author_confirm": true,
+  "snapshots": {
+    "v18.tex": "68d8c56078d8342785d882301e0703f4116d6c71381de1518a5afe099a85abf7",
+    "MANUSCRIPT_SSOT.tex@working": "213f6e57df592b7dc8b90667282a8ffbf906d395caff6257fcd16fb31d5c14c2",
+    "MANUSCRIPT_SSOT.tex@HEAD": "4ca9853072436dafd90fc44e596ad24e5697e6afa85b04fbddd03603917e6056"
+  }
+}

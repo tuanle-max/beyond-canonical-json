@@ -1,0 +1,273 @@
+{
+  "changed_construction": {
+    "vector": "commit_changed_construction.json",
+    "records": 2,
+    "admitted": [
+      "changed_construction#0",
+      "changed_construction#1"
+    ],
+    "rejected": [],
+    "leaf_digests": [
+      "dfe4bfd93c82db3881fbd20c94c0e311575f4b30e2b0a49a1a2916f149972e67",
+      "b9d7aee55835c3609db37742abbc7cf3cc347f02b9cf7d3cb4173f4e427f66ec"
+    ],
+    "computed_root": "2ebcea43b60acc22160811497bb93c146bb1a24becc7201f27e38f9707f82578",
+    "reference_root": "2ebcea43b60acc22160811497bb93c146bb1a24becc7201f27e38f9707f82578",
+    "root_match": true,
+    "reference_leaf_digests": [
+      "dfe4bfd93c82db3881fbd20c94c0e311575f4b30e2b0a49a1a2916f149972e67",
+      "b9d7aee55835c3609db37742abbc7cf3cc347f02b9cf7d3cb4173f4e427f66ec"
+    ],
+    "leaves_match": true,
+    "empty_root_value": "99be5efb88ca2013bd8e4eb035fd42d5245468fe9afa70d8ba9c1c419a48c4e8",
+    "empty_root_normative": false,
+    "duplicate_multiplicity": false,
+    "notes": "comparator commitment path only; not a membership-enforcement test"
+  },
+  "changed_pid": {
+    "vector": "commit_changed_pid.json",
+    "records": 2,
+    "admitted": [
+      "changed_pid#0",
+      "changed_pid#1"
+    ],
+    "rejected": [],
+    "leaf_digests": [
+      "c9db27d2f5009d98710a4e95c3e95d9ea838e161a9e06384b54f2d56da4c2b67",
+      "47a231667afdecf1f2322dd4ea7d333c5d4fc2c0265be492c9d9a288543591cc"
+    ],
+    "computed_root": "3583aae03603478472acaea3ba98eb26f8e3683a78501aab1f99e6dc15b0ffb2",
+    "reference_root": "3583aae03603478472acaea3ba98eb26f8e3683a78501aab1f99e6dc15b0ffb2",
+    "root_match": true,
+    "reference_leaf_digests": [
+      "c9db27d2f5009d98710a4e95c3e95d9ea838e161a9e06384b54f2d56da4c2b67",
+      "47a231667afdecf1f2322dd4ea7d333c5d4fc2c0265be492c9d9a288543591cc"
+    ],
+    "leaves_match": true,
+    "empty_root_value": "99be5efb88ca2013bd8e4eb035fd42d5245468fe9afa70d8ba9c1c419a48c4e8",
+    "empty_root_normative": false,
+    "duplicate_multiplicity": false,
+    "notes": "comparator commitment path only; not a membership-enforcement test"
+  },
+  "duplicate": {
+    "vector": "commit_duplicate.json",
+    "records": 3,
+    "admitted": [
+      "duplicate#0",
+      "duplicate#1",
+      "duplicate#2"
+    ],
+    "rejected": [],
+    "leaf_digests": [
+      "534ae80ae7031e84dfdabd72e8d3fba3f49769b792b8dbd1f4030a02b757d2cd",
+      "534ae80ae7031e84dfdabd72e8d3fba3f49769b792b8dbd1f4030a02b757d2cd",
+      "e4adf2ade3236db3a2d758d8eb08ab845d5626f2777472d0b45e149b9f37222f"
+    ],
+    "computed_root": "c7cafb72c87cf7e3a3d1f2c8d07dbace287b9ee7f6298237bdab51847a6bbf76",
+    "reference_root": "c7cafb72c87cf7e3a3d1f2c8d07dbace287b9ee7f6298237bdab51847a6bbf76",
+    "root_match": true,
+    "reference_leaf_digests": [
+      "534ae80ae7031e84dfdabd72e8d3fba3f49769b792b8dbd1f4030a02b757d2cd",
+      "534ae80ae7031e84dfdabd72e8d3fba3f49769b792b8dbd1f4030a02b757d2cd",
+      "e4adf2ade3236db3a2d758d8eb08ab845d5626f2777472d0b45e149b9f37222f"
+    ],
+    "leaves_match": true,
+    "empty_root_value": "99be5efb88ca2013bd8e4eb035fd42d5245468fe9afa70d8ba9c1c419a48c4e8",
+    "empty_root_normative": false,
+    "duplicate_multiplicity": true,
+    "notes": "comparator commitment path only; not a membership-enforcement test"
+  },
+  "empty": {
+    "vector": "commit_empty.json",
+    "records": 0,
+    "admitted": [],
+    "rejected": [],
+    "leaf_digests": [],
+    "computed_root": "99be5efb88ca2013bd8e4eb035fd42d5245468fe9afa70d8ba9c1c419a48c4e8",
+    "reference_root": "99be5efb88ca2013bd8e4eb035fd42d5245468fe9afa70d8ba9c1c419a48c4e8",
+    "root_match": true,
+    "reference_leaf_digests": [],
+    "leaves_match": true,
+    "empty_root_value": "99be5efb88ca2013bd8e4eb035fd42d5245468fe9afa70d8ba9c1c419a48c4e8",
+    "empty_root_normative": true,
+    "duplicate_multiplicity": false,
+    "notes": "comparator commitment path only; not a membership-enforcement test"
+  },
+  "five": {
+    "vector": "commit_five.json",
+    "records": 5,
+    "admitted": [
+      "five#0",
+      "five#1",
+      "five#2",
+      "five#3",
+      "five#4"
+    ],
+    "rejected": [],
+    "leaf_digests": [
+      "534ae80ae7031e84dfdabd72e8d3fba3f49769b792b8dbd1f4030a02b757d2cd",
+      "e4adf2ade3236db3a2d758d8eb08ab845d5626f2777472d0b45e149b9f37222f",
+      "49d10a8fdd4b200b29615b7bd99e1715bf7b5c57d39e52038a528a68f11d736d",
+      "0717cad7dc54822d3c18975024b2d1e344627c72bb34582588998cffec505af0",
+      "f4d2db621f3da2f1187bbc451c18a46e9b35cc323b3c20ee9094116b7d281658"
+    ],
+    "computed_root": "95e7658e53ceb57fb32f25f6b05f9da2d484332f71051e32165418cc0ca4a49a",
+    "reference_root": "95e7658e53ceb57fb32f25f6b05f9da2d484332f71051e32165418cc0ca4a49a",
+    "root_match": true,
+    "reference_leaf_digests": [
+      "534ae80ae7031e84dfdabd72e8d3fba3f49769b792b8dbd1f4030a02b757d2cd",
+      "e4adf2ade3236db3a2d758d8eb08ab845d5626f2777472d0b45e149b9f37222f",
+      "49d10a8fdd4b200b29615b7bd99e1715bf7b5c57d39e52038a528a68f11d736d",
+      "0717cad7dc54822d3c18975024b2d1e344627c72bb34582588998cffec505af0",
+      "f4d2db621f3da2f1187bbc451c18a46e9b35cc323b3c20ee9094116b7d281658"
+    ],
+    "leaves_match": true,
+    "empty_root_value": "99be5efb88ca2013bd8e4eb035fd42d5245468fe9afa70d8ba9c1c419a48c4e8",
+    "empty_root_normative": false,
+    "duplicate_multiplicity": false,
+    "notes": "comparator commitment path only; not a membership-enforcement test"
+  },
+  "ordered_distinct": {
+    "vector": "commit_ordered_distinct.json",
+    "records": 5,
+    "admitted": [
+      "ordered_distinct#0",
+      "ordered_distinct#1",
+      "ordered_distinct#2",
+      "ordered_distinct#3",
+      "ordered_distinct#4"
+    ],
+    "rejected": [],
+    "leaf_digests": [
+      "534ae80ae7031e84dfdabd72e8d3fba3f49769b792b8dbd1f4030a02b757d2cd",
+      "e4adf2ade3236db3a2d758d8eb08ab845d5626f2777472d0b45e149b9f37222f",
+      "49d10a8fdd4b200b29615b7bd99e1715bf7b5c57d39e52038a528a68f11d736d",
+      "0717cad7dc54822d3c18975024b2d1e344627c72bb34582588998cffec505af0",
+      "f4d2db621f3da2f1187bbc451c18a46e9b35cc323b3c20ee9094116b7d281658"
+    ],
+    "computed_root": "95e7658e53ceb57fb32f25f6b05f9da2d484332f71051e32165418cc0ca4a49a",
+    "reference_root": "95e7658e53ceb57fb32f25f6b05f9da2d484332f71051e32165418cc0ca4a49a",
+    "root_match": true,
+    "reference_leaf_digests": [
+      "534ae80ae7031e84dfdabd72e8d3fba3f49769b792b8dbd1f4030a02b757d2cd",
+      "e4adf2ade3236db3a2d758d8eb08ab845d5626f2777472d0b45e149b9f37222f",
+      "49d10a8fdd4b200b29615b7bd99e1715bf7b5c57d39e52038a528a68f11d736d",
+      "0717cad7dc54822d3c18975024b2d1e344627c72bb34582588998cffec505af0",
+      "f4d2db621f3da2f1187bbc451c18a46e9b35cc323b3c20ee9094116b7d281658"
+    ],
+    "leaves_match": true,
+    "empty_root_value": "99be5efb88ca2013bd8e4eb035fd42d5245468fe9afa70d8ba9c1c419a48c4e8",
+    "empty_root_normative": false,
+    "duplicate_multiplicity": false,
+    "notes": "comparator commitment path only; not a membership-enforcement test"
+  },
+  "permutation_same_multiset": {
+    "vector": "commit_permutation_same_multiset.json",
+    "records": 5,
+    "admitted": [
+      "permutation_same_multiset#0",
+      "permutation_same_multiset#1",
+      "permutation_same_multiset#2",
+      "permutation_same_multiset#3",
+      "permutation_same_multiset#4"
+    ],
+    "rejected": [],
+    "leaf_digests": [
+      "49d10a8fdd4b200b29615b7bd99e1715bf7b5c57d39e52038a528a68f11d736d",
+      "534ae80ae7031e84dfdabd72e8d3fba3f49769b792b8dbd1f4030a02b757d2cd",
+      "f4d2db621f3da2f1187bbc451c18a46e9b35cc323b3c20ee9094116b7d281658",
+      "e4adf2ade3236db3a2d758d8eb08ab845d5626f2777472d0b45e149b9f37222f",
+      "0717cad7dc54822d3c18975024b2d1e344627c72bb34582588998cffec505af0"
+    ],
+    "computed_root": "3ab01ac349404d85310ede36625c33836154df37d0030d1925f168f70728f414",
+    "reference_root": "3ab01ac349404d85310ede36625c33836154df37d0030d1925f168f70728f414",
+    "root_match": true,
+    "reference_leaf_digests": [
+      "49d10a8fdd4b200b29615b7bd99e1715bf7b5c57d39e52038a528a68f11d736d",
+      "534ae80ae7031e84dfdabd72e8d3fba3f49769b792b8dbd1f4030a02b757d2cd",
+      "f4d2db621f3da2f1187bbc451c18a46e9b35cc323b3c20ee9094116b7d281658",
+      "e4adf2ade3236db3a2d758d8eb08ab845d5626f2777472d0b45e149b9f37222f",
+      "0717cad7dc54822d3c18975024b2d1e344627c72bb34582588998cffec505af0"
+    ],
+    "leaves_match": true,
+    "empty_root_value": "99be5efb88ca2013bd8e4eb035fd42d5245468fe9afa70d8ba9c1c419a48c4e8",
+    "empty_root_normative": false,
+    "duplicate_multiplicity": false,
+    "notes": "comparator commitment path only; not a membership-enforcement test"
+  },
+  "single": {
+    "vector": "commit_single.json",
+    "records": 1,
+    "admitted": [
+      "single#0"
+    ],
+    "rejected": [],
+    "leaf_digests": [
+      "534ae80ae7031e84dfdabd72e8d3fba3f49769b792b8dbd1f4030a02b757d2cd"
+    ],
+    "computed_root": "534ae80ae7031e84dfdabd72e8d3fba3f49769b792b8dbd1f4030a02b757d2cd",
+    "reference_root": "534ae80ae7031e84dfdabd72e8d3fba3f49769b792b8dbd1f4030a02b757d2cd",
+    "root_match": true,
+    "reference_leaf_digests": [
+      "534ae80ae7031e84dfdabd72e8d3fba3f49769b792b8dbd1f4030a02b757d2cd"
+    ],
+    "leaves_match": true,
+    "empty_root_value": "99be5efb88ca2013bd8e4eb035fd42d5245468fe9afa70d8ba9c1c419a48c4e8",
+    "empty_root_normative": false,
+    "duplicate_multiplicity": false,
+    "notes": "comparator commitment path only; not a membership-enforcement test"
+  },
+  "three": {
+    "vector": "commit_three.json",
+    "records": 3,
+    "admitted": [
+      "three#0",
+      "three#1",
+      "three#2"
+    ],
+    "rejected": [],
+    "leaf_digests": [
+      "534ae80ae7031e84dfdabd72e8d3fba3f49769b792b8dbd1f4030a02b757d2cd",
+      "e4adf2ade3236db3a2d758d8eb08ab845d5626f2777472d0b45e149b9f37222f",
+      "49d10a8fdd4b200b29615b7bd99e1715bf7b5c57d39e52038a528a68f11d736d"
+    ],
+    "computed_root": "1de4822f02c2a069ecc57a13f9abaf2c5b8f27894c381de0756d51d93beb6d08",
+    "reference_root": "1de4822f02c2a069ecc57a13f9abaf2c5b8f27894c381de0756d51d93beb6d08",
+    "root_match": true,
+    "reference_leaf_digests": [
+      "534ae80ae7031e84dfdabd72e8d3fba3f49769b792b8dbd1f4030a02b757d2cd",
+      "e4adf2ade3236db3a2d758d8eb08ab845d5626f2777472d0b45e149b9f37222f",
+      "49d10a8fdd4b200b29615b7bd99e1715bf7b5c57d39e52038a528a68f11d736d"
+    ],
+    "leaves_match": true,
+    "empty_root_value": "99be5efb88ca2013bd8e4eb035fd42d5245468fe9afa70d8ba9c1c419a48c4e8",
+    "empty_root_normative": false,
+    "duplicate_multiplicity": false,
+    "notes": "comparator commitment path only; not a membership-enforcement test"
+  },
+  "two": {
+    "vector": "commit_two.json",
+    "records": 2,
+    "admitted": [
+      "two#0",
+      "two#1"
+    ],
+    "rejected": [],
+    "leaf_digests": [
+      "534ae80ae7031e84dfdabd72e8d3fba3f49769b792b8dbd1f4030a02b757d2cd",
+      "e4adf2ade3236db3a2d758d8eb08ab845d5626f2777472d0b45e149b9f37222f"
+    ],
+    "computed_root": "c017d4602bb5f72ce11103480b1645394fde593c29cea4e0a15b1560d6d79a11",
+    "reference_root": "c017d4602bb5f72ce11103480b1645394fde593c29cea4e0a15b1560d6d79a11",
+    "root_match": true,
+    "reference_leaf_digests": [
+      "534ae80ae7031e84dfdabd72e8d3fba3f49769b792b8dbd1f4030a02b757d2cd",
+      "e4adf2ade3236db3a2d758d8eb08ab845d5626f2777472d0b45e149b9f37222f"
+    ],
+    "leaves_match": true,
+    "empty_root_value": "99be5efb88ca2013bd8e4eb035fd42d5245468fe9afa70d8ba9c1c419a48c4e8",
+    "empty_root_normative": false,
+    "duplicate_multiplicity": false,
+    "notes": "comparator commitment path only; not a membership-enforcement test"
+  }
+}

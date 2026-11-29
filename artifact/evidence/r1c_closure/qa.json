@@ -1,0 +1,524 @@
+{
+  "passed": 26,
+  "results": [
+    {
+      "actual_exit": 0,
+      "expected_error": null,
+      "expected_exit": 0,
+      "id": "A01",
+      "outcome": "PASS",
+      "report": {
+        "archive_count": 6,
+        "archives": [
+          {
+            "archive": "BCJ_V19_P04_FINAL_MEASURED_REVIEW.zip",
+            "bytes": 254324,
+            "checksum_entries": 108,
+            "crc": "PASS",
+            "manifests": [
+              {
+                "entries": 108,
+                "manifest": "_p04_meta_final/SHA256SUMS"
+              }
+            ],
+            "members": 110,
+            "sha256": "2900ffb2bca0ac91ad33d6661bcbd457976f19256b1266ca7a9e6e3f457e204b"
+          },
+          {
+            "archive": "BCJ_V19_P05_FINAL_MEASURED_REVIEW.zip",
+            "bytes": 79934,
+            "checksum_entries": 73,
+            "crc": "PASS",
+            "manifests": [
+              {
+                "entries": 51,
+                "manifest": "_p05_meta_final/SHA256SUMS"
+              },
+              {
+                "entries": 22,
+                "manifest": "p05_prereg_r1/SHA256SUMS"
+              }
+            ],
+            "members": 53,
+            "sha256": "719db8c483a40a437f7e7cfeb7797bfd1fdcd9ca1fb2bd28cd24cb4dd18a4834"
+          },
+          {
+            "archive": "BCJ_V19_P05_CORRECTIVE_R2B_FINAL_REVIEW.zip",
+            "bytes": 48469,
+            "checksum_entries": 38,
+            "crc": "PASS",
+            "manifests": [
+              {
+                "entries": 38,
+                "manifest": "_p05_r2b_final_meta/SHA256SUMS"
+              }
+            ],
+            "members": 40,
+            "sha256": "9abff431c6ec5d1887596ebf86de2d9ad694f536cb2842b3018b785e597f576f"
+          },
+          {
+            "archive": "BCJ_V24_R2D_D1_R1_GO_BACKED_P04_REVIEW.zip",
+            "bytes": 54876682,
+            "checksum_entries": 65,
+            "crc": "PASS",
+            "manifests": [
+              {
+                "entries": 65,
+                "manifest": "SHA256SUMS"
+              }
+            ],
+            "members": 66,
+            "sha256": "f95e73010c4cb4b3f3c36a23e5f42a952a052c18957acf1997c8f26a7269bd96"
+          },
+          {
+            "archive": "BCJ_V24_R2D_D1_R3_FINAL_CLOSURE_REVIEW.zip",
+            "bytes": 15521285,
+            "checksum_entries": 43,
+            "crc": "PASS",
+            "manifests": [
+              {
+                "entries": 43,
+                "manifest": "SHA256SUMS"
+              }
+            ],
+            "members": 44,
+            "sha256": "1ec41aa403b468a936b6048ffdcaef3746b4fd01f91901d2b3d0a0162441cc46"
+          },
+          {
+            "archive": "BCJ_V24_R2D_D2_GO_BACKED_P05_FINAL_REVIEW.zip",
+            "bytes": 2243604,
+            "checksum_entries": 22,
+            "crc": "PASS",
+            "manifests": [
+              {
+                "entries": 22,
+                "manifest": "SHA256SUMS"
+              }
+            ],
+            "members": 23,
+            "sha256": "c3629b752f2bb21206ab14bc19b9e39daa1aa2be9f34d9f68dc985e65b931e77"
+          }
+        ],
+        "checksum_entries": 349,
+        "scope": "Pinned historical archive identity, CRC and listed checksums; not historical execution authentication",
+        "status": "PASS"
+      },
+      "script": "verify_recovered_archives.py",
+      "stderr": "",
+      "stdout": "{\"archive_count\": 6, \"archives\": [{\"archive\": \"BCJ_V19_P04_FINAL_MEASURED_REVIEW.zip\", \"bytes\": 254324, \"checksum_entries\": 108, \"crc\": \"PASS\", \"manifests\": [{\"entries\": 108, \"manifest\": \"_p04_meta_final/SHA256SUMS\"}], \"members\": 110, \"sha256\": \"2900ffb2bca0ac91ad33d6661bcbd457976f19256b1266ca7a9e6e3f457e204b\"}, {\"archive\": \"BCJ_V19_P05_FINAL_MEASURED_REVIEW.zip\", \"bytes\": 79934, \"checksum_entries\": 73, \"crc\": \"PASS\", \"manifests\": [{\"entries\": 51, \"manifest\": \"_p05_meta_final/SHA256SUMS\"}, {\"entries\": 22, \"manifest\": \"p05_prereg_r1/SHA256SUMS\"}], \"members\": 53, \"sha256\": \"719db8c483a40a437f7e7cfeb7797bfd1fdcd9ca1fb2bd28cd24cb4dd18a4834\"}, {\"archive\": \"BCJ_V19_P05_CORRECTIVE_R2B_FINAL_REVIEW.zip\", \"bytes\": 48469, \"checksum_entries\": 38, \"crc\": \"PASS\", \"manifests\": [{\"entries\": 38, \"manifest\": \"_p05_r2b_final_meta/SHA256SUMS\"}], \"members\": 40, \"sha256\": \"9abff431c6ec5d1887596ebf86de2d9ad694f536cb2842b3018b785e597f576f\"}, {\"archive\": \"BCJ_V24_R2D_D1_R1_GO_BACKED_P04_REVIEW.zip\", \"bytes\": 54876682, \"checksum_entries\": 65, \"crc\": \"PASS\", \"manifests\": [{\"entries\": 65, \"manifest\": \"SHA256SUMS\"}], \"members\": 66, \"sha256\": \"f95e73010c4cb4b3f3c36a23e5f42a952a052c18957acf1997c8f26a7269bd96\"}, {\"archive\": \"BCJ_V24_R2D_D1_R3_FINAL_CLOSURE_REVIEW.zip\", \"bytes\": 15521285, \"checksum_entries\": 43, \"crc\": \"PASS\", \"manifests\": [{\"entries\": 43, \"manifest\": \"SHA256SUMS\"}], \"members\": 44, \"sha256\": \"1ec41aa403b468a936b6048ffdcaef3746b4fd01f91901d2b3d0a0162441cc46\"}, {\"archive\": \"BCJ_V24_R2D_D2_GO_BACKED_P05_FINAL_REVIEW.zip\", \"bytes\": 2243604, \"checksum_entries\": 22, \"crc\": \"PASS\", \"manifests\": [{\"entries\": 22, \"manifest\": \"SHA256SUMS\"}], \"members\": 23, \"sha256\": \"c3629b752f2bb21206ab14bc19b9e39daa1aa2be9f34d9f68dc985e65b931e77\"}], \"checksum_entries\": 349, \"scope\": \"Pinned historical archive identity, CRC and listed checksums; not historical execution authentication\", \"status\": \"PASS\"}\n",
+      "type": "subprocess"
+    },
+    {
+      "actual_exit": 0,
+      "expected_error": null,
+      "expected_exit": 0,
+      "id": "A02",
+      "outcome": "PASS",
+      "report": {
+        "oracle_units": 100,
+        "paths": {
+          "GO_BACKED": {
+            "A1": {
+              "CI_REGRESSION_alarms": 0,
+              "CI_REGRESSION_applicable_detected": 0,
+              "IDENTITY_MISMATCH_alarms": 0,
+              "IDENTITY_MISMATCH_applicable_detected": 0,
+              "benign_preserved": 40,
+              "correct": 45,
+              "n": 100,
+              "prevented": 5,
+              "unsafe": 55
+            },
+            "A1+CI": {
+              "CI_REGRESSION_alarms": 15,
+              "CI_REGRESSION_applicable_detected": 15,
+              "IDENTITY_MISMATCH_alarms": 0,
+              "IDENTITY_MISMATCH_applicable_detected": 0,
+              "benign_preserved": 40,
+              "correct": 55,
+              "n": 100,
+              "prevented": 15,
+              "unsafe": 45
+            },
+            "A1+PID": {
+              "CI_REGRESSION_alarms": 0,
+              "CI_REGRESSION_applicable_detected": 0,
+              "IDENTITY_MISMATCH_alarms": 30,
+              "IDENTITY_MISMATCH_applicable_detected": 30,
+              "benign_preserved": 40,
+              "correct": 75,
+              "n": 100,
+              "prevented": 35,
+              "unsafe": 25
+            },
+            "A2": {
+              "CI_REGRESSION_alarms": 15,
+              "CI_REGRESSION_applicable_detected": 15,
+              "IDENTITY_MISMATCH_alarms": 30,
+              "IDENTITY_MISMATCH_applicable_detected": 30,
+              "benign_preserved": 40,
+              "correct": 85,
+              "n": 100,
+              "prevented": 45,
+              "unsafe": 15
+            }
+          },
+          "PY": {
+            "A1": {
+              "CI_REGRESSION_alarms": 0,
+              "CI_REGRESSION_applicable_detected": 0,
+              "IDENTITY_MISMATCH_alarms": 0,
+              "IDENTITY_MISMATCH_applicable_detected": 0,
+              "benign_preserved": 40,
+              "correct": 45,
+              "n": 100,
+              "prevented": 5,
+              "unsafe": 55
+            },
+            "A1+CI": {
+              "CI_REGRESSION_alarms": 15,
+              "CI_REGRESSION_applicable_detected": 15,
+              "IDENTITY_MISMATCH_alarms": 0,
+              "IDENTITY_MISMATCH_applicable_detected": 0,
+              "benign_preserved": 40,
+              "correct": 55,
+              "n": 100,
+              "prevented": 15,
+              "unsafe": 45
+            },
+            "A1+PID": {
+              "CI_REGRESSION_alarms": 0,
+              "CI_REGRESSION_applicable_detected": 0,
+              "IDENTITY_MISMATCH_alarms": 30,
+              "IDENTITY_MISMATCH_applicable_detected": 30,
+              "benign_preserved": 40,
+              "correct": 75,
+              "n": 100,
+              "prevented": 35,
+              "unsafe": 25
+            },
+            "A2": {
+              "CI_REGRESSION_alarms": 15,
+              "CI_REGRESSION_applicable_detected": 15,
+              "IDENTITY_MISMATCH_alarms": 30,
+              "IDENTITY_MISMATCH_applicable_detected": 30,
+              "benign_preserved": 40,
+              "correct": 85,
+              "n": 100,
+              "prevented": 45,
+              "unsafe": 15
+            }
+          }
+        },
+        "population": 800,
+        "scope": "Archived release/block vs frozen evaluator oracle; Python guards shared on Go-backed path; not fresh engine execution",
+        "status": "PASS"
+      },
+      "script": "reconcile_archived_p04.py",
+      "stderr": "",
+      "stdout": "{\"oracle_units\": 100, \"paths\": {\"GO_BACKED\": {\"A1\": {\"CI_REGRESSION_alarms\": 0, \"CI_REGRESSION_applicable_detected\": 0, \"IDENTITY_MISMATCH_alarms\": 0, \"IDENTITY_MISMATCH_applicable_detected\": 0, \"benign_preserved\": 40, \"correct\": 45, \"n\": 100, \"prevented\": 5, \"unsafe\": 55}, \"A1+CI\": {\"CI_REGRESSION_alarms\": 15, \"CI_REGRESSION_applicable_detected\": 15, \"IDENTITY_MISMATCH_alarms\": 0, \"IDENTITY_MISMATCH_applicable_detected\": 0, \"benign_preserved\": 40, \"correct\": 55, \"n\": 100, \"prevented\": 15, \"unsafe\": 45}, \"A1+PID\": {\"CI_REGRESSION_alarms\": 0, \"CI_REGRESSION_applicable_detected\": 0, \"IDENTITY_MISMATCH_alarms\": 30, \"IDENTITY_MISMATCH_applicable_detected\": 30, \"benign_preserved\": 40, \"correct\": 75, \"n\": 100, \"prevented\": 35, \"unsafe\": 25}, \"A2\": {\"CI_REGRESSION_alarms\": 15, \"CI_REGRESSION_applicable_detected\": 15, \"IDENTITY_MISMATCH_alarms\": 30, \"IDENTITY_MISMATCH_applicable_detected\": 30, \"benign_preserved\": 40, \"correct\": 85, \"n\": 100, \"prevented\": 45, \"unsafe\": 15}}, \"PY\": {\"A1\": {\"CI_REGRESSION_alarms\": 0, \"CI_REGRESSION_applicable_detected\": 0, \"IDENTITY_MISMATCH_alarms\": 0, \"IDENTITY_MISMATCH_applicable_detected\": 0, \"benign_preserved\": 40, \"correct\": 45, \"n\": 100, \"prevented\": 5, \"unsafe\": 55}, \"A1+CI\": {\"CI_REGRESSION_alarms\": 15, \"CI_REGRESSION_applicable_detected\": 15, \"IDENTITY_MISMATCH_alarms\": 0, \"IDENTITY_MISMATCH_applicable_detected\": 0, \"benign_preserved\": 40, \"correct\": 55, \"n\": 100, \"prevented\": 15, \"unsafe\": 45}, \"A1+PID\": {\"CI_REGRESSION_alarms\": 0, \"CI_REGRESSION_applicable_detected\": 0, \"IDENTITY_MISMATCH_alarms\": 30, \"IDENTITY_MISMATCH_applicable_detected\": 30, \"benign_preserved\": 40, \"correct\": 75, \"n\": 100, \"prevented\": 35, \"unsafe\": 25}, \"A2\": {\"CI_REGRESSION_alarms\": 15, \"CI_REGRESSION_applicable_detected\": 15, \"IDENTITY_MISMATCH_alarms\": 30, \"IDENTITY_MISMATCH_applicable_detected\": 30, \"benign_preserved\": 40, \"correct\": 85, \"n\": 100, \"prevented\": 45, \"unsafe\": 15}}}, \"population\": 800, \"scope\": \"Archived release/block vs frozen evaluator oracle; Python guards shared on Go-backed path; not fresh engine execution\", \"status\": \"PASS\"}\n",
+      "type": "subprocess"
+    },
+    {
+      "actual_exit": 0,
+      "expected_error": null,
+      "expected_exit": 0,
+      "id": "A03",
+      "outcome": "PASS",
+      "report": {
+        "checks": {
+          "active_ids": 236,
+          "leaf": 236,
+          "ordered_leaf": 236,
+          "singleton_root": 236
+        },
+        "historical_canonical_summary": [
+          0,
+          40
+        ],
+        "historical_explanation": "D1-R3 canonical comparison was reported 0/40 because the Python field is canonical_digest, not canonical_sha256; Lead corrected to 40/40; logged for R2E",
+        "historical_explanation_status": "DOCUMENTARY_ATTRIBUTION_NOT_INDEPENDENT_CAUSAL_TEST",
+        "population": 236,
+        "r2_mismatches": 40,
+        "r2_population": 236,
+        "r2_reference_matches": 196,
+        "r3_binary_bindings": 40,
+        "r3_direct_canonical_matches": 40,
+        "r3_population": 40,
+        "scope": "Reconciled archived R2 non-targeted + R3 targeted outputs, not one uninterrupted campaign, not a fresh binary execution or independent leaf construction",
+        "status": "PASS"
+      },
+      "script": "reconcile_p04_corrective.py",
+      "stderr": "",
+      "stdout": "{\"checks\": {\"active_ids\": 236, \"leaf\": 236, \"ordered_leaf\": 236, \"singleton_root\": 236}, \"historical_canonical_summary\": [0, 40], \"historical_explanation\": \"D1-R3 canonical comparison was reported 0/40 because the Python field is canonical_digest, not canonical_sha256; Lead corrected to 40/40; logged for R2E\", \"historical_explanation_status\": \"DOCUMENTARY_ATTRIBUTION_NOT_INDEPENDENT_CAUSAL_TEST\", \"population\": 236, \"r2_mismatches\": 40, \"r2_population\": 236, \"r2_reference_matches\": 196, \"r3_binary_bindings\": 40, \"r3_direct_canonical_matches\": 40, \"r3_population\": 40, \"scope\": \"Reconciled archived R2 non-targeted + R3 targeted outputs, not one uninterrupted campaign, not a fresh binary execution or independent leaf construction\", \"status\": \"PASS\"}\n",
+      "type": "subprocess"
+    },
+    {
+      "actual_exit": 0,
+      "expected_error": null,
+      "expected_exit": 0,
+      "id": "A04",
+      "outcome": "PASS",
+      "report": {
+        "cross_field_matches": {
+          "decision": 80,
+          "final_state": 80,
+          "initial_state": 80,
+          "reason": 80,
+          "stage": 80
+        },
+        "cross_field_total": 400,
+        "go_invocations": 160,
+        "paths": {
+          "GO_BACKED": {
+            "V1": {
+              "common_correct": 15,
+              "contract_correct": 40,
+              "coordinated_substitution_accepts": 6,
+              "n": 40,
+              "reason_matches_evaluator": 40,
+              "state_applicable": 0,
+              "state_matches": 0
+            },
+            "V2": {
+              "common_correct": 40,
+              "contract_correct": 40,
+              "coordinated_substitution_accepts": 0,
+              "n": 40,
+              "reason_matches_evaluator": 40,
+              "state_applicable": 39,
+              "state_matches": 39
+            }
+          },
+          "PY": {
+            "V1": {
+              "common_correct": 15,
+              "contract_correct": 40,
+              "coordinated_substitution_accepts": 6,
+              "n": 40,
+              "reason_matches_evaluator": 40,
+              "state_applicable": 0,
+              "state_matches": 0
+            },
+            "V2": {
+              "common_correct": 40,
+              "contract_correct": 40,
+              "coordinated_substitution_accepts": 0,
+              "n": 40,
+              "reason_matches_evaluator": 40,
+              "state_applicable": 39,
+              "state_matches": 39
+            }
+          }
+        },
+        "population": 160,
+        "scope": "Archived decisions vs evaluator, states vs corrective oracle, five fields across paths; shared Python authorization; no engine replay",
+        "state_applicable": 78,
+        "state_excluded_units": [
+          "P05-G7-04"
+        ],
+        "state_matches": 78,
+        "status": "PASS"
+      },
+      "script": "reconcile_archived_p05.py",
+      "stderr": "",
+      "stdout": "{\"cross_field_matches\": {\"decision\": 80, \"final_state\": 80, \"initial_state\": 80, \"reason\": 80, \"stage\": 80}, \"cross_field_total\": 400, \"go_invocations\": 160, \"paths\": {\"GO_BACKED\": {\"V1\": {\"common_correct\": 15, \"contract_correct\": 40, \"coordinated_substitution_accepts\": 6, \"n\": 40, \"reason_matches_evaluator\": 40, \"state_applicable\": 0, \"state_matches\": 0}, \"V2\": {\"common_correct\": 40, \"contract_correct\": 40, \"coordinated_substitution_accepts\": 0, \"n\": 40, \"reason_matches_evaluator\": 40, \"state_applicable\": 39, \"state_matches\": 39}}, \"PY\": {\"V1\": {\"common_correct\": 15, \"contract_correct\": 40, \"coordinated_substitution_accepts\": 6, \"n\": 40, \"reason_matches_evaluator\": 40, \"state_applicable\": 0, \"state_matches\": 0}, \"V2\": {\"common_correct\": 40, \"contract_correct\": 40, \"coordinated_substitution_accepts\": 0, \"n\": 40, \"reason_matches_evaluator\": 40, \"state_applicable\": 39, \"state_matches\": 39}}}, \"population\": 160, \"scope\": \"Archived decisions vs evaluator, states vs corrective oracle, five fields across paths; shared Python authorization; no engine replay\", \"state_applicable\": 78, \"state_excluded_units\": [\"P05-G7-04\"], \"state_matches\": 78, \"status\": \"PASS\"}\n",
+      "type": "subprocess"
+    },
+    {
+      "actual_exit": 1,
+      "expected_error": "ARCHIVE_MISSING",
+      "expected_exit": 1,
+      "id": "A05",
+      "outcome": "PASS",
+      "report": {
+        "error": "ARCHIVE_MISSING P04",
+        "error_type": "ValueError",
+        "status": "FAIL"
+      },
+      "script": "verify_recovered_archives.py",
+      "stderr": "",
+      "stdout": "{\"error\": \"ARCHIVE_MISSING P04\", \"error_type\": \"ValueError\", \"status\": \"FAIL\"}\n",
+      "type": "subprocess"
+    },
+    {
+      "actual_exit": 1,
+      "expected_error": "ARCHIVE_SHA",
+      "expected_exit": 1,
+      "id": "A06",
+      "outcome": "PASS",
+      "report": {
+        "error": "ARCHIVE_SHA P04",
+        "error_type": "ValueError",
+        "status": "FAIL"
+      },
+      "script": "verify_recovered_archives.py",
+      "stderr": "",
+      "stdout": "{\"error\": \"ARCHIVE_SHA P04\", \"error_type\": \"ValueError\", \"status\": \"FAIL\"}\n",
+      "type": "subprocess"
+    },
+    {
+      "actual_error": "DUPLICATE_KEY ('G1-F01', 'A1')",
+      "expected_error": "DUPLICATE_KEY",
+      "id": "P401",
+      "outcome": "PASS",
+      "returned_without_error": false,
+      "type": "direct_function"
+    },
+    {
+      "actual_error": "PAIR_SET",
+      "expected_error": "PAIR_SET",
+      "id": "P402",
+      "outcome": "PASS",
+      "returned_without_error": false,
+      "type": "direct_function"
+    },
+    {
+      "actual_error": "P04_METRIC A1 {'n': 100, 'correct': 46, 'unsafe': 54, 'prevented': 6, 'benign_preserved': 40, 'IDENTITY_MISMATCH_alarms': 0, 'IDENTITY_MISMATCH_applicable_detected': 0, 'CI_REGRESSION_alarms': 0, 'CI_REGRESSION_applicable_detected': 0}",
+      "expected_error": "P04_METRIC",
+      "id": "P403",
+      "outcome": "PASS",
+      "returned_without_error": false,
+      "type": "direct_function"
+    },
+    {
+      "actual_error": "RUNTIME G1-F01",
+      "expected_error": "RUNTIME",
+      "id": "P404",
+      "outcome": "PASS",
+      "returned_without_error": false,
+      "type": "direct_function"
+    },
+    {
+      "actual_error": "P04_METRIC A1+PID {'n': 100, 'correct': 75, 'unsafe': 25, 'prevented': 35, 'benign_preserved': 40, 'IDENTITY_MISMATCH_alarms': 30, 'IDENTITY_MISMATCH_applicable_detected': 29, 'CI_REGRESSION_alarms': 0, 'CI_REGRESSION_applicable_detected': 0}",
+      "expected_error": "P04_METRIC",
+      "id": "P405",
+      "outcome": "PASS",
+      "returned_without_error": false,
+      "type": "direct_function"
+    },
+    {
+      "actual_error": "CORRECTIVE_KEY_SET",
+      "expected_error": "CORRECTIVE_KEY_SET",
+      "id": "C01",
+      "outcome": "PASS",
+      "returned_without_error": false,
+      "type": "direct_function"
+    },
+    {
+      "actual_error": "DUPLICATE_KEY ('G3-F01', 'A1')",
+      "expected_error": "DUPLICATE_KEY",
+      "id": "C02",
+      "outcome": "PASS",
+      "returned_without_error": false,
+      "type": "direct_function"
+    },
+    {
+      "actual_error": "R3_CANONICAL ('G3-F01', 'A1')",
+      "expected_error": "R3_CANONICAL",
+      "id": "C03",
+      "outcome": "PASS",
+      "returned_without_error": false,
+      "type": "direct_function"
+    },
+    {
+      "actual_error": "R3_BINARY ('G3-F01', 'A1')",
+      "expected_error": "R3_BINARY",
+      "id": "C04",
+      "outcome": "PASS",
+      "returned_without_error": false,
+      "type": "direct_function"
+    },
+    {
+      "actual_error": "CORRECTIVE_AGREEMENT {'leaf': 236, 'active_ids': 236, 'singleton_root': 235, 'ordered_leaf': 236}",
+      "expected_error": "CORRECTIVE_AGREEMENT",
+      "id": "C05",
+      "outcome": "PASS",
+      "returned_without_error": false,
+      "type": "direct_function"
+    },
+    {
+      "actual_error": "CORRECTIVE_AGREEMENT {'leaf': 236, 'active_ids': 235, 'singleton_root': 236, 'ordered_leaf': 236}",
+      "expected_error": "CORRECTIVE_AGREEMENT",
+      "id": "C06",
+      "outcome": "PASS",
+      "returned_without_error": false,
+      "type": "direct_function"
+    },
+    {
+      "actual_error": "R3_TARGET_BINDING ('G3-F01', 'A1')",
+      "expected_error": "R3_TARGET_BINDING",
+      "id": "C07",
+      "outcome": "PASS",
+      "returned_without_error": false,
+      "type": "direct_function"
+    },
+    {
+      "actual_error": "CORRECTIVE_AGREEMENT {'leaf': 235, 'active_ids': 236, 'singleton_root': 236, 'ordered_leaf': 236}",
+      "expected_error": "CORRECTIVE_AGREEMENT",
+      "id": "C08",
+      "outcome": "PASS",
+      "returned_without_error": false,
+      "type": "direct_function"
+    },
+    {
+      "actual_error": "DUPLICATE_KEY ('P05-G1-01', 'V1')",
+      "expected_error": "DUPLICATE_KEY",
+      "id": "P501",
+      "outcome": "PASS",
+      "returned_without_error": false,
+      "type": "direct_function"
+    },
+    {
+      "actual_error": "PAIR_SET",
+      "expected_error": "PAIR_SET",
+      "id": "P502",
+      "outcome": "PASS",
+      "returned_without_error": false,
+      "type": "direct_function"
+    },
+    {
+      "actual_error": "P05_METRIC GO_BACKED V1 {'n': 40, 'common_correct': 14, 'contract_correct': 39, 'reason_matches_evaluator': 40, 'state_applicable': 0, 'state_matches': 0, 'coordinated_substitution_accepts': 6}",
+      "expected_error": "P05_METRIC",
+      "id": "P503",
+      "outcome": "PASS",
+      "returned_without_error": false,
+      "type": "direct_function"
+    },
+    {
+      "actual_error": "P05_METRIC GO_BACKED V2 {'n': 40, 'common_correct': 40, 'contract_correct': 40, 'reason_matches_evaluator': 40, 'state_applicable': 39, 'state_matches': 38, 'coordinated_substitution_accepts': 0}",
+      "expected_error": "P05_METRIC",
+      "id": "P504",
+      "outcome": "PASS",
+      "returned_without_error": false,
+      "type": "direct_function"
+    },
+    {
+      "actual_error": "P05_CROSS_FIELDS {'decision': 80, 'reason': 80, 'stage': 79, 'initial_state': 80, 'final_state': 80}",
+      "expected_error": "P05_CROSS_FIELDS",
+      "id": "P505",
+      "outcome": "PASS",
+      "returned_without_error": false,
+      "type": "direct_function"
+    },
+    {
+      "actual_error": "P05_GO_BINDING P05-G1-01",
+      "expected_error": "P05_GO_BINDING",
+      "id": "P506",
+      "outcome": "PASS",
+      "returned_without_error": false,
+      "type": "direct_function"
+    },
+    {
+      "actual_error": "P05_METRIC GO_BACKED V1 {'n': 40, 'common_correct': 15, 'contract_correct': 40, 'reason_matches_evaluator': 39, 'state_applicable': 0, 'state_matches': 0, 'coordinated_substitution_accepts': 6}",
+      "expected_error": "P05_METRIC",
+      "id": "P507",
+      "outcome": "PASS",
+      "returned_without_error": false,
+      "type": "direct_function"
+    }
+  ],
+  "scope": "Actual CLI subprocesses and direct mutation function calls; no engine execution",
+  "status": "PASS",
+  "total": 26
+}

@@ -1,0 +1,11 @@
+{
+  "phase": "P00",
+  "run_id": "P00-R1",
+  "git_commit": "afe99dc4576391c032473df076e89f12e1304c55",
+  "seed": null,
+  "start_utc": "2026-11-24T02:24:16.535241+00:00",
+  "exit_status": 0,
+  "generated_by": "experiments/v19/scripts/p00_forensic.py",
+  "input_artifact_count": 56,
+  "missing_artifact_count": 0
+}

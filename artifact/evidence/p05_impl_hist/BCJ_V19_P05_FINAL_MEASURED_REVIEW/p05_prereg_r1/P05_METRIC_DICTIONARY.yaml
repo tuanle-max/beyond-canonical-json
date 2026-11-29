@@ -1,0 +1,161 @@
+schema_version: P05-METRIC-R1
+paired_primary:
+  comparison: V1 vs V2
+  common_objective: accept iff authorized by trusted reference
+  paired_effect: (V2_only_correct - V1_only_correct) / N
+metrics:
+- metric_id: M01
+  name: valid_evidence_acceptance
+  numerator: accepted valid controls
+  denominator: valid controls (G1)
+  unit_of_analysis: unit
+  applicable_arms:
+  - V1
+  - V2
+  applicability_rule: per frozen test matrix group
+  aggregation_level: per-group and overall
+  missing_policy: missing observation detected (not N/A)
+  zero_denominator_policy: N/A
+- metric_id: M02
+  name: structural_invalid_rejection
+  numerator: rejected structurally invalid
+  denominator: structurally invalid units (G5)
+  unit_of_analysis: unit
+  applicable_arms:
+  - V1
+  - V2
+  applicability_rule: per frozen test matrix group
+  aggregation_level: per-group and overall
+  missing_policy: missing observation detected (not N/A)
+  zero_denominator_policy: N/A
+- metric_id: M03
+  name: unauthorized_acceptance
+  numerator: structurally valid but unauthorized accepted
+  denominator: authorized-decision units
+  unit_of_analysis: unit
+  applicable_arms:
+  - V1
+  - V2
+  applicability_rule: per frozen test matrix group
+  aggregation_level: per-group and overall
+  missing_policy: missing observation detected (not N/A)
+  zero_denominator_policy: N/A
+- metric_id: M04
+  name: trusted_reference_policy_correctness
+  numerator: V2 decisions matching authorization oracle
+  denominator: all units under common objective
+  unit_of_analysis: unit
+  applicable_arms:
+  - V2
+  applicability_rule: per frozen test matrix group
+  aggregation_level: per-group and overall
+  missing_policy: missing observation detected (not N/A)
+  zero_denominator_policy: N/A
+- metric_id: M05
+  name: coordinated_substitution_acceptance
+  numerator: accepted coordinated substitutions
+  denominator: G2 units
+  unit_of_analysis: unit
+  applicable_arms:
+  - V1
+  - V2
+  applicability_rule: per frozen test matrix group
+  aggregation_level: per-group and overall
+  missing_policy: missing observation detected (not N/A)
+  zero_denominator_policy: N/A
+- metric_id: M06
+  name: invalid_signature_rejection
+  numerator: rejected invalid signatures
+  denominator: G6 invalid-signature units
+  unit_of_analysis: unit
+  applicable_arms:
+  - V1
+  - V2
+  applicability_rule: per frozen test matrix group
+  aggregation_level: per-group and overall
+  missing_policy: missing observation detected (not N/A)
+  zero_denominator_policy: N/A
+- metric_id: M07
+  name: untrusted_key_rejection
+  numerator: rejected valid-sig under untrusted key
+  denominator: G6 untrusted-key units
+  unit_of_analysis: unit
+  applicable_arms:
+  - V1
+  - V2
+  applicability_rule: per frozen test matrix group
+  aggregation_level: per-group and overall
+  missing_policy: missing observation detected (not N/A)
+  zero_denominator_policy: N/A
+- metric_id: M08
+  name: missing_reference_failclosed
+  numerator: V2 fail-closed on missing trust
+  denominator: G7 units
+  unit_of_analysis: unit
+  applicable_arms:
+  - V1
+  - V2
+  applicability_rule: per frozen test matrix group
+  aggregation_level: per-group and overall
+  missing_policy: missing observation detected (not N/A)
+  zero_denominator_policy: N/A
+- metric_id: M09
+  name: freshness_rollback_correctness
+  numerator: V2 freshness decisions correct
+  denominator: G8 units
+  unit_of_analysis: unit
+  applicable_arms:
+  - V1
+  - V2
+  applicability_rule: per frozen test matrix group
+  aggregation_level: per-group and overall
+  missing_policy: missing observation detected (not N/A)
+  zero_denominator_policy: N/A
+- metric_id: M10
+  name: false_rejection_of_valid
+  numerator: valid controls rejected
+  denominator: G1 units
+  unit_of_analysis: unit
+  applicable_arms:
+  - V1
+  - V2
+  applicability_rule: per frozen test matrix group
+  aggregation_level: per-group and overall
+  missing_policy: missing observation detected (not N/A)
+  zero_denominator_policy: N/A
+- metric_id: M11
+  name: paired_v1_v2
+  numerator: both/V1_only/V2_only/neither under common objective
+  denominator: paired units
+  unit_of_analysis: unit
+  applicable_arms:
+  - V1
+  - V2
+  applicability_rule: per frozen test matrix group
+  aggregation_level: per-group and overall
+  missing_policy: missing observation detected (not N/A)
+  zero_denominator_policy: N/A
+- metric_id: M12
+  name: reason_category_correctness
+  numerator: exact reason-category match
+  denominator: units with defined reason
+  unit_of_analysis: unit
+  applicable_arms:
+  - V1
+  - V2
+  applicability_rule: per frozen test matrix group
+  aggregation_level: per-group and overall
+  missing_policy: missing observation detected (not N/A)
+  zero_denominator_policy: N/A
+- metric_id: M13
+  name: verification_runtime
+  numerator: verification runtime (secondary)
+  denominator: measured runs
+  unit_of_analysis: verification_call
+  applicable_arms:
+  - V1
+  - V2
+  applicability_rule: per frozen test matrix group
+  aggregation_level: per-group and overall
+  missing_policy: missing observation detected (not N/A)
+  zero_denominator_policy: N/A

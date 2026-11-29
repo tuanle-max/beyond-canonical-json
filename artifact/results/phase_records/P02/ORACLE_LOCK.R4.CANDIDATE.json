@@ -1,0 +1,26 @@
+{
+  "candidate": true,
+  "not_frozen": true,
+  "source_commit": "d9b06c5c0945a6e56da76302b643a206bac30d02",
+  "oracle_preparation_commit": "d9b06c5c0945a6e56da76302b643a206bac30d02",
+  "oracle_repair_commit": "d9b06c5c0945a6e56da76302b643a206bac30d02",
+  "candidate_pid_sem_v2": "71287e74981877e3290daae6ffa9b560d30e3618330594820f92995f98da8da5",
+  "candidate_construction_digest": "d1e46eb5c6e0688b03c085ce5ed83ba134fffc6638a5fc0df8ed143b12aaf91d",
+  "review_zip_sha256": "8d6a48a6332fd1127af51c99213b4e30902623a30111c67be7846ad08878192c",
+  "corpus_source_sha256": "f8154681e4a2f1e65c7dd6d3477a357837856278939282a2e483b8353bb899e2",
+  "artifacts": {
+    "NORMATIVE_CONTRACT.R4.md": "9869794d90bb5b3991a45eea25e4eefe4e7443e2610657312fba98047724142e",
+    "FIELD_SEMANTICS.csv": "4b72e3e6787648bd9053dff91b261d1d42df43cd813aed27b37a52ee57c1e4eb",
+    "ERROR_TAXONOMY.yaml": "5b3196560abc84c73c24c74357103b325ee8a5bee7002c90776d78fce344dcac",
+    "SUPPORTED_CURRENCY_SCALE_REGISTRY.json": "d2aa159d6e5d0e56768e9f962eabb78cb269f46dff8ac8ae2fcdc28500346484",
+    "semantic_manifest_v2.R4.CANDIDATE.json": "80b7787043e9c4045c34c7071d9b19930c127a80473afcc19c289297b8a87778",
+    "construction_manifest_v3.R4.CANDIDATE.json": "389987b19552fdaeef8c1ac98b6dba114361b4175c586e5ff0c4f91c2feeec85",
+    "R4_ADVERSARIAL_EXPECTED.jsonl": "d35f54fae652533eb51a7a2858d02ddc3ad7a9c6df22ae63854050478788c91e",
+    "P02_BOUNDARY_KAT.R4.jsonl": "39781416b177a7cbb501756bea178b306900f95d2e9de5a42190e0b46bc3087e",
+    "J01_K_V2_ADJUDICATION.R4.jsonl": "78aa04d99fcdaf981723e5186dd35b5c27a4e2fe0ea52f3ac84494883d858e01",
+    "J01_SOURCE_CORPUS.json": "ab33c07a43bebcc4e9ed8ec9d9d05d7885ec78f71bcf1fc35aac3f2bfbecac94",
+    "COMMITMENT_V3_KAT.R4.jsonl": "699143fd3cdc7bb864f071641db3f9386814eab810e235c7b6a1ba38551a7736",
+    "MANIFEST_BINDING_VERIFICATION.R4.json": "fefbec37ce8a846c78c4a6ad9dbdc015a83b62c5ebe92e4f4ae73e239bfdfe07"
+  },
+  "note": "Detached candidate lock; authoritative freeze requires Experiment Lead approval."
+}

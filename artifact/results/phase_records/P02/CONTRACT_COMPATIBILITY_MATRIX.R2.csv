@@ -1,0 +1,8 @@
+fault_family,historical_count,expected_kv2_admission,semantic_policy_compat,corpus_compat,byte_compat,changed_by
+Timestamp / precision,60 pairs,preserved (tz required),CLARIFY,UNCHANGED,UNCHANGED,D-01/D-02/D-10
+Amount / units,60 pairs,preserved (decimal, scale 2),CLARIFY,intentional-only-on-new-cases,UNCHANGED,D-03/D-04/D-09/D-11
+Unicode / identifiers,60 pairs,preserved (NFC beneficiary only),INTENTIONAL (NFKC->NFC),UNCHANGED,UNCHANGED,D-05
+Null / defaults,60 pairs,preserved (obligation_ref null==absent),CLARIFY,UNCHANGED,UNCHANGED,D-06
+Schema aliases,60 pairs,alias conflict now explicit reject,INTENTIONAL,UNCHANGED,UNCHANGED,D-07
+Ambiguous,30 records,preserved (abstain),CLARIFY,UNCHANGED,N/A,(none)
+Parser / dup keys,new cases,reject duplicates/unknown,INTENTIONAL,UNCHANGED,UNCHANGED,D-08/D-12

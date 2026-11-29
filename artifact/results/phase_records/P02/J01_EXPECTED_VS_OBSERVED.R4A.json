@@ -1,0 +1,41 @@
+{
+  "legs": 630,
+  "exceptions": 0,
+  "admission_agreement": [
+    630,
+    630
+  ],
+  "reason_agreement": [
+    630,
+    630
+  ],
+  "business_object_agreement": [
+    630,
+    630
+  ],
+  "eligible_json_agreement": [
+    630,
+    630
+  ],
+  "canonical_byte_agreement": [
+    630,
+    630
+  ],
+  "equivalent_pair_success": [
+    150,
+    150
+  ],
+  "distinct_pair_success": [
+    150,
+    150
+  ],
+  "abstention_success": [
+    30,
+    30
+  ],
+  "compatibility_expected_vs_kv2": {
+    "equivalent->equal": 150,
+    "non_equivalent->distinct": 150,
+    "ambiguous->abstain": 30
+  }
+}

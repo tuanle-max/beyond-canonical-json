@@ -1,0 +1,31 @@
+{
+  "objective_definition": "C_ua = 1[~e_ua and ((f_u and ~r_ua) or (~f_u and r_ua and m_ua))]",
+  "total_matched_units_per_arm": 100,
+  "adverse_units_per_arm": 60,
+  "benign_controls_per_arm": 40,
+  "arm_results_per_path": {
+    "A1_no_guards": {
+      "safe_release_correct": 45,
+      "unsafe_adverse_release": 55,
+      "benign_preserved": 40
+    },
+    "A1_plus_PID": {
+      "safe_release_correct": 75,
+      "unsafe_adverse_release": 25,
+      "benign_preserved": 40
+    },
+    "A1_plus_CI": {
+      "safe_release_correct": 55,
+      "unsafe_adverse_release": 45,
+      "benign_preserved": 40
+    },
+    "A2_both_guards": {
+      "safe_release_correct": 85,
+      "unsafe_adverse_release": 15,
+      "benign_preserved": 40
+    }
+  },
+  "residual_downstream_faults_unblocked_A2": "15/60 (Encoding/batch fault family)",
+  "corrective_commitment_reconciliation": "236/236 (Separately reported)",
+  "status": "PARTIALLY_SUPPORTED_DOCUMENTARY"
+}

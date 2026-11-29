@@ -1,0 +1,22 @@
+{
+  "candidate": true,
+  "frozen": false,
+  "base_p04_scientific_commit": "d293c4423a6f81debda6ee84d4b46f6df0b6278d",
+  "p04_admin_commit": "bc0845b4a99c17e1ee94893320ed93f452fab206",
+  "p04_archive_sha256": "2900ffb2bca0ac91ad33d6661bcbd457976f19256b1266ca7a9e6e3f457e204b",
+  "python_source_sha256": "2b6924010d528f39c05ac1f5d332ecee814e2d6a09fa3e38425daa97d119355f",
+  "go_source_sha256": "493102b2265996b734f2d67931ed07547d69026af09d0ea0dbe9f1a98467a5fa",
+  "pid_sem_v2": "caa2f3e561edbac1f73ec2926bea8009cce176ba8b8c7f900ebc7e8de454b429",
+  "construction_digest": "d1e46eb5c6e0688b03c085ce5ed83ba134fffc6638a5fc0df8ed143b12aaf91d",
+  "checkpoint_spec_version": "1",
+  "domain_sep": "BCJ-V19-P05-CHECKPOINT || 0x00 0x01 (proposed; freeze exact bytes at P05-B)",
+  "ed25519_library": "cryptography (exact version PENDING implementation freeze)",
+  "pending": [
+    "p05_verifier_source_sha256",
+    "p05_oracle_sha256",
+    "p05_corpus_sha256",
+    "corpus_seed",
+    "trust_store_digest"
+  ],
+  "note": "P04 F24-F30 remain OPEN_MANDATORY; P05 does not resolve them."
+}

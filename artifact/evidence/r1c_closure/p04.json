@@ -1,0 +1,100 @@
+{
+  "oracle_units": 100,
+  "paths": {
+    "GO_BACKED": {
+      "A1": {
+        "CI_REGRESSION_alarms": 0,
+        "CI_REGRESSION_applicable_detected": 0,
+        "IDENTITY_MISMATCH_alarms": 0,
+        "IDENTITY_MISMATCH_applicable_detected": 0,
+        "benign_preserved": 40,
+        "correct": 45,
+        "n": 100,
+        "prevented": 5,
+        "unsafe": 55
+      },
+      "A1+CI": {
+        "CI_REGRESSION_alarms": 15,
+        "CI_REGRESSION_applicable_detected": 15,
+        "IDENTITY_MISMATCH_alarms": 0,
+        "IDENTITY_MISMATCH_applicable_detected": 0,
+        "benign_preserved": 40,
+        "correct": 55,
+        "n": 100,
+        "prevented": 15,
+        "unsafe": 45
+      },
+      "A1+PID": {
+        "CI_REGRESSION_alarms": 0,
+        "CI_REGRESSION_applicable_detected": 0,
+        "IDENTITY_MISMATCH_alarms": 30,
+        "IDENTITY_MISMATCH_applicable_detected": 30,
+        "benign_preserved": 40,
+        "correct": 75,
+        "n": 100,
+        "prevented": 35,
+        "unsafe": 25
+      },
+      "A2": {
+        "CI_REGRESSION_alarms": 15,
+        "CI_REGRESSION_applicable_detected": 15,
+        "IDENTITY_MISMATCH_alarms": 30,
+        "IDENTITY_MISMATCH_applicable_detected": 30,
+        "benign_preserved": 40,
+        "correct": 85,
+        "n": 100,
+        "prevented": 45,
+        "unsafe": 15
+      }
+    },
+    "PY": {
+      "A1": {
+        "CI_REGRESSION_alarms": 0,
+        "CI_REGRESSION_applicable_detected": 0,
+        "IDENTITY_MISMATCH_alarms": 0,
+        "IDENTITY_MISMATCH_applicable_detected": 0,
+        "benign_preserved": 40,
+        "correct": 45,
+        "n": 100,
+        "prevented": 5,
+        "unsafe": 55
+      },
+      "A1+CI": {
+        "CI_REGRESSION_alarms": 15,
+        "CI_REGRESSION_applicable_detected": 15,
+        "IDENTITY_MISMATCH_alarms": 0,
+        "IDENTITY_MISMATCH_applicable_detected": 0,
+        "benign_preserved": 40,
+        "correct": 55,
+        "n": 100,
+        "prevented": 15,
+        "unsafe": 45
+      },
+      "A1+PID": {
+        "CI_REGRESSION_alarms": 0,
+        "CI_REGRESSION_applicable_detected": 0,
+        "IDENTITY_MISMATCH_alarms": 30,
+        "IDENTITY_MISMATCH_applicable_detected": 30,
+        "benign_preserved": 40,
+        "correct": 75,
+        "n": 100,
+        "prevented": 35,
+        "unsafe": 25
+      },
+      "A2": {
+        "CI_REGRESSION_alarms": 15,
+        "CI_REGRESSION_applicable_detected": 15,
+        "IDENTITY_MISMATCH_alarms": 30,
+        "IDENTITY_MISMATCH_applicable_detected": 30,
+        "benign_preserved": 40,
+        "correct": 85,
+        "n": 100,
+        "prevented": 45,
+        "unsafe": 15
+      }
+    }
+  },
+  "population": 800,
+  "scope": "Archived release/block vs frozen evaluator oracle; Python guards shared on Go-backed path; not fresh engine execution",
+  "status": "PASS"
+}

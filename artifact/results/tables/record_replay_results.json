@@ -1,0 +1,143 @@
+{
+  "companion_archive": "BCJ_V24_R2E_R1B_SCIENTIFIC_CONSOLIDATION_REVIEW.zip",
+  "companion_sha256": "68d83ba9c37242a448e93246809c569081c176d7ae3632fb53290772d275d01a",
+  "target_archive_sha256": "6c9c1440ceb2baa5e6018a24bcdd734932fd244d1767370edeefe0ac2dbf112b",
+  "suites": {
+    "E1": {
+      "python_count": 630,
+      "go_count": 630,
+      "python_admissions": {
+        "ACCEPT": 600,
+        "ABSTAIN_UNDERSPECIFIED": 30
+      },
+      "go_admissions": {
+        "ACCEPT": 600,
+        "ABSTAIN_UNDERSPECIFIED": 30
+      },
+      "canonical_passes": 600,
+      "leaf_passes": 600
+    },
+    "E2": {
+      "python_count": 31,
+      "go_count": 31,
+      "python_admissions": {
+        "ACCEPT": 20,
+        "REJECT_PROHIBITED": 6,
+        "ABSTAIN_UNDERSPECIFIED": 1,
+        "REJECT_MALFORMED": 4
+      },
+      "go_admissions": {
+        "ACCEPT": 20,
+        "REJECT_PROHIBITED": 6,
+        "ABSTAIN_UNDERSPECIFIED": 1,
+        "REJECT_MALFORMED": 4
+      },
+      "canonical_passes": 20,
+      "leaf_passes": 20
+    },
+    "E3": {
+      "python_count": 71,
+      "go_count": 71,
+      "python_admissions": {
+        "ABSTAIN_UNDERSPECIFIED": 4,
+        "REJECT_MALFORMED": 27,
+        "REJECT_PROHIBITED": 14,
+        "ACCEPT": 26
+      },
+      "go_admissions": {
+        "ABSTAIN_UNDERSPECIFIED": 4,
+        "REJECT_MALFORMED": 27,
+        "REJECT_PROHIBITED": 14,
+        "ACCEPT": 26
+      },
+      "canonical_passes": 26,
+      "leaf_passes": 26
+    },
+    "E3A": {
+      "python_count": 21,
+      "go_count": 21,
+      "python_admissions": {
+        "REJECT_MALFORMED": 14,
+        "ACCEPT": 4,
+        "REJECT_PROHIBITED": 3
+      },
+      "go_admissions": {
+        "REJECT_MALFORMED": 14,
+        "ACCEPT": 4,
+        "REJECT_PROHIBITED": 3
+      },
+      "canonical_passes": 4,
+      "leaf_passes": 4
+    },
+    "R5": {
+      "python_count": 18,
+      "go_count": 18,
+      "python_admissions": {
+        "ACCEPT": 6,
+        "REJECT_PROHIBITED": 5,
+        "REJECT_MALFORMED": 7
+      },
+      "go_admissions": {
+        "ACCEPT": 6,
+        "REJECT_PROHIBITED": 5,
+        "REJECT_MALFORMED": 7
+      },
+      "canonical_passes": 6,
+      "leaf_passes": 6
+    },
+    "R5A": {
+      "python_count": 4,
+      "go_count": 4,
+      "python_admissions": {
+        "REJECT_PROHIBITED": 4
+      },
+      "go_admissions": {
+        "REJECT_PROHIBITED": 4
+      },
+      "canonical_passes": 0,
+      "leaf_passes": 0
+    },
+    "TEMPORAL": {
+      "python_count": 13,
+      "go_count": 13,
+      "python_admissions": {
+        "ACCEPT": 6,
+        "REJECT_MALFORMED": 6,
+        "ABSTAIN_UNDERSPECIFIED": 1
+      },
+      "go_admissions": {
+        "ACCEPT": 6,
+        "REJECT_MALFORMED": 6,
+        "ABSTAIN_UNDERSPECIFIED": 1
+      },
+      "canonical_passes": 6,
+      "leaf_passes": 6
+    }
+  },
+  "overall_stats": {
+    "python": {
+      "ACCEPT": 662,
+      "ABSTAIN_UNDERSPECIFIED": 36,
+      "REJECT_PROHIBITED": 32,
+      "REJECT_MALFORMED": 58
+    },
+    "go": {
+      "ACCEPT": 662,
+      "ABSTAIN_UNDERSPECIFIED": 36,
+      "REJECT_PROHIBITED": 32,
+      "REJECT_MALFORMED": 58
+    },
+    "total_observations": 1576,
+    "admitted_count_python": 662,
+    "admitted_count_go": 662,
+    "non_admitted_python": 126,
+    "non_admitted_go": 126,
+    "canonical_digest_checks_pass": 1324,
+    "leaf_digest_checks_pass": 1324,
+    "non_admitted_absence_pass": true
+  },
+  "missing_evidence": [],
+  "mismatch_details": [],
+  "checker_sha256": "63fe7f1dd02ab11eb5867afe32f9f7ba0d6ebc95d3dc945d059c3f1f67e98bff",
+  "overall_status": "VERIFIED"
+}

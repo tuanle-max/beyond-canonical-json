@@ -1,0 +1,20 @@
+{
+  "phase": "P05",
+  "stage": "MEASURED",
+  "p05_measured_evaluation": "COMPLETE",
+  "p05_independent_aggregation": "COMPLETE",
+  "p05_manuscript_handover": "COMPLETE",
+  "p05_scientific_conclusions": "PENDING_EXPERIMENT_LEAD_REVIEW",
+  "planned_units": 40,
+  "planned_primary_observations": 80,
+  "v1_correct": 15,
+  "v2_correct": 40,
+  "paired_effect": 0.625,
+  "p05_measured_execution_authorized": true,
+  "p05_measured_execution_performed": true,
+  "p06_authorized": false,
+  "p07_obligations": "unchanged",
+  "manuscript_modified": false,
+  "next_phase_authorized": false,
+  "authorization_source": "Experiment Lead Directive P05-R2A"
+}

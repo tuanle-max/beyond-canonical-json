@@ -1,0 +1,111 @@
+--- r2c/conv_engine.py
++++ r2c_r1/conv_engine.py
+@@ -1,2 +1,2 @@
+-"""R2C conventional comparator: strict JSON -> JSON Schema -> procedural normalization -> JCS -> SHA-256.
++"""R2C-R1 corrected conventional comparator: strict JSON -> JSON Schema -> procedural normalization -> JCS -> SHA-256.
+ 
+@@ -55,3 +55,3 @@
+ EVENT_ID_RE = re.compile(r"^[A-Za-z0-9_-]{1,256}$")
+-ISO_RE = re.compile(r"^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2}):(\d{2})(?:\.(\d{1,6}))?(Z|[+-]\d{2}:\d{2})$")
++ISO_RE = re.compile(r"^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2}):(\d{2})(?:\.(\d{1,6}))?(Z|[+-]\d{2}:\d{2})?\Z")  # F-R2C-03
+ DECIMAL_RE = re.compile(r"^(0|[1-9][0-9]*)(?:\.([0-9]{1,6}))?$")
+@@ -86,4 +86,4 @@
+     try:
+-        obj = json.loads(text, object_pairs_hook=_dup_hook,
+-                         parse_constant=lambda c: (_ for _ in ()).throw(Reject("JSON_MALFORMED")))
++        obj = json.loads(text, object_pairs_hook=_dup_hook, parse_float=lambda s: ("dec", s), parse_int=int,
++                         parse_constant=lambda c: (_ for _ in ()).throw(Reject("JSON_MALFORMED")))  # F-R2C-01
+     except Reject:
+@@ -122,21 +122,25 @@
+ 
+-def _alias(obj, primary, alias, missing):
+-    a = obj.get(primary, KeyError)
+-    b = obj.get(alias, KeyError)
+-    if a is KeyError and b is KeyError:
++def _alias(obj, primary, alias, missing, normalize=None):
++    """F-R2C-02: every supplied alias is validated independently, then compared after normalization."""
++    pairs = [(k, obj[k]) for k in (primary, alias) if k in obj]
++    if not pairs:
+         raise Abstain(missing)
+-    if a is KeyError or b is KeyError:
+-        return b if a is KeyError else a
+-    if a != b:
++    vals = []
++    for k, v in pairs:
++        vals.append(normalize(k, v) if normalize else v)
++    if len(vals) == 2 and vals[0] != vals[1]:
+         raise Reject("ALIAS_CONFLICT")
+-    return a
+-
+-
+-def _norm_currency(obj):
+-    v = _alias(obj, "currency", "cur", "MISSING_CURRENCY")
+-    if not isinstance(v, str):
+-        raise Reject("FIELD_TYPE_MALFORMED")
+-    if not re.match(r"^[A-Z]{3}$", v) or v not in REGISTRY:
++    return vals[0]
++
++
++def _cur_validate(_k, v):
++    if not isinstance(v, str):
++        raise Reject("FIELD_TYPE_MALFORMED")
++    if not re.match(r"^[A-Z]{3}\Z", v) or v not in REGISTRY:
+         raise Reject("UNSUPPORTED_CURRENCY")
+     return v
++
++
++def _norm_currency(obj):
++    return _alias(obj, "currency", "cur", "MISSING_CURRENCY", _cur_validate)
+ 
+@@ -200,15 +204,24 @@
+         raise Reject("AMOUNT_MALFORMED")
+-    if isinstance(v, str):
++    if isinstance(v, tuple):                      # F-R2C-01: exact decimal JSON token, never binary float
++        s = v[1]
++        if "e" in s or "E" in s:
++            raise Reject("AMOUNT_MALFORMED")
++    elif isinstance(v, str):
+         s = v
+-        if s.startswith("-"):
+-            raise Reject("NEGATIVE_AMOUNT")
+-        if len(s) > 24 or not DECIMAL_RE.match(s):
++        if "e" in s or "E" in s:
+             raise Reject("AMOUNT_MALFORMED")
+     elif isinstance(v, int):
+-        if v < 0:
+-            raise Reject("NEGATIVE_AMOUNT")
+         s = str(v)
+-        if len(s) > 16:
++        if len(s.lstrip("-")) > 16:
+             raise Reject("AMOUNT_MALFORMED")
+     else:
++        raise Reject("AMOUNT_MALFORMED")
++    if s.startswith("-"):
++        raise Reject("NEGATIVE_AMOUNT")
++    if len(s) > 24:
++        raise Reject("AMOUNT_MALFORMED")
++    m = DECIMAL_RE.match(s)
++    if not m or m.group(0) != s:                  # F-R2C-04: full-string lexical bound
++        raise Reject("AMOUNT_MALFORMED")
++    if len(m.group(1)) > 16 or len(m.group(2) or "") > 6:
+         raise Reject("AMOUNT_MALFORMED")
+@@ -227,4 +240,3 @@
+ 
+-def _norm_beneficiary(obj):
+-    v = _alias(obj, "beneficiary_code", "beneficiary", "MISSING_BENEFICIARY")
++def _ben_validate(_k, v):
+     if v is None:
+@@ -237,2 +249,6 @@
+     return n
++
++
++def _norm_beneficiary(obj):
++    return _alias(obj, "beneficiary_code", "beneficiary", "MISSING_BENEFICIARY", _ben_validate)
+ 
+@@ -354,4 +370,4 @@
+     """Ordered-multiset commitment over admitted leaves (repeated leaf == extra occurrence)."""
+-    if not leaf_hexes:
+-        return None
++    if not leaf_hexes:                             # F-R2C-05: normative empty root
++        return hashlib.sha256(b"\x02\x00").hexdigest()
+     return _mth([bytes.fromhex(h) for h in leaf_hexes]).hex()

@@ -1,0 +1,12 @@
+{
+  "run_id": "p05d:24ca93148824a83c",
+  "corpus_digest": "19a2e1268491a378a71f14aab6308cca3729eb390cb6b7faf8d36a1a4008472a",
+  "oracle_digest": "2a25019c297d506535588a0b48071ce03ce8ea45e27f59d308f594548d7cffea",
+  "verifier_digest": "6ee00f221596b0e212feb87f17172bb6a59dddac6719097a56f9eb599825bcdf",
+  "config": {
+    "python": "3.12.9",
+    "cryptography": "50.0.2",
+    "rfc8785": "0.1.3"
+  },
+  "observations": 80
+}

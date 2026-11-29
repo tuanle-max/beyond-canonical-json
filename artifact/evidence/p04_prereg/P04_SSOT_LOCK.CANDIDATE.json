@@ -1,0 +1,20 @@
+{
+  "candidate": true,
+  "not_frozen": true,
+  "measured_execution_authorized": false,
+  "identifiers": {
+    "pid_sem_v2": "caa2f3e561edbac1f73ec2926bea8009cce176ba8b8c7f900ebc7e8de454b429",
+    "construction_digest": "d1e46eb5c6e0688b03c085ce5ed83ba134fffc6638a5fc0df8ed143b12aaf91d"
+  },
+  "documents": {
+    "P04_BASELINE_FAIRNESS.md": "7d073ae7671cb74111c8dedbf6ddba2fc2d2f15a44d022a45c5cc1d4b54ad0af",
+    "P04_EXPERIMENT_PROTOCOL.md": "6ba575ac9aa41d67274b61a9b230b548713679b85e7eb9bd4e6578da5afae2a4",
+    "P04_FAULT_INJECTION_PLAN.md": "027d5ac4d6efe39d79b498b9a2cb6af9e99a21e4e36bf391f6e373383b035353",
+    "P04_HYPOTHESES.md": "3105fc2989eaed5088d1009ac4ec506522134ac5c257851d9f40b04477b8c1ef",
+    "P04_METRIC_DICTIONARY.yaml": "a7b97b65e0c2fdf04c4cf94a65d79ecba42a5f76e9a7201277ef68c6eaf61767",
+    "P04_OPEN_ISSUES.md": "db9e342938fa9bc829a4e3ccfab90d2628dc696065f13e22d9a70793b502e6ff",
+    "P04_REQUIREMENTS_TRACEABILITY.csv": "549d0a1a4255e48930bdfc0bc44d50daf0b72e9e45f4351ccc457b8aded90f42",
+    "P04_STATISTICAL_ANALYSIS_PLAN.md": "4ec413f472fe2d939c5bc1f67295167d67e62ab58ebe3bd163abd554a88ffee7",
+    "P04_TEST_MATRIX.csv": "5297335232f684bd9ab3405a5f879f020dc0e9b2836ecfc112217cad3eafffd2"
+  }
+}

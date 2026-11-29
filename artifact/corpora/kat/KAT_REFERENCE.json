@@ -1,0 +1,106 @@
+{
+  "vectors": 10,
+  "failures": 0,
+  "results": {
+    "empty": {
+      "leaves": 0,
+      "preimages_ok": true,
+      "digests_ok": true,
+      "root_ok": true,
+      "stack_ok": true,
+      "nodes_ok": null,
+      "empty_ok": true,
+      "match": true
+    },
+    "single": {
+      "leaves": 1,
+      "preimages_ok": true,
+      "digests_ok": true,
+      "root_ok": true,
+      "stack_ok": true,
+      "nodes_ok": null,
+      "empty_ok": true,
+      "match": true
+    },
+    "two": {
+      "leaves": 2,
+      "preimages_ok": true,
+      "digests_ok": true,
+      "root_ok": true,
+      "stack_ok": true,
+      "nodes_ok": true,
+      "empty_ok": true,
+      "match": true
+    },
+    "three": {
+      "leaves": 3,
+      "preimages_ok": true,
+      "digests_ok": true,
+      "root_ok": true,
+      "stack_ok": true,
+      "nodes_ok": true,
+      "empty_ok": true,
+      "match": true
+    },
+    "five": {
+      "leaves": 5,
+      "preimages_ok": true,
+      "digests_ok": true,
+      "root_ok": true,
+      "stack_ok": true,
+      "nodes_ok": true,
+      "empty_ok": true,
+      "match": true
+    },
+    "duplicate": {
+      "leaves": 3,
+      "preimages_ok": true,
+      "digests_ok": true,
+      "root_ok": true,
+      "stack_ok": true,
+      "nodes_ok": true,
+      "empty_ok": true,
+      "match": true
+    },
+    "ordered_distinct": {
+      "leaves": 5,
+      "preimages_ok": true,
+      "digests_ok": true,
+      "root_ok": true,
+      "stack_ok": true,
+      "nodes_ok": true,
+      "empty_ok": true,
+      "match": true
+    },
+    "permutation_same_multiset": {
+      "leaves": 5,
+      "preimages_ok": true,
+      "digests_ok": true,
+      "root_ok": true,
+      "stack_ok": true,
+      "nodes_ok": true,
+      "empty_ok": true,
+      "match": true
+    },
+    "changed_pid": {
+      "leaves": 2,
+      "preimages_ok": true,
+      "digests_ok": true,
+      "root_ok": true,
+      "stack_ok": true,
+      "nodes_ok": true,
+      "empty_ok": true,
+      "match": true
+    },
+    "changed_construction": {
+      "leaves": 2,
+      "preimages_ok": true,
+      "digests_ok": true,
+      "root_ok": true,
+      "stack_ok": true,
+      "nodes_ok": true,
+      "empty_ok": true,
+      "match": true
+    }
+  }
+}

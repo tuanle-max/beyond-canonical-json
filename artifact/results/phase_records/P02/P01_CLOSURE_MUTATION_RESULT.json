@@ -1,0 +1,15 @@
+{
+  "test": "incorrect_pair_relationship",
+  "description": "relabel one equivalent pair as non_equivalent; success metrics must not match",
+  "baseline_detected": false,
+  "baseline_SE_SD": [
+    150,
+    150
+  ],
+  "mutated_detected": true,
+  "mutated_SE_SD": [
+    149,
+    150
+  ],
+  "outcome": "DETECTED"
+}

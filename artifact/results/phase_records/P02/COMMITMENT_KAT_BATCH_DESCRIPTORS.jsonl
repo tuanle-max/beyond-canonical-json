@@ -1,0 +1,10 @@
+{"case_id": "empty", "expected_leaf_count": 0, "note": "empty batch; empty-root preimage 0x0200 recorded", "ordered_record_ids": []}
+{"case_id": "single", "expected_leaf_count": 1, "note": "", "ordered_record_ids": [1]}
+{"case_id": "two", "expected_leaf_count": 2, "note": "", "ordered_record_ids": [1, 2]}
+{"case_id": "three", "expected_leaf_count": 3, "note": "", "ordered_record_ids": [1, 2, 3]}
+{"case_id": "five", "expected_leaf_count": 5, "note": "", "ordered_record_ids": [1, 2, 3, 4, 5]}
+{"case_id": "duplicate", "expected_leaf_count": 3, "note": "repeated record -> repeated leaf digest", "ordered_record_ids": [1, 1, 2]}
+{"case_id": "ordered_distinct", "expected_leaf_count": 5, "note": "", "ordered_record_ids": [1, 2, 3, 4, 5]}
+{"case_id": "permutation_same_multiset", "expected_leaf_count": 5, "note": "same multiset, different sequence", "ordered_record_ids": [3, 1, 5, 2, 4]}
+{"case_id": "changed_pid", "expected_leaf_count": 2, "note": "only semantic profile id changed", "ordered_record_ids": [1, 2]}
+{"case_id": "changed_construction", "expected_leaf_count": 2, "note": "only construction id changed", "ordered_record_ids": [1, 2]}

@@ -1,0 +1,72 @@
+{
+  "build": {
+    "rc": 1,
+    "toolchain": "local(go1.27.3)",
+    "log": "go: go.mod file not found in current directory or any parent directory; see 'go help modules'\n",
+    "first_error": "go: go.mod file not found in current directory or any parent directory; see 'go help modules'\n"
+  },
+  "records": {
+    "py": {
+      "E1": {
+        "expected": 630,
+        "compared": 630,
+        "mismatches": 0,
+        "samples": [],
+        "status": "PASS",
+        "inputs": 630
+      },
+      "E2": {
+        "expected": 31,
+        "compared": 31,
+        "mismatches": 0,
+        "samples": [],
+        "status": "PASS",
+        "inputs": 31
+      },
+      "E3": {
+        "expected": 71,
+        "compared": 71,
+        "mismatches": 0,
+        "samples": [],
+        "status": "PASS",
+        "inputs": 71
+      },
+      "E3A": {
+        "expected": 21,
+        "compared": 21,
+        "mismatches": 0,
+        "samples": [],
+        "status": "PASS",
+        "inputs": 21
+      },
+      "TEMPORAL": {
+        "expected": 13,
+        "compared": 13,
+        "mismatches": 0,
+        "samples": [],
+        "status": "PASS",
+        "inputs": 13
+      },
+      "R5": {
+        "expected": 18,
+        "compared": 18,
+        "mismatches": 0,
+        "samples": [],
+        "status": "PASS",
+        "inputs": 18
+      },
+      "R5A": {
+        "expected": 4,
+        "compared": 4,
+        "mismatches": 0,
+        "samples": [],
+        "status": "PASS",
+        "inputs": 4
+      }
+    },
+    "go": {
+      "status": "BLOCKED",
+      "reason": "go build failed"
+    }
+  }
+}

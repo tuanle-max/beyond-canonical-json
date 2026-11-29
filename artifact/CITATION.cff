@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this artifact, please cite the accompanying article."
+title: "Beyond Canonical JSON: Semantic Interoperability Assurance for Tamper-Evident Commitment Pipelines"
+type: software
+version: 1.0.0
+date-released: 2026-11-29
+license: MIT
+authors:
+  - family-names: Le
+    given-names: Minh Tuan
+identifiers:
+  - type: url
+    value: "https://github.com/tuanle-max/beyond-canonical-json"
+keywords:
+  - JSON canonicalization
+  - typed interpretation
+  - commitment reconstruction
+  - payment interchange
+  - reproducibility
+

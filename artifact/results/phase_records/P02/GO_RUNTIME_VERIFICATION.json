@@ -1,0 +1,11 @@
+{
+  "go_toolchain": "go1.27.3 windows/amd64 (go version verified)",
+  "modules_resolved": true,
+  "modules": ["golang.org/x/text v0.19.0", "github.com/gowebpki/jcs v1.0.1"],
+  "go_mod_verify": "all modules verified",
+  "go_sum_present": true,
+  "build_executable": false,
+  "build_blocker": "Application Control policy has blocked compile.exe (go run . repeatedly failed with 'An Application Control policy has blocked this file')",
+  "norm_version_verified": false,
+  "note": "Go Unicode normalization table version CANNOT be verified because compilation/execution is blocked by host policy. EG08 exe / EG09 / EG10(Go) BLOCKED."
+}

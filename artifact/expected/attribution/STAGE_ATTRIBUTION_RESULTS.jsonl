@@ -1,0 +1,11 @@
+{"attribution": "PARSER/ADMISSION", "diverged": true, "expected_stage": "L0", "observed_stage": "L0", "perturbation": "admission_missing_tz"}
+{"attribution": "SEMANTIC_TRANSFORM", "diverged": true, "expected_stage": "L1", "observed_stage": "L1", "perturbation": "nfc_disabled"}
+{"attribution": "SEMANTIC_TRANSFORM", "diverged": true, "expected_stage": "L1", "observed_stage": "L1", "perturbation": "monetary_rounding_down"}
+{"attribution": "SEMANTIC_TRANSFORM", "diverged": true, "expected_stage": "L1", "observed_stage": "L1", "perturbation": "timestamp_truncation"}
+{"attribution": "UNRESOLVED", "diverged": false, "expected_stage": "L3", "observed_stage": "NONE", "perturbation": "canonical_serialization"}
+{"attribution": "ELIGIBLE_JSON", "diverged": true, "expected_stage": "L2", "observed_stage": "L2", "perturbation": "eligible_mapping"}
+{"attribution": "LEAF_ENCODING", "diverged": true, "expected_stage": "L5", "observed_stage": "L5", "perturbation": "leaf_encoding"}
+{"attribution": "PROFILE_CONSTRUCTION_IDENTITY", "diverged": true, "expected_stage": "L4", "observed_stage": "L4", "perturbation": "semantic_profile_digest"}
+{"attribution": "PROFILE_CONSTRUCTION_IDENTITY", "diverged": true, "expected_stage": "L4", "observed_stage": "L4", "perturbation": "construction_digest"}
+{"attribution": "LEAF_ENCODING", "diverged": true, "expected_stage": "L6", "observed_stage": "L5", "perturbation": "batch_ordering"}
+{"attribution": "TREE_CONSTRUCTION", "diverged": true, "expected_stage": "L7", "observed_stage": "L7", "perturbation": "tree_shape"}

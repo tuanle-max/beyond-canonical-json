@@ -1,0 +1,40 @@
+{"case_id": "BV-01", "rationale": "impossible date", "status": "DRAFT"}
+{"case_id": "BV-02", "rationale": "offset range", "status": "DRAFT"}
+{"case_id": "BV-03", "rationale": "missing tz", "status": "DRAFT"}
+{"case_id": "BV-04", "rationale": "excess precision", "status": "DRAFT"}
+{"case_id": "BV-05", "rationale": "leap second D-02", "status": "DRAFT"}
+{"case_id": "BV-06", "rationale": "valid offset", "status": "DRAFT"}
+{"case_id": "BV-07", "rationale": "valid Z", "status": "DRAFT"}
+{"case_id": "BV-08", "rationale": "non-finite", "status": "DRAFT"}
+{"case_id": "BV-09", "rationale": "scientific", "status": "DRAFT"}
+{"case_id": "BV-10", "rationale": "bad decimal", "status": "DRAFT"}
+{"case_id": "BV-11", "rationale": "overflow", "status": "DRAFT"}
+{"case_id": "BV-12", "rationale": "half-up 268", "status": "DRAFT"}
+{"case_id": "BV-13", "rationale": "exact", "status": "DRAFT"}
+{"case_id": "BV-14", "rationale": "negative D-03", "status": "DRAFT"}
+{"case_id": "BV-15", "rationale": "unpaired surrogate", "status": "DRAFT"}
+{"case_id": "BV-16", "rationale": "NFC", "status": "DRAFT"}
+{"case_id": "BV-17", "rationale": "NFD->NFC", "status": "DRAFT"}
+{"case_id": "BV-18", "rationale": "required null", "status": "DRAFT"}
+{"case_id": "BV-19", "rationale": "null==absent D-06", "status": "DRAFT"}
+{"case_id": "BV-20", "rationale": "present", "status": "DRAFT"}
+{"case_id": "BV-21", "rationale": "equal aliases", "status": "DRAFT"}
+{"case_id": "BV-22", "rationale": "conflict D-07", "status": "DRAFT"}
+{"case_id": "BV-23", "rationale": "duplicate keys", "status": "DRAFT"}
+{"case_id": "BV-24", "rationale": "malformed", "status": "DRAFT"}
+{"case_id": "BV-25", "rationale": "grammar", "status": "DRAFT"}
+{"case_id": "BV-26", "rationale": "empty", "status": "DRAFT"}
+{"case_id": "BV-27", "rationale": "float", "status": "DRAFT"}
+{"case_id": "BV-28", "rationale": "half-up 1", "status": "DRAFT"}
+{"case_id": "BV-29", "rationale": "control", "status": "DRAFT"}
+{"case_id": "BV-30", "rationale": "ascii", "status": "DRAFT"}
+{"case_id": "BV-31", "rationale": "amount null", "status": "DRAFT"}
+{"case_id": "BV-32", "rationale": "obligation_ref absent", "status": "DRAFT"}
+{"case_id": "BV-33", "rationale": "alias-only", "status": "DRAFT"}
+{"case_id": "BV-34", "rationale": "unknown ignored", "status": "DRAFT"}
+{"case_id": "BV-35", "rationale": "fully valid", "status": "DRAFT"}
+{"case_id": "BV-36", "rationale": "valid + extra", "status": "DRAFT"}
+{"case_id": "BV-37", "rationale": "currency+cur", "status": "DRAFT"}
+{"case_id": "BV-38", "rationale": "zero", "status": "DRAFT"}
+{"case_id": "BV-39", "rationale": "NFC pre", "status": "DRAFT"}
+{"case_id": "BV-40", "rationale": "missing currency", "status": "DRAFT"}

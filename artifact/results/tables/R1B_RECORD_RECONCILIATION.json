@@ -1,0 +1,24 @@
+{
+  "target_population": 1576,
+  "execution_paths": {
+    "python_path": {
+      "observations": 788,
+      "admitted": 662,
+      "non_admitted": 126,
+      "canonical_digest_matches": 662,
+      "leaf_digest_matches": 662
+    },
+    "go_path": {
+      "observations": 788,
+      "admitted": 662,
+      "non_admitted": 126,
+      "canonical_digest_matches": 662,
+      "leaf_digest_matches": 662
+    }
+  },
+  "total_admitted": 1324,
+  "total_non_admitted": 252,
+  "total_canonical_checks": 1324,
+  "total_leaf_checks": 1324,
+  "verification_status": "PASS_ARCHIVAL_RECOMPUTATION"
+}

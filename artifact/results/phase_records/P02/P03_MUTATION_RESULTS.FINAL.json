@@ -1,0 +1,15 @@
+{
+  "baseline_exit": 0,
+  "mutations": {
+    "wrong_pair_relationship": "DETECTED",
+    "incorrect_cardinality": "DETECTED",
+    "missing_leaf_preimage": "DETECTED",
+    "reorder_different_multiset": "DETECTED",
+    "modified_oracle_digest": "DETECTED",
+    "missing_required_artifact": "DETECTED",
+    "missing_changed_profile_trace": "DETECTED",
+    "checksum_regenerated_structural": "DETECTED"
+  },
+  "detected": 8,
+  "total": 8
+}

@@ -1,0 +1,50 @@
+{
+  "canonical_match": [
+    28,
+    28
+  ],
+  "roots_total": 10,
+  "roots_match": 10,
+  "detail": [
+    {
+      "case": "changed_construction",
+      "match": true
+    },
+    {
+      "case": "changed_pid",
+      "match": true
+    },
+    {
+      "case": "duplicate",
+      "match": true
+    },
+    {
+      "case": "empty",
+      "match": true
+    },
+    {
+      "case": "five",
+      "match": true
+    },
+    {
+      "case": "ordered_distinct",
+      "match": true
+    },
+    {
+      "case": "permutation_same_multiset",
+      "match": true
+    },
+    {
+      "case": "single",
+      "match": true
+    },
+    {
+      "case": "three",
+      "match": true
+    },
+    {
+      "case": "two",
+      "match": true
+    }
+  ]
+}

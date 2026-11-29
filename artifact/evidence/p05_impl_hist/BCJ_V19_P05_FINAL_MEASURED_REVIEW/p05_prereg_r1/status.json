@@ -1,0 +1,14 @@
+{
+  "phase": "P05",
+  "stage": "PREREGISTRATION",
+  "p04_scientific_development": "CLOSED",
+  "p04_administrative_closure": "COMPLETE",
+  "p05_protocol_status": "READY_FOR_EXPERIMENT_LEAD_REVIEW",
+  "planned_units": 40,
+  "planned_primary_observations": 80,
+  "protocol_frozen": false,
+  "measured_corpus_frozen": false,
+  "measured_execution_authorized": false,
+  "measured_execution_performed": false,
+  "next_stage_authorized": false
+}

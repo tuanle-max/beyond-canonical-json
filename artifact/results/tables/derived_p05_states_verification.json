@@ -1,0 +1,7 @@
+{
+  "applicable_states": 39,
+  "not_applicable_states": 1,
+  "checkpoint_verification": "PASSED",
+  "replay_idempotency": "PASSED",
+  "status": "VERIFIED"
+}

@@ -1,0 +1,18 @@
+{
+  "mismatches": [
+    {
+      "perturbation": "canonical_serialization",
+      "expected_stage": "L3",
+      "observed_stage": "NONE",
+      "attribution": "UNRESOLVED",
+      "diverged": false
+    },
+    {
+      "perturbation": "batch_ordering",
+      "expected_stage": "L6",
+      "observed_stage": "L5",
+      "attribution": "LEAF_ENCODING",
+      "diverged": true
+    }
+  ]
+}

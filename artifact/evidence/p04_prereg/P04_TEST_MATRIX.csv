@@ -1,0 +1,6 @@
+group,fault_units,benign_units,arm_coverage,primary_metric
+Wrong semantic profile,15,10,A1 A1+PID A2,detection+detector_applicability
+Construction mismatch,15,10,A1 A1+CI A2,detection+earliest_divergence
+Semantic transformation regression,15,10,A1 A2,detection+semantics
+Encoding/batch regression,15,10,A1 A2,detection+admission
+Benign controls,0,40,all,valid_coverage+false_non_admission

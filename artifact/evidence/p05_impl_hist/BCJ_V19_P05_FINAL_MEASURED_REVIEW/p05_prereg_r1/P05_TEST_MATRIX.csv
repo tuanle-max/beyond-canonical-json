@@ -1,0 +1,41 @@
+unit_id,group,mutation_mechanism,trusted_reference_condition,expected_v1_structural,expected_v2_trust,expected_reason_category,sanctioned,applicability,oracle_rationale
+P05-G1-01,G1,valid evidence + matching trusted reference,trusted ref matches,ACCEPT,ACCEPT,ACCEPT,yes,both arms,valid+authorized
+P05-G1-02,G1,valid evidence + matching trusted reference,trusted ref matches,ACCEPT,ACCEPT,ACCEPT,yes,both arms,valid+authorized
+P05-G1-03,G1,valid evidence + matching trusted reference,trusted ref matches,ACCEPT,ACCEPT,ACCEPT,yes,both arms,valid+authorized
+P05-G1-04,G1,valid evidence + matching trusted reference,trusted ref matches,ACCEPT,ACCEPT,ACCEPT,yes,both arms,valid+authorized
+P05-G1-05,G1,valid evidence + matching trusted reference,trusted ref matches,ACCEPT,ACCEPT,ACCEPT,yes,both arms,valid+authorized
+P05-G1-06,G1,valid evidence + matching trusted reference,trusted ref matches,ACCEPT,ACCEPT,ACCEPT,yes,both arms,valid+authorized
+P05-G1-07,G1,valid evidence + matching trusted reference,trusted ref matches,ACCEPT,ACCEPT,ACCEPT,yes,both arms,valid+authorized
+P05-G1-08,G1,valid evidence + matching trusted reference,trusted ref matches,ACCEPT,ACCEPT,ACCEPT,yes,both arms,valid+authorized
+P05-G1-09,G1,valid evidence + matching trusted reference,trusted ref matches,ACCEPT,ACCEPT,ACCEPT,yes,both arms,valid+authorized
+P05-G1-10,G1,valid evidence + matching trusted reference,trusted ref matches,ACCEPT,ACCEPT,ACCEPT,yes,both arms,valid+authorized
+P05-G2-01,G2,coordinated_substitution:rescale_amount,trusted ref differs,ACCEPT,REJECT,ROOT/PID/CD_MISMATCH,no,both arms,unauthorized/structurally-invalid under trusted-ref objective
+P05-G2-02,G2,coordinated_substitution:shift_timestamp,trusted ref differs,ACCEPT,REJECT,ROOT/PID/CD_MISMATCH,no,both arms,unauthorized/structurally-invalid under trusted-ref objective
+P05-G2-03,G2,coordinated_substitution:nfc_beneficiary,trusted ref differs,ACCEPT,REJECT,ROOT/PID/CD_MISMATCH,no,both arms,unauthorized/structurally-invalid under trusted-ref objective
+P05-G2-04,G2,coordinated_substitution:alt_batch_membership,trusted ref differs,ACCEPT,REJECT,ROOT/PID/CD_MISMATCH,no,both arms,unauthorized/structurally-invalid under trusted-ref objective
+P05-G2-05,G2,coordinated_substitution:substitute_profile_id,trusted ref differs,ACCEPT,REJECT,ROOT/PID/CD_MISMATCH,no,both arms,unauthorized/structurally-invalid under trusted-ref objective
+P05-G2-06,G2,coordinated_substitution:substitute_construction_context,trusted ref differs,ACCEPT,REJECT,ROOT/PID/CD_MISMATCH,no,both arms,unauthorized/structurally-invalid under trusted-ref objective
+P05-G3-01,G3,incorrect semantic-profile context,profile mismatch,ACCEPT,REJECT,PROFILE_MISMATCH,no,both arms,unauthorized/structurally-invalid under trusted-ref objective
+P05-G3-02,G3,incorrect semantic-profile context,profile mismatch,ACCEPT,REJECT,PROFILE_MISMATCH,no,both arms,unauthorized/structurally-invalid under trusted-ref objective
+P05-G3-03,G3,incorrect semantic-profile context,profile mismatch,ACCEPT,REJECT,PROFILE_MISMATCH,no,both arms,unauthorized/structurally-invalid under trusted-ref objective
+P05-G3-04,G3,incorrect semantic-profile context,profile mismatch,ACCEPT,REJECT,PROFILE_MISMATCH,no,both arms,unauthorized/structurally-invalid under trusted-ref objective
+P05-G4-01,G4,incorrect construction context,construction mismatch,ACCEPT,REJECT,CONSTRUCTION_MISMATCH,no,both arms,unauthorized/structurally-invalid under trusted-ref objective
+P05-G4-02,G4,incorrect construction context,construction mismatch,ACCEPT,REJECT,CONSTRUCTION_MISMATCH,no,both arms,unauthorized/structurally-invalid under trusted-ref objective
+P05-G4-03,G4,incorrect construction context,construction mismatch,ACCEPT,REJECT,CONSTRUCTION_MISMATCH,no,both arms,unauthorized/structurally-invalid under trusted-ref objective
+P05-G4-04,G4,incorrect construction context,construction mismatch,ACCEPT,REJECT,CONSTRUCTION_MISMATCH,no,both arms,unauthorized/structurally-invalid under trusted-ref objective
+P05-G5-01,G5,invalid root/proof relationship,structural invalid,REJECT,REJECT,REJECT_STRUCTURAL,no,both arms,unauthorized/structurally-invalid under trusted-ref objective
+P05-G5-02,G5,invalid root/proof relationship,structural invalid,REJECT,REJECT,REJECT_STRUCTURAL,no,both arms,unauthorized/structurally-invalid under trusted-ref objective
+P05-G5-03,G5,invalid root/proof relationship,structural invalid,REJECT,REJECT,REJECT_STRUCTURAL,no,both arms,unauthorized/structurally-invalid under trusted-ref objective
+P05-G5-04,G5,invalid root/proof relationship,structural invalid,REJECT,REJECT,REJECT_STRUCTURAL,no,both arms,unauthorized/structurally-invalid under trusted-ref objective
+P05-G6-01,G6,invalid signature or untrusted key,sig/key untrusted,ACCEPT,REJECT,INVALID_SIGNATURE/UNTRUSTED_KEY,no,both arms,unauthorized/structurally-invalid under trusted-ref objective
+P05-G6-02,G6,invalid signature or untrusted key,sig/key untrusted,ACCEPT,REJECT,INVALID_SIGNATURE/UNTRUSTED_KEY,no,both arms,unauthorized/structurally-invalid under trusted-ref objective
+P05-G6-03,G6,invalid signature or untrusted key,sig/key untrusted,ACCEPT,REJECT,INVALID_SIGNATURE/UNTRUSTED_KEY,no,both arms,unauthorized/structurally-invalid under trusted-ref objective
+P05-G6-04,G6,invalid signature or untrusted key,sig/key untrusted,ACCEPT,REJECT,INVALID_SIGNATURE/UNTRUSTED_KEY,no,both arms,unauthorized/structurally-invalid under trusted-ref objective
+P05-G7-01,G7,missing required trusted reference,trust dep absent,ACCEPT,REJECT,MISSING_TRUSTED_REFERENCE,no,both arms,unauthorized/structurally-invalid under trusted-ref objective
+P05-G7-02,G7,missing required trusted reference,trust dep absent,ACCEPT,REJECT,MISSING_TRUSTED_REFERENCE,no,both arms,unauthorized/structurally-invalid under trusted-ref objective
+P05-G7-03,G7,missing required trusted reference,trust dep absent,ACCEPT,REJECT,MISSING_TRUSTED_REFERENCE,no,both arms,unauthorized/structurally-invalid under trusted-ref objective
+P05-G7-04,G7,missing required trusted reference,trust dep absent,ACCEPT,REJECT,MISSING_TRUSTED_REFERENCE,no,both arms,unauthorized/structurally-invalid under trusted-ref objective
+P05-G8-01,G8,stale checkpoint / rollback,freshness violation,ACCEPT,REJECT,STALE_SEQUENCE,no,both arms,unauthorized/structurally-invalid under trusted-ref objective
+P05-G8-02,G8,stale checkpoint / rollback,freshness violation,ACCEPT,REJECT,STALE_SEQUENCE,no,both arms,unauthorized/structurally-invalid under trusted-ref objective
+P05-G8-03,G8,stale checkpoint / rollback,freshness violation,ACCEPT,REJECT,STALE_SEQUENCE,no,both arms,unauthorized/structurally-invalid under trusted-ref objective
+P05-G8-04,G8,stale checkpoint / rollback,freshness violation,ACCEPT,REJECT,STALE_SEQUENCE,no,both arms,unauthorized/structurally-invalid under trusted-ref objective

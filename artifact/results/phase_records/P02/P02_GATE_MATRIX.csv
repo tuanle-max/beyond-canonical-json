@@ -1,0 +1,21 @@
+gate,requirement,evidence_path,result,limitations
+G01,Authoritative v18 digest confirmed,results/P02/MANUSCRIPT_FREEZE_ATTESTATION.json,PASS,verified only against the approved digest
+G02,Manuscript freeze commit verified,git 40376da; git cat-file blob HEAD:tex/v18.tex,PASS,-
+G03,P01 scientific acceptance recorded,EXECUTION_STATUS.yaml (P01 APPROVED_LEVEL_S),PASS,Level S only
+G04,Historical process deviation preserved,results/P01/PROCESS_DEVIATION_REPORT.md,PASS,-
+G05,P01 revision checksum + source packaging,results/P02/P01_CLOSURE_REPORT.md + P01_REVISION_SHA256SUMS,PASS,raw-digest=reconstructed serialization
+G06,Monetary rounding examples correct,NORMATIVE_CONTRACT.R2.md KAT table (2.674999->267),PASS,no execution
+G07,Exact numeric lexical policy,NORMATIVE_CONTRACT.R2.md F2 / FIELD_SEMANTICS.csv,PASS,no execution
+G08,30 legacy numeric inputs reconciled,K_V1_TO_K_V2_IMPACT_REPORT.R2.md,PASS,analyzed not executed
+G09,Timestamp model/output type,NORMATIVE_CONTRACT.R2.md F1 (t=epoch ms),PASS,no execution
+G10,Currency-scale distinction safety,SUPPORTED_CURRENCY_SCALE_REGISTRY.json,PASS,scoped registry
+G11,Unicode policy change classified,NORMATIVE_CONTRACT.R2.md F3 / register D-05,PASS,no execution
+G12,Field semantics + admission precedence,FIELD_SEMANTICS.csv + ERROR_TAXONOMY.yaml,PASS,-
+G13,Boundary vectors complete inputs,P02_BOUNDARY_VECTORS.R2.jsonl (29 units),PASS_DRAFT,not executed; 29 not 40
+G14,Oracle adjudication independent,ORACLE_INDEPENDENCE_PLAN.md + LEGACY_ADJUDICATION_PLAN.md,PASS_PLAN,labels not yet produced
+G15,Complete semantic manifest candidate,semantic_manifest_v2.CANDIDATE.json,PASS,- 
+G16,No digest self-reference,MANIFEST_BINDING_AUDIT.md,PASS,pid_sem_v2 not published
+G17,P03 commitment dependency resolved,COMMITMENT_V3_SPEC.DRAFT.md + construction_manifest_v3.DRAFT.json,PASS_DESIGN,candidate not validated
+G18,Decision-register schema valid,CONTRACT_DECISION_REGISTER.csv (13x16 uniform),PASS,-
+G19,Internal+detached archive checksums,BCJ_V19_*.zip.sha256 + SHA256SUMS,VERIFIED,-
+G20,No unauthorized P03/P04 execution,EXECUTION_STATUS.yaml; results/P03,P04 empty,PASS,-

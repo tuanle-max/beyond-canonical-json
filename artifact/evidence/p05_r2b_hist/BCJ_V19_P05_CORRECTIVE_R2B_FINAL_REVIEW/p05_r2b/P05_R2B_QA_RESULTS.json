@@ -1,0 +1,150 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "name": "malformed_hex",
+      "pass": true,
+      "reason": "MALFORMED"
+    },
+    {
+      "id": 2,
+      "name": "sibling_len",
+      "pass": true,
+      "reason": "MALFORMED"
+    },
+    {
+      "id": 3,
+      "name": "invalid_b64",
+      "pass": true,
+      "reason": "MALFORMED"
+    },
+    {
+      "id": 4,
+      "name": "dup_key",
+      "pass": true,
+      "reason": "rejected"
+    },
+    {
+      "id": 5,
+      "name": "unsupported_construction",
+      "pass": true,
+      "reason": "MALFORMED"
+    },
+    {
+      "id": 6,
+      "name": "leaf_index_range",
+      "pass": true,
+      "reason": "MALFORMED"
+    },
+    {
+      "id": 7,
+      "name": "bool_int",
+      "pass": true,
+      "reason": "MALFORMED"
+    },
+    {
+      "id": 8,
+      "name": "int_out_of_range",
+      "pass": true,
+      "reason": "SCHEMA_INVALID"
+    },
+    {
+      "id": 9,
+      "name": "negative_seq",
+      "pass": true,
+      "reason": "SEQUENCE_INVALID"
+    },
+    {
+      "id": 10,
+      "name": "malformed_ctx",
+      "pass": true,
+      "reason": "INVALID_TRUSTED_CONFIG"
+    },
+    {
+      "id": 11,
+      "name": "missing_state",
+      "pass": true,
+      "reason": "ok"
+    },
+    {
+      "id": 12,
+      "name": "unauthorized_ckpt",
+      "pass": true,
+      "reason": "ok"
+    },
+    {
+      "id": 13,
+      "name": "seq_conflict",
+      "pass": true,
+      "reason": "ok"
+    },
+    {
+      "id": 14,
+      "name": "exact_replay",
+      "pass": true,
+      "reason": "ok"
+    },
+    {
+      "id": 15,
+      "name": "reject_unchanged_state",
+      "pass": true,
+      "reason": "state unchanged on reject"
+    },
+    {
+      "id": 16,
+      "name": "missing_obs",
+      "pass": true,
+      "reason": "1 missing"
+    },
+    {
+      "id": 17,
+      "name": "dup_obs",
+      "pass": true,
+      "reason": "duplicate"
+    },
+    {
+      "id": 18,
+      "name": "wrong_membership",
+      "pass": true,
+      "reason": "unexpected key"
+    },
+    {
+      "id": 19,
+      "name": "modified_lock",
+      "pass": true,
+      "reason": "lock digest changed"
+    },
+    {
+      "id": 20,
+      "name": "resume_identity",
+      "pass": true,
+      "reason": "run mismatch"
+    },
+    {
+      "id": 21,
+      "name": "crash_timeout",
+      "pass": true,
+      "reason": "crash->exc; long->timeout"
+    },
+    {
+      "id": 22,
+      "name": "rejectall_not_rewarded",
+      "pass": true,
+      "reason": "authorized accepted"
+    },
+    {
+      "id": 23,
+      "name": "tamper_regen_checksum",
+      "pass": true,
+      "reason": "LEAF_MISMATCH"
+    },
+    {
+      "id": 24,
+      "name": "answerkey_excluded",
+      "pass": true,
+      "reason": "ctx/env clean"
+    }
+  ],
+  "passed": 24,
+  "total": 24
+}

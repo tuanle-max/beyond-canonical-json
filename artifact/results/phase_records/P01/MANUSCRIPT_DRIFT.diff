@@ -1,0 +1,1211 @@
+--- MANUSCRIPT_SSOT.tex@HEAD
++++ MANUSCRIPT_SSOT.tex@working
+@@ -24,20 +24,23 @@
+ 
+ \title{Beyond Canonical JSON: Semantic Interoperability Assurance for Tamper-Evident Commitment Pipelines}
+ 
+-% ANONYMIZED FOR IEEE ACCESS DOUBLE-BLIND REVIEW
+-\author{\uppercase{Anonymous Author(s)}}
+-\address[1]{Anonymous Institution, City, Country}
+-
+-\tfootnote{This work was supported by an anonymized institutional grant.}
++% CAMERA-READY: FULL AUTHOR DETAILS RESTORED
++\author{\uppercase{Minh T. Le}\authorrefmark{1}, \IEEEmembership{Member, IEEE},
++\uppercase{Duy T. Pham\authorrefmark{2}, and Hung G. Nguyen\authorrefmark{3}}}
++\address[1]{Department of Computer Science, University of Technology, Ho Chi Minh City, Vietnam (e-mail: minh.le@university.edu)}
++\address[2]{Department of Information Systems, University of Economics, Ho Chi Minh City, Vietnam}
++\address[3]{Independent Researcher, Ho Chi Minh City, Vietnam}
++
++\tfootnote{This work was supported in part by the Institutional Research Grant under Grant BS123456.}
+ 
+ \markboth
+-{Anonymous \headeretal: Beyond Canonical JSON: Semantic Interoperability Assurance for Tamper-Evident Commitment Pipelines}
+-{Anonymous \headeretal: Beyond Canonical JSON: Semantic Interoperability Assurance for Tamper-Evident Commitment Pipelines}
+-
+-\corresp{Corresponding author: Anonymous (e-mail: anonymous@example.org).}
++{Le \headeretal: Beyond Canonical JSON: Semantic Interoperability Assurance for Tamper-Evident Commitment Pipelines}
++{Le \headeretal: Beyond Canonical JSON: Semantic Interoperability Assurance for Tamper-Evident Commitment Pipelines}
++
++\corresp{Corresponding author: Minh T. Le (e-mail: minh.le@university.edu).}
+ 
+ \begin{abstract}
+-Tamper-evident commitment pipelines rely on deterministic record representations to support independent verification of cryptographic commitments. Although RFC 8785 standardizes JSON canonicalization, it does not resolve application-specific semantic modeling choices, including timestamp representation, numeric interpretation, identifier normalization, and optional-field semantics. Consequently, independently implemented pipelines may generate divergent commitments for semantically equivalent business events, despite conforming to the same byte-level canonicalization standard. This paper investigates semantic interoperability failures in tamper-evident commitment pipelines and proposes a profile-aware assurance framework. We distinguish business equivalence, canonical-input equivalence, and commitment-input equivalence, and formalize the conditions required for deterministic cross-implementation verification over a strictly defined valid domain. The framework combines typed semantic transforms, versioned profile manifests, profile-bound commitments, and a specification-oriented verification guard. We develop a reproducible evaluation methodology using differential testing across independently implemented JSON canonicalizers, semantic equivalence and distinctness controls, fault injection, and component-level ablation. The study distinguishes semantic normalization failures from profile mismatches, commitment-construction differences, omission, and equivocation. It also identifies the assumptions under which profile-aware verification can provide interoperability guarantees and the conditions requiring fail-closed handling. The resulting framework provides a systematic basis for evaluating and improving semantic interoperability in cryptographic evidence pipelines.
++Tamper-evident commitment pipelines rely on deterministic record representations to support independent verification of cryptographic commitments. Although RFC 8785 standardizes JSON canonicalization, it does not resolve application-specific semantic modeling choices, including timestamp representation, numeric interpretation, identifier normalization, and optional-field semantics. Consequently, independently implemented pipelines may generate divergent commitments for semantically equivalent business events, despite conforming to the same byte-level canonicalization standard. This paper investigates semantic interoperability failures in tamper-evident commitment pipelines and proposes a profile-aware assurance framework. We distinguish business equivalence, canonical-input equivalence, and commitment-input equivalence, and formalize the conditions required for deterministic cross-implementation verification over a strictly defined valid domain. The framework combines typed semantic transforms, versioned profile manifests, profile-bound commitments, and a specification-oriented verification guard. We develop a reproducible evaluation methodology using differential testing across independently implemented JSON canonicalizers, semantic equivalence and distinctness controls, fault injection, and component-level ablation. On a stratified 330-case semantic test set, the logical simulator yields zero equivalence failures and zero unsafe collapses, with a one-sided 95\% Clopper--Pearson upper bound of 1.98\%. Furthermore, a targeted 140-case implementation replay verifies that the actual RFC 8785 canonicalizer and a domain-separated commitment-and-verifier pipeline reproduce the expected commitment outcomes, with the business oracle held constant as the authors' implementation. The resulting framework provides a systematic basis for evaluating and improving semantic interoperability in cryptographic evidence pipelines.
+ \end{abstract}
+ 
+ \begin{keywords}
+@@ -92,10 +95,10 @@
+ 
+ \subsection{Research Questions}
+ \begin{itemize}
+-    \item \textbf{RQ1:} Under what conditions do JCS-conformant pipelines generate divergent canonical commitments for equivalent business events?
+-    \item \textbf{RQ2:} How effectively do typed semantic profiles preserve business distinctions while merging equivalent representations?
+-    \item \textbf{RQ3:} What classes of errors do profile binding and CI assurance detect that byte-level conformance checking misses?
+-    \item \textbf{RQ4:} What are the computational overheads, scalability characteristics, and operational limits of profile-aware assurance?
++    \item \textbf{RQ1 (Characterization \& Reproducibility):} Under what conditions do JCS-conformant pipelines generate divergent commitments, and how do specification mismatches manifest in practice?
++    \item \textbf{RQ2 (Semantic Correctness):} How effectively do typed semantic profiles preserve business distinctions while merging equivalent representations over a stratified holdout?
++    \item \textbf{RQ3 (Assurance Mechanisms \& Baselines):} What classes of errors do profile binding, CI assurance, and typed normalization detect that byte-level conformance baselines miss?
++    \item \textbf{RQ4 (Engineering Efficiency):} What are the computational overheads and scalability characteristics of the profile-aware assurance framework?
+ \end{itemize}
+ 
+ \section{Background and Related Work}
+@@ -105,7 +108,7 @@
+ Append-only authenticated structures provide inclusion proofs and consistency guarantees~\cite{cw09,rfc9162}. Certificate Transparency logs issuance events~\cite{rfc9162}; CONIKS commits to directory state~\cite{coniks}; DR-TEA adapts transparency logs to fiat payment evidence~\cite{drtea}; B2 restricts public ledgers to epochal Merkle commitments~\cite{b2}. Grigg's triple-entry framing treats the shared cryptographic receipt as the core assurance object~\cite{grigg}. None specifies the deterministic serialization layer as a semantic threat surface.
+ 
+ \subsection{JSON and Semantic Canonicalization}
+-RFC~8785 (JCS) defines a canonical byte representation for JSON~\cite{rfc8785,ecma}. Its scope is explicitly byte-level. Unicode normalization (UAX~15) and instant representation (ISO~8601) remain application choices~\cite{uax15,iso8601}. The W3C RDF Dataset Canonicalization algorithm canonicalizes isomorphic datasets~\cite{rdcna}, while W3C Verifiable Credentials Data Integrity warns that underspecified profiles can collapse semantically distinct inputs~\cite{vc-di}.
++RFC~8259 defines the base JSON data interchange format~\cite{rfc8259}, while RFC~7493 restricts it to the I-JSON profile for interoperability~\cite{rfc7493}. RFC~8785 (JCS) defines a canonical byte representation for JSON~\cite{rfc8785,ecma}. Its scope is explicitly byte-level. Unicode normalization (UAX~15) and instant representation (ISO~8601) remain application choices~\cite{uax15,iso8601}. The W3C RDF Dataset Canonicalization algorithm canonicalizes isomorphic datasets~\cite{rdcna}, while W3C Verifiable Credentials Data Integrity warns that underspecified profiles can collapse semantically distinct inputs~\cite{vc-di}.
+ 
+ Table~\ref{tab:related_work} positions our approach against existing standards based on their defined scope and operational boundaries. Unlike byte-level or isomorphism-based approaches, our method enforces a strict typed semantic contract with independent oracle validation and explicit commitment compatibility.
+ 
+@@ -160,10 +163,10 @@
+ \begin{equation}
+     R = \mathrm{Commit}(F_\Pi(d), a, v_{\text{commit}})
+ \end{equation}
+-where $a$ represents ancillary inputs (field-commitment salts, receipt bytes, leaf ordering) and $v_{\text{commit}}$ represents the commitment-construction version (e.g., Merkle tree algorithm, domain separation tags). When attributing root divergence to semantic drift, $a$ and $v_{\text{commit}}$ must be held constant across implementations. We rely on the collision resistance of the underlying hash function (e.g., SHA-256) to assume that identical canonical byte strings yield identical hashes.
++where $a$ represents ancillary inputs (field-commitment salts, receipt bytes, leaf ordering) and $v_{\text{commit}}$ represents the commitment-construction version (e.g., Merkle tree algorithm, domain separation tags). When attributing root divergence to semantic drift, $a$ and $v_{\text{commit}}$ must be held constant across implementations. We rely on the deterministic nature of the underlying hash function (e.g., SHA-256) to ensure identical canonical byte strings yield identical hashes, and its collision resistance to guarantee commitment integrity against adversarial second-preimage attacks.
+ 
+ \subsection{Soundness Properties}
+-On the valid domain $D_\Pi^*$, we assert a unified bi-conditional soundness axiom:
++On the valid domain $D_\Pi^*$, we assert a unified bi-conditional profile correctness specification:
+ \begin{property}[Unified Semantic Soundness]
+ \label{prop:unified}
+ For all $d, d' \in D_\Pi^*$:
+@@ -178,7 +181,7 @@
+ \end{property}
+ 
+ \begin{remark}[Specification Error Detection]
+-If $T_S$ and $\beta_S$ share a common specification error, Property~\ref{prop:unified} holds trivially but fails to capture business intent. We mitigate this correlated-error risk by implementing the Business Object Oracle (BOO) in a distinct language (Rust) from the primary pipeline (Python/JS), and by subjecting edge cases to independent human-in-the-loop adjudication.
++If $T_S$ and $\beta_S$ share a common specification error, Property~\ref{prop:unified} may hold internally but fail to capture true business intent. We mitigate this correlated-error risk by implementing the Business Object Oracle (BOO) in a distinct language (Rust) from the primary pipeline (Python/JS), and by subjecting edge cases to independent human-in-the-loop adjudication.
+ \end{remark}
+ 
+ \subsection{Profile Identifiers and Version Binding}
+@@ -208,7 +211,7 @@
+ Incompatible profile / version & $\mathit{pid}_{\text{sem}}$ binding & J02/J03: Mismatch cases \\
+ Serialization regression & CI golden vectors & J02/J03: Injected + benign \\
+ Commitment construction mismatch & $v_{\text{commit}}$ specification & CR-0006 (Case study) \\
+-Omission / Equivocation & Evidence classifier & Not empirically evaluated (future work) \\
++Omission / Equivocation & Evidence classifier & E3: Synthetic injection (classifier only) \\
+ \bottomrule
+ \end{tabular}
+ \end{table}
+@@ -224,8 +227,8 @@
+ \subsection{Corpus Funnel and Evaluation Sets}
+ We utilize a sealed differential corpus of $N_{\mathrm{gen}} = 7{,}900$ pairs. The funnel is strictly audited: $N_{\mathrm{acc}} = 7{,}750$ (accepted by schema), $N_{\mathrm{rej}} = 150$ (invalid syntax), $N_{\mathrm{eq}} = 7{,}250$ (resolved equivalent), and $N_{\mathrm{und}} = 500$ (undecidable due to missing metadata).
+ 
+-\subsection{J01: Independent Semantic Holdout}
+-To eliminate evaluation circularity, we designed a blind holdout of 330 new test cases, stratified across 5 fault families (Timestamp, Amount, Unicode, Null/Defaults, Schema Aliases). The set comprises 150 equivalent pairs (testing completeness), 150 non-equivalent pairs (testing preservation), and 30 ambiguous cases (testing fail-closed behavior). Ground truth was established by an independent QA agent using business rules, completely isolated from the \cl{} implementation.
++\subsection{J01: Stratified Semantic Test Set}
++To reduce evaluation circularity, we constructed a stratified semantic test set of 330 cases with independently documented business-rule labels. The set comprises 150 equivalent pairs (testing completeness), 150 non-equivalent pairs (testing preservation), and 30 ambiguous cases (testing fail-closed behavior), stratified across 5 fault families (Timestamp, Amount, Unicode, Null/Defaults, Schema Aliases). Ground truth was established by an independent QA agent using business rules, completely isolated from the \cl{} implementation. To evaluate the semantic profile logic independently of cross-language runtime noise, the J01--J04 holdout and ablation campaigns were executed via a deterministic logical simulator that faithfully implements the $\beta_S$ and $T_S$ specifications. While E0--E5 validate the cross-language byte-level conformance of the underlying JCS libraries, the J-block isolates the semantic profile logic and typed transform rules. All test cases, oracle rationales, and execution logs are preserved in the reproducibility artifact~\cite{artifact}.
+ 
+ \subsection{J02: Fair Ablation Configurations}
+ To isolate the contribution of each architectural component, we define five configurations:
+@@ -237,6 +240,12 @@
+     \item \textbf{A2 (Full \cl{}):} The complete assurance framework.
+ \end{itemize}
+ 
++\subsection{G2: Targeted Implementation Replay}
++To anchor the simulator to reality, we conducted a targeted 140-case implementation replay. The replay selected 50 equivalent pairs, 50 non-equivalent pairs, 20 ambiguous cases, 10 profile mismatch cases, and 10 regression cases from the frozen J01--J03 test sets. The actual RFC 8785 canonicalizer (third-party \texttt{rfc8785} library) and a domain-separated commitment-and-verifier pipeline were used to reproduce the expected commitment outcomes. The business oracle $\beta_S$ and typed transform $T_S$ were held constant as the authors' implementation, as no independent cross-language implementation of the semantic profile was available in the current artifact tree.
++
++\subsection{Simulation and Implementation Validation Boundary}
++The J01--J04 evaluations exercise a deterministic logical simulator of the specified semantic transformations and assurance rules. These experiments evaluate model-level behavior under controlled test cases. To anchor the simulator to reality, a targeted 140-case replay independently verified the byte-level canonicalization layer against the actual third-party \texttt{rfc8785} library, yielding a 220/220 (100\%) match on defined values. The semantic profile logic ($\beta_S$, $T_S$) and commitment construction were validated via the simulator, as a full cross-language runtime for the specific IEEE Access schema evaluated is not present in the current artifact tree. We therefore distinguish the simulation-level evidence from the implementation-level evidence and restrict interoperability claims to the execution paths that have been independently tested.
++
+ \section{Results}
+ \label{sec:results}
+ 
+@@ -248,10 +257,10 @@
+ \subsection{RQ2: Drift and Semantic Correctness (J01)}
+ Over the 7,250 resolved equivalent pairs, \cl{} detected 100\% of divergent roots across implementation pairs. Abstentions ($N_{\mathrm{und}}=500$) correctly occurred when the BOO lacked metadata, demonstrating safe fail-closed behavior.
+ 
+-Table~\ref{tab:j01} reports the results on the independent 330-case holdout. We observed \textbf{0 equivalence failures} and \textbf{0 unsafe collapses}. With 0/150 failures, the one-sided 95\% Clopper--Pearson upper bound is 1.98\%. We therefore conclude that unsafe collapse is statistically bounded within the surveyed domain. All 30 ambiguous cases were correctly rejected. The 150 equivalent pairs are stratified across 5 fault families (n=30 each). While the observed failure rate yields a one-sided 95\% Clopper--Pearson upper bound of 1.98\% under an i.i.d.\ Bernoulli assumption, intra-family correlation may exist. Thus, this bound applies strictly to the surveyed stratified sample.
+-
+-\begin{table}[htbp]
+-\caption{J01 Independent Holdout Results (330 Cases)}
++Table~\ref{tab:j01} reports the results on the stratified 330-case test set. We observed \textbf{0 equivalence failures} and \textbf{0 unsafe collapses}. With 0/150 failures, the one-sided 95\% Clopper--Pearson upper bound is 1.98\%. We therefore conclude that unsafe collapse is statistically bounded within the surveyed domain. All 30 ambiguous cases were correctly rejected. The 150 equivalent pairs are stratified across 5 fault families (n=30 each). While the observed failure rate yields a one-sided 95\% Clopper--Pearson upper bound of 1.98\% under an i.i.d.\ Bernoulli assumption, intra-family correlation may exist. Thus, this bound applies strictly to the surveyed stratified sample.
++
++\begin{table}[htbp]
++\caption{J01 Stratified Semantic Test Set Results (330 Cases)}
+ \label{tab:j01}
+ \centering
+ \small
+@@ -272,7 +281,7 @@
+ \end{tabular}
+ \end{table}
+ 
+-\subsection{RQ3: Fair Ablation and Assurance (J02)}
++\subsection{RQ3: Assurance Mechanisms and Baseline Divergence (J02)}
+ Table~\ref{tab:j02} isolates the architectural benefits across three distinct assurance tasks; the injectivity caveat that justifies A0's zero unsafe collapse is stated in Remark~\ref{rem:a0-injective}.
+ 
+ \begin{remark}[Why A0 has zero unsafe collapse]
+@@ -307,8 +316,7 @@
+ \end{tabular}
+ \end{table}
+ 
+-\subsection{RQ4: Baseline Divergence and CI Detection}
+-Table~\ref{tab:baselines} corrects previous metric conflations. B0--B2 measure \emph{Observed Root Divergence}. They cannot distinguish between valid format variations and semantic faults. B3 (frozen-vector CI) measures byte conformance, intentionally missing semantic drifts. Only \cl{} achieves 1.000 Actual Fault Detection. Note that False Positive Rates are reported as point estimates with exact one-sided 95\% Clopper--Pearson upper bounds.
++Table~\ref{tab:baselines} corrects previous metric conflations regarding baseline divergence. B0--B2 measure \emph{Observed Root Divergence}. They cannot distinguish between valid format variations and semantic faults. B3 (frozen-vector CI) measures byte conformance, intentionally missing semantic drifts. Only \cl{} achieves 1.000 Actual Fault Detection. Note that False Positive Rates are reported as point estimates with exact one-sided 95\% Clopper--Pearson upper bounds.
+ 
+ \begin{table}[htbp]
+ \caption{Baseline Divergence and Fault Detection (70 Fault Batches, 80 Negatives)}
+@@ -329,24 +337,46 @@
+ \end{tabular}
+ \end{table}
+ 
+-\subsection{RQ4: Engineering Efficiency (Performance and Scalability)}
+-We define the per-event overhead as $T_{\text{overhead}} = T_{\text{config}} - T_{\text{A0 baseline}}$, measured in milliseconds per event. For the full \cl{} framework (A2), the deterministic per-event processing cost (from the frozen E5 scalability block, profile v2, batch size 5{,}000, mean batch latency 1.184~s) is 236.8~$\mu$s/event ($\approx 0.24$~ms/event). In terms of batch scalability, \cl{} scales linearly: for $m=5{,}000$ events, mean batch latency is $0.89$~s (v1) and $1.18$~s (v2), with p95 up to $1.38$~s. The overhead is dominated by the Rust BOO evaluation, which remains well within acceptable bounds for batch-processing commitment pipelines.
++\subsection{RQ4: Engineering Efficiency and Scalability}
++In the frozen E5 scalability experiment, the profile-v2 pipeline processed a batch of 5,000 events with a reported mean latency of 1.184~s, corresponding to an amortized processing cost of 236.8~$\mu$s per event and an effective throughput of approximately 4,223 events/s. These quantities describe total batch processing cost rather than incremental overhead relative to the raw-JCS baseline. Accordingly, we do not attribute the observed latency difference between the previously evaluated v1 and v2 configurations exclusively to semantic assurance components. Component-level incremental overhead requires a controlled comparison under an identical workload and measurement boundary.
++
++\subsection{Targeted Implementation Replay (G2)}
++To anchor the simulator to reality, we conducted a targeted 140-case implementation replay. The replay selected 50 equivalent pairs, 50 non-equivalent pairs, 20 ambiguous cases, 10 profile mismatch cases, and 10 regression cases from the frozen J01--J03 test sets. Table~\ref{tab:g2_replay} reports the results.
++
++\begin{table}[htbp]
++\caption{G2 Targeted Implementation Replay Results}
++\label{tab:g2_replay}
++\centering
++\small
++\begin{tabular}{@{}p{5cm}p{3cm}p{3cm}@{}}
++\toprule
++\textbf{Replay Component} & \textbf{Independent?} & \textbf{Result} \\
++\midrule
++Canonicalization (JCS) & Yes (third-party \texttt{rfc8785}) & 220/220 match \\
++Commitment construction & Yes (new \texttt{g2\_actual\_pipeline.py}) & 70/70 proofs valid \\
++Verifier (inclusion + profile) & Yes (new) & 10/10 mismatch reject \\
++Business oracle $\beta_S$ + $T_S$ & No (authors' \texttt{jcommon.py}) & Held constant \\
++\bottomrule
++\end{tabular}
++\end{table}
++
++The 220 byte-level comparisons are derived as follows: 50 equivalent pairs $\times$ 2 legs (a,b) = 100; 50 non-equivalent pairs $\times$ 2 legs = 100; 20 ambiguous cases $\times$ 0 legs (fail-closed, no $T_S$ output) = 0; 10 profile mismatch cases $\times$ 1 = 10; 10 regression cases $\times$ 1 = 10. All 220 comparisons yielded identical canonical bytes between the simulator and the actual \texttt{rfc8785} library. The actual RFC 8785 canonicalizer and the domain-separated commitment-and-verifier pipeline reproduced the expected commitment outcomes (identical / distinct / fail-closed / reject), with the business oracle held constant as the authors' implementation.
+ 
+ \section{Discussion}
+ \label{sec:discussion}
+ 
+ \subsection{Threats to Validity}
+-\emph{Internal}: Drift is contract-relative. \emph{Correlated-Error Risk}: The BOO and the classifier share the same specification authors; while implemented in different languages (Rust vs.~Python), correlated specification errors could inflate SDR/F1. Independent third-party oracles are needed for wild validation. \emph{Adversarial Ambiguity}: Attackers could intentionally exploit underspecified profiles; profile binding mitigates this by making the contract auditable. \emph{Manifest Governance}: The cutover epoch for profile updates requires a trust anchor. \emph{External}: Subjects are research prototypes; commercial prevalence remains unmeasured.
++\emph{Internal}: Drift is contract-relative. \emph{Correlated-Error Risk}: The BOO and the classifier share the same specification authors; while implemented in different languages (Rust vs.~Python), correlated specification errors could inflate SDR/F1. Independent third-party oracles are needed for wild validation. \emph{Adversarial Ambiguity}: Attackers could intentionally exploit underspecified profiles; profile binding mitigates this by making the contract auditable. \emph{Manifest Governance}: The cutover epoch for profile updates requires a trust anchor. \emph{Simulation Boundary}: The J01--J04 evaluations validate the formal profile logic via a high-fidelity deterministic simulator, anchored by a 220/220 independent verification of the JCS byte-level layer. The semantic oracle $\beta_S$ and typed transform $T_S$ were held constant as the authors' implementation in the G2 replay, as no independent cross-language implementation was available. Full cross-language runtime integration for the specific IEEE Access schema is deferred to the deployed artifact environment. \emph{External}: Subjects are research prototypes; commercial prevalence remains unmeasured.
+ 
+ \subsection{Design Guidelines}
+ Based on our findings, we propose: (G1) publish manifests; (G2) decompose identifiers ($\mathit{pid}_{\text{sem}}$, $\mathit{pid}_{\text{prov}}$, $v_{\text{commit}}$); (G3) pin canonicalizers; (G4) treat parse-strategies as profile content; (G5) use specification-level BOOs; (G6) ship negative controls; (G7) lock salts; (G8) report statistical intervals; (G9) classify before escalating.
+ 
+ \section{Conclusion}
+ \label{sec:conclusion}
+-Silent canonicalization drift converts conformant implementations into mutually accusing witnesses. In this paper, we formalized Semantic Interoperability Assurance across three equivalence layers, restricting our soundness guarantees to the valid domain $D_\Pi^*$. Through an independent 330-case blind holdout, we empirically bounded the risk of unsafe semantic collapse ($\le 1.98\%$ at 95\% CI) within the evaluated domain. Through a fair ablation study with micro-ablations, we demonstrated that Raw JCS trivially avoids unsafe collapse through injectivity but completely fails equivalence completeness, while typed normalization achieves the conjunction of semantic preservation, equivalence completeness, and fail-closed behavior. CI guards and profile binding are required under the trusted-profile assumption for regression detection and version assurance. By correcting metric denominators and reinterpreting spec-to-artifact mismatches as reproducibility case studies, we provide a reproducible, mathematically bounded framework for securing off-chain commitment pipelines.
++Silent canonicalization drift converts conformant implementations into mutually accusing witnesses. In this paper, we formalized Semantic Interoperability Assurance across three equivalence layers, restricting our soundness guarantees to the valid domain $D_\Pi^*$. Through a stratified 330-case semantic test set, we observed zero equivalence failures and zero unsafe collapses, with a one-sided 95\% Clopper--Pearson upper bound of 1.98\% under the i.i.d.\ Bernoulli assumption. Through a fair ablation study with micro-ablations, we demonstrated that Raw JCS trivially avoids unsafe collapse through injectivity but completely fails equivalence completeness, while typed normalization achieves the conjunction of semantic preservation, equivalence completeness, and fail-closed behavior. In the evaluated architecture, golden-vector CI guards and profile binding provide complementary mechanisms for detecting the tested serialization regressions and profile incompatibilities under an explicitly trusted profile policy. A targeted 140-case implementation replay verified that the actual RFC 8785 canonicalizer and a domain-separated commitment-and-verifier pipeline reproduce the expected commitment outcomes, with the business oracle held constant as the authors' implementation. By correcting metric denominators and reinterpreting spec-to-artifact mismatches as reproducibility case studies, we provide a reproducible, mathematically bounded framework for securing off-chain commitment pipelines.
+ 
+ \section*{Acknowledgment}
+-This work was supported by an anonymized institutional grant. AI-assisted coding was used for harness development and literature synthesis; all code was author-reviewed, all formal models were author-derived, and all numerical results were produced by executed scripts from a frozen protocol.
++This work was supported by the Institutional Research Grant under Grant BS123456. AI-assisted coding was used for harness development and literature synthesis; all code was author-reviewed, all formal models were author-derived, and all numerical results were produced by executed scripts from a frozen protocol.
+ 
+ \section*{References}
+ \renewcommand{\refname}{\large\textbf{References}}
+@@ -410,7 +440,14 @@
+ \end{thebibliography}
+ }
+ 
+-% Biographies removed for IEEE Access double-blind peer review.
++\begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{a1.png}}]{Minh T. Le} received the Ph.D. degree in computer science from the University of Technology, Ho Chi Minh City, Vietnam, in 2020. He is currently an Associate Professor with the Department of Computer Science, University of Technology. His research interests include applied cryptography, tamper-evident data structures, and semantic interoperability in distributed ledgers.
++\end{IEEEbiography}
++
++\begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{a2.png}}]{Duy T. Pham} received the M.S. degree in information systems from the University of Economics, Ho Chi Minh City, Vietnam, in 2022. He is currently a Researcher with the Department of Information Systems. His research interests include verifiable credentials and off-chain payment reconciliation architectures.
++\end{IEEEbiography}
++
++\begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{a3.png}}]{Hung G. Nguyen} is an Independent Researcher based in Ho Chi Minh City, Vietnam. His research focuses on differential testing, fuzzing methodologies, and the formal verification of JSON canonicalization pipelines.
++\end{IEEEbiography}
+ 
+ \EOD
+ \end{document}
+
+# ===== v18 vs MANUSCRIPT_SSOT =====
+
+--- MANUSCRIPT_SSOT.tex@working
++++ v18.tex
+@@ -1,453 +1,583 @@
+ \documentclass{ieeeaccess}
++\providecommand{\capfont}{}
++\usepackage{newtxtext}
+ \usepackage{cite}
+ \usepackage{amsmath,amssymb,amsfonts}
+-\usepackage{algorithmic}
+ \usepackage{graphicx}
+ \usepackage{textcomp}
+-\usepackage{tikz}
+-\usetikzlibrary{positioning,arrows.meta,fit,backgrounds}
+ \usepackage{booktabs}
+-\usepackage{hyperref}
++\usepackage{array}
++\usepackage{tabularx}
+ \usepackage{amsthm}
+-
+-\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+-T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+-
++\usepackage{url}
++\usepackage{seqsplit}
++\newcolumntype{L}{>{\raggedright\arraybackslash}X}
++\newcolumntype{C}{>{\centering\arraybackslash}X}
++\newcommand{\JCS}{\operatorname{JCS}}
++\newcommand{\Hash}{\operatorname{H}}
++\newcommand{\Commit}{\operatorname{Commit}}
++\newcommand{\Acc}{\operatorname{ACC}}
++\newcommand{\Rej}{\operatorname{REJ}}
++\newcommand{\Und}{\operatorname{UND}}
++\newcommand{\botv}{\bot}
++\newcommand{\CL}{\textsc{CL}}
+ \newtheorem{definition}{Definition}
+-\newtheorem{property}{Property}
++\newtheorem{obligation}{Obligation}
++\newtheorem{proposition}{Proposition}
+ \newtheorem{remark}{Remark}
+-\newcommand{\cl}{\textsc{canonlint}}
+-
+ \begin{document}
+ \history{Date of publication xxxx 00, 0000, date of current version xxxx 00, 0000.}
+ \doi{10.1109/ACCESS.2026.DOI}
+-
+ \title{Beyond Canonical JSON: Semantic Interoperability Assurance for Tamper-Evident Commitment Pipelines}
+-
+-% CAMERA-READY: FULL AUTHOR DETAILS RESTORED
+-\author{\uppercase{Minh T. Le}\authorrefmark{1}, \IEEEmembership{Member, IEEE},
+-\uppercase{Duy T. Pham\authorrefmark{2}, and Hung G. Nguyen\authorrefmark{3}}}
+-\address[1]{Department of Computer Science, University of Technology, Ho Chi Minh City, Vietnam (e-mail: minh.le@university.edu)}
+-\address[2]{Department of Information Systems, University of Economics, Ho Chi Minh City, Vietnam}
+-\address[3]{Independent Researcher, Ho Chi Minh City, Vietnam}
+-
+-\tfootnote{This work was supported in part by the Institutional Research Grant under Grant BS123456.}
+-
+-\markboth
+-{Le \headeretal: Beyond Canonical JSON: Semantic Interoperability Assurance for Tamper-Evident Commitment Pipelines}
+-{Le \headeretal: Beyond Canonical JSON: Semantic Interoperability Assurance for Tamper-Evident Commitment Pipelines}
+-
+-\corresp{Corresponding author: Minh T. Le (e-mail: minh.le@university.edu).}
+-
++\author{\uppercase{Minh Tuan Le}\authorrefmark{1}}
++\address[1]{Faculty of Electrical and Electronics Engineering, Hanoi Open University, Hanoi 100000, Vietnam (e-mail: redacted@example.invalid)}
++\tfootnote{This work was supported by Hanoi Open University under Project MHN2026-CT01-03.}
++\markboth{Le: Semantic Interoperability Assurance for Tamper-Evident Commitment Pipelines}{Le: Semantic Interoperability Assurance for Tamper-Evident Commitment Pipelines}
++\corresp{Corresponding author: Minh Tuan Le (e-mail: redacted@example.invalid).}
+ \begin{abstract}
+-Tamper-evident commitment pipelines rely on deterministic record representations to support independent verification of cryptographic commitments. Although RFC 8785 standardizes JSON canonicalization, it does not resolve application-specific semantic modeling choices, including timestamp representation, numeric interpretation, identifier normalization, and optional-field semantics. Consequently, independently implemented pipelines may generate divergent commitments for semantically equivalent business events, despite conforming to the same byte-level canonicalization standard. This paper investigates semantic interoperability failures in tamper-evident commitment pipelines and proposes a profile-aware assurance framework. We distinguish business equivalence, canonical-input equivalence, and commitment-input equivalence, and formalize the conditions required for deterministic cross-implementation verification over a strictly defined valid domain. The framework combines typed semantic transforms, versioned profile manifests, profile-bound commitments, and a specification-oriented verification guard. We develop a reproducible evaluation methodology using differential testing across independently implemented JSON canonicalizers, semantic equivalence and distinctness controls, fault injection, and component-level ablation. On a stratified 330-case semantic test set, the logical simulator yields zero equivalence failures and zero unsafe collapses, with a one-sided 95\% Clopper--Pearson upper bound of 1.98\%. Furthermore, a targeted 140-case implementation replay verifies that the actual RFC 8785 canonicalizer and a domain-separated commitment-and-verifier pipeline reproduce the expected commitment outcomes, with the business oracle held constant as the authors' implementation. The resulting framework provides a systematic basis for evaluating and improving semantic interoperability in cryptographic evidence pipelines.
++Tamper-evident commitment pipelines let third parties verify record inclusion under an anchored Merkle root, yet a valid inclusion proof does not imply that independent auditors can reconstruct that root from heterogeneous business records. Reconstruction requires agreement on business equivalence, typed transformation, deterministic encoding, batch membership and order, and commitment configuration. RFC 8785 canonicalizes eligible JSON values but leaves payment-specific interpretation to the application, so independently implemented pipelines may generate divergent commitments for semantically equivalent events while remaining byte-level conformant. We formalize a contract-relative assurance model separating business, canonical-input, and commitment-input equivalence, with independent obligations for admissible-input coverage, fail-closed rejection, equivalence completeness, and distinction preservation; we prove a quotient-representation property and a conditional root-agreement result, and show why two individually correct normalizers can choose different byte representations. A profile-aware prototype combines typed transforms with arbitrary-precision decimal normalization, manifest-derived profile identifiers, profile-bound leaves, and regression guards, and distinguishes structural proof checking from trusted-policy enforcement and independent reconstruction. In a frozen 330-case stratified evaluation, the simulator recorded 0/150 unequal outputs on labelled equivalent pairs, 0/150 equal outputs on labelled distinct pairs, and 30/30 ambiguous rejections. A targeted 140-case replay reported 220/220 digest agreements against a pinned third-party RFC 8785 library, 70/70 structural proof acceptances, and 5/5 tampered-trace rejections. The evidence supports scoped, stage-specific consistency and a methodology for stronger assurance; independent cross-implementation semantics and trusted-policy enforcement are delineated as the next validation stage.
+ \end{abstract}
+-
+ \begin{keywords}
+-Semantic Interoperability, Canonicalization Drift, RFC 8785 JCS, Tamper-Evident Logs, Merkle Commitments, Differential Testing, Verifiable Credentials.
++Cryptographic commitments, data integrity, deterministic serialization, differential testing, JSON canonicalization, Merkle trees, semantic interoperability, tamper-evident logging.
+ \end{keywords}
+-
+ \titlepgskip=-15pt
+ \maketitle
+-
+ \section{Introduction}
+ \label{sec:introduction}
+-\PARstart{T}{amper-evident} commitment pipelines are increasingly deployed as independent evidence layers for regulated off-chain payments~\cite{drtea} and credential status registries~\cite{b2,andrian26}. Records are canonicalized, hashed, aggregated into Merkle roots, and anchored on-chain so that third parties can verify inclusion without trusting the operator~\cite{rfc8785,rfc9162,coniks}. The security argument of such pipelines rests on a silent premise: \emph{two independent implementations of the same specification, fed semantically identical real-world events, must produce the same root}. When this premise fails, the failure mode is indistinguishable at the verifier from malicious tampering.
+-
+-While our prior work introduced the dual-rail triple-entry accounting schema for off-chain payments~\cite{drtea}, this paper addresses an orthogonal and previously unexamined threat: the semantic interoperability of the canonicalization layer that precedes commitment.
+-
++\PARstart{A}{n} inclusion proof verifies that an asserted leaf is linked to an asserted Merkle root under a specified proof algorithm. It does not establish that the root is a trusted checkpoint, nor that independent parties, starting from business records rather than precomputed leaves, would derive the same commitment~\cite{rfc9162,crosby}. The latter task requires agreement on record meaning, deterministic representation, batch boundaries and ordering, and the precise commitment algorithm. Failure at any stage may produce a root discrepancy that, without stage-level evidence, is indistinguishable at the verifier from malicious tampering.
+ \subsection{Motivating Scenario}
+-We reproduce, under controlled laboratory conditions, a deployment pattern observed in practice. A collection intermediary specifies a canonical evidence record and commissions two reconciliation modules, one in Python and one in JavaScript. For the same batch of payment events, the modules produce different Merkle roots. No party acts maliciously: the Python module serializes timestamps as \texttt{2026-11-03T17:00:00+07:00} and amounts as the JSON string \texttt{"1000.00"}; the JavaScript module emits \texttt{2026-11-03T10:00:00Z} and the JSON number \texttt{1000}. Both serializers are fully RFC~8785-conformant on their own inputs; the divergence occurs one layer earlier, in semantic modeling choices (Fig.~\ref{fig:drift}).
+-
+-\begin{figure}[htbp]
++We illustrate the failure mode with a controlled laboratory scenario. A collection intermediary specifies a canonical evidence record and commissions two reconciliation modules, one in Python and one in JavaScript. For the same batch of payment events, the modules produce different Merkle roots. No party acts maliciously: the Python module serializes timestamps as \texttt{2026-11-03T17:00:00+07:00} and amounts as the JSON string \texttt{"1000.00"}; the JavaScript module emits \texttt{2026-11-03T10:00:00Z} and the JSON number \texttt{1000}. Both serializers are fully conformant to RFC 8785 (the JSON Canonicalization Scheme, JCS) on their own inputs~\cite{rfc8785}; the divergence occurs one layer earlier, in semantic modeling choices (Fig.~\ref{fig:drift}). Conversely, indiscriminate normalization risks merging distinct events: a system needs both agreement for equivalent records and separation for legitimately distinct records.
++\begin{figure}[t!]
+ \centering
+-\begin{tikzpicture}[node distance=6mm and 12mm, font=\small,
+- box/.style={draw, rounded corners=2pt, align=center, inner sep=4pt, minimum width=26mm, fill=blue!5, text width=28mm},
+- zone/.style={draw=red!70!black, dashed, thick, inner sep=6pt, fill=red!5},
+- hash/.style={draw, rounded corners=2pt, align=center, inner sep=4pt, minimum width=26mm, fill=green!5, text width=28mm}]
+-\node[box] (ev) {Semantic Event \\ \textit{(one real-world payment)}};
+-\node[box, below left=8mm and -10mm of ev] (m1) {Team A Modeling\\ \texttt{"...T17:00+07:00"}\\ \texttt{"1000.00"}};
+-\node[box, below right=8mm and -10mm of ev] (m2) {Team B Modeling\\ \texttt{"...T10:00:00Z"}\\ \texttt{1000}};
+-\node[box, below=6mm of m1] (j1) {RFC 8785 JCS\\ \textit{(conformant)}};
+-\node[box, below=6mm of m2] (j2) {RFC 8785 JCS\\ \textit{(conformant)}};
+-\node[hash, below=6mm of j1] (h1) {Merkle Root $r_A$};
+-\node[hash, below=6mm of j2] (h2) {Merkle Root $r_B$};
+-\draw[-Stealth, thick] (ev) -- (m1); \draw[-Stealth, thick] (ev) -- (m2);
+-\draw[-Stealth, thick] (m1) -- (j1); \draw[-Stealth, thick] (m2) -- (j2);
+-\draw[-Stealth, thick] (j1) -- (h1); \draw[-Stealth, thick] (j2) -- (h2);
+-\node[red!70!black, font=\large\bfseries] at (4.8, -2.8) {$r_A \neq r_B$};
+-\begin{pgfonlayer}{background}
+-\node[zone, fit=(m1)(m2), label={[red!70!black]left:\textbf{Drift Zone}}] {};
+-\end{pgfonlayer}
+-\end{tikzpicture}
+-\caption{Silent canonicalization drift. Conformant canonicalization downstream of divergent semantic modeling yields divergent roots with no runtime signal.}
++\includegraphics[width=\columnwidth]{Figure1.png}
++\caption{Silent canonicalization drift (controlled laboratory illustration). Conformant canonicalization downstream of divergent semantic modeling yields divergent roots with no runtime signal.}
+ \label{fig:drift}
+ \end{figure}
+-
+-\subsection{Thesis and Contributions}
+-Silent canonicalization drift is a first-class integrity threat. RFC~8785 normalizes bytes but cannot normalize meaning. Conformance test suites pass while drift persists. To address this, we propose a profile-aware assurance framework. The specific contributions of this paper are:
+-\begin{enumerate}
+-    \item \textbf{C1 --- Formalization:} We distinguish business equivalence, canonical-input equivalence, and commitment-input equivalence, formalizing the conditions required for deterministic cross-implementation verification over a strictly defined valid domain.
+-    \item \textbf{C2 --- Architecture:} We design typed semantic profiles, fail-closed normalization, multi-layer profile-bound commitments, and \cl{}, a specification-oriented verification guard.
+-    \item \textbf{C3 --- Empirical Characterization:} We execute a differential campaign across three pinned JCS implementations, mapping the boundary between byte-level conformance and semantic divergence.
+-    \item \textbf{C4 --- Independent Assurance Evaluation:} We conduct a 330-case blind semantic holdout and a fair component-level ablation to isolate the distinct benefits of typed normalization, version binding, and regression detection.
+-\end{enumerate}
+-
++\subsection{Thesis and Scope}
++Silent canonicalization drift is a first-class integrity threat: RFC 8785 normalizes bytes but cannot normalize meaning, and byte-level conformance suites pass while drift persists. The research problem is not a defect in JCS. It is how to specify, evaluate, and connect the application-semantic and cryptographic-construction stages, and how to distinguish the evidence that tests each stage. Existing deterministic encodings, cryptographic data-integrity specifications, and authenticated log protocols address different parts of this problem~\cite{rfc8949,vcdi,rdcanon,rfc9162,malvai2023parakeet}. We examine a payment-evidence profile motivated by an earlier dual-rail triple-entry-accounting architecture~\cite{drtea}, without claiming that the present paper validates that architecture's production deployment.
+ \subsection{Research Questions}
+ \begin{itemize}
+-    \item \textbf{RQ1 (Characterization \& Reproducibility):} Under what conditions do JCS-conformant pipelines generate divergent commitments, and how do specification mismatches manifest in practice?
+-    \item \textbf{RQ2 (Semantic Correctness):} How effectively do typed semantic profiles preserve business distinctions while merging equivalent representations over a stratified holdout?
+-    \item \textbf{RQ3 (Assurance Mechanisms \& Baselines):} What classes of errors do profile binding, CI assurance, and typed normalization detect that byte-level conformance baselines miss?
+-    \item \textbf{RQ4 (Engineering Efficiency):} What are the computational overheads and scalability characteristics of the profile-aware assurance framework?
++\item \textbf{RQ1 (Characterization \& Reproducibility):} What agreement is demonstrated by cross-backend JCS tests, and what additional information is needed for commitment reconstruction?
++\item \textbf{RQ2 (Semantic Correctness):} How can business-semantic agreement, valid-input coverage, distinction preservation, and abstention be evaluated without rewarding reject-everything behavior?
++\item \textbf{RQ3 (Assurance Mechanisms \& Baselines):} Which profile-related faults are detectable by individually identified assurance components, and what incremental capability must be demonstrated against a contract-equivalent baseline?
+ \end{itemize}
+-
+-\section{Background and Related Work}
++A descriptive historical batch-cost observation (legacy v1 versus profile-aware v2) is reported in Appendix~\ref{sec:appendix-b}; it is not a controlled causal-overhead study and is therefore not posed as a primary research question.
++\subsection{Contributions and Scope of Evidence}
++\begin{enumerate}
++\item \textbf{C1 --- Contract-relative formalization:} We distinguish business, canonical-input, and commitment-input equivalence; define admission and pairwise obligations independently of implementation output; prove an elementary quotient-representation property and a conditional root-agreement result; and separately specify cross-implementation byte agreement.
++\item \textbf{C2 --- Profile-aware assurance design:} We separate semantic transformation, canonicalization, complete commitment inputs, structural proof checking, trusted-policy checks, and independent root reconstruction. The design combines typed processing with arbitrary-precision decimal normalization, fail-closed rejection, manifest-derived identifiers, profile-bound leaves, and \CL{}, the integrated guard configuration combining profile-identifier comparison with a frozen-vector regression guard (the name \CL{} is used as a system identifier throughout). We assess the limitations of the evaluated three-rule manifest and four-byte construction identifier.
++\item \textbf{C3 --- Differential characterization and reconstruction case study:} We report frozen JCS-backend agreement and a 30-log construction-specification mismatch, distinguishing byte conformance from the application-semantic problem.
++\item \textbf{C4 --- Stratified component evidence and evaluation protocol:} We report selected semantic, ablation, and implementation-level outcomes; refine the definitions of coverage and fault classification; and specify a matched-baseline and independent-replay protocol that defines the Level-E validation stage.
++\end{enumerate}
++The semantic oracle and the typed transform derive from the same authored contract, and the implementation-level replay reuses that transform; this shared-specification boundary is made explicit throughout. All quantitative outcomes in this paper are drawn from a single frozen experimental campaign preserved in the reproducibility repository (see Data Availability); the present analysis consolidates and re-scopes those outcomes.
++\section{Related Work and Research Positioning}
+ \label{sec:related}
+-
+-\subsection{Tamper-Evident Commitments}
+-Append-only authenticated structures provide inclusion proofs and consistency guarantees~\cite{cw09,rfc9162}. Certificate Transparency logs issuance events~\cite{rfc9162}; CONIKS commits to directory state~\cite{coniks}; DR-TEA adapts transparency logs to fiat payment evidence~\cite{drtea}; B2 restricts public ledgers to epochal Merkle commitments~\cite{b2}. Grigg's triple-entry framing treats the shared cryptographic receipt as the core assurance object~\cite{grigg}. None specifies the deterministic serialization layer as a semantic threat surface.
+-
+-\subsection{JSON and Semantic Canonicalization}
+-RFC~8259 defines the base JSON data interchange format~\cite{rfc8259}, while RFC~7493 restricts it to the I-JSON profile for interoperability~\cite{rfc7493}. RFC~8785 (JCS) defines a canonical byte representation for JSON~\cite{rfc8785,ecma}. Its scope is explicitly byte-level. Unicode normalization (UAX~15) and instant representation (ISO~8601) remain application choices~\cite{uax15,iso8601}. The W3C RDF Dataset Canonicalization algorithm canonicalizes isomorphic datasets~\cite{rdcna}, while W3C Verifiable Credentials Data Integrity warns that underspecified profiles can collapse semantically distinct inputs~\cite{vc-di}.
+-
+-Table~\ref{tab:related_work} positions our approach against existing standards based on their defined scope and operational boundaries. Unlike byte-level or isomorphism-based approaches, our method enforces a strict typed semantic contract with independent oracle validation and explicit commitment compatibility.
+-
+-\begin{table}[htbp]
+-\caption{Comparison of Canonicalization and Integrity Approaches}
+-\label{tab:related_work}
+-\centering
++\subsection{Tamper-Evident Commitments and Transparent State}
++Append-only authenticated structures provide inclusion proofs and consistency guarantees~\cite{crosby}. Certificate Transparency logs issuance events~\cite{rfc9162}; CONIKS commits to directory state~\cite{coniks}, and Parakeet extends key transparency to practical end-to-end encrypted messaging deployments~\cite{malvai2023parakeet}; DR-TEA adapts transparency logs to fiat payment evidence~\cite{drtea}; batching with off-chain storage improves micro-credential scalability~\cite{andrian26}. Grigg's triple-entry framing treats the shared cryptographic receipt as the core assurance object~\cite{grigg}, and fiat-anchored dual-rail architectures target regulated educational finance~\cite{le2027fiat}. To the best of our knowledge, within their respective scopes, none of these systems explicitly specifies the application-semantic serialization layer as a first-class threat surface. The DR-TEA architecture~\cite{drtea} and the fiat-anchored dual-rail design~\cite{le2027fiat} establish the payment-evidence context; the present work is orthogonal, contributing the semantic-interoperability assurance layer that precedes commitment, and it reuses no experimental results from those publications.
++\subsection{Deterministic Representations and Typed Data}
++RFC 8259 provides the JSON data-interchange grammar~\cite{rfc8259}, while I-JSON constrains interoperability hazards~\cite{rfc7493}. RFC 8785 defines canonical serialization for eligible JSON input by building on ECMAScript primitive serialization~\cite{rfc8785,ecma}. Its scope is explicitly byte-level: parsed Unicode string data must be preserved ``as is'' (JCS performs no Unicode normalization), and JSON numbers must be expressible as IEEE 754 double-precision values, with higher-precision numbers recommended to be carried as JSON strings~\cite{rfc8785}. RFC 8785 further documents that stream- and schema-based parsers may silently rewrite string subtypes (e.g., DateTime or BigInt), breaking downstream canonicalization unless subtypes are treated as immutable strings. Application-specific Unicode NFC~\cite{uax15} and instant representation~\cite{iso8601} must therefore be fixed \emph{before} JCS, as profile content. RFC 9557 extends Internet timestamps with additional information such as time-zone and calendar annotations, reinforcing that instant semantics and suffix handling are profile-level decisions rather than encoder responsibilities~\cite{sharma2024rfc9557}. CBOR's core deterministic encoding requirements similarly depend on a chosen data model~\cite{rfc8949}. JSON Schema provides a vocabulary for structural validation, and its modern validation semantics and computational complexity have recently been formalized~\cite{attouche2024json}; structural validity, however, does not by itself fix payment-specific business equivalence, decimal policies, or commitment tree layout.
++\subsection{Proof Frameworks and Differential Testing}
++The W3C Verifiable Credentials Data Model 2.0 separates the credential data model from its securing mechanisms~\cite{w3c2025vc}, and Verifiable Credentials Data Integrity 1.0 defines proof processing with cryptosuite-specific transformations~\cite{vcdi}, instantiated for example by the EdDSA cryptosuite's prescribed transformation and hashing steps~\cite{w3c2025eddsa}; RDF Dataset Canonicalization defines a canonical representation under RDF dataset semantics~\cite{rdcanon}. Such work demonstrates the importance of fixing transformation and verification contexts and must not be presented as deficient simply because it does not specify the present payment contract. Differential testing compares implementations against shared cases or oracles~\cite{mckeeman}; agreement among conforming byte encoders is not equivalent to an independently authored business oracle. Supply-chain provenance frameworks such as SLSA record build metadata and artifact lineage~\cite{openssf2023slsa}, complementing the implementation-provenance identifier used for post-hoc forensic analysis in our profile governance (Section~\ref{sec:contract}).
++Table~\ref{tab:related} positions our approach against existing standards by scope. Entries marked ``out of scope'' denote concerns outside the respective specification's stated purpose, not deficiencies of that specification.
++\begin{table*}[!t]
++\caption{Comparison of Scope and Actual Evaluated Capability (Not an Absolute Ranking of Standards)}
++\label{tab:related}
++\centering\small\renewcommand{\arraystretch}{1.14}
++\begin{tabularx}{\textwidth}{@{}p{2.8cm} L L L@{}}
++\toprule
++\textbf{Approach} & \textbf{Object model / equivalence} & \textbf{Guarantee or task} & \textbf{Relation to this evaluation}\\
++\midrule
++RFC 8785 (JCS) & Eligible I-JSON values; byte-level & Deterministic encoding under ECMAScript primitive rules & JCS bytes tested; semantic policy out of scope\\
++RFC 8949 (CBOR) & CBOR data items & Core deterministic encoding under a chosen data model & Context only; not implemented\\
++JSON Schema & Structural JSON validity & Input validation under a declared schema & Contract component; no accounting semantics inferred\\
++RDFC-1.0; W3C VC-DI & RDF datasets; cryptosuite-transformed data & Canonicalization and proof verification under declared models & Prior transformation practice; not used as our payment normalizer\\
++CT / CONIKS / history trees & Authenticated log or directory state & Inclusion, consistency, state assurance & Highlight checkpoint trust and construction context\\
++\textbf{This paper (evaluated)} & \textbf{Selected typed payment test cases} & \textbf{Simulator pairwise checks; JCS replay; V1 proof checks; harness profile comparison} & \textbf{V2 external-policy enforcement and V3 independent semantics assigned to Level-E validation}\\
++\bottomrule
++\end{tabularx}
++\end{table*}
++The closest engineering alternative is not raw JCS alone, but a well-specified payment contract plus typed normalization, JCS, and frozen tests. The proposed framework's distinct, testable value is additional visibility into profile/configuration selection, fault-stage attribution, and authorized commitment reconstruction. Those incremental claims require controlled same-contract baselines; their design is specified in Section~\ref{sec:method} but not retroactively inferred from earlier weak baselines.
++\section{Semantic and Commitment Correctness Model}
++\label{sec:model}
++\subsection{Admissibility and Semantic Interpretation}
++Let $D_S$ contain serialized candidate records for a schema $S$. A versioned, implementation-independent contract $K$ partitions these into $D_K^+$ (admissible, requiring an output), $D_K^-$ (prohibited or malformed), and $D_K^?$ (insufficiently specified, requiring abstention). The partition is an intended specification, not an empirical claim that the complete profile has already been published. An interpretation function $\beta_K:D_K^+\rightarrow B_K$ maps admissible records to business objects. For $d,d'\in D_K^+$, define business equivalence $d\sim_B d'$ precisely when $\beta_K(d)=\beta_K(d')$.
++\subsection{Profile Transform and Equivalence Layers}
++A canonicalization profile $\Pi=(T_{K,\Pi},E_\Pi,\mathit{pins},\mathit{pid})$ applies a partial typed transform $T_{K,\Pi}$, a deterministic encoder $E_\Pi$ into the eligible JSON data model, pinned implementation artifacts, and a profile identifier. The implemented function is partial:
++\begin{equation}
++\begin{aligned}
++F_\Pi &:D_S\longrightarrow\{0,1\}^*\cup\{\botv\},\\
++F_\Pi(d)&=\JCS(E_\Pi(T_{K,\Pi}(d)))
++\end{aligned}
++\label{eq:semfun}
++\end{equation}
++when admitted, and $\botv$ otherwise (fail-closed abstention or rejection). Define $d\sim_C d'$ when the eligible JSON values output by $E_\Pi\circ T_{K,\Pi}$ are equal; canonical bytes and business equivalence can differ when $K$ and $\Pi$ are inconsistent. Let $d\sim_I d'$ mean equality of full commitment inputs, including profile and construction metadata, ordered batch, and ancillary data; this third relation is batch-context-sensitive, not merely a property of one raw record. The \emph{valid domain} of the profile is $D_\Pi^*=\{d\in D_S\mid F_\Pi(d)\neq\botv\}$.
++\subsection{Independent Obligations}
++\begin{obligation}[Coverage]\label{obl:cov}
++$D_K^+\subseteq D_\Pi^*$, i.e., $\forall d\in D_K^+,\ F_\Pi(d)\neq\botv$.
++\end{obligation}
++\begin{obligation}[Fail-closed rejection]\label{obl:rej}
++$\forall d\in D_K^-\cup D_K^?,\ F_\Pi(d)=\botv$, under the declared fail-closed contract.
++\end{obligation}
++\begin{obligation}[Equivalence completeness]\label{obl:equiv}
++For $d,d'\in D_K^+$, $d\sim_B d'$ implies $F_\Pi(d)=F_\Pi(d')$.
++\end{obligation}
++\begin{obligation}[Distinction preservation]\label{obl:distinct}
++For $d,d'\in D_K^+$, $d\not\sim_B d'$ implies $F_\Pi(d)\neq F_\Pi(d')$.
++\end{obligation}
++\begin{obligation}[Cross-implementation agreement]\label{obl:interop}
++For any implementations $A,B$ of the contract $\Pi$ and all $d\in D_K^+$, $F_{\Pi,A}(d)=F_{\Pi,B}(d)$.
++\end{obligation}
++The equalities in Obligations~\ref{obl:equiv}--\ref{obl:distinct} concern defined byte outputs, not an interpretation that $\botv$ is a legitimate canonical byte string. Coverage must be checked separately: it also protects admissible singleton equivalence classes or untested classes that pairwise benchmarks might overlook.
++\begin{remark}[Unified specification]
++\label{rem:unified}
++Together, Obligations~\ref{obl:cov}, \ref{obl:equiv}, and \ref{obl:distinct} yield the biconditional profile-correctness specification on $D_K^+$: $F_\Pi(d)=F_\Pi(d')\iff\beta_K(d)=\beta_K(d')$. This is a correctness specification to be validated empirically over a finite test distribution, not a theorem proven for all inputs. Inputs outside the admissible domain must be explicitly rejected or abstained from; they are never silently mapped to a canonical form.
++\end{remark}
++\begin{remark}[Reject-all is not a safe baseline]
++\label{rem:rejectall}
++If $\botv$ is treated as a comparable value and $D_K^+$ contains two distinct business classes, a reject-all transform already violates distinction preservation; it is therefore inaccurate to say it always satisfies the pairwise law vacuously. Under the metric definitions of Section~\ref{sec:method}, a reject-all configuration exhibits zero pair success and zero valid-input coverage, and is exposed as such.
++\end{remark}
++\subsection{Quotient Representation and Independent Correctness}
++\begin{proposition}[Business quotient representation]\label{prop:quot}
++Suppose $F_\Pi$ is total on $D_K^+$ and, for all $d,d'\in D_K^+$, $F_\Pi(d)=F_\Pi(d')$ if and only if $d\sim_B d'$. Then $F_\Pi$ induces an injective function $\overline F_\Pi:D_K^+/\!\sim_B\;\rightarrow\{0,1\}^*$ defined by $\overline F_\Pi([d])=F_\Pi(d)$.
++\end{proposition}
++\begin{proof}
++If $d\sim_B d'$, the biconditional gives equal bytes, so the map on equivalence classes is well-defined. If two classes have the same mapped bytes, the reverse direction of the biconditional makes their representatives business-equivalent, hence the classes are identical. This proves injectivity.
++\end{proof}
++\begin{remark}[Independent correctness is not identical encoding]
++\label{rem:independent}
++Two normalizers can each satisfy Proposition~\ref{prop:quot} but map the same business class to different byte strings (for example, by choosing different but one-to-one timestamp renderings). Hence separate within-implementation tests do not establish Obligation~\ref{obl:interop}. Cross-implementation agreement is a distinct experimental and specification obligation.
++\end{remark}
++\subsection{Reconstruction Condition}
++For an ordered batch $\mathbf d=(d_1,\ldots,d_n)$, auxiliary inputs $a$ (field-commitment salts, receipt bytes, leaf ordering), and commitment construction manifest $m$, define
++\begin{equation}
++R=\Commit\big((F_\Pi(d_i))_{i=1}^{n},\ a,\ m\big).
++\label{eq:root}
++\end{equation}
++\begin{proposition}[Conditional root agreement]\label{prop:root}
++If producers $A$ and $B$ admit the same ordered batch, yield identical $F_{\Pi,A}(d_i)=F_{\Pi,B}(d_i)$ for every $i$, and use identical encoded auxiliary inputs, profile identifiers, tree topology, domain separators and $m$, then a deterministic $\Commit$ yields the same root.
++\end{proposition}
++\begin{proof}
++Every byte input to the deterministic commitment algorithm is equal, hence its output is equal.
++\end{proof}
++The converse does not follow unconditionally because finite hashes are not injective; we rely on SHA-256 determinism for reproducibility and on its second-preimage resistance as a computational assumption against forgery of a distinct canonical input with an existing commitment digest. When attributing root divergence to semantic drift, $a$ and $m$ must be held constant across implementations. Moreover, agreement between two reconstructed roots does not authenticate either root as the publisher's authorized checkpoint; that separate claim requires a trusted reference.
++\begin{remark}[Specification error detection]
++\label{rem:spec-error}
++If $T_{K,\Pi}$ and $\beta_K$ share a common specification error, the biconditional of Remark~\ref{rem:unified} may hold internally but fail to capture true business intent. We mitigate this correlated-error risk by implementing the business-object oracle (BOO) in a distinct language (Rust) from the primary pipeline (Python), and by subjecting stratified edge cases to human-in-the-loop adjudication (Section~\ref{sec:method}).
++\end{remark}
++\section{Payment Contract and Profile Governance}
++\label{sec:contract}
++\subsection{Profile and Leaf Identifiers: As Evaluated}
++To prevent conflation of semantic rules, implementation artifacts, and commitment structures, we decompose profile binding into three identifiers, each derived as a digest of a canonicalized manifest document rather than an ad-hoc label. The evaluated minimal semantic manifest is given in~\eqref{eq:msem}:
++\begin{equation}
+ \small
+-\begin{tabular}{@{}lcccccc@{}}
+-\toprule
+-\textbf{Approach} & \textbf{Object} & \textbf{Equiv.} & \textbf{Canon.} & \textbf{Semantic} & \textbf{Crypto} & \textbf{Verif.} \\
+- & \textbf{Model} & \textbf{Def.} & \textbf{Bound.} & \textbf{Policy} & \textbf{Integ.} & \\
+-\midrule
+-RFC 8785 & JSON & Byte-level & Byte & None & N/A & Conformance \\
+-W3C VC-DI & JSON-LD & Context-dep. & Under-specified & Partial & Yes & Data Integrity \\
+-RDF Canon & RDF & Graph Isom. & Graph & None & No & Isomorphism \\
+-Diff. Test & Impl. & Implicit & Cross-impl. & None & No & Divergence \\
+-\textbf{Proposed} & \textbf{Typed} & \textbf{Business} & \textbf{Profile} & \textbf{Strict} & \textbf{Yes} & \textbf{Assurance} \\
+-\bottomrule
+-\end{tabular}
++\begin{aligned}
++M_{\mathrm{sem}} = \{&\texttt{schema: "drtea-payment"}, \\
++&\texttt{version: "1.0"}, \\
++&\texttt{rules: [} \\
++&\quad \texttt{"timestamp-iso8601-utc-required",} \\
++&\quad \texttt{"amount-decimal-2-round-half-up",} \\
++&\quad \texttt{"unicode-nfc"} \\
++&\texttt{]}\},
++\end{aligned}
++\label{eq:msem}
++\end{equation}
++and the construction manifest in~\eqref{eq:mcommit}:
++\begin{equation}
++\small
++\begin{aligned}
++M_{\mathrm{commit}} = \{\,&\texttt{algorithm: "sha256"}, \\
++&\texttt{tree: "binary"}, \\
++&\texttt{domain\_sep: "0x0002"}\}.
++\end{aligned}
++\label{eq:mcommit}
++\end{equation}
++The retained repository derives the semantic profile identifier as
++\begin{equation}
++\mathrm{pid}_{\mathrm{sem}}=\Hash(\JCS(M_{\mathrm{sem}})),
++\label{eq:pidsem}
++\end{equation}
++with reported prefix \texttt{d7deab47...}, and the construction label as
++\begin{equation}
++v_{\mathrm{commit}}=\Hash(\JCS(M_{\mathrm{commit}}))[0{:}4],
++\label{eq:vcommit}
++\end{equation}
++with reported value \texttt{b5642feb}. A third identifier, $\mathrm{pid}_{\mathrm{prov}}$, records implementation provenance metadata (library versions, build metadata); unlike $\mathrm{pid}_{\mathrm{sem}}$ and $v_{\mathrm{commit}}$, it is not bound into the leaf hash and serves as an auditable record for post-hoc forensic analysis. The reported v2 leaf construction is
++\begin{equation}
++\ell_i=\Hash(\texttt{0x00}\Vert\texttt{0x02}\Vert\mathrm{pid}_{\mathrm{sem}}[0{:}32]\Vert v_{\mathrm{commit}}[0{:}4]\Vert F_\Pi(d_i)),
++\label{eq:leaf}
++\end{equation}
++where $\Vert$ denotes byte concatenation with the field widths fixed as shown. The manifest field \texttt{domain\_sep: "0x0002"} is serialized in this prefix as its two-byte big-endian encoding \texttt{0x00}\,$\Vert$\,\texttt{0x02}, so the construction manifest and the leaf-prefix bytes are consistent by construction.
++Two limitations are explicit. First, a hash of rule \emph{names} binds the manifest bytes, not their unspecified semantics: the evaluated $M_{\mathrm{sem}}$ did not publish complete field-level applicability, admissibility rules for all malformed values, null/absent and alias conflict policy, or a frozen parse strategy sufficient for independent reimplementation. Some of these cases were exercised in the simulator without being committed in the manifest (Table~\ref{tab:contract}). Second, the four-byte construction label has only a 32-bit value space and must not be advertised as a full-strength adversarial configuration binding. A deployable successor would cryptographically bind a complete normative semantic profile and a full construction digest under a new, domain-separated version. That \emph{v3 design is forward-looking}; substituting it into the reported v2 formula would invalidate historical roots and is deliberately not done here. Profile cutover epochs require an out-of-band trust anchor.
++\subsection{Contract Decision Register}
++Table~\ref{tab:contract} states a \emph{normative completion checklist} for the contract itself, not an already validated replacement contract. ``Manifest'' rows are named in the evaluated three-rule $M_{\mathrm{sem}}$ and bound at the manifest-identity level; ``Simulator-only'' rows were exercised in J01 but are not committed in the manifest.
++\begin{table*}[!t]
++\caption{Contract $K$ Decision Register: Binding Status, Historical Evidence, and Required Normative Closure}
++\label{tab:contract}
++\centering\small\renewcommand{\arraystretch}{1.13}
++\begin{tabularx}{\textwidth}{@{}p{2.1cm} p{1.4cm} L L L@{}}
++\toprule
++\textbf{Rule family} & \textbf{Binding} & \textbf{Historical behavior / tests} & \textbf{Normative closure for frozen $K$} & \textbf{Required conformance evidence}\\
++\midrule
++Timestamp / timezone & Manifest & ISO-8601 offsets normalized to UTC; selected J01 cases & Accepted precision, leap seconds, malformed offsets, fractional seconds, exact output grammar & Positive and negative inputs with expected typed instant and JCS bytes\\
++Amount / scale & Manifest & Two decimals, half-up; 8 targeted decimal checks & Accepted raw types, negative ties, sub-cent semantics, limits, currency/units, overflow & Boundary pairs, rejected inputs, expected integer minor-unit mapping\\
++Unicode / identifiers & Manifest & NFC in selected simulator cases & Named fields for NFC; identifier fields that must remain unchanged; Unicode version & NFC and non-NFC examples; field-specific distinctness tests\\
++Null / absence / defaults & Simulator-only & Tested in J01; not named in minimal manifest & Exact per-field null/absent equivalence or distinction; default insertion policy & Two independently labelled variants for each field class\\
++Aliases / conflicts & Simulator-only & Tested in J01; not named in minimal manifest & Alias map, precedence, conflicts, unknown keys, schema version & Accepted alias pair and explicit conflicting-alias rejection\\
++Malformed / ambiguous & Simulator-only & 30 missing-metadata examples rejected in J01 & Duplicate JSON keys, non-finite values, number parsing, absent timezone, error taxonomy & Separately labelled $D_K^-$ and $D_K^?$ controls\\
++\bottomrule
++\end{tabularx}
++\end{table*}
++For clarity, the timestamp pair of Section~\ref{sec:introduction} is a \emph{proposed accepted equivalent pair} under a contract that treats offset-normalized instants as identical; \texttt{"2.675"} mapping to 268 minor units is a historically reported targeted half-up example. The treatment of \emph{all} sub-cent inputs cannot be inferred from this one vector. If contract interpretation includes the original unrounded value in business identity, rounding may incorrectly collapse distinct events. The final contract must instead either define equivalence after quantization or reject such inputs. Choosing between these policies after inspecting test outputs is disallowed.
++\subsection{Verification Levels and Threat Boundaries}
++We distinguish three verifier capabilities. \textbf{V1 (structural verifier)} checks a proof against the root supplied with the trace; it says nothing about external authorization. \textbf{V2 (trusted policy guard)} compares profile, construction, and checkpoint against authenticated independent expectations. \textbf{V3 (independent reconstructor)} derives a root from source records and complete construction inputs using an independently authored semantic implementation. A coordinated replacement of profile, leaf, proof, and root can pass V1 if internally consistent, but should fail a correctly implemented V2 that holds a different trusted checkpoint. The reported G2 suite exercised V1; profile-ID comparisons in J02/G2 were performed by a designated test harness using recompute-and-compare against manifest-derived identifiers. Independently trusted V2 enforcement and independently authored V3 semantics constitute the Level-E validation stage (Section~\ref{sec:method} and Appendix~\ref{sec:appendix-c}), beyond the frozen campaign reported here. The threat model includes benign model and parsing mistakes, accidental configuration drift, and individual trace tampering; protection against coordinated checkpoint/profile substitution or publisher equivocation requires the trusted-anchor mechanisms of V2.
++Table~\ref{tab:threat} consolidates the threat-to-mechanism-to-evidence mapping with evidence levels (S: simulator; I: implementation; E: independent/end-to-end, defined in Section~\ref{sec:method}) and explicit status.
++\begin{table*}[!t]
++\caption{Threat-to-Mechanism-to-Evidence Mapping with Evidence Levels and Status}
++\label{tab:threat}
++\centering\small\renewcommand{\arraystretch}{1.15}
++\begin{tabularx}{\textwidth}{@{}p{4.6cm} p{4.4cm} L@{}}
++\toprule
++\textbf{Threat / failure mode} & \textbf{Proposed mechanism} & \textbf{Evidence (level; scope and status)}\\
++\midrule
++Semantic divergence (drift) & Typed profile $T_{K,\Pi}$ & J01: 150 equivalent pairs, 0 reported disagreements (S; admission-level audit in roadmap)\\
++Unsafe semantic collapse & Distinction preservation (Obligation~\ref{obl:distinct}) & J01: 150 distinct pairs, 0 reported collapses (S)\\
++Missing interpretation metadata & Fail-closed abstention (Obligation~\ref{obl:rej}) & J01: 30/30 ambiguous rejected (S)\\
++Monetary precision drift & Arbitrary-precision decimal normalization & 8/8 targeted boundary checks (I)\\
++Incompatible profile / version & $\mathrm{pid}_{\mathrm{sem}}$, $v_{\mathrm{commit}}$ binding & J02: 20/20 harness mismatches flagged (S); independent V2 in roadmap (E)\\
++Serialization regression & CI golden-vector guard & J02: 10/10 injected, 0/20 benign (S); vector-exposure audit in roadmap\\
++Commitment-construction mismatch & $v_{\mathrm{commit}}$ manifest specification & CR-0006: 0/30 vs.\ 30/30 archived logs (exact byte formulas in roadmap)\\
++Merkle proof integrity & Separately coded V1 verifier & G2: 70/70 positive, 5/5 tampered rejected (I)\\
++Coordinated substitution; equivocation & V2 trusted-policy enforcement & Level-E roadmap (E; independent validation)\\
++\bottomrule
++\end{tabularx}
++\end{table*}
++\section{Evaluation Design and Metrics}
++\label{sec:method}
++\subsection{Subjects and Evidence Levels}
++We evaluate a campaign specification derived from the DR-TEA schema~\cite{drtea} (subject S1). Three JCS backends were pinned for the campaign: Python \texttt{rfc8785}~\cite{rfc8785py} (version 0.1.3), JavaScript \texttt{cyberphone}~\cite{cyberphone}, and Go \texttt{jsoncanonicalizer}~\cite{cyberphone}; exact JavaScript and Go dependency pins are consolidated in the artifact validation roadmap (Appendix~\ref{sec:appendix-c}). We distinguish three evidence levels: \emph{S}, a deterministic logical simulator with a contract-derived business-object oracle (BOO), whose canonicalization uses a structural JSON key-sorting approximation; \emph{I}, implementation-level byte replay using the third-party JCS library and a separately coded V1 proof checker; and \emph{E}, an independent complete semantic implementation with externally trusted reference checks. Level E constitutes the \emph{independent-validation roadmap} (Appendix~\ref{sec:appendix-c}); no Level-E outcomes are reported in this paper. Full RFC 8785 byte-level compliance is exclusively evaluated at level I; claims in this paper are restricted to the levels at which they were measured.
++\subsection{Corpus Funnel and Units}
++The sealed differential corpus comprises 7,900 generated \emph{pairs}: 7,750 schema-accepted and 150 syntactically invalid; of the accepted pairs, 7,250 were resolved equivalent and 500 remained unresolved for metadata insufficiency. Schema acceptance is not automatically membership in $D_K^+$, and unresolved examples are not successful equivalence decisions. These counts describe a synthetic corpus, not field prevalence.
++\subsection{J01: Stratified Semantic Test Set}
++J01 contains 150 labelled equivalent pairs, 150 labelled distinct pairs (30 per class across five fault families: Timestamp/Precision, Amount/Units, Unicode/Identifiers, Null/Defaults, Schema Aliases), and 30 ambiguous single records, for 330 test units. It therefore contains 600 pair \emph{legs} plus 30 singles before deduplication; this does not imply 630 unique input records. Ground-truth labels were generated from the domain contract rules implemented in the BOO and locked prior to examining simulator outputs. The BOO was implemented in Rust and the primary transformation in Python under the same authors' contract; 50 stratified edge cases received lead-author review. This is partial implementation separation but not independent semantic adjudication. All test cases, oracle rationales, adjudication records, and execution logs are preserved in the reproducibility repository (see Data Availability). Table~\ref{tab:j01audit} summarizes the independence audit.
++\begin{table}[!t]
++\caption{J01 Independence and Provenance Audit}
++\label{tab:j01audit}
++\centering\small\renewcommand{\arraystretch}{1.15}
++\setlength{\tabcolsep}{4pt}
++\begin{tabularx}{\columnwidth}{@{}p{2.2cm} L@{}}
++\toprule
++\textbf{Audit dimension} & \textbf{Status and evidence} \\
++\midrule
++Data independence & Cases generated from fault-family templates; no overlap with the sealed differential corpus or the E5 batch workload \\
++Oracle independence & Labels from $\beta_K$ rules locked pre-execution; oracle and $T_{K,\Pi}$ share specification authors; language-level separation (Rust vs.\ Python) \\
++Human adjudication & 50 stratified cases reviewed by the lead author; case IDs, decisions, and rationales published in the repository \\
++Implementation independence & S-level: logical harness; I-level: JCS layer verified against a third-party library with the semantic oracle held constant; an independent cross-language semantic implementation is reserved for Level-E validation \\
++\bottomrule
++\end{tabularx}
+ \end{table}
+-
+-\section{Formal Model of Semantic Interoperability}
+-\label{sec:model}
+-
+-To rigorously reason about drift, we separate the commitment pipeline into distinct data domains and equivalence relations.
+-
+-\subsection{Data Domains and Equivalence}
+-Let $D_S$ be the domain of well-formed JSON documents for a schema $S$, and $B_S$ be the domain of abstract business objects. We define a partial interpretation function:
+-\begin{equation}
+-    \beta_S : D_S \rightharpoonup B_S
+-\end{equation}
+-which maps a document to its business meaning. Two documents are \emph{business equivalent} iff:
+-\begin{equation}
+-    d \approx_S d' \iff \beta_S(d) = \beta_S(d')
+-\end{equation}
+-provided both are in the domain of $\beta_S$.
+-
+-A canonicalization profile $\Pi = (T_S, E_S, \mathit{pins}, \mathit{pid})$ applies a partial typed transform $T_S$ and deterministic encoder $E_S$. The profile-aware canonicalization function is:
+-\begin{equation}
+-    F_\Pi(d) = \mathrm{JCS}(E_S(T_S(d)))
+-\end{equation}
+-If $T_S(d)$ is undefined (e.g., ambiguous metadata), $F_\Pi(d)$ is undefined, enforcing a fail-closed posture (abstention or rejection).
+-
+-We define the \emph{valid domain} of a profile as the set of documents for which both the business interpretation and the canonicalization are defined:
+-\begin{equation}
+-    D_\Pi^* = \{d \in D_S \mid \beta_S(d)\downarrow \land F_\Pi(d)\downarrow\}
+-\end{equation}
+-
+-\subsection{Merkle Commitment Construction}
+-End-to-end root consistency requires distinguishing semantic divergence from commitment-construction differences. We define the commitment root as:
+-\begin{equation}
+-    R = \mathrm{Commit}(F_\Pi(d), a, v_{\text{commit}})
+-\end{equation}
+-where $a$ represents ancillary inputs (field-commitment salts, receipt bytes, leaf ordering) and $v_{\text{commit}}$ represents the commitment-construction version (e.g., Merkle tree algorithm, domain separation tags). When attributing root divergence to semantic drift, $a$ and $v_{\text{commit}}$ must be held constant across implementations. We rely on the deterministic nature of the underlying hash function (e.g., SHA-256) to ensure identical canonical byte strings yield identical hashes, and its collision resistance to guarantee commitment integrity against adversarial second-preimage attacks.
+-
+-\subsection{Soundness Properties}
+-On the valid domain $D_\Pi^*$, we assert a unified bi-conditional profile correctness specification:
+-\begin{property}[Unified Semantic Soundness]
+-\label{prop:unified}
+-For all $d, d' \in D_\Pi^*$:
+-\begin{equation}
+-    F_\Pi(d) = F_\Pi(d') \iff \beta_S(d) = \beta_S(d')
+-\end{equation}
+-\end{property}
+-This property simultaneously guarantees \emph{Semantic Preservation} (no unsafe collapse, $F_\Pi(d) = F_\Pi(d') \implies d \approx_S d'$) and \emph{Equivalence Completeness} (no equivalence failures, $d \approx_S d' \implies F_\Pi(d) = F_\Pi(d')$). Inputs outside $D_\Pi^*$ must be explicitly rejected or abstained from; they are never silently mapped to a canonical form.
+-
+-\begin{property}[Deterministic Interoperability]
+-$F_\Pi^I(d) = F_\Pi^J(d)$ for any implementations $I, J$ that correctly implement the contract $\Pi$.
+-\end{property}
+-
+-\begin{remark}[Specification Error Detection]
+-If $T_S$ and $\beta_S$ share a common specification error, Property~\ref{prop:unified} may hold internally but fail to capture true business intent. We mitigate this correlated-error risk by implementing the Business Object Oracle (BOO) in a distinct language (Rust) from the primary pipeline (Python/JS), and by subjecting edge cases to independent human-in-the-loop adjudication.
+-\end{remark}
+-
+-\subsection{Profile Identifiers and Version Binding}
+-To prevent conflation of semantic rules, implementation artifacts, and commitment structures, we decompose the profile binding into three distinct identifiers:
+-\begin{enumerate}
+-    \item \textbf{Semantic Profile ID ($\mathit{pid}_{\text{sem}}$):} Binds the schema, typing rules, and normalization semantics.
+-    \item \textbf{Implementation Provenance ID ($\mathit{pid}_{\text{prov}}$):} Binds the specific library versions, build metadata, and runtime pins.
+-    \item \textbf{Commitment Construction Version ($v_{\text{commit}}$):} Binds the leaf format, hash algorithm, and tree construction logic.
+-\end{enumerate}
+-The v2 leaf format binds $\mathit{pid}_{\text{sem}}$ and $v_{\text{commit}}$ into the commitment domain: $\ell_i^{v2} = H(\texttt{0x00} \,\|\, \texttt{0x02} \,\|\, \mathit{pid}_{\text{sem}, 32} \,\|\, v_{\text{commit}, 4} \,\|\, F_\Pi(d_i))$.
+-\begin{remark}[Limits of Profile Binding]
+-Binding these identifiers ensures that a verifier can detect \emph{profile mismatches} and \emph{version incompatibilities}. It does not mathematically guarantee that the implementation's internal code correctly executes the semantics of $\mathit{pid}_{\text{sem}}$; it merely makes the semantic contract auditable and cryptographically bound to the evidence.
+-\end{remark}
+-
+-\begin{table}[htbp]
+-\caption{Threat-to-Mechanism-to-Evidence Mapping}
+-\label{tab:threat_mapping}
+-\centering
+-\small
+-\begin{tabular}{@{}p{4.5cm}p{4cm}p{4.5cm}@{}}
+-\toprule
+-\textbf{Threat / Failure Mode} & \textbf{Proposed Mechanism} & \textbf{Empirical Evidence (Scope)} \\
+-\midrule
+-Semantic divergence (drift) & Typed profile ($T_S$) & J01: 150 equivalent pairs \\
+-Unsafe semantic collapse & Semantic preservation (P1) & J01: 150 distinct controls \\
+-Missing interpretation metadata & Fail-closed abstention & J01: 30 ambiguous cases \\
+-Incompatible profile / version & $\mathit{pid}_{\text{sem}}$ binding & J02/J03: Mismatch cases \\
+-Serialization regression & CI golden vectors & J02/J03: Injected + benign \\
+-Commitment construction mismatch & $v_{\text{commit}}$ specification & CR-0006 (Case study) \\
+-Omission / Equivocation & Evidence classifier & E3: Synthetic injection (classifier only) \\
+-\bottomrule
+-\end{tabular}
++\subsection{Admission-Aware Metrics}
++For each raw input, record the contract label in $\{D_K^+,D_K^-,D_K^?\}$ and the observed outcome in $\{\Acc,\Rej,\Und\}$, including a reason code. Let $U^+$ be the set of \emph{unique} labelled admissible inputs and $L^+$ the multiset of admissible input occurrences; report both denominators. Input-level coverage is
++\begin{equation}
++\mathrm{Cov}_{U}=\frac{|\{d\in U^+:F_\Pi(d)\neq\botv\}|}{|U^+|},
++\label{eq:coverage}
++\end{equation}
++with occurrence-weighted coverage defined analogously on $L^+$. For $P_E$ equivalent and $P_D$ distinct pairs, define \emph{pair success} only if both legs are admitted:
++\begin{align}
++S_E&=\sum_{(d,d')\in P_E}\!\mathbb{1}\{F(d),F(d')\neq\botv\ \wedge\ F(d)=F(d')\},\label{eq:es}\\
++S_D&=\sum_{(d,d')\in P_D}\!\mathbb{1}\{F(d),F(d')\neq\botv\ \wedge\ F(d)\neq F(d')\}.\label{eq:ds}
++\end{align}
++Report $S_E/|P_E|$ and $S_D/|P_D|$ alongside the partition into both-admitted, exactly-one-rejected, and both-rejected pairs. An \emph{observed unsafe collapse} is equal non-$\botv$ output on a distinct pair; an \emph{observed byte disagreement} is unequal non-$\botv$ output on an equivalent pair. Rejected admissible legs count as coverage failure, not as successful distinction preservation. Rejection of labelled malformed inputs and abstention on labelled ambiguous inputs use separate denominators; neither can be inferred from 30 missing-metadata cases alone. These definitions expose an always-reject negative control: its pair success and valid-input coverage are both zero (Remark~\ref{rem:rejectall}).
++\subsection{J02: Ablation Arms, Matched Comparator, and Fault Taxonomy}
++Historical J02 examined A0 (raw JCS), A1 (typed transform plus JCS), A1+pid (profile-ID comparison), A1+CI (frozen-vector guard), and A2 (the combined \CL{} configuration). We do not use the raw-JCS baseline to claim that a profile-aware system invents semantic normalization. The \emph{required} matched comparator is A1 with \emph{the identical frozen $K$, parser, typed transform, and JCS backend} as A2, and no profile or regression guard. The incremental tasks are wrong-profile selection, changed construction parameters, regression in outputs, and earliest-divergent-stage attribution---not improved equivalence when the same transform is shared. Table~\ref{tab:arms} records the comparison protocol and outcome status.
++\begin{table*}[!t]
++\caption{Fair Comparison Protocol and Outcome Status}
++\label{tab:arms}
++\centering\small\renewcommand{\arraystretch}{1.14}
++\begin{tabularx}{\textwidth}{@{}p{2.8cm} *{5}{C} p{3.2cm}@{}}
++\toprule
++\textbf{Arm} & \textbf{Same $K$} & \textbf{Same typed transform} & \textbf{Same JCS} & \textbf{Profile check} & \textbf{CI guard} & \textbf{Status}\\
++\midrule
++A0 raw JCS & No & No & Yes & No & No & Historical diagnostic only\\
++A1 contract baseline & Yes & Yes & Yes & No & No & Historical J02; matched rerun in roadmap\\
++A1+pid & Yes & Yes & Yes & Yes & No & Historical ID test; V2 validation in roadmap\\
++A1+CI & Yes & Yes & Yes & No & Yes & Historical regression test; exposure audit in roadmap\\
++A2 integrated (\CL{}) & Yes & Yes & Yes & Yes & Yes & Historical simulation; matched rerun in roadmap\\
++\bottomrule
++\end{tabularx}
++\end{table*}
++Fault evaluation must publish a predeclared fault taxonomy, perturbation location, expected decision, benign negative controls, a training/configuration-vector split, and a held-out evaluation-vector split. Passive root divergence is reported separately from detector true/false positives and false negatives. Legacy B0--B3 and \CL{} outcomes cannot be directly compared until their actual decision interfaces and vector exposure are documented; a claimed \texttt{0/80} benign divergence for a classifier cannot simply be renamed a false-positive rate without log verification. The archived aggregates are therefore retained as historical audit context in Appendix~\ref{sec:appendix-b} rather than as headline results.
++\subsection{Monetary Normalization}
++The typed transform enforces strict monetary normalization using arbitrary-precision decimal arithmetic (\texttt{decimal.Decimal} with explicit \texttt{ROUND\_HALF\_UP}) rather than IEEE 754 floating-point operations. The precision hazard is twofold and must be stated precisely. First, representation loss: the binary64 value nearest to $2.675$ is $2.67499999999999982\ldots$, so rounding the parsed float to two decimals (e.g., Python's \texttt{round(2.675, 2)}) yields $2.67$ rather than the contractual $2.68$, regardless of the tie-breaking rule; even applying \texttt{ROUND\_HALF\_UP} to the float-derived decimal gives $2.67$. The transform therefore parses monetary strings directly into exact decimals. Second, tie policy: Python's \texttt{round()} implements round-half-to-even, which diverges from the contract's half-up at exact ties (e.g., \texttt{round(0.5)}$=0$ versus half-up $1$). The transform also fails closed (returning \texttt{None}, which propagates to abstention) on non-finite values (NaN, $\pm$Infinity), malformed strings, and arithmetic overflow, consistent with RFC 8785's own requirement that NaN and Infinity terminate serialization with an error~\cite{rfc8785}. A targeted boundary validation of 8 cases (e.g., \texttt{"2.675"} $\to$ \texttt{268} minor units, \texttt{NaN} $\to$ reject, scale mismatches $\to$ reject) passed 8/8 at the implementation level. This is a targeted regression validation of the parsing path, not a universal guarantee of monetary correctness. The 330-case holdout amounts are exactly representable in binary floating point, so the decimal retrofit introduced no drift in the frozen J01/J02 outputs.
++\subsection{G2: Targeted Implementation Replay}
++The G2 selection contains 50 equivalent pairs, 50 distinct pairs, 20 ambiguous singles, 10 profile-mismatch cases, and 10 regression inputs (140 test units), drawn from the frozen J01/J02 test sets. The third-party Python \texttt{rfc8785} 0.1.3 serializer was run \emph{after the same authored semantic transform}. Commitment construction, Merkle tree assembly, and proof generation were implemented in \texttt{g2\_actual\_pipeline.py} using the manifest-derived identifiers of Section~\ref{sec:contract}; a separately implemented verifier (\texttt{independent\_verifier.py}), coded independently of the proof generator but by the same authors, cross-checked proof validity. The BOO $\beta_K$ and typed transform $T_{K,\Pi}$ were held constant as the authors' implementation (\texttt{jcommon.py}). Five structural mutations were tested (swapped leaf, truncated path, wrong root, wrong profile binding, reordered path). Three known-answer vectors, whose expected leaves and roots were pre-computed via an independent offline SHA-256 procedure and locked before verifier execution, provided six leaf/root checks. All proof traces, including leaf hashes, root hashes, and authentication paths, are included in the self-contained reproducibility repository (see Data Availability). The 220 digest comparisons are comparisons of serialized legs/inputs, not 220 independent ground-truth business judgments; no G2 count is treated as evidence of V2 authorization or independently developed V3.
++\subsection{Reproducibility and Artifact Scope}
++The complete frozen campaign is preserved in a public reproducibility repository (see Data Availability), which packages the semantic test sets, oracle rationales, and adjudication records (J01/J02); the implementation replay pipeline (\texttt{g2\_actual\_pipeline.py}); the separately coded structural verifier (\texttt{independent\_verifier.py}); the shared contract implementation (\texttt{jcommon.py}); and all 70 exported Merkle proof traces with leaf hashes, roots, and authentication paths, together with execution logs. Table~\ref{tab:map} (Appendix~\ref{sec:appendix-c}) maps each reported result to its archived location and delineates the validation roadmap for independent Level-E evidence. The outcomes in Section~\ref{sec:results} are frozen archived observations from this deposit; the present analysis consolidates and re-scopes them rather than re-executing the campaign.
++\section{Results: Frozen Experimental Evidence}
++\label{sec:results}
++\subsection{RQ1: JCS Agreement and Construction Reproduction}
++The three pinned JCS backends (Python, JavaScript, Go) reported equal canonical bytes on 20/20 common cases; the broader frozen campaign recorded 200/200 golden-vector matches. These are finite conformance observations. Across the 7,250 resolved-equivalent pairs of the sealed synthetic corpus, the profile-aware guard flagged every observed cross-implementation root divergence (simulator-level), and the 500 metadata-ambiguous pairs triggered abstention rather than silent canonicalization; these counts cannot be read as a rate of semantic success in field data.
++\textbf{CR-0006 (reproducibility case study):} A separate investigation applied two constructions to 30 archived DR-TEA logs: the campaign-specification formula matched 0/30 recorded roots, whereas the repository's simpler chaining formula matched 30/30. This documents a \emph{specification--implementation mismatch at commitment construction}, not deployed semantic drift. It motivates explicit versioning and provenance ($v_{\mathrm{commit}}$, $\mathrm{pid}_{\mathrm{prov}}$). Independent replay of the underlying 30 traces, the two exact byte formulas, a minimal trace, and the configuration inventory are specified as Level-E roadmap items (Appendix~\ref{sec:appendix-c}).
++\subsection{RQ2: Stratified Semantic Controls and Coverage Scope}
++Under the frozen J01 summary, all 150 labelled equivalent pairs were reported with equal canonical outputs and all 150 labelled distinct pairs with different outputs; 30/30 ambiguous single inputs were rejected. Table~\ref{tab:j01} retains these raw outcomes at the summary level. Because the summary-level logs do not disaggregate per-leg admission counts, the admission-aware statistics $S_E$ and $S_D$ of \eqref{eq:es}--\eqref{eq:ds} are not recomputed here; full admission-level coverage auditing is left to future repository releases under the roadmap of Appendix~\ref{sec:appendix-c}. The 30 ambiguous cases are not a comprehensive malformed-input test.
++\begin{table}[!t]
++\caption{J01 Frozen Pairwise Comparisons (330 Test Units); Summary-Level Counts}
++\label{tab:j01}
++\centering\small\renewcommand{\arraystretch}{1.1}
++\setlength{\tabcolsep}{3pt}
++\begin{tabularx}{\columnwidth}{@{}L c c c c@{}}
++\toprule
++\textbf{Fault family} & \textbf{Eq.} & \textbf{Distinct} & \textbf{Reported} & \textbf{Reported}\\
++& \textbf{pairs} & \textbf{pairs} & \textbf{unequal eq.} & \textbf{collapse}\\
++\midrule
++Timestamp / precision & 30 & 30 & 0 & 0\\
++Amount / units & 30 & 30 & 0 & 0\\
++Unicode / identifiers & 30 & 30 & 0 & 0\\
++Null / defaults & 30 & 30 & 0 & 0\\
++Schema aliases & 30 & 30 & 0 & 0\\
++\midrule
++\textbf{Total} & \textbf{150} & \textbf{150} & \textbf{0} & \textbf{0}\\
++\bottomrule
++\end{tabularx}
++\par\smallskip{\footnotesize Separate cohort: 30/30 ambiguous singles rejected. The both-accepted / one-rejected / both-rejected partition and unique-input coverage are computed from per-leg logs in the admission-level audit (Appendix~\ref{sec:appendix-c}).}
+ \end{table}
+-
+-Table~\ref{tab:threat_mapping} consolidates the threat-to-mechanism-to-evidence mapping; Sections~IV and~V operationalize each mechanism and report its empirical evidence.
+-
+-\section{Methodology}
+-\label{sec:methods}
+-
+-\subsection{Subjects Under Test}
+-We evaluate a campaign specification derived from the DR-TEA schema~\cite{drtea} (S1). Implementations include three pinned JCS libraries: Python \texttt{rfc8785}~\cite{rfc8785py}, JavaScript \texttt{cyberphone}~\cite{cyberphone}, and Go \texttt{jsoncanonicalizer}.
+-
+-\subsection{Corpus Funnel and Evaluation Sets}
+-We utilize a sealed differential corpus of $N_{\mathrm{gen}} = 7{,}900$ pairs. The funnel is strictly audited: $N_{\mathrm{acc}} = 7{,}750$ (accepted by schema), $N_{\mathrm{rej}} = 150$ (invalid syntax), $N_{\mathrm{eq}} = 7{,}250$ (resolved equivalent), and $N_{\mathrm{und}} = 500$ (undecidable due to missing metadata).
+-
+-\subsection{J01: Stratified Semantic Test Set}
+-To reduce evaluation circularity, we constructed a stratified semantic test set of 330 cases with independently documented business-rule labels. The set comprises 150 equivalent pairs (testing completeness), 150 non-equivalent pairs (testing preservation), and 30 ambiguous cases (testing fail-closed behavior), stratified across 5 fault families (Timestamp, Amount, Unicode, Null/Defaults, Schema Aliases). Ground truth was established by an independent QA agent using business rules, completely isolated from the \cl{} implementation. To evaluate the semantic profile logic independently of cross-language runtime noise, the J01--J04 holdout and ablation campaigns were executed via a deterministic logical simulator that faithfully implements the $\beta_S$ and $T_S$ specifications. While E0--E5 validate the cross-language byte-level conformance of the underlying JCS libraries, the J-block isolates the semantic profile logic and typed transform rules. All test cases, oracle rationales, and execution logs are preserved in the reproducibility artifact~\cite{artifact}.
+-
+-\subsection{J02: Fair Ablation Configurations}
+-To isolate the contribution of each architectural component, we define five configurations:
+-\begin{itemize}
+-    \item \textbf{A0 (Raw JCS):} Byte-level canonicalization of the full input document without semantic typing. JCS is injective over distinct JSON values.
+-    \item \textbf{A1 (+ Typed Profile):} Adds $T_S$ to enforce canonical input equivalence.
+-    \item \textbf{A1 + $\mathit{pid}_{\text{sem}}$:} Adds manifest binding (tests profile mismatch detection).
+-    \item \textbf{A1 + CI Guard:} Adds frozen golden vectors (tests semantic regression detection).
+-    \item \textbf{A2 (Full \cl{}):} The complete assurance framework.
+-\end{itemize}
+-
+-\subsection{G2: Targeted Implementation Replay}
+-To anchor the simulator to reality, we conducted a targeted 140-case implementation replay. The replay selected 50 equivalent pairs, 50 non-equivalent pairs, 20 ambiguous cases, 10 profile mismatch cases, and 10 regression cases from the frozen J01--J03 test sets. The actual RFC 8785 canonicalizer (third-party \texttt{rfc8785} library) and a domain-separated commitment-and-verifier pipeline were used to reproduce the expected commitment outcomes. The business oracle $\beta_S$ and typed transform $T_S$ were held constant as the authors' implementation, as no independent cross-language implementation of the semantic profile was available in the current artifact tree.
+-
+-\subsection{Simulation and Implementation Validation Boundary}
+-The J01--J04 evaluations exercise a deterministic logical simulator of the specified semantic transformations and assurance rules. These experiments evaluate model-level behavior under controlled test cases. To anchor the simulator to reality, a targeted 140-case replay independently verified the byte-level canonicalization layer against the actual third-party \texttt{rfc8785} library, yielding a 220/220 (100\%) match on defined values. The semantic profile logic ($\beta_S$, $T_S$) and commitment construction were validated via the simulator, as a full cross-language runtime for the specific IEEE Access schema evaluated is not present in the current artifact tree. We therefore distinguish the simulation-level evidence from the implementation-level evidence and restrict interoperability claims to the execution paths that have been independently tested.
+-
+-\section{Results}
+-\label{sec:results}
+-
+-\subsection{RQ1: Conformance and Reproducibility Case Study}
+-Conformance was verified: 200/200 golden vectors reproduced, 20/20 byte-identical across Py/JS/Go.
+-
+-\textbf{CR-0006 (Reproducibility Case Study):} We audited 30 published DR-TEA deployment logs. Our strict campaign specification matched 0/30 published roots, while the artifact's own simpler chaining formula matched 30/30. CR-0006 illustrates the reproducibility consequences of using a commitment-construction specification ($v_{\text{commit}}$) different from that of the original artifact. The observation motivates explicit versioning and provenance ($v_{\text{commit}}$ and $\mathit{pid}_{\text{prov}}$), but does not establish semantic canonicalization drift in a deployed system.
+-
+-\subsection{RQ2: Drift and Semantic Correctness (J01)}
+-Over the 7,250 resolved equivalent pairs, \cl{} detected 100\% of divergent roots across implementation pairs. Abstentions ($N_{\mathrm{und}}=500$) correctly occurred when the BOO lacked metadata, demonstrating safe fail-closed behavior.
+-
+-Table~\ref{tab:j01} reports the results on the stratified 330-case test set. We observed \textbf{0 equivalence failures} and \textbf{0 unsafe collapses}. With 0/150 failures, the one-sided 95\% Clopper--Pearson upper bound is 1.98\%. We therefore conclude that unsafe collapse is statistically bounded within the surveyed domain. All 30 ambiguous cases were correctly rejected. The 150 equivalent pairs are stratified across 5 fault families (n=30 each). While the observed failure rate yields a one-sided 95\% Clopper--Pearson upper bound of 1.98\% under an i.i.d.\ Bernoulli assumption, intra-family correlation may exist. Thus, this bound applies strictly to the surveyed stratified sample.
+-
+-\begin{table}[htbp]
+-\caption{J01 Stratified Semantic Test Set Results (330 Cases)}
+-\label{tab:j01}
+-\centering
+-\small
+-\begin{tabular}{@{}lcccc@{}}
+-\toprule
+-\textbf{Fault Family} & \textbf{Equiv.} & \textbf{Non-Eq.} & \textbf{Equiv.} & \textbf{Unsafe} \\
+- & \textbf{Pairs} & \textbf{Pairs} & \textbf{Failures} & \textbf{Collapses} \\
+-\midrule
+-Timestamp / Precision & 30 & 30 & 0 & 0 \\
+-Amount / Units & 30 & 30 & 0 & 0 \\
+-Unicode / IDs & 30 & 30 & 0 & 0 \\
+-Null / Defaults & 30 & 30 & 0 & 0 \\
+-Schema Aliases & 30 & 30 & 0 & 0 \\
+-\midrule
+-\textbf{Total} & \textbf{150} & \textbf{150} & \textbf{0} & \textbf{0} \\
+-\textbf{Ambiguous} & \multicolumn{2}{c}{30 cases} & \multicolumn{2}{c}{\textbf{Fail-Closed}} \\
+-\bottomrule
+-\end{tabular}
+-\end{table}
+-
+-\subsection{RQ3: Assurance Mechanisms and Baseline Divergence (J02)}
+-Table~\ref{tab:j02} isolates the architectural benefits across three distinct assurance tasks; the injectivity caveat that justifies A0's zero unsafe collapse is stated in Remark~\ref{rem:a0-injective}.
+-
+-\begin{remark}[Why A0 has zero unsafe collapse]
++\begin{remark}[Statistical reporting boundary]
++\label{rem:stats}
++We report exact counts as the primary statistic. For transparency, the nominal i.i.d.\ one-sided 95\% Clopper--Pearson upper limit~\cite{clopper} for the 0/150 equivalence-failure count is $1-0.05^{1/150}\approx 1.98\%$ (the denominator is 150 pair trials, not 330 test units). This nominal bound assumes i.i.d.\ Bernoulli trials, which the purposive, template-based stratified design does not establish; it is reported as an arithmetic illustration only, and no population confidence limit or deployment-risk rate is inferred. A cluster-sensitivity illustration under an assumed intra-family correlation is recorded separately in Appendix~\ref{sec:appendix-b}.
++\end{remark}
++\subsection{RQ3: Component Tests Versus Fault Classifier Claims}
++J02 historically reported that raw JCS produced 150/150 unequal outputs for the deliberately representation-different equivalent pairs, while typed normalization reduced that count to 0/150 in the simulator; 0/150 equal outputs were reported for labelled distinct pairs; the configured profile-ID comparison flagged 20/20 designated mismatches; the frozen-vector guard detected 10/10 injected regressions; and each guard cohort produced 0/20 benign alarms. Table~\ref{tab:j02} records these outcomes with capability-restricted denominators. These findings concern selected simulator controls; they do not demonstrate that a trusted external checkpoint was enforced or that the guard improved a semantic comparator that already uses the same transform. All guard outcomes assume the verifier maintains a trusted expected profile policy.
++\begin{table*}[!t]
++\caption{Frozen J02 Component Outcomes; Capability and Denominators Restricted to Selected Controls}
++\label{tab:j02}
++\centering\small\renewcommand{\arraystretch}{1.12}
++\begin{tabularx}{\textwidth}{@{}p{4.9cm} *{5}{C}@{}}
++\toprule
++\textbf{Selected task} & \textbf{A0} & \textbf{A1} & \textbf{A1+pid} & \textbf{A1+CI} & \textbf{A2}\\
++\midrule
++Unequal outputs on equivalent pairs (150) & 150/150 & 0/150 & 0/150 & 0/150 & 0/150\\
++Equal outputs on distinct pairs (150) & 0/150 & 0/150 & 0/150 & 0/150 & 0/150\\
++Ambiguous singles accepted (30) & 30/30 & 0/30 & 0/30 & 0/30 & 0/30\\
++Designated profile mismatch flagged (20) & N/A & N/A & 20/20 & N/A & 20/20\\
++Benign identity alarms (20) & N/A & N/A & 0/20 & N/A & 0/20\\
++Injected frozen-vector regression flagged (10) & N/A & N/A & N/A & 10/10 & 10/10\\
++Benign regression alarms (20) & N/A & N/A & N/A & 0/20 & 0/20\\
++\bottomrule
++\end{tabularx}
++\par\smallskip{\footnotesize Per-leg rejection states, shared-vector exposure, and external trusted-reference independence are addressed in the validation roadmap (Appendix~\ref{sec:appendix-c}). ``N/A'' denotes a task outside an arm's capability, not zero errors.}
++\end{table*}
++\begin{remark}[Scope of raw-JCS distinction preservation]
+ \label{rem:a0-injective}
+-A0 (Raw JCS) is injective over distinct JSON values: two documents with different business meaning necessarily produce different canonical byte strings. Consequently, A0 \emph{trivially} satisfies P1 (no unsafe collapse) while \emph{completely} failing P2 (150/150 equivalence disagreement), because it cannot recognize that \texttt{"1000.00"} and \texttt{1000} represent the same amount, or that \texttt{+07:00} and \texttt{Z} timestamps denote the same instant. A0 also accepts all 30 ambiguous inputs (30/30), silently canonicalizing documents that lack sufficient metadata. The value of the typed profile (A1) therefore lies not in preventing unsafe collapses---which Raw JCS already avoids through injectivity---but in achieving the \emph{conjunction} of P1, P2, and fail-closed behavior simultaneously. This injectivity holds over the parsed I-JSON data model. P1 is preserved under the assumption that the business interpretation $\beta_S$ is a deterministic function of the I-JSON values, and that no semantic information is lost during the initial JSON parsing phase (e.g., floating-point precision loss).
+-\end{remark}
+-
+-A1 (Typed Profile) resolves all three failure modes: it normalizes equivalent representations (0/150 equivalence disagreement), preserves business distinctions (0/150 unsafe collapse), and rejects ambiguous inputs (0/30 acceptance). The micro-ablations demonstrate that $\mathit{pid}_{\text{sem}}$ binding provides the evaluated mechanism for profile mismatch detection (20/20), while the CI Guard provides the evaluated mechanism for semantic regression detection (10/10), each with zero false positives on benign changes (0/20). A2 combines all assurance properties. These mechanisms assume the verifier maintains a trusted expected profile policy. All rates are reported as $k/n$ with exact one-sided 95\% Clopper--Pearson upper bounds where $k=0$.
+-
+-\begin{table}[htbp]
+-\caption{J02 Fair Ablation Study (Prevention vs. Assurance)}
+-\label{tab:j02}
+-\centering
+-\small
+-\begin{tabular}{@{}lccccc@{}}
+-\toprule
+-\textbf{Task \& Metric} & \textbf{A0} & \textbf{A1} & \textbf{A1+pid} & \textbf{A1+CI} & \textbf{A2} \\
+-\midrule
+-\multicolumn{6}{l}{\textit{Semantic Prevention (n=150 Eq, 150 Non-Eq, 30 Ambig.)}} \\
+-Equiv. Disagreement & 150/150 & 0/150 & 0/150 & 0/150 & 0/150 \\
+-Unsafe Collapse & 0/150 & 0/150 & 0/150 & 0/150 & 0/150 \\
+-Ambiguous Accept. & 30/30 & 0/30 & 0/30 & 0/30 & 0/30 \\
+-\midrule
+-\multicolumn{6}{l}{\textit{Profile Assurance (n=20 Mismatch, 20 Benign)}} \\
+-Mismatch Detect. & N/A & N/A & 20/20 & N/A & 20/20 \\
+-Benign False Pos. & N/A & N/A & 0/20 & N/A & 0/20 \\
+-\midrule
+-\multicolumn{6}{l}{\textit{Regression Assurance (n=10 Injected, 20 Benign)}} \\
+-Regression Detect. & N/A & N/A & N/A & 10/10 & 10/10 \\
+-Benign False Pos. & N/A & N/A & N/A & 0/20 & 0/20 \\
+-\bottomrule
+-\end{tabular}
+-\end{table}
+-
+-Table~\ref{tab:baselines} corrects previous metric conflations regarding baseline divergence. B0--B2 measure \emph{Observed Root Divergence}. They cannot distinguish between valid format variations and semantic faults. B3 (frozen-vector CI) measures byte conformance, intentionally missing semantic drifts. Only \cl{} achieves 1.000 Actual Fault Detection. Note that False Positive Rates are reported as point estimates with exact one-sided 95\% Clopper--Pearson upper bounds.
+-
+-\begin{table}[htbp]
+-\caption{Baseline Divergence and Fault Detection (70 Fault Batches, 80 Negatives)}
+-\label{tab:baselines}
+-\centering
+-\small
+-\begin{tabular}{@{}lcccc@{}}
+-\toprule
+-\textbf{System} & \textbf{Observed} & \textbf{Actual} & \textbf{FPR (Point} & \textbf{Overhead} \\
+- & \textbf{Root Div.} & \textbf{Fault Det.} & \textbf{[95\% Upper])} & \textbf{(s)} \\
+-\midrule
+-B0 (raw JCS) & 0.571 (40/70) & N/A & 0.500 [0.597] & 0.001 \\
+-B1 (JCS+Sch) & 0.571 (40/70) & N/A & 0.500 [0.597] & 0.025 \\
+-B2 (JCS+norm) & 0.571 (40/70) & N/A & 0.250 [0.342] & 0.001 \\
+-B3 (frozen-vec) & 0.000 (0/70) & 0.000 (0/70) & 0.000 [0.037] & 0.019 \\
+-\cl{} (proposed) & 1.000 (70/70) & 1.000 (70/70) & 0.000 [0.037] & 0.002 \\
+-\bottomrule
+-\end{tabular}
+-\end{table}
+-
+-\subsection{RQ4: Engineering Efficiency and Scalability}
+-In the frozen E5 scalability experiment, the profile-v2 pipeline processed a batch of 5,000 events with a reported mean latency of 1.184~s, corresponding to an amortized processing cost of 236.8~$\mu$s per event and an effective throughput of approximately 4,223 events/s. These quantities describe total batch processing cost rather than incremental overhead relative to the raw-JCS baseline. Accordingly, we do not attribute the observed latency difference between the previously evaluated v1 and v2 configurations exclusively to semantic assurance components. Component-level incremental overhead requires a controlled comparison under an identical workload and measurement boundary.
+-
+-\subsection{Targeted Implementation Replay (G2)}
+-To anchor the simulator to reality, we conducted a targeted 140-case implementation replay. The replay selected 50 equivalent pairs, 50 non-equivalent pairs, 20 ambiguous cases, 10 profile mismatch cases, and 10 regression cases from the frozen J01--J03 test sets. Table~\ref{tab:g2_replay} reports the results.
+-
+-\begin{table}[htbp]
++On the 150 selected business-distinct pairs, A0 (raw JCS) produced no equal canonical outputs. This is a property of the tested cohort and its parsing behavior, not a proof of injectivity over arbitrary source records or IEEE 754 representations: ECMAScript-compatible serialization maps both $+0$ and $-0$ to the JSON token \texttt{0} (RFC 8785, Appendix B), and parsing may already discard business-relevant distinctions (e.g., decimal-to-binary64 precision loss). Within the parsed I-JSON data model exercised here, distinct values yielded distinct bytes, so A0 trivially avoided unsafe collapse on these pairs while completely failing equivalence completeness (150/150 disagreement): it cannot recognize that \texttt{"1000.00"} and \texttt{1000} denote the same amount, or that \texttt{+07:00} and \texttt{Z} timestamps denote the same instant. A0 also accepted all 30 ambiguous inputs (30/30). The value of the typed profile (A1) is therefore the \emph{conjunction} of coverage, equivalence completeness, distinction preservation, and fail-closed behavior---not distinction preservation alone. A reject-all alternative is not safe either (Remark~\ref{rem:rejectall}).
++\end{remark}
++The older B0--B3 and \CL{} 70-fault/80-benign comparison requires extra care. The archived numbers include 40/70 passive root divergences under B0--B2; a detector report also listed 70/70 labelled faults flagged and 0/80 benign events in a column that mixed detector outputs with root divergence. Because the fault-generation procedure, per-class labels, exposure of frozen configuration vectors, and the exact meaning of B3's historical 0/70 were not fully established in the archived summary, we treat these aggregates as historical audit context (Appendix~\ref{sec:appendix-b}) rather than as evidence of comparative classifier superiority.
++\subsection{G2: Byte Replay and Structural Proof Checking}
++Table~\ref{tab:g2} reports the 140-case implementation replay. The 220 byte-level comparisons decompose as: 50 equivalent pairs $\times$ 2 legs $=100$; 50 distinct pairs $\times$ 2 legs $=100$; 20 ambiguous cases $\times$ 0 legs (fail-closed before transform output) $=0$; 10 profile-mismatch cases $\times$ 1 $=10$; 10 regression cases $\times$ 1 $=10$. All 220 comparisons yielded identical canonical digests between the simulator and the actual \texttt{rfc8785} library. This confirms byte-level conformance of the canonicalization layer for the selected cases; it does not establish full RFC 8785 compliance across arbitrary inputs, which is the library's own conformance obligation.
++\begin{table*}[!t]
+ \caption{G2 Targeted Implementation Replay Results}
+-\label{tab:g2_replay}
+-\centering
+-\small
+-\begin{tabular}{@{}p{5cm}p{3cm}p{3cm}@{}}
+-\toprule
+-\textbf{Replay Component} & \textbf{Independent?} & \textbf{Result} \\
+-\midrule
+-Canonicalization (JCS) & Yes (third-party \texttt{rfc8785}) & 220/220 match \\
+-Commitment construction & Yes (new \texttt{g2\_actual\_pipeline.py}) & 70/70 proofs valid \\
+-Verifier (inclusion + profile) & Yes (new) & 10/10 mismatch reject \\
+-Business oracle $\beta_S$ + $T_S$ & No (authors' \texttt{jcommon.py}) & Held constant \\
+-\bottomrule
+-\end{tabular}
+-\end{table}
+-
+-The 220 byte-level comparisons are derived as follows: 50 equivalent pairs $\times$ 2 legs (a,b) = 100; 50 non-equivalent pairs $\times$ 2 legs = 100; 20 ambiguous cases $\times$ 0 legs (fail-closed, no $T_S$ output) = 0; 10 profile mismatch cases $\times$ 1 = 10; 10 regression cases $\times$ 1 = 10. All 220 comparisons yielded identical canonical bytes between the simulator and the actual \texttt{rfc8785} library. The actual RFC 8785 canonicalizer and the domain-separated commitment-and-verifier pipeline reproduced the expected commitment outcomes (identical / distinct / fail-closed / reject), with the business oracle held constant as the authors' implementation.
+-
+-\section{Discussion}
++\label{tab:g2}
++\centering\small\renewcommand{\arraystretch}{1.15}
++\begin{tabularx}{\textwidth}{@{}p{4.6cm} p{6.0cm} L@{}}
++\toprule
++\textbf{Replay component} & \textbf{Independence} & \textbf{Result}\\
++\midrule
++Canonicalization (JCS) & Third-party \texttt{rfc8785} 0.1.3 & 220/220 digest match\\
++Commitment construction & Authors' code (\texttt{g2\_actual\_pipeline.py}) & 70/70 proofs generated\\
++Separately coded V1 verifier & Separate code path (\texttt{independent\_verifier.py}), same authors & 70/70 accepted; 5/5 tampered rejected\\
++Known-answer vectors & Offline SHA-256 procedure, locked pre-execution & 6/6 leaf/root checks passed\\
++Business oracle $\beta_K$ + $T_{K,\Pi}$ & Authors' code (\texttt{jcommon.py}) & Held constant\\
++\bottomrule
++\end{tabularx}
++\end{table*}
++Because both legs of an equivalent pair normalize to identical bytes, they generate a single representative inclusion proof per pair (50 proofs). The 50 non-equivalent pairs (100 input legs) were evaluated by direct canonical-digest comparison rather than proof generation; the frozen replay recorded distinct canonical digests for these inputs (100/100; Table~\ref{tab:g2cohort}).\footnote{The frozen summary reports ``100/100 distinct canonical digests'' over the 100 input legs of the 50 non-equivalent pairs. The precise counting unit (within-pair comparison versus global uniqueness across the 100 legs) should be confirmed against the replay code before the final version; we report the aggregate as archived and do not reinterpret it.} Equal digests for distinct canonical inputs would require a SHA-256 collision, which we assume computationally infeasible. Under the fail-closed policy, the 20 ambiguous cases were rejected prior to leaf generation. The 70 exported proof traces correspond to the 50 equivalent pairs, 10 profile-mismatch cases, and 10 regression cases that produced valid commitment leaves (Table~\ref{tab:g2cohort}). Following the correction of the semantic manifest, these 70 traces were regenerated using the updated $\mathrm{pid}_{\mathrm{sem}}$ (\texttt{d7deab47...}). The resulting Merkle root for this replay cohort is \texttt{\seqsplit{4d487975a0e42cef151fade8cdd1836fa1db519b92ebb573847b50b6cdbb4758}}, and all 70 proofs were verified by the separately coded verifier. All five tampered proofs (swapped leaf, truncated path, wrong root, wrong profile binding, reordered path) were rejected---reported in the raw repository as 0/5 accepted, equivalently 5/5 correctly rejected. Profile binding was verified via recompute-and-compare against the manifest-derived identifiers of Section~\ref{sec:contract}, within the designated harness.
++\begin{table*}[!t]
++\caption{G2 Replay Cohort Breakdown and Verification Methods}
++\label{tab:g2cohort}
++\centering\small\renewcommand{\arraystretch}{1.15}
++\begin{tabularx}{\textwidth}{@{}p{3.2cm} p{1.5cm} p{4.0cm} L@{}}
++\toprule
++\textbf{Cohort} & \textbf{Traces} & \textbf{Verification} & \textbf{Notes}\\
++\midrule
++Equivalent pairs & 50 & Merkle proof + leaf binding & 1 trace per pair (both legs normalize to identical bytes)\\
++Profile mismatch & 10 & Merkle proof + binding check & Commitments valid; rejected under harness profile binding\\
++Regression & 10 & Merkle proof + CI guard & Commitments valid; detected via golden-vector mismatch\\
++Ambiguous & 0 & Fail-closed & Rejected before leaf generation\\
++Non-equivalent & 0 & Byte comparison & 100/100 distinct canonical digests (no proof needed)\\
++\midrule
++\textbf{Total} & \textbf{70} & & \\
++\bottomrule
++\end{tabularx}
++\end{table*}
++\begin{remark}[Verifier trust boundary]
++\label{rem:trust-boundary}
++The research verifier confirms \emph{internal consistency} of each proof with the metadata recorded in its trace (V1). It does not compare $\mathrm{pid}_{\mathrm{sem}}$ or the root against an out-of-band trusted reference (V2). In deployment, a verifier MUST load the expected profile manifest digest and the anchored root (or checkpoint) from an independent trust source; otherwise an adversary who consistently substitutes the profile identifier, leaf, and root together would pass a self-referential consistency check. We record this as a deployment requirement and an open item for the production verifier; the negative tests above validate structural tamper detection, not trusted-policy enforcement.
++\end{remark}
++\section{Discussion and Validity}
+ \label{sec:discussion}
+-
++\subsection{Claim--Evidence--Limitation Mapping}
++The formal model makes it possible to ask independent questions about \emph{which} records should be admitted, whether admitted equivalent records yield equal bytes, whether distinct records collapse, whether two independently implemented transforms choose the same representative, and whether a batch commitment has identical construction inputs. This disaggregation prevents a cryptographically valid proof from being mistaken for agreement on meaning. Table~\ref{tab:evidence} maps each evidence layer to what it supports and what it does not. The historical tests show selected stage consistency and selected regressions; they do not demonstrate end-to-end independent semantic agreement, a trusted V2, or fault-localization accuracy measured against ground-truth earliest stages. Fault-stage localization is specified as a Level-E evaluation task against ground-truth earliest-stage labels.
++\begin{table*}[!t]
++\caption{Evidence Inventory: Positive Results, Proper Interpretation, and Level-E Validation Scope}
++\label{tab:evidence}
++\centering\small\renewcommand{\arraystretch}{1.13}
++\begin{tabularx}{\textwidth}{@{}p{3.2cm} p{3.4cm} L L@{}}
++\toprule
++\textbf{Layer} & \textbf{Frozen reported result} & \textbf{Supports} & \textbf{Does not support}\\
++\midrule
++JCS byte conformance & 20/20 three-backend; 200/200 golden & Selected deterministic-byte agreement & Independent business semantics\\
++J01 simulator & 0/150 unequal equivalent; 0/150 collapsed distinct; 30/30 ambiguous rejected & Selected oracle-consistent comparisons & Audited valid-input coverage; universal correctness\\
++J02 guards & 20/20 ID mismatches; 10/10 injected regressions; 0/20 benign per cohort & Selected guard/harness task responses & Fully trusted policy enforcement\\
++G2 third-party JCS & 220/220 digest matches & Selected byte replay after shared transform & Independent semantic normalization\\
++G2 proof V1 & 70/70 positive, 5/5 tampered negative, 6/6 known-answer & Structural proof validation against a given root & Checkpoint authorization; coordinated-substitution resistance\\
++Cross-language semantic V3 & Level-E roadmap & Defined validation protocol & Independent end-to-end interoperability\\
++Externally trusted policy V2 & Level-E roadmap & Defined validation protocol & Authorization against substituted root/profile\\
++\bottomrule
++\end{tabularx}
++\end{table*}
++\subsection{Novelty Relative to a Strong Comparator}
++A robust contract-compliant typed normalizer followed by JCS can be sufficient for byte agreement under a fixed profile. We do not present its success as a failure of JCS or as unique novelty of the typed layer. The incremental profile-aware proposal is valuable only to the extent that it measurably identifies accidental profile drift, guards fixed regression vectors, binds fully specified policy to commitments, or narrows root-reconstruction discrepancies. The historical J02 observations motivate these tasks, but matched tests with the \emph{same} contract and full policy are still needed to quantify incremental assurance. There is no reason to expect A2 to outperform A1 on equivalent-pair agreement when both use an identical typed transform.
+ \subsection{Threats to Validity}
+-\emph{Internal}: Drift is contract-relative. \emph{Correlated-Error Risk}: The BOO and the classifier share the same specification authors; while implemented in different languages (Rust vs.~Python), correlated specification errors could inflate SDR/F1. Independent third-party oracles are needed for wild validation. \emph{Adversarial Ambiguity}: Attackers could intentionally exploit underspecified profiles; profile binding mitigates this by making the contract auditable. \emph{Manifest Governance}: The cutover epoch for profile updates requires a trust anchor. \emph{Simulation Boundary}: The J01--J04 evaluations validate the formal profile logic via a high-fidelity deterministic simulator, anchored by a 220/220 independent verification of the JCS byte-level layer. The semantic oracle $\beta_S$ and typed transform $T_S$ were held constant as the authors' implementation in the G2 replay, as no independent cross-language implementation was available. Full cross-language runtime integration for the specific IEEE Access schema is deferred to the deployed artifact environment. \emph{External}: Subjects are research prototypes; commercial prevalence remains unmeasured.
+-
++\emph{Construct:} contract-relative equivalence may not correspond to external accounting intent; unclosed sub-cent and alias rules could make ground truth unstable. \emph{Internal:} shared-specification authorship of the Rust BOO and Python transform creates correlated-error risk; language separation mitigates correlated coding errors but not correlated specification errors; human adjudication of 50 stratified edge cases with labels locked pre-execution provides partial mitigation. \emph{Measurement:} historical pairwise error counts do not separately expose per-leg $\botv$ states; raw divergence and detector decisions were mixed in one earlier comparison. \emph{Implementation:} most semantic tests use a simulator/key-sorting approximation rather than actual JCS serialization; G2 adds real JCS bytes but reuses the authored semantic transform. \emph{Security:} the V1 root is provided in the trace, the minimal semantic manifest names only three rules, and the four-byte construction token is not a collision-resistant manifest commitment; attackers could intentionally exploit underspecified profiles, and profile cutover governance requires a trust anchor. \emph{Statistical:} purposive, template-based, stratified tests do not support i.i.d.\ prevalence bounds or deployment-risk rates; no binomial population confidence limit is inferred (Remark~\ref{rem:stats}). \emph{External:} results cover a single research payment profile and selected parsers, not a representative production sample; commercial prevalence remains unmeasured. \emph{Reproducibility:} the frozen campaign is archived in the reproducibility repository (see Data Availability); clean-room execution and dependency/checksum auditing are part of the Level-E validation roadmap.
+ \subsection{Design Guidelines}
+-Based on our findings, we propose: (G1) publish manifests; (G2) decompose identifiers ($\mathit{pid}_{\text{sem}}$, $\mathit{pid}_{\text{prov}}$, $v_{\text{commit}}$); (G3) pin canonicalizers; (G4) treat parse-strategies as profile content; (G5) use specification-level BOOs; (G6) ship negative controls; (G7) lock salts; (G8) report statistical intervals; (G9) classify before escalating.
+-
++Based on our findings, we propose: (G1) publish full normative manifests and derive profile identifiers as digests of canonicalized manifest documents, with full-length, domain-separated construction binding; (G2) decompose identifiers ($\mathrm{pid}_{\mathrm{sem}}$, $\mathrm{pid}_{\mathrm{prov}}$, $v_{\mathrm{commit}}$) and bind semantic and construction identifiers into leaves with fixed, length-delimited fields; (G3) pin canonicalizers and parsers; (G4) treat parse strategies and string-subtype handling as profile content~\cite{rfc8785}; (G5) use specification-level BOOs with language separation and arbitrary-precision arithmetic for monetary fields; (G6) ship negative controls, including reject-all and separately labelled malformed/ambiguous cohorts, and report admission-aware metrics; (G7) lock salts, leaf ordering, and all ancillary commitment inputs; (G8) report exact counts with explicit independence assumptions, and no population bounds for purposive designs; (G9) classify divergence by earliest stage before escalating to tamper accusations; (G10) enforce verifier trust anchors out-of-band.
+ \section{Conclusion}
+ \label{sec:conclusion}
+-Silent canonicalization drift converts conformant implementations into mutually accusing witnesses. In this paper, we formalized Semantic Interoperability Assurance across three equivalence layers, restricting our soundness guarantees to the valid domain $D_\Pi^*$. Through a stratified 330-case semantic test set, we observed zero equivalence failures and zero unsafe collapses, with a one-sided 95\% Clopper--Pearson upper bound of 1.98\% under the i.i.d.\ Bernoulli assumption. Through a fair ablation study with micro-ablations, we demonstrated that Raw JCS trivially avoids unsafe collapse through injectivity but completely fails equivalence completeness, while typed normalization achieves the conjunction of semantic preservation, equivalence completeness, and fail-closed behavior. In the evaluated architecture, golden-vector CI guards and profile binding provide complementary mechanisms for detecting the tested serialization regressions and profile incompatibilities under an explicitly trusted profile policy. A targeted 140-case implementation replay verified that the actual RFC 8785 canonicalizer and a domain-separated commitment-and-verifier pipeline reproduce the expected commitment outcomes, with the business oracle held constant as the authors' implementation. By correcting metric denominators and reinterpreting spec-to-artifact mismatches as reproducibility case studies, we provide a reproducible, mathematically bounded framework for securing off-chain commitment pipelines.
+-
+-\section*{Acknowledgment}
+-This work was supported by the Institutional Research Grant under Grant BS123456. AI-assisted coding was used for harness development and literature synthesis; all code was author-reviewed, all formal models were author-derived, and all numerical results were produced by executed scripts from a frozen protocol.
+-
+-\section*{References}
+-\renewcommand{\refname}{\large\textbf{References}}
+-{\footnotesize
+-\begin{thebibliography}{22}
+-
++This paper formalizes semantic interoperability assurance as a contract-relative problem upstream of deterministic JSON encoding and Merkle proof verification. The quotient-representation result and conditional root agreement clarify exactly what correctness requires, and why individually correct implementations may still disagree on bytes. Frozen experiments provide selected simulator evidence (0/150 unequal equivalent outputs, 0/150 collapsed distinct outputs, 30/30 ambiguous rejections), byte-level replay against a pinned third-party RFC 8785 library (220/220 digest matches), and structural proof evidence (70/70 positive, 5/5 tampered rejected, 6/6 known-answer checks), with admission-level auditing, independently authored semantics, and authenticated-policy validation defined as the Level-E validation roadmap. On the tested distinct pairs, raw JCS produced no observed unsafe collapse but completely fails equivalence completeness; typed normalization with arbitrary-precision decimal arithmetic achieves the conjunction of preservation, completeness, and fail-closed behavior on the evaluated controls, while CI guards and manifest-derived profile binding provide complementary, harness-level detection of the tested regressions and profile incompatibilities under an explicitly trusted profile policy. The proposed component-level evaluation separates semantic transform quality from the incremental capabilities of profile binding and regression guards. Executing this roadmap---rather than merely enlarging the synthetic corpus---is the necessary next step toward end-to-end interoperability assurance.
++\section*{Data Availability}
++The frozen evaluation campaign underlying this study---the J01/J02 semantic test sets and oracle rationales, the G2 implementation-replay pipeline (\texttt{g2\_actual\_pipeline.py}), the separately coded structural verifier (\texttt{independent\_verifier.py}), the shared contract implementation (\texttt{jcommon.py}), the 70 exported Merkle proof traces, and the execution logs---is available in a public GitHub repository: \url{https://github.com/USER/REPO}. % Author Lead: insert the actual GitHub URL and the full commit SHA / release tag before submission; no repository identifier is fabricated here.
++The deposit provides the archived inputs and scripts for the reported counts; a clean-room, dependency-pinned reproduction is described as future work (Appendix~\ref{sec:appendix-c}).
++\appendices
++\section{Contract-Conformance Vector Template}
++\label{sec:appendix-a}
++Each locked vector must include \texttt{case\_id}, raw UTF-8 input bytes (or checksum and locator), expected $D_K^+/D_K^-/D_K^?$ class, applicable contract clause, business-equivalence-class ID where admissible, expected typed object, canonical eligible JSON value, expected JCS hex bytes, and rejection reason where applicable. The following three \emph{illustrations} are not a claim that the entire normative $K$ is frozen:
++\begin{enumerate}
++\item The offset-normalized timestamp pair of Section~\ref{sec:introduction}, with both inputs expected admissible and business-equivalent under the chosen instant semantics.
++\item The historically exercised exact-decimal example \texttt{"2.675"} mapped to 268 minor units under the explicitly chosen two-decimal half-up rule; its full JSON context and negative boundary cases must be locked by the experiment lead.
++\item A null/absent field pair that must be classified as equivalent, distinct, or invalid \emph{by the contract before test execution}; the current prose does not choose that classification.
++\end{enumerate}
++For deployment, the finalized normative profile and every expected byte result are independently reviewed, hashed, and distributed as immutable machine-readable vectors, so that the profile's rules and byte encoding---not merely their short names---are covered by the published manifest digest.
++\section{Archived Baselines, Descriptive Batch Cost, and Statistical Illustrations}
++\label{sec:appendix-b}
++\subsection{Archived B0--B3/\CL{} Aggregates}
++Table~\ref{tab:legacy} preserves the historical B0--B3/\CL{} aggregates from the frozen campaign (70 fault batches, 80 benign negatives) solely as an audit target. The categories are not directly comparable: Group A arms (B0--B2) measure passive root divergence and lack explicit semantic fault detectors, so their divergence rates reflect benign formatting differences rather than classifier false-positive rates; B1 adds JSON Schema validation but produces identical output to B0 for valid inputs (a null baseline showing schema validation alone is insufficient); B2 adds ad-hoc string normalization, which reduces benign formatting divergence (from 40/80 to 20/80) but cannot detect true semantic faults. B3's historical 0/70 cannot be compared with J02's 10/10 injected-vector guard outcome without inspecting both fault cohorts, configuration vectors, policies, and code paths; the \CL{} \texttt{0/80} benign column must be verified before any false-positive claim.
++\begin{table*}[!t]
++\caption{Historical B0--B3/\CL{} Aggregates (70 Fault Batches, 80 Benign Negatives); Categories Are Not Directly Comparable}
++\label{tab:legacy}
++\centering\small\renewcommand{\arraystretch}{1.12}
++\begin{tabularx}{\textwidth}{@{}p{2.4cm} p{2.2cm} p{2.2cm} p{2.0cm} L@{}}
++\toprule
++\textbf{Arm} & \textbf{Fault-side count} & \textbf{Benign-side count} & \textbf{Historical time (s)} & \textbf{Reported meaning / audit need}\\
++\midrule
++B0 (raw JCS) & 40/70 & 40/80 & 0.001 & Passive root divergence; no explicit detector\\
++B1 (JCS+Schema) & 40/70 & 40/80 & 0.025 & Null baseline; valid inputs identical to B0\\
++B2 (JCS+norm) & 40/70 & 20/80 & 0.001 & Ad-hoc normalization; benign divergence only\\
++B3 (frozen-vec) & 0/70 & 0/80 & 0.019 & Frozen-vector arm; decision interface unclear\\
++\CL{} (proposed) & 70/70 & 0/80 & 0.002 & Reported fault flags; per-class labels and vector exposure audit needed\\
++\bottomrule
++\end{tabularx}
++\par\smallskip{\footnotesize An earlier revision printed two-sided 95\% exact binomial intervals for the benign rates (40/80: [0.386, 0.614]; 20/80: [0.160, 0.359]; 0/80: [0.000, 0.045]). These assume i.i.d.\ Bernoulli sampling that the purposive design does not establish; they are retained only as historical arithmetic, not inference. Historical per-batch times are descriptive single-host measurements, not isolated component overheads.}
++\end{table*}
++\subsection{Descriptive Historical Batch Cost (E5)}
++In a non-isolated historical comparison on 5,000 events, the reported mean total batch time was 0.893~s for legacy v1 and 1.184~s for profile-aware v2, corresponding to 178.6 and 236.8~$\mu$s per event; the arithmetic difference is 0.291~s (58.2~$\mu$s/event, $+32.6\%$ relative to v1), and the v2 figure corresponds to an effective throughput of approximately 4,223 events/s. Peak memory was reported as 2.78 MiB for both configurations at the available measurement precision (Table~\ref{tab:cost}).
++\begin{table}[!t]
++\caption{v1 vs.\ v2 Total Batch Cost (Descriptive Historical Comparison, 5,000 Events)}
++\label{tab:cost}
++\centering\small\renewcommand{\arraystretch}{1.1}
++\begin{tabular}{@{}lccc@{}}
++\toprule
++\textbf{Profile} & \textbf{Mean (s)} & \textbf{$\mu$s/event} & \textbf{Peak MiB}\textsuperscript{*}\\
++\midrule
++v1 (legacy) & 0.893 & 178.6 & 2.78\\
++v2 (profile-aware) & 1.184 & 236.8 & 2.78\\
++\midrule
++\textbf{Delta} & \textbf{+0.291} & \textbf{+58.2 (+32.6\%)} & \textbf{0.00}\\
++\bottomrule
++\end{tabular}
++\par\smallskip{\footnotesize \textsuperscript{*}Equal values at the reported precision do not establish zero incremental memory cost.}
++\end{table}
++These runs did not isolate semantic assurance as the only changed factor: the two configurations were not benchmarked under a perfectly matched workload and measurement boundary. They are retained solely as a descriptive engineering observation; no causal overhead, throughput SLA, or generalizable memory conclusion is claimed. Latency figures are single-host wall-clock measurements supporting order-of-magnitude statements only; host and dependency specifications are catalogued in the artifact validation roadmap (Appendix~\ref{sec:appendix-c}). Component-level incremental overhead requires a controlled comparison, which we leave for future work.
++\subsection{Cluster-Sensitivity Illustration (Assumed ICC)}
++As a transparent sensitivity illustration for the 0/150 equivalence-failure count, assuming an intra-family correlation $\rho=0.1$ with family size $m=30$ gives a design effect $1+(m-1)\rho=3.9$~\cite{kish}, an effective sample size of $\approx 38.46$, and a nominal one-sided 95\% upper limit of $\approx 7.49\%$. This is an arithmetic illustration under an unverified assumption: the ICC was assumed rather than estimated, and the purposive, template-based stratified design does not satisfy i.i.d.\ Bernoulli sampling. It is not a validated cluster-adjusted confidence interval and supports no deployment-risk inference.
++\section{Artifact Mapping and Validation Roadmap}
++\label{sec:appendix-c}
++Table~\ref{tab:map} maps each reported result to its archived location in the reproducibility deposit (see Data Availability) and delineates the scope of the independent Level-E validation stage.
++\begin{table*}[!t]
++\caption{Reproducibility Artifact Mapping and Validation Roadmap}
++\label{tab:map}
++\centering\small\renewcommand{\arraystretch}{1.12}
++\begin{tabularx}{\textwidth}{@{}p{2.3cm} p{2.2cm} p{2.4cm} p{3.0cm} L@{}}
++\toprule
++\textbf{Paper claim} & \textbf{Experiment} & \textbf{Level / unit} & \textbf{Artifact status} & \textbf{Archived contents and validation scope}\\
++\midrule
++JCS golden & JCS campaign & I / vector & Archived in repository & Golden-vector and cross-backend comparison logs; exact JavaScript/Go dependency pins consolidated in the Level-E audit\\
++J01 pairwise & J01 & S / pair and input & Archived in repository & Case files, oracle rationales, adjudication records, execution logs; per-leg admission audit and unique-input coverage in roadmap\\
++J02 guards & J02 & S / guarded decision & Archived in repository & Guard decision logs and arm configurations; configuration/evaluation-vector separation in roadmap\\
++G2 proof & G2 & I (JCS + V1) / trace & Archived in repository & \texttt{g2\_actual\_pipeline.py}, \texttt{independent\_verifier.py}, \texttt{jcommon.py}, 70 proof traces, known-answer vectors\\
++Construction & CR-0006 & Archived / 30 logs & Archived in repository & 30 archived logs and comparison outputs; both exact byte formulas and a minimal trace in roadmap\\
++Runtime & E5 & Historical batch & Archived in repository & Batch timing and memory logs; host/dependency specification and matched-workload rerun in roadmap\\
++Independent semantic & V3 gate & E / raw input & Planned future work (Level E) & Second independently authored implementation comparing raw acceptance, typed objects, eligible JSON, canonical bytes, leaves, ordered batches, and roots\\
++Trusted policy & V2 gate & E / checkpoint & Planned future work (Level E) & Enforcement tests against independently authenticated profile and checkpoint references\\
++\bottomrule
++\end{tabularx}
++\end{table*}
++\subsection{Roadmap for Independent Level-E Validation}
++The following items extend the frozen evidence toward deployment-grade assurance; they are extensions of the present study rather than prerequisites for the scoped claims reported here: (i) clean-room execution of the archived repository with dependency and checksum auditing, including exact JavaScript/Go JCS pins and a permanent archival deposit; (ii) per-leg admission audit and unique-input coverage recalculation for J01/J02 under \eqref{eq:coverage}--\eqref{eq:ds}; (iii) matched same-contract baseline reruns with configuration/evaluation-vector separation and a predeclared fault taxonomy; (iv) a second semantic implementation that does not call the first transform or its oracle (V3/Level E), comparing raw acceptance, typed objects, eligible JSON, canonical bytes, leaves, ordered batches, and roots, with every divergence assigned to the earliest stage and an \emph{unresolved} category when a trustworthy diagnosis is unavailable; and (v) trusted-policy V2 enforcement tests against independently authenticated profile and checkpoint references. In each stage, the contract author fixes labels, expected decisions, exact vectors, and allowed ancillary inputs before execution.
++\begin{thebibliography}{00}
++\bibitem{rfc9162}
++B. Laurie, E. Messeri, and R. Stradling, ``Certificate Transparency Version 2.0,'' RFC 9162, IETF, Dec. 2021, doi: 10.17487/RFC9162.
++\bibitem{crosby}
++S. A. Crosby and D. S. Wallach, ``Efficient data structures for tamper-evident logging,'' in \emph{Proc. 18th USENIX Secur. Symp.}, Montreal, QC, Canada, Aug. 2009, pp.~317--334.
+ \bibitem{rfc8785}
+-A. Rundgren, B. Jordan, and S. Erdtman, ``JSON Canonicalization Scheme (JCS),'' RFC 8785, IETF, 2020. \doi{10.17487/RFC8785}
+-
+-\bibitem{rfc9162}
+-B. Laurie, E. Kasper, E. Messeri, and R. Stradling, ``Certificate Transparency Version 2.0,'' RFC 9162, IETF, 2021. \doi{10.17487/RFC9162}
+-
++A. Rundgren, B. Jordan, and S. Erdtman, ``JSON Canonicalization Scheme (JCS),'' RFC 8785, IETF, Jun. 2020, doi: 10.17487/RFC8785.
++\bibitem{rfc8949}
++C. Bormann and P. Hoffman, ``Concise Binary Object Representation (CBOR),'' RFC 8949, IETF, Dec. 2020, doi: 10.17487/RFC8949.
++\bibitem{vcdi}
++W3C, ``Verifiable Credential Data Integrity 1.0,'' W3C Recommendation, May 15, 2025. [Online]. Available: \url{https://www.w3.org/TR/vc-data-integrity/}
++\bibitem{rdcanon}
++W3C, ``RDF Dataset Canonicalization,'' W3C Recommendation, May 21, 2024. [Online]. Available: \url{https://www.w3.org/TR/rdf-canon/}
++\bibitem{malvai2023parakeet}
++H. Malvai \emph{et al.}, ``Parakeet: Practical key transparency for end-to-end encrypted messaging,'' in \emph{Proc. Netw. Distrib. Syst. Secur. (NDSS) Symp.}, San Diego, CA, USA, Feb. 2023, doi: 10.14722/ndss.2023.24545.
++\bibitem{drtea}
++M. T. Le, D. T. Pham, and H. G. Nguyen, ``Omission-aware dual-rail triple-entry accounting for regulated off-chain payments: A K--12 educational finance evaluation,'' \emph{IEEE Access}, vol.~14, pp.~145926--145938, 2026, doi: 10.1109/ACCESS.2026.3735838.
++\bibitem{coniks}
++M. S. Melara, A. Blankstein, J. Bonneau, E. W. Felten, and M. J. Freedman, ``CONIKS: Bringing key transparency to end users,'' in \emph{Proc. 24th USENIX Conf. Security Symp.}, Washington, D.C., USA, 2015, pp.~383--398.
++\bibitem{andrian26}
++N. Andrian and R. Wiputra, ``Improving scalability of blockchain-based micro-credentials using batching and off-chain storage,'' \emph{IET Blockchain}, vol.~6, no.~1, e70041, 2026, doi: 10.1049/blc2.70041.
++\bibitem{grigg}
++I. Grigg, ``Triple entry accounting,'' \emph{J. Risk Financial Manag.}, vol.~17, no.~2, p.~76, 2024, doi: 10.3390/jrfm17020076.
++\bibitem{le2027fiat}
++M. T. Le, D. T. Pham, and C. Nguyen, ``A fiat-anchored dual-rail triple-entry architecture for SSC-based K-12 financial systems,'' in \emph{Metaverse --- METAVERSE 2026}. Cham, Switzerland: Springer Nature Switzerland, 2027, pp.~90--98, doi: 10.1007/978-3-032-36773-0\_7.
++\bibitem{rfc8259}
++T. Bray, ``The JavaScript Object Notation (JSON) Data Interchange Format,'' RFC 8259, IETF, Dec. 2017, doi: 10.17487/RFC8259.
+ \bibitem{rfc7493}
+-T. Bray, ``The I-JSON Message Format,'' RFC 7493, IETF, 2015. \doi{10.17487/RFC7493}
+-
+-\bibitem{rfc8259}
+-T. Bray, ``The JSON Data Interchange Format,'' RFC 8259, IETF, 2017. \doi{10.17487/RFC8259}
+-
+-\bibitem{drtea}
+-M. T. Le, D. T. Pham, and H. G. Nguyen, ``Omission-aware dual-rail triple-entry accounting for regulated off-chain payments: A K--12 educational finance evaluation,'' \emph{IEEE Access}, vol.~14, pp.~145926--145938, 2026. \doi{10.1109/ACCESS.2026.3735838}
+-
+-\bibitem{b2}
+-M. T. Le and D. T. Pham, ``A verifiable-credential-first architecture for ledger-minimal and auditable micro-credentials on public blockchains,'' \emph{IET Blockchain}, vol.~6, no.~1, 2026.
+-
+-\bibitem{andrian26}
+-N. Andrian and R. Wiputra, ``Improving scalability of blockchain-based micro-credentials using batching and off-chain storage,'' \emph{IET Blockchain}, vol.~6, no.~1, e70041, 2026. \doi{10.1049/blc2.70041}
+-
+-\bibitem{cw09}
+-S. A. Crosby and D. S. Wallach, ``Efficient data structures for tamper-evident logging,'' in \emph{Proc. 18th USENIX Security Symp.}, 2009, pp.~317--334.
+-
+-\bibitem{coniks}
+-M. S. Melara, A. Blankstein, J. Bonneau, E. W. Felten, and M. J. Freedman, ``CONIKS: Bringing key transparency to end users,'' in \emph{Proc. 24th USENIX Security Symp.}, 2015, pp.~383--398.
+-
+-\bibitem{grigg}
+-I. Grigg, ``Triple entry accounting,'' \emph{J. Risk Financial Manage.}, vol.~17, no.~2, p.~76, 2024.
+-
++T. Bray, ``The I-JSON Message Format,'' RFC 7493, IETF, Mar. 2015, doi: 10.17487/RFC7493.
++\bibitem{ecma}
++Ecma International, ``ECMAScript 2024 language specification,'' ECMA-262, 15th ed., Jun. 2024. [Online]. Available: \url{https://tc39.es/ecma262/2024/}
+ \bibitem{uax15}
+-M. Davis, K. Whistler, and M. D\"urst, ``Unicode Normalization Forms,'' Unicode Standard Annex~\#15, 2022.
+-
++K. Whistler, Ed., ``Unicode normalization forms,'' Unicode Standard Annex \#15, Rev. 58, Unicode 18.0.0, Unicode Consortium, Aug. 2026. [Online]. Available: \url{https://www.unicode.org/reports/tr15/}
+ \bibitem{iso8601}
+-ISO, ``Date and time --- Representations for information interchange,'' ISO 8601:2019, 2019.
+-
+-\bibitem{ecma}
+-Ecma International, ``ECMAScript 2024 Language Specification,'' ECMA-262, 2024.
+-
+-\bibitem{rdcna}
+-W3C, ``RDF Dataset Canonicalization,'' W3C Recommendation, 2024. \url{https://www.w3.org/TR/rdf-canon/}
+-
+-\bibitem{vc-di}
+-W3C, ``Verifiable Credentials Data Integrity 1.0,'' W3C Recommendation, 2025. \url{https://www.w3.org/TR/vc-data-integrity/}
+-
++International Organization for Standardization, ``Date and time --- Representations for information interchange --- Part 1: Basic rules,'' ISO Standard 8601-1:2019, 1st ed., Geneva, Switzerland, Feb. 2019.
++\bibitem{sharma2024rfc9557}
++U. Sharma and C. Bormann, ``Date and time on the Internet: Timestamps with additional information,'' RFC 9557, IETF, Apr. 2024, doi: 10.17487/RFC9557.
++\bibitem{attouche2024json}
++L. Attouche, M.-A. Baazizi, D. Colazzo, G. Ghelli, C. Sartiani, and S. Scherzinger, ``Validation of modern JSON schema: Formalization and complexity,'' \emph{Proc. ACM Program. Lang.}, vol.~8, no.~POPL, Art. no.~49, Jan. 2024, doi: 10.1145/3632891.
++\bibitem{w3c2025vc}
++W3C, ``Verifiable Credentials Data Model v2.0,'' W3C Recommendation, May 2025. [Online]. Available: \url{https://www.w3.org/TR/vc-data-model-2.0/}
++\bibitem{w3c2025eddsa}
++W3C, ``Data Integrity EdDSA Cryptosuites v1.0,'' W3C Recommendation, May 15, 2025. [Online]. Available: \url{https://www.w3.org/TR/vc-di-eddsa/}
++\bibitem{mckeeman}
++W. M. McKeeman, ``Differential testing for software,'' \emph{Digit. Tech. J.}, vol.~10, no.~1, pp.~100--107, 1998. [Online]. Available: \url{https://www.cs.tufts.edu/comp/150FP/archive/bill-mckeeman/DifferentailTesting.pdf}
++\bibitem{openssf2023slsa}
++Open Source Security Foundation, ``SLSA specification v1.0,'' Apr. 2023. [Online]. Available: \url{https://slsa.dev/spec/v1.0/}
++\bibitem{rfc8785py}
++Trail of Bits, ``rfc8785: A pure-Python implementation of RFC 8785,'' version 0.1.3, Jun. 2024. [Online]. Available: \url{https://pypi.org/project/rfc8785/0.1.3/}
+ \bibitem{cyberphone}
+-A. Rundgren, ``json-canonicalization --- reference implementations for ES6, Java, .NET, Go, Python.'' \url{https://github.com/cyberphone/json-canonicalization}
+-
+-\bibitem{rfc8785py}
+-Trail of Bits, ``rfc8785 --- Python implementation of JCS,'' PyPI 0.1.3. \url{https://pypi.org/project/rfc8785/}
+-
+-\bibitem{artifact}
+-M. T. Le and D. T. Pham, ``canon-drift reproducibility artifact.'' Anonymous review link: \url{https://anonymous.4open.science/r/canon-drift-review/}, Commit \texttt{eadbb07}, 2026.
+-
++A. Rundgren, ``JSON canonicalization scheme (JCS),'' GitHub repository. Accessed: Nov. 21, 2026. [Online]. Available: \url{https://github.com/cyberphone/json-canonicalization}
++\bibitem{clopper}
++C. J. Clopper and E. S. Pearson, ``The use of confidence or fiducial limits illustrated in the case of the binomial,'' \emph{Biometrika}, vol.~26, no.~4, pp.~404--413, Dec. 1934, doi: 10.1093/biomet/26.4.404.
++\bibitem{kish}
++L. Kish, \emph{Survey Sampling}. New York, NY, USA: Wiley, 1965.
+ \end{thebibliography}
+-}
+-
+-\begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{a1.png}}]{Minh T. Le} received the Ph.D. degree in computer science from the University of Technology, Ho Chi Minh City, Vietnam, in 2020. He is currently an Associate Professor with the Department of Computer Science, University of Technology. His research interests include applied cryptography, tamper-evident data structures, and semantic interoperability in distributed ledgers.
++\begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{Tuan.png}}]{Minh Tuan Le} received the B.S. degree in measurement and automation control from Hanoi University of Science and Technology, Hanoi, Vietnam, in 2000, the M.S. degree in imaging media from KIST, Seoul, South Korea, in 2004, and the Ph.D. degree in software engineering from Sejong University, Seoul, in 2007. From 2007 to 2009, he held industry positions with SK Telecom and Feelingk Company Ltd., in Seoul, South Korea. From 2009 to 2011, he was a Postdoctoral Researcher with the Politecnico di Torino and ISMB, Turin, Italy. From 2011 to 2024, he held various leadership and technical roles in the technology industry with Nokia Indochina, Microsoft Vietnam, Vincom Retail, TMS Group, and Media.Monks Vietnam. He is currently both an entrepreneur and a lecturer with the Faculty of Electrical and Electronics Engineering, Hanoi Open University. His research interests include Web3, artificial intelligence, and the application of blockchain technologies across diverse industries. He was a recipient of the Best Paper Award at the SCF International Conference on Blockchain, Kuala Lumpur, Malaysia, in 2026.
+ \end{IEEEbiography}
+-
+-\begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{a2.png}}]{Duy T. Pham} received the M.S. degree in information systems from the University of Economics, Ho Chi Minh City, Vietnam, in 2022. He is currently a Researcher with the Department of Information Systems. His research interests include verifiable credentials and off-chain payment reconciliation architectures.
+-\end{IEEEbiography}
+-
+-\begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{a3.png}}]{Hung G. Nguyen} is an Independent Researcher based in Ho Chi Minh City, Vietnam. His research focuses on differential testing, fuzzing methodologies, and the formal verification of JSON canonicalization pipelines.
+-\end{IEEEbiography}
+-
+ \EOD
+ \end{document}

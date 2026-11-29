@@ -1,0 +1,7 @@
+{
+  "archive_sha256": "1615c63333928ef1c734209d4a8256421db48e1eb191f108e6359f8bd705f0ff",
+  "expected": "1615c63333928ef1c734209d4a8256421db48e1eb191f108e6359f8bd705f0ff",
+  "raw_sha256": "0dbf7a813a12c7c40d4978aa8bba5cf658c2a2be81dbe167ae1fda2be71401f4",
+  "lock_digest": "a961699c001c5b2fea389d432fdc4e3dfeb1abc89a51ddf0fca0551ffecbc739",
+  "match": true
+}

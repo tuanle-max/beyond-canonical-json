@@ -1,0 +1,139 @@
+go: downloading github.com/gowebpki/jcs v1.0.1
+go: downloading golang.org/x/text v0.19.0
+{
+  "adjudication": [
+    {
+      "case": "valid",
+      "expected": [
+        "ACCEPT",
+        ""
+      ],
+      "observed": [
+        "ACCEPT",
+        ""
+      ],
+      "pass": true
+    },
+    {
+      "case": "missing_beneficiary",
+      "expected": [
+        "ABSTAIN_UNDERSPECIFIED",
+        "MISSING_BENEFICIARY"
+      ],
+      "observed": [
+        "ABSTAIN_UNDERSPECIFIED",
+        "MISSING_BENEFICIARY"
+      ],
+      "pass": true
+    },
+    {
+      "case": "unknown_field",
+      "expected": [
+        "REJECT_PROHIBITED",
+        "UNKNOWN_FIELD"
+      ],
+      "observed": [
+        "REJECT_PROHIBITED",
+        "UNKNOWN_FIELD"
+      ],
+      "pass": true
+    },
+    {
+      "case": "neg_amount",
+      "expected": [
+        "REJECT_PROHIBITED",
+        "NEGATIVE_AMOUNT"
+      ],
+      "observed": [
+        "REJECT_PROHIBITED",
+        "NEGATIVE_AMOUNT"
+      ],
+      "pass": true
+    },
+    {
+      "case": "bad_amt",
+      "expected": [
+        "REJECT_MALFORMED",
+        "AMOUNT_MALFORMED"
+      ],
+      "observed": [
+        "REJECT_MALFORMED",
+        "AMOUNT_MALFORMED"
+      ],
+      "pass": true
+    },
+    {
+      "case": "missing_tz",
+      "expected": [
+        "ABSTAIN_UNDERSPECIFIED",
+        "TIMESTAMP_MISSING_TZ"
+      ],
+      "observed": [
+        "ABSTAIN_UNDERSPECIFIED",
+        "TIMESTAMP_MISSING_TZ"
+      ],
+      "pass": true
+    },
+    {
+      "case": "dup_key",
+      "expected": [
+        "REJECT_MALFORMED",
+        "DUPLICATE_KEY"
+      ],
+      "observed": [
+        "REJECT_MALFORMED",
+        "DUPLICATE_KEY"
+      ],
+      "pass": true
+    },
+    {
+      "case": "lower_currency",
+      "expected": [
+        "REJECT_PROHIBITED",
+        "UNSUPPORTED_CURRENCY"
+      ],
+      "observed": [
+        "REJECT_PROHIBITED",
+        "UNSUPPORTED_CURRENCY"
+      ],
+      "pass": true
+    },
+    {
+      "case": "nfc",
+      "expected": [
+        "ACCEPT",
+        ""
+      ],
+      "observed": [
+        "ACCEPT",
+        ""
+      ],
+      "pass": true
+    }
+  ],
+  "adjudication_fails": 0,
+  "commitment": {
+    "empty": {
+      "leaf_count": 0,
+      "nodes": 0,
+      "root": "99be5efb88ca2013bd8e4eb035fd42d5245468fe9afa70d8ba9c1c419a48c4e8"
+    },
+    "even4": {
+      "leaf_count": 4,
+      "nodes": 3,
+      "root": "e1b975e6b0688d2dd9364acb3a0b8932602c971ad4457f6915e8ff9082ef3247"
+    },
+    "odd3": {
+      "leaf_count": 3,
+      "nodes": 2,
+      "root": "9679558f8168ac5e0593394287f61e68f3694e2aed379636437d0456b863549e"
+    },
+    "single": {
+      "leaf_count": 1,
+      "nodes": 0,
+      "root": "966c4b0ee9d3bd2b12e9d29a2c9060cc3bdc6682076f8316c7635d2ab8608008"
+    }
+  },
+  "norm_version": "15.0.0",
+  "overall_pass": true
+}

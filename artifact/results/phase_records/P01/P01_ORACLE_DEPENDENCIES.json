@@ -1,0 +1,19 @@
+{
+  "schema": "oracle-dependency-graph",
+  "expected_labels_source": "scripts/jcommon.py::build_j01_cases (equiv_pair/nonequiv_pair/ambiguous_case)",
+  "observed_outputs_source": "scripts/jcommon.py::typed (beta -> parse_ts/parse_minor/currency_of/beneficiary_of) + canonical",
+  "shared_semantic_decision_code": [
+    "jcommon.parse_ts", "jcommon.parse_minor", "jcommon.currency_of", "jcommon.beneficiary_of"
+  ],
+  "shared_utility_code": ["jcommon.canonical (json key-sort)", "hashlib", "unicodedata (NFKC)"],
+  "independent_oracle": null,
+  "rust_boo_scope": "K-12/E9 canon-drift campaign only; NOT the J01-J04 profile",
+  "artifacts_before_p01": [
+    "derived/results/j01_cases.json", "derived/results/j01_summary.json",
+    "derived/results/j02_ablation.json", "scripts/jcommon.py"
+  ],
+  "label_generated_by_implementation": true,
+  "circular_validation": true,
+  "affected_claims": ["P01 M1-M7", "P01 pair-success"],
+  "proposed_remediation": "P02 K-v2 normative spec + P03 independent implementation/oracle"
+}

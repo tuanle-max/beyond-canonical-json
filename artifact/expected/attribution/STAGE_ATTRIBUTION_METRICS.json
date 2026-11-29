@@ -1,0 +1,53 @@
+{
+  "total_perturbations": 11,
+  "diverged": 10,
+  "expected_stage_matched": 9,
+  "expected_stage_mismatched": 2,
+  "unresolved": 1,
+  "per_perturbation": {
+    "admission_missing_tz": [
+      "L0",
+      "L0"
+    ],
+    "nfc_disabled": [
+      "L1",
+      "L1"
+    ],
+    "monetary_rounding_down": [
+      "L1",
+      "L1"
+    ],
+    "timestamp_truncation": [
+      "L1",
+      "L1"
+    ],
+    "canonical_serialization": [
+      "L3",
+      "NONE"
+    ],
+    "eligible_mapping": [
+      "L2",
+      "L2"
+    ],
+    "leaf_encoding": [
+      "L5",
+      "L5"
+    ],
+    "semantic_profile_digest": [
+      "L4",
+      "L4"
+    ],
+    "construction_digest": [
+      "L4",
+      "L4"
+    ],
+    "batch_ordering": [
+      "L6",
+      "L5"
+    ],
+    "tree_shape": [
+      "L7",
+      "L7"
+    ]
+  }
+}

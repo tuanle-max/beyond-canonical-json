@@ -1,0 +1,8 @@
+{
+  "schema": "drtea-commitment-v3",
+  "version": "3.0-R3-CANDIDATE",
+  "sha256": "leaf=SHA256(0x00||0x03||pid[32]||cd[32]||bytes)",
+  "internal": "SHA256(0x01||L[32]||R[32])",
+  "tree": "rfc9162_recursive",
+  "empty_root": "SHA256(0x02||0x00)"
+}

@@ -1,0 +1,11 @@
+cohort,population_type,count,unit,description
+record_observations,PRIMARY,1576,observation,788 Python + 788 Go record observations
+P04_guard_ablation,PRIMARY,800,observation,100 matched units x 4 arms x 2 execution paths
+P05_reference_authorization,PRIMARY,160,observation,40 matched units x 2 arms x 2 execution paths
+comparator_E1,PRIMARY,630,observation,630 E1 equivalence corpus records
+primary_E4_batch,PRIMARY,36,batch_case,18 Python + 18 Go E4 batch cases
+primary_membership,PRIMARY,10,control,5 Python + 5 Go membership controls
+TOTAL_PRIMARY,PRIMARY_SUM,3212,observation,Primary scientific evidence scope
+excluded_engine_kat,EXCLUDED,20,observation,Excluded engine KAT observations
+reference_kat,REFERENCE,10,vector,Reference KAT vectors
+supplementary_boundary,SUPPLEMENTARY,158,comparison,Supplementary boundary comparator cases

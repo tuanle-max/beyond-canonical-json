@@ -1,0 +1,11 @@
+requirement,metric,hypothesis
+Valid evidence accepted,M01/M10,H5
+Structural invalid rejected (V1 contract),M02,H6
+Coordinated substitution rejected by V2,M05/M03,H1
+Invalid signature / untrusted key rejected,M06/M07,H2
+Missing reference fail-closed,M08,H3
+Freshness/rollback enforced,M09,H4
+No false rejection of valid,M10,H5
+Paired incremental assurance,M11,H1-H4
+Exact reason category,M12,H1-H4
+Verification runtime (secondary),M13,H7

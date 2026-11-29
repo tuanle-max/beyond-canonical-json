@@ -1,0 +1,253 @@
+{
+  "raw_copied": [
+    "rec_E1.jsonl",
+    "rec_E2.jsonl",
+    "rec_E3.jsonl",
+    "rec_E3A.jsonl",
+    "rec_R5.jsonl",
+    "rec_R5A.jsonl",
+    "rec_TEMPORAL.jsonl"
+  ],
+  "python_batches": {
+    "changed_cd": {
+      "rc": 0,
+      "status": "OK",
+      "leaf_count": 2,
+      "leaf_digests": 2,
+      "internal_nodes": 1,
+      "root": "16ce1daddf7ee25cbad7c3d8c9faab908f0d1b3916b52c5d2b535d45d924eb85",
+      "expected_root": "16ce1daddf7ee25cbad7c3d8c9faab908f0d1b3916b52c5d2b535d45d924eb85",
+      "expected_leaves": 2,
+      "match": true
+    },
+    "changed_pid": {
+      "rc": 0,
+      "status": "OK",
+      "leaf_count": 2,
+      "leaf_digests": 2,
+      "internal_nodes": 1,
+      "root": "66ad36f6956418a0bf3a9ab03ae51501e759be3e694c041ccfd83523258b017b",
+      "expected_root": "66ad36f6956418a0bf3a9ab03ae51501e759be3e694c041ccfd83523258b017b",
+      "expected_leaves": 2,
+      "match": true
+    },
+    "duplicate": {
+      "rc": 0,
+      "status": "OK",
+      "leaf_count": 4,
+      "leaf_digests": 4,
+      "internal_nodes": 3,
+      "root": "1518eda256dba375854e7cc9f246c5a229ca958609aa952a264013798f635920",
+      "expected_root": "1518eda256dba375854e7cc9f246c5a229ca958609aa952a264013798f635920",
+      "expected_leaves": 4,
+      "match": true
+    },
+    "empty": {
+      "rc": 0,
+      "status": "OK",
+      "leaf_count": 0,
+      "leaf_digests": 0,
+      "internal_nodes": 0,
+      "root": "99be5efb88ca2013bd8e4eb035fd42d5245468fe9afa70d8ba9c1c419a48c4e8",
+      "expected_root": "99be5efb88ca2013bd8e4eb035fd42d5245468fe9afa70d8ba9c1c419a48c4e8",
+      "expected_leaves": 0,
+      "match": true
+    },
+    "missing": {
+      "rc": 0,
+      "status": "OK",
+      "leaf_count": 2,
+      "leaf_digests": 2,
+      "internal_nodes": 1,
+      "root": "36b8a7062bbaffe3b3cb21619e4bbd022f34ca94af2830a2195f02fd5e79b64d",
+      "expected_root": "36b8a7062bbaffe3b3cb21619e4bbd022f34ca94af2830a2195f02fd5e79b64d",
+      "expected_leaves": 2,
+      "match": true
+    },
+    "mixed": {
+      "rc": 0,
+      "status": "OK",
+      "leaf_count": 2,
+      "leaf_digests": 2,
+      "internal_nodes": 1,
+      "root": "36b8a7062bbaffe3b3cb21619e4bbd022f34ca94af2830a2195f02fd5e79b64d",
+      "expected_root": "36b8a7062bbaffe3b3cb21619e4bbd022f34ca94af2830a2195f02fd5e79b64d",
+      "expected_leaves": 2,
+      "match": true
+    },
+    "reorder_a": {
+      "rc": 0,
+      "status": "OK",
+      "leaf_count": 5,
+      "leaf_digests": 5,
+      "internal_nodes": 4,
+      "root": "e95f3e9768ebf748dac658fde69da288652245ba38fa0d934d75fcf19bb3cbde",
+      "expected_root": "e95f3e9768ebf748dac658fde69da288652245ba38fa0d934d75fcf19bb3cbde",
+      "expected_leaves": 5,
+      "match": true
+    },
+    "reorder_b": {
+      "rc": 0,
+      "status": "OK",
+      "leaf_count": 5,
+      "leaf_digests": 5,
+      "internal_nodes": 4,
+      "root": "8acc090f328e736c874e66fe325e389ecebce42bf294d73006675bca3f2c73bc",
+      "expected_root": "8acc090f328e736c874e66fe325e389ecebce42bf294d73006675bca3f2c73bc",
+      "expected_leaves": 5,
+      "match": true
+    },
+    "size_1": {
+      "rc": 0,
+      "status": "OK",
+      "leaf_count": 1,
+      "leaf_digests": 1,
+      "internal_nodes": 0,
+      "root": "aa1852add5ed553194cf4908993c197924234c3852f418ab61cf8378169138c0",
+      "expected_root": "aa1852add5ed553194cf4908993c197924234c3852f418ab61cf8378169138c0",
+      "expected_leaves": 1,
+      "match": true
+    },
+    "size_16": {
+      "rc": 0,
+      "status": "OK",
+      "leaf_count": 16,
+      "leaf_digests": 16,
+      "internal_nodes": 15,
+      "root": "73dae73b0ecc48a1ba3e32e8e063f07c9e18c0816a5f82006b0405864141e596",
+      "expected_root": "73dae73b0ecc48a1ba3e32e8e063f07c9e18c0816a5f82006b0405864141e596",
+      "expected_leaves": 16,
+      "match": true
+    },
+    "size_2": {
+      "rc": 0,
+      "status": "OK",
+      "leaf_count": 2,
+      "leaf_digests": 2,
+      "internal_nodes": 1,
+      "root": "36b8a7062bbaffe3b3cb21619e4bbd022f34ca94af2830a2195f02fd5e79b64d",
+      "expected_root": "36b8a7062bbaffe3b3cb21619e4bbd022f34ca94af2830a2195f02fd5e79b64d",
+      "expected_leaves": 2,
+      "match": true
+    },
+    "size_3": {
+      "rc": 0,
+      "status": "OK",
+      "leaf_count": 3,
+      "leaf_digests": 3,
+      "internal_nodes": 2,
+      "root": "3f01a9203eb5c24216c5b7e6bff666de334d7c91171e07e072434ba442b020ae",
+      "expected_root": "3f01a9203eb5c24216c5b7e6bff666de334d7c91171e07e072434ba442b020ae",
+      "expected_leaves": 3,
+      "match": true
+    },
+    "size_31": {
+      "rc": 0,
+      "status": "OK",
+      "leaf_count": 31,
+      "leaf_digests": 31,
+      "internal_nodes": 30,
+      "root": "486e871101d602207c6a5ab4ee597ad798a797ab7d1d36f31028d0ad0728bc19",
+      "expected_root": "486e871101d602207c6a5ab4ee597ad798a797ab7d1d36f31028d0ad0728bc19",
+      "expected_leaves": 31,
+      "match": true
+    },
+    "size_32": {
+      "rc": 0,
+      "status": "OK",
+      "leaf_count": 32,
+      "leaf_digests": 32,
+      "internal_nodes": 31,
+      "root": "64fad78e81d49a5b2f01bedced555195b078e5f19eb7a76474f3d2339aef5ade",
+      "expected_root": "64fad78e81d49a5b2f01bedced555195b078e5f19eb7a76474f3d2339aef5ade",
+      "expected_leaves": 32,
+      "match": true
+    },
+    "size_4": {
+      "rc": 0,
+      "status": "OK",
+      "leaf_count": 4,
+      "leaf_digests": 4,
+      "internal_nodes": 3,
+      "root": "907dbde5ccb0e19972a030e81efc4d18662dbd5a64bed8444cc82840bb07d358",
+      "expected_root": "907dbde5ccb0e19972a030e81efc4d18662dbd5a64bed8444cc82840bb07d358",
+      "expected_leaves": 4,
+      "match": true
+    },
+    "size_5": {
+      "rc": 0,
+      "status": "OK",
+      "leaf_count": 5,
+      "leaf_digests": 5,
+      "internal_nodes": 4,
+      "root": "e95f3e9768ebf748dac658fde69da288652245ba38fa0d934d75fcf19bb3cbde",
+      "expected_root": "e95f3e9768ebf748dac658fde69da288652245ba38fa0d934d75fcf19bb3cbde",
+      "expected_leaves": 5,
+      "match": true
+    },
+    "size_7": {
+      "rc": 0,
+      "status": "OK",
+      "leaf_count": 7,
+      "leaf_digests": 7,
+      "internal_nodes": 6,
+      "root": "a6bdd71e516df0eb40b0e87bd2c10c4226509b28c0d7c13717ba47141c1f413d",
+      "expected_root": "a6bdd71e516df0eb40b0e87bd2c10c4226509b28c0d7c13717ba47141c1f413d",
+      "expected_leaves": 7,
+      "match": true
+    },
+    "size_8": {
+      "rc": 0,
+      "status": "OK",
+      "leaf_count": 8,
+      "leaf_digests": 8,
+      "internal_nodes": 7,
+      "root": "dce822147be05c6391dea0808978b130a18dc2da5580f8983985dc2b2d8697f5",
+      "expected_root": "dce822147be05c6391dea0808978b130a18dc2da5580f8983985dc2b2d8697f5",
+      "expected_leaves": 8,
+      "match": true
+    },
+    "_summary": {
+      "total": 18,
+      "match": 18,
+      "leaves": 131,
+      "nodes": 114
+    }
+  },
+  "python_membership": {
+    "r3b_complete": {
+      "rc": 0,
+      "status": "OK",
+      "match": true,
+      "diffs": {}
+    },
+    "r3b_duplicate_mult": {
+      "rc": 0,
+      "status": "OK",
+      "match": true,
+      "diffs": {}
+    },
+    "r3b_genuine_missing": {
+      "rc": 0,
+      "status": "BATCH_FAILED",
+      "match": true,
+      "diffs": {}
+    },
+    "r3b_supplied_abstained": {
+      "rc": 0,
+      "status": "OK",
+      "match": true,
+      "diffs": {}
+    },
+    "r3b_supplied_invalid": {
+      "rc": 0,
+      "status": "OK",
+      "match": true,
+      "diffs": {}
+    },
+    "_summary": {
+      "total": 5,
+      "match": 5
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "duplicate_rows": 0,
+  "lock_digests": [
+    "a961699c001c5b2fea389d432fdc4e3dfeb1abc89a51ddf0fca0551ffecbc739"
+  ],
+  "matched": true,
+  "observations": 630,
+  "occurrence_level": {
+    "abstention_correct": [
+      30,
+      30
+    ],
+    "accepted_by_oracle": 600,
+    "admission_agreement": [
+      630,
+      630
+    ],
+    "canonical_agreement": [
+      600,
+      600
+    ],
+    "reason_agreement": [
+      630,
+      630
+    ],
+    "typed_object_agreement": [
+      600,
+      600
+    ],
+    "unsafe_acceptance": [
+      0,
+      30
+    ]
+  },
+  "oracle_occurrences": 630,
+  "pair_level": {
+    "ambiguous_abstained": 30,
+    "ambiguous_units": 30,
+    "distinct_pairs": [
+      150,
+      150
+    ],
+    "equivalent_pairs": [
+      150,
+      150
+    ],
+    "equivalent_pairs_canonical_equal": [
+      150,
+      150
+    ],
+    "units": 330,
+    "unsafe_semantic_collapse": [
+      0,
+      150
+    ]
+  },
+  "reference_comparison": {
+    "admission_agreement": [
+      630,
+      630
+    ],
+    "canonical_agreement_on_accept": 600,
+    "occurrences_compared": 630,
+    "reference_sha256": "243e7ed4818eeb8546c7df50d80f26165ef965f17085ee91e35b130d4f97fff8",
+    "typed_agreement_on_accept": 600
+  },
+  "reference_occurrences": 630,
+  "run_ids": [
+    "BCJ-V24-R2C-CONVENTIONAL-COMPARATOR"
+  ],
+  "runtime_failures": 0,
+  "unique_occurrences": 630,
+  "units": 330
+}

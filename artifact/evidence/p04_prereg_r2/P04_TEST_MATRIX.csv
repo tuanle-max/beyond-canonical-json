@@ -1,0 +1,8 @@
+arm,group,fault_units,benign_units,detector,key_metric
+A1,G1-G4,60,40,none,normative correctness / baseline
+A1+PID,G1-G2,30,20,identity,baseline+M06 identity
+A1+CI,G3-G4,30,20,regression,baseline+M06 CI
+A2,G1-G4,60,40,identity+regression,baseline+both
+A0,all,,,none,JCS-domain limitation
+N0,all,60,40,none,reject-all non-optimal
+N1,all,,,none,distinction loss

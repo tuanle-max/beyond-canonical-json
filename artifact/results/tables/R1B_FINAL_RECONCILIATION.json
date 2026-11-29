@@ -1,0 +1,33 @@
+{
+  "primary_scope": {
+    "registered_primary_observations": 3212,
+    "records": 1576,
+    "P04": 800,
+    "P05": 160,
+    "comparator_E1": 630,
+    "E4_batch": 36,
+    "membership": 10
+  },
+  "excluded_scope": {
+    "engine_kat_observations": 20
+  },
+  "separate_scopes": {
+    "reference_kat_vectors": 10,
+    "supplementary_boundary_comparator": 158,
+    "corrective_P04_commitment_reconciliation": 236,
+    "corrective_R5B_E4_and_membership": 46
+  },
+  "verification_statuses": {
+    "record_verification": "DOCUMENTARY_ONLY",
+    "P04_verification": "DOCUMENTARY_ONLY",
+    "P05_verification": "DOCUMENTARY_ONLY",
+    "comparator_verification": "DOCUMENTARY_ONLY",
+    "commitment_closure_E4_and_membership": "PASS_EXECUTED_CLOSURE_CHECKER",
+    "reference_kat_verification": "PASS_EXECUTED_CLOSURE_CHECKER",
+    "fresh_research_engine_execution": "NOT_EXECUTED",
+    "clean_room_reproduction": "NOT_EXECUTED"
+  },
+  "discrepancies_identified": 0,
+  "unsupported_claims": 0,
+  "overall_status": "RECONCILIATION_COMPLETE"
+}

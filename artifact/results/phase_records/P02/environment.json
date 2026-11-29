@@ -1,0 +1,8 @@
+{
+  "python": "3.12.9",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "unicodedata.unidata_version": "15.0.0",
+  "rfc8785": "0.1.3",
+  "decimal": "C",
+  "go_toolchain": "go1.27.3 windows/amd64"
+}

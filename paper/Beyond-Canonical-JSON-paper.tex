@@ -1,0 +1,668 @@
+\let\BCJTeXYear\year
+\documentclass{ieeeaccess}
+\usepackage{xurl}
+\usepackage[hidelinks, breaklinks=true]{hyperref}
+\usepackage[strings]{underscore}
+\providecommand{\xfigwd}{0pt}
+\usepackage{newtxtext}
+\usepackage{cite,amsmath,amssymb,amsfonts,graphicx,textcomp,booktabs,array,tabularx,amsthm,url,seqsplit}
+\let\BCJClassYear\year
+\let\year\BCJTeXYear
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds,decorations.pathreplacing}
+\let\year\BCJClassYear
+\makeatletter
+\@ifpackageloaded{spotcolor}{\definecolor{accessblue}{cmyk}{1,.3,0,.2}}{}
+\makeatother
+\definecolor{bcjblue}{RGB}{28,74,108}
+\definecolor{bcjteal}{RGB}{0,105,112}
+\definecolor{bcjgray}{RGB}{92,101,109}
+\definecolor{bcjrust}{RGB}{155,70,41}
+\tikzset{bcjbox/.style={draw=bcjblue,rounded corners=2pt,fill=bcjblue!5,align=center,inner sep=4pt,minimum height=9mm,font=\footnotesize},bcjtrust/.style={bcjbox,draw=bcjteal,fill=bcjteal!7},bcjstop/.style={bcjbox,draw=bcjrust,fill=bcjrust!6},bcjarrow/.style={-{Latex[length=2mm]},semithick,draw=bcjblue},bcjcontrol/.style={-{Latex[length=2mm]},dashed,semithick,draw=bcjteal},bcjlabel/.style={font=\scriptsize,align=center,inner sep=1pt}}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcommand{\JCS}{\operatorname{JCS}}
+\newcommand{\Hsh}{\operatorname{SHA256}}
+\newcommand{\pid}{p}
+\newcommand{\cdig}{c}
+\newcommand{\Struct}{\operatorname{Struct}}
+\newcommand{\Pres}{\operatorname{Pres}}
+\newcommand{\Obs}{\operatorname{Obs}}
+\newcommand{\VS}{\textsf{VS}}
+\newcommand{\VA}{\textsf{VA}}
+\newcommand{\VR}{\textsf{VR}}
+\theoremstyle{plain}
+\newtheorem{prop}{Proposition}
+\newtheorem{lem}{Lemma}
+\theoremstyle{remark}
+\newtheorem{rem}{Remark}
+\begin{document}
+\history{\mbox{}}
+\doi{}
+\title{Beyond Canonical JSON: Semantic Interoperability Assurance for Tamper-Evident Commitment Pipelines}
+\author{\uppercase{Minh Tuan Le}\authorrefmark{1}}
+\address[1]{Faculty of Electrical and Electronics Engineering, Hanoi Open University, Hanoi 100000, Vietnam (e-mail: lmtuan@hou.edu.vn)}
+\tfootnote{This work was supported by Hanoi Open University under Project MHN2026-CT01-03.}
+\markboth{Le: Semantic Interoperability Assurance for Tamper-Evident Commitment Pipelines}{Le: Semantic Interoperability Assurance for Tamper-Evident Commitment Pipelines}
+\corresp{Corresponding author: Minh Tuan Le (e-mail: lmtuan@hou.edu.vn).}
+\begin{abstract}
+Deterministic serialization guarantees neither that independently implemented services interpret business records identically nor that a reconstructed commitment is authorized. We develop a contract-relative assurance framework that separates admission, business equivalence, canonical representation, commitment construction, execution conformance, and reference authorization, and instantiate it as a payment profile with exact typed transformations, fail-closed admission, and identity-bound Merkle commitments. Rather than proposing a serialization algorithm, the study contributes a failure taxonomy, an observability analysis of release guards, and stage-resolved diagnostics, supported by finite frozen-corpus evidence from separately coded Python and Go transformation paths. Corrected suites match 630/630 admission and reason outcomes, 600/600 canonical representations and oracle-derived leaves, 150 equivalent and 150 distinct pairs, and 123/123 boundary and adversarial outcomes per path. Verified counterexamples expose two distinct failures: shared multiplicity loss shows that cross-implementation agreement can mask common-mode policy defects, whereas a replacement-character collision shows that pre-commitment information loss can yield identical commitments for inputs of differing admissibility. In a matched guard ablation on the historical path, decision correctness rises from 45/100 to 85/100; the residual 15/60 adverse releases are explained analytically by the guards' observation boundary, which excludes leaf and tree stages. Authenticated reference verification raises common-objective authorization correctness from 15/40 to 40/40 under shared authorization logic. A conventional typed comparator matches the equivalence corpus (630/630) but diverges on 19 admission and 24 reason decisions among 158 boundary cases. Claims are bounded to contract-relative regression and capability evidence, not blind benchmarks, independent authorization implementations, performance, or production security.
+\end{abstract}
+\begin{keywords}
+Cryptographic commitments, data integrity, differential testing, JSON canonicalization, Merkle trees, semantic interoperability, tamper-evident logging.
+\end{keywords}
+\titlepgskip=-15pt
+\maketitle
+\section{Introduction}\label{sec:intro}
+\PARstart{C}{ryptographic} commitments let a verifier check whether evidence is consistent with a given root, forming the backbone of tamper-evident logging and transparency systems~\cite{rfc9162,crosby}. Reconstructing a commitment from business records demands considerably more than deterministic hashing. Independently implemented services must agree on record admissibility, business meaning, value encoding, and occurrence ordering; and a Merkle proof can be structurally valid against a supplied root even when that root is unauthorized.
+Consider two payment services recording the same instant as \texttt{2026-11-03T}\allowbreak\texttt{17:00:00+07:00} and \texttt{2026-11-03T}\allowbreak\texttt{10:00:00Z}, and the same payable amount as \texttt{"1000.00"} and \texttt{1000}. With identical remaining fields, both records denote the same business event under the specified payment policy, yet direct serialization using the JSON Canonicalization Scheme (JCS)~\cite{rfc8785} produces different canonical bytes. Conversely, overly permissive transformations can collapse distinct events or admit malformed inputs. Deterministic serialization is therefore \emph{conditional on} a semantic interpretation; it cannot establish that interpretation.
+This article investigates \emph{semantic interoperability assurance}: the degree to which a specified business interpretation is preserved across separately coded implementations and commitment pipelines, and the extent to which resulting commitments can be safely released and verified. Motivated by omission-aware off-chain payment accounting~\cite{drtea}, the study shifts attention from settlement detectability to the upstream and downstream boundaries of admission, representation, reconstruction, execution conformance, and reference authorization.
+The core difficulty is not a shortage of canonicalization schemes or authentication primitives, but the delineation of what each mechanism guarantees \emph{when composed} (Fig.~\ref{fig:architecture}). A manifest identifies a policy without proving that a running executable enforces it; an upstream regression guard can validate canonical bytes while missing downstream tree-construction faults; and a valid inclusion proof authenticates membership only relative to its supplied root. Each of these gaps is a property of the \emph{observation boundary} of a mechanism, not of the strength of its cryptographic core.
+\subsection{Positioning and Scope of Claims}\label{sec:scope}
+Two clarifications govern the entire paper. First, the object of study is the \emph{composition} of established mechanisms, not a new primitive: we introduce no hash function, datatype theory, authentication scheme, or serialization algorithm, and we demonstrate empirically that a conventional typed pipeline reproduces the measured outputs of our representation path on the equivalence corpus. What is offered instead is (i) an explicit obligation model, (ii) a taxonomy of realized failure mechanisms, (iii) an analytical characterization of what release guards and verification roles can and cannot observe, and (iv) a stage-resolved diagnostic method.
+Second, the evidence is \emph{finite and classified}. Section~\ref{sec:method} assigns every reported cohort to an evidence class that fixes the type of claim it can license. Existential claims---that a particular failure mechanism is realizable---rest on verified witnesses and do not depend on corpus representativeness.  The conformance counts quantify regression behavior on frozen corpora under the specified contract rather than performance on independently adjudicated or held-out benchmarks. Capability ablations quantify the relative behavior of matched configurations on a fixed fixture set under shared orchestration. No performance, throughput, scalability, or production failure-rate claim is made anywhere in this article.
+\subsection{Research Questions}
+\begin{itemize}
+\item \textbf{RQ1 (Representation and Construction):} What does deterministic-byte conformance establish, and how does construction identity affect commitment reconstruction?
+\item \textbf{RQ2 (Contract-Relative Correctness):} To what extent do separately coded implementations preserve admission-aware equivalence and distinction, and which defects escape cross-implementation agreement checks?
+\item \textbf{RQ3 (Reconstruction and Assurance):} Can implementations reconstruct commitments and localize stage-level divergence, and what incremental protection do execution guards and authenticated references provide---and what is structurally outside their reach?
+\end{itemize}
+\subsection{Contributions}
+\begin{enumerate}
+\item \textbf{Contract-relative obligation model.} A separation of business, canonical-input, and commitment-input equivalence governed by five admission, preservation, distinction, and cross-implementation obligations, with sufficient conditions for injective representation (Lemma~\ref{lem:inj}) and an explicit composition statement (Propositions~\ref{prop:quot} and~\ref{prop:comp}).
+\item \textbf{Failure taxonomy with verified witnesses.} A cross-language characterization of realized failure mechanisms---invalid-alias admission, temporal boundary overflow, shared multiplicity loss, pre-commitment replacement-character collision, and source--binary discrepancy---each supported by retained inputs and outputs.
+ \item \textbf{Observability analysis of assurance mechanisms.} A projection-based account (Proposition~\ref{prop:obs}) characterizing the necessary observability conditions for fault detection, explaining the residual adverse releases of the matched ablation through the guards' observation boundaries, and identifying an additional untested fault class by analysis.
+\item \textbf{Matched capability ablations and stage-resolved diagnostics.} Controlled finite evaluations isolating identity and regression guards, and isolating authenticated reference verification from structural verification, together with an eight-stage trace comparison whose attribution behavior is reported with its actual, limited sample size.
+\end{enumerate}
+\begin{figure*}[!t]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[bcjbox,text width=2.15cm] (raw) at (0,0) {Raw record\\and batch input};
+\node[bcjbox,text width=2.15cm] (sem) at (3,0) {Admission and\\typed interpretation};
+\node[bcjbox,text width=2.05cm] (jcs) at (6,0) {Eligible JSON\\and JCS bytes};
+\node[bcjbox,text width=2.15cm] (tree) at (9,0) {Bound leaves and\\ordered tree};
+\node[bcjbox,text width=2.15cm] (rel) at (12,0) {Release decision\\and evidence};
+\node[bcjtrust,text width=2.1cm] (spec) at (3,1.55) {K-v2 normative\\semantic profile};
+\node[bcjtrust,text width=2.1cm] (con) at (9,1.55) {v3 construction\\manifest};
+\node[bcjtrust,text width=2.1cm] (guard) at (12,1.55) {Identity and finite\\regression guards};
+\node[bcjstop,text width=2.0cm] (rej) at (3,-1.55) {Reject / abstain\\no record leaf};
+\node[bcjtrust,text width=2.1cm] (ctx) at (9,-1.55) {\VA{} trust context\\and sequence state};
+\node[bcjtrust,text width=2.15cm] (ver) at (12,-1.55) {Structural or trusted-\\reference verifier};
+\foreach \a/\b in {raw/sem,sem/jcs,jcs/tree,tree/rel,rel/ver}{\draw[bcjarrow] (\a)--(\b);}
+\draw[bcjcontrol] (ctx)--(ver);
+\draw[bcjcontrol] (spec)--(sem); \draw[bcjcontrol] (con)--(tree); \draw[bcjcontrol] (guard)--(rel);
+\draw[bcjarrow,draw=bcjrust] (sem)--(rej);
+\end{tikzpicture}
+\def\xfigwd{0pt}
+\caption{Logical assurance boundaries of the commitment pipeline. Solid arrows denote data or decision flow; dashed arrows denote normative or guard inputs. \VR{} reconstructs commitments from source records and batch inputs; \VA{} additionally enforces reference authorization. Each dashed input defines an observation boundary analyzed in Section~\protect\ref{sec:guards}.}
+\label{fig:architecture}
+\end{figure*}
+\section{Related Work and Delta}\label{sec:related}
+\subsection{Typed Interpretation and Canonical Representation}
+Authenticated history trees and transparency logs establish inclusion and consistency under fixed constructions~\cite{crosby,rfc9162}, while CONIKS~\cite{coniks} and Parakeet~\cite{malvai2023parakeet} apply transparency to key directories and messaging state. Triple-entry accounting~\cite{grigg} and DR-TEA~\cite{drtea} motivate shared, omission-aware off-chain payment evidence but leave application-level field interpretation unspecified.
+Separating lexical forms from value spaces is established in XML Schema 1.1~\cite{xsd11} and RDF 1.1~\cite{rdf11}, which distinguish lexical mappings, canonical representations, and term equality. Our business equivalence is an application-specific payment quotient---incorporating monetary quantization and fail-closed admission---built atop these principles rather than replacing datatype theory. At the encoding layer, RFC 8259 defines JSON syntax~\cite{rfc8259}, I-JSON restricts interoperability hazards~\cite{rfc7493}, and JCS~\cite{rfc8785} standardizes deterministic serialization via ECMAScript primitive rules~\cite{ecma}. Deterministic CBOR~\cite{rfc8949} likewise operates within a chosen data model, and JSON Schema~\cite{attouche2024json} addresses structural validation.
+ The distinction from prior work lies in the composition and evaluation of these mechanisms. JCS already documents application-subtype hazards in its Appendices D and E, leaving Unicode normalization~\cite{uax15}, financial rounding, and temporal equivalence~\cite{iso8601,rfc3339,sharma2024rfc9557} to the application; XSD and RDF already separate lexical and value identity. The delta of this work is therefore neither the observation that such hazards exist nor a new encoding rule, but the \emph{empirical realization} of specific hazards inside a commitment pipeline: a shared policy defect that survives cross-language agreement, a representation collapse that occurs before cryptographic commitment, and an analysis of which downstream mechanisms are structurally unable to detect them.
+\subsection{Proof Processing, Trusted Metadata, and Test Oracles}
+W3C Verifiable Credential Data Integrity~\cite{vcdi} and RDF Dataset Canonicalization~\cite{rdcanon} specify context-bound transformations and highlight information-loss hazards during proof processing. Our study targets an admission-aware payment object model with exact minor units, ordered record occurrences, and stage-resolved traces, without benchmarking cryptographic suites.
+In software supply-chain security, TUF~\cite{tuf} enforces authenticated metadata and rollback protection, in-toto~\cite{intoto} verifies signed layouts, and SLSA~\cite{openssf2023slsa} addresses build provenance. Our authenticated-reference verifier applies these established authentication and sequence-state principles to payment commitments. The distinction we emphasize is that such metadata authentication is \emph{not} the same property as append-only consistency between successive commitments in the sense of RFC 9162~\cite{rfc9162}; Section~\ref{sec:verify} makes this separation explicit rather than implicit. Empirical studies on reproducible packaging~\cite{benedetti2025packaging} and defect datasets~\cite{zhu2023datasets} further show that artifact availability does not guarantee executable reproducibility---a distinction directly reflected in our source--binary audit.
+Differential testing~\cite{mckeeman} and metamorphic testing~\cite{chenmetamorphic} provide relational oracles across implementations and executions. Cross-language testing by M\"oller \emph{et al.}~\cite{moeller2024json} exposes JSON parser discrepancies via consensus-based normalization. Our approach complements differential testing by evaluating cross-implementation agreement against an explicit semantic contract rather than treating implementation consensus as a correctness oracle. A verified common-mode witness and a verified pre-commitment collapse witness (Section~\ref{sec:corrective}) show why, and show that the two failure types license different conclusions.
+Three adjacent lines of work further delimit our design choices. First, authentication frameworks fix their own signing inputs rather than application-level business equivalence. JWS forms its signing input from the encoded protected header and the payload representation~\cite{rfc7515}, so an application need not canonicalize its JSON object model in order to sign it. HTTP Message Signatures build a signature base from an explicit list of covered HTTP components under defined derivation and component-level canonicalization rules~\cite{rfc9421}; a verifier re-derives that base from the received message rather than avoiding reconstruction. Neither mechanism, by itself, defines when two independently represented business records denote the same event. That is the obligation studied here, in a setting where a verifier must \emph{reconstruct} a commitment from records it did not originally receive and must decide their admissibility and equivalence under an explicit contract.  Second, transparency systems such as Trillian~\cite{trillian} and Sigstore's Rekor~\cite{sigstore}, together with the historical Amazon QLDB journal~\cite{qldb}, illustrate mechanisms for verifiable append-only histories. The v3 construction addresses identity binding and reference authorization without implementing append-only consistency (Remark~\ref{rem:consistency}). Third, property-based testing~\cite{quickcheck,hypothesis} is the natural generative complement to the purposive corpora used here. We did \emph{not} employ generative testing in this study, and we identify it as the principal remedy for the template-correlation threat rather than claiming its benefits. Table~\ref{tab:related} summarizes these relationships.
+\subsection{Relationship to the Motivating Payment Study}
+This article differs from DR-TEA~\cite{drtea} in object, mechanism, and evidence. That work studies socio-technical omission detectability at the settlement layer under a construction that chains each batch root to its predecessor. The present work studies the \emph{upstream} semantic contract and the \emph{downstream} release/authorization boundaries; its v3 construction binds profile and construction identity into leaf preimages and uses signed checkpoints with verifier-local sequence state for authenticated, non-rollback checkpoint selection, without predecessor hash-chaining. The two constructions are distinct, and no commitment, benchmark, or quantitative result is reused across the two studies. The trade-off between hash-chained roots and signed sequence state is discussed in Section~\ref{sec:verify}.
+\begin{table*}[!t]
+\caption{Closest Prior Approaches and Scope of the Present Evaluation}\label{tab:related}
+\centering\small
+\begin{tabularx}{\textwidth}{@{}p{3.05cm} L L@{}}\toprule
+Approach  & Established Capability  & Evaluated Extension or Relationship\\midrule
+XSD datatypes / RDF  & Lexical/value mappings and distinct equality notions  & Explicit payment-policy quotient with admission and distinction obligations\\
+JCS / deterministic CBOR  & Deterministic encoding within a data model; documented application hazards  & Realized hazard witnesses; separates semantic from encoding and construction defects\\
+JSON Schema / Data Integrity / RDFC  & Structural constraints, context-specific transforms, proof processing  & Admission precedence versus schema validation; ordered-multiset reconstruction; trace boundaries\\
+JWS / HTTP Message Signatures  & Defined signing inputs: encoded header and payload; signature base over covered components  & Component-level canonicalization, not application business equivalence; motivates the reconstruction setting\\
+Trillian / Sigstore Rekor  & Generalized transparency logs with inclusion and consistency  & Profile-bound commitments; append-only consistency explicitly outside scope\\
+Amazon QLDB (historical)  & Industrial immutable journal with hash-chained blocks  & Contrast with verifier-local sequence state; no predecessor chaining in v3\\
+Differential / metamorphic testing  & Cross-implementation and relational test oracles  & Agreement treated as falsifiable hypothesis; common-mode witnesses; stage-level observations\\
+QuickCheck / Hypothesis  & Generative property-based testing  & Identified remedy for purposive, template-correlated corpora; not used in this study\\
+Transparency logs  & Inclusion, consistency, authenticated state  & Explicitly separates reconstruction, reference authorization, and append-only consistency\\
+TUF / in-toto / SLSA  & Authenticated metadata, version checks, provenance  & Shared-structure authorization ablation; explicit source--binary gap\\bottomrule
+\end{tabularx}
+\end{table*}
+\section{Correctness Model and Threat Boundary}\label{sec:model}
+Table~\ref{tab:notation} fixes notation used throughout. Three naming conventions are kept disjoint: verification \emph{roles} are \VS, \VA, \VR; contract \emph{versions} are K-v1 and K-v2; construction \emph{versions} are v2 and v3.
+\begin{table}[!t]
+\caption{Notation and Naming Conventions}\label{tab:notation}
+\centering\small
+\begin{tabularx}{\columnwidth}{@{}p{2.55cm} L@{}}\toprule
+Symbol  & Meaning\\midrule
+$D$, $K$  & Candidate record space; versioned semantic contract\\
+$s_K,r_K$  & Normative status and diagnostic reason\\
+$D_K^+,D_K^-,D_K^?$  & Admissible; malformed/prohibited; underspecified\\
+$\beta_K$, $\sim_B$  & Business interpretation map; business equivalence\\
+$\sim_C$, $\sim_I$  & Canonical-input and commitment-input equivalence\\
+$\Omega_j,s_j,r_j$  & Implementation outcome, status, reason\\
+$T_j,E_j,F_j$  & Typed transform; eligible-value map; canonical bytes\\
+$M_s,M_c$, $\pid,\cdig$  & Semantic/construction manifests and their digests\\
+$\ell_i$, $R(L)$  & Leaf digest; Merkle root over leaf sequence $L$\\
+$Q,S$, $m_Q,m_S$  & Required/supplied ID multisets and multiplicities\\
+$\sigma$, $q_\sigma$  & Registry scale; exact half-up quantization\\
+$e,z,\Theta,\eta$  & Evidence envelope; checkpoint; trust context; sequence state\\
+$\Struct(e)$  & Shared structural predicate on envelopes\\
+$\VS,\VA,\VR$  & Verification roles (structural, authenticated, reconstruction)\\
+$\Obs(G)$  & Observation projection of guard $G$\\
+$C_U,C_L$  & Unique-input and occurrence coverage\\
+$\Pres_E,\Pres_D$  & Equivalence and distinction preservation rates\\
+O1--O5; L0--L7  & Correctness obligations; trace stages\\
+E1,E2,E3,E3A  & Record corpora\\
+A1,A1+PID,A1+CI,A2  & Guard ablation arms\\
+K-v1/K-v2; v2/v3  & Contract versions; construction versions\\bottomrule
+\end{tabularx}
+\end{table}
+\subsection{Admission and Three Equivalence Relations}
+A versioned contract $K$ maps each record $d\in D$ to a normative status $s_K(d)\in\{\mathrm{ACCEPT},\mathrm{MALFORMED},\mathrm{PROHIBITED},\mathrm{ABSTAIN}\}$ and, where applicable, a reason $r_K(d)$. This partitions $D$ into admissible ($D_K^+$), malformed or prohibited ($D_K^-$), and underspecified ($D_K^?$) subsets. A semantic map $\beta_K:D_K^+\to B_K$ interprets admissible records as business objects, inducing \emph{business equivalence} $d\sim_B d'\iff\beta_K(d)=\beta_K(d')$.
+Each implementation $j$ produces
+\begin{equation}
+\Omega_j(d)=(s_j(d),r_j(d),F_j(d)),
+\end{equation}
+where $s_j$ may additionally take $\mathrm{ERROR}$ or $\mathrm{TIMEOUT}$ (including missing output). With typed transform $T_j$ and eligible-value map $E_j$,
+\begin{equation}
+F_j(d)=\begin{cases}\JCS(E_j(T_j(d))),&s_j(d)=\mathrm{ACCEPT},\\ \bot,&\text{otherwise}.\end{cases}\label{eq:f}
+\end{equation}
+For a fixed implementation $j$, \emph{canonical-input equivalence} $\sim_C$ is equality of eligible JSON values among admissible records for which $E_j\circ T_j$ is defined and $s_j(d)=\mathrm{ACCEPT}$. The implementation index is implicit in $\sim_C$. \emph{Commitment-input equivalence} $\sim_I$ is defined on batch contexts: writing
+\begin{equation}
+\iota=\bigl(\pid,\cdig,\langle(\mathrm{id}_i,F_j(d_i))\rangle_{i=1}^{n},\mathrm{aux}\bigr)
+\end{equation}
+for the profile identity, construction identity, the \emph{ordered} sequence of admitted record-ID/canonical-byte pairs, and auxiliary batch inputs, two batch contexts are $\sim_I$-equivalent iff their $\iota$ tuples coincide. Unlike $\sim_B$, which is a record-level relation, $\sim_I$ is sensitive to multiplicity and order and is therefore batch-context dependent. Note that $\iota$ is an \emph{input} descriptor and is deliberately wider than the data actually hashed into the tree; Proposition~\ref{prop:comp} states exactly which components the root binds.
+\subsection{Five Correctness Obligations}
+For each implementation $j$, O1--O2 range over their respective partitions, O3--O4 over $d,d'\in D_K^+$, and O5 over $d\in D_K^+$:
+\begin{align}
+\mathrm{O1:}\quad &\forall d\in D_K^+,\ s_j(d)=\mathrm{ACCEPT},\ F_j(d)\ne\bot;\\
+\mathrm{O2:}\quad &\forall d\in D_K^-\cup D_K^?,\ s_j(d)=s_K(d),\ F_j(d)=\bot;\\
+\mathrm{O3:}\quad &d\sim_B d'\Rightarrow F_j(d)=F_j(d');\\
+\mathrm{O4:}\quad &d\not\sim_B d'\Rightarrow F_j(d)\ne F_j(d');\\
+\mathrm{O5:}\quad &F_A(d)=F_B(d).
+\end{align}
+Runtime errors and timeouts satisfy neither O1 nor O2; O2 requires the exact normative rejection or abstention category, not mere byte absence.  Exact reason agreement $r_j(d)=r_K(d)$ is an additional instantiated requirement beyond O1--O5. Differential comparisons also examine admission and reason outcomes outside $D_K^+$, whereas O5 specifically concerns canonical-byte agreement on normatively admissible records.
+\subsection{Formal Consequences}
+\begin{prop}[Quotient representation]\label{prop:quot}
+If O1, O3, and O4 hold for implementation $j$ on $D_K^+$, then $F_j$ factors through the quotient $D_K^+/\!\sim_B$ and the induced map is injective; equivalently,
+\begin{equation}
+F_j(d)=F_j(d')\ \Longleftrightarrow\ d\sim_B d',\quad d,d'\in D_K^+.
+\end{equation}
+\end{prop}
+\begin{proof}
+O1 makes $F_j$ total and $\bot$-free on $D_K^+$. O3 gives constancy on each $\sim_B$-class, so the factorization is well defined; O4 separates distinct classes, giving injectivity. The displayed equivalence is the conjunction of the two implications.
+\end{proof}
+Because two implementations may preserve the same business distinctions while adopting different byte representations, O1--O4 do not imply cross-implementation agreement (O5). Conversely, agreement alone does not establish O1--O4, since implementations may share an incorrect admission or representation policy.
+\begin{lem}[Sufficient conditions for O3--O4]\label{lem:inj}
+ Suppose implementation $j$ satisfies O1, $E_j\circ T_j$ is constant on $\sim_B$-classes and injective on the quotient $D_K^+/\!\sim_B$, and $\JCS$ is injective on the eligible value domain. Then O3 and O4 hold. For the K-v2 domain---a fixed six-key object with ASCII keys, integer values in $[-(2^{53}-1),2^{53}-1]$, NFC-fixed Unicode scalar strings, and null---$\JCS$ is injective, since key order is fixed, ECMAScript integer serialization is injective on safe integers, and string escaping preserves distinct scalar sequences.
+\end{lem}
+\begin{proof}
+ By O1, Eq.~\eqref{eq:f} reduces to $F_j=\JCS\circ E_j\circ T_j$ on $D_K^+$. Composition of a class-constant, quotient-injective map with an injective serialization preserves constancy within each business-equivalence class and separates distinct classes. The K-v2 domain restrictions ensure that eligible objects are uniquely recoverable from their canonical representations. Hence $F_j$ satisfies O3 and O4, and its induced map on $D_K^+/\!\sim_B$ is injective.
+\end{proof}
+ Lemma~\ref{lem:inj} explains the numeric ceiling adopted in Section~\ref{sec:design}: the bound $2^{53}-1$ corresponds to the ECMAScript safe-integer domain, within which integer values are represented exactly and remain distinguishable under binary64 number semantics and JCS serialization~\cite{rfc8785,ecma}. Some integers outside this domain are also exactly representable, but the general safe-integer guarantee no longer holds. Profiles admitting larger integer magnitudes must establish injectivity on their chosen representation domain. Similarly, normalization and case folding are compatible with O4 only when they preserve all distinctions required by the semantic contract.
+\begin{prop}[Composition soundness and its limits]\label{prop:comp}
+ If two executions emit commitments according to Eqs.~\eqref{eq:leaf} and~\eqref{eq:tree} and have equal commitment inputs $\iota$, then their leaf sequences, internal-node sequences, and roots coincide.
+ Conversely, for two nonempty trees constructed according to Eqs.~\eqref{eq:leaf} and~\eqref{eq:tree}, equal roots for distinct profile identities, construction identities, or ordered sequences of canonical record bytes would imply a collision in $\Hsh$.
+ The converse does not extend to the whole of $\iota$: external occurrence identifiers used for diagnostic pairing and auxiliary batch inputs not incorporated into the hashed representation are not independently bound by the root. The business event identifier (\texttt{eid}), by contrast, is included in the canonical record bytes. The empty-tree root is a constant that binds no context. Root equality therefore establishes neither equality of uncommitted inputs, nor source completeness, nor reference authorization.
+\end{prop}
+\begin{proof}
+Leaf preimages are a deterministic function of $(\pid,\cdig,F_j(d_i))$, and the root is defined by structural induction on the split recursion of Eq.~\eqref{eq:tree}; equal inputs therefore propagate to equal leaves, internal nodes, and roots.
+For the converse, the leaf, internal-node, and empty-tree domains are separated by their leading bytes, so two roots can agree only if their preimages agree or a hash collision occurs. Preimage agreement forces the same case of Eq.~\eqref{eq:tree}; the singleton case yields equal leaf preimages and hence equal $(\pid,\cdig,F)$, and the split case recurses on both halves, giving equal ordered leaf-preimage sequences by induction.
+ The external occurrence identifiers $\mathrm{id}_i$ used in the diagnostic pairing of stage L5 are not independently included in the leaf preimages, whereas the business event identifier (\texttt{eid}) is bound through $F_j(d_i)$. Auxiliary batch inputs govern admission accounting and root emission; those not incorporated into the hashed representation are likewise outside the root's binding scope. Two contexts differing only in these uncommitted components can therefore share a root without any collision. Finally, $R(\emptyset)=\Hsh(\texttt{0x0200})$ is constant across profiles and constructions, so distinct empty contexts share a root by construction. Source completeness requires evidence about the expected inventory, while reference authorization requires evidence about the provenance and authorized context of the root; neither follows from root equality alone.
+\end{proof}
+\subsection{Verification Roles and Threat Boundary}\label{sec:verify}
+We consider benign modeling discrepancies, parser ambiguities, misconfigured profiles, implementation regressions, missing or repeated records, construction drift, and structural proof corruption. Three roles are separated:
+\begin{itemize}
+\item \textbf{\VS{} (structural verification):} proof validity against a \emph{supplied} root.
+\item \textbf{\VA{} (authenticated reference verification):} \VS{} plus independently authenticated profile, construction, and checkpoint sequence constraints.
+\item \textbf{\VR{} (source reconstruction):} recomputation of commitments from source records under a specified contract.
+\end{itemize}
+\begin{prop}[Separation of verification roles]\label{prop:sep}
+$\VA\Rightarrow\VS$ under the shared structural predicate, and the converse fails whenever a structurally valid root is unauthorized. Neither role constrains the business truth of the source records; \VR{} establishes contract-relative reconstruction but not authorization.
+\end{prop}
+\begin{proof}
+$\VA$ is a conjunction containing $\Struct(e)$. A coordinated substitution of profile, leaf, proof, and root satisfies $\Struct$ while violating authorization, falsifying the converse. \VR{} recomputes from supplied sources under $K$ and therefore inherits, rather than validates, their business truth.
+\end{proof}
+\begin{rem}[What sequence state does not provide]\label{rem:consistency}
+Sequence monotonicity is enforced against \emph{verifier-local} state $\eta$. In the absence of append-only consistency proofs between successive checkpoints~\cite{rfc9162}, or of predecessor hash-chaining as used in the motivating construction~\cite{drtea} and in industrial ledgers~\cite{qldb}, a publisher may present divergent histories at equal or increasing sequence numbers to different verifiers, and each verifier may accept its own view if the locally provisioned authorization and sequence constraints are satisfied. The evaluated design therefore provides authenticated, non-rollback \emph{checkpoint selection}, not global append-only transparency. Cross-verifier equivocation detection, gossip, and consistency-proof verification are outside the evaluated scope and are not claimed.
+\end{rem}
+Compromised signing keys, malicious trust provisioning, wall-clock freshness, hash collisions, and publisher compromise recovery are likewise outside scope. These exclusions are properties of the threat boundary, not deficiencies to be repaired by stronger hashing.
+\section{Versioned Semantic Contract and Commitment Design}\label{sec:design}
+\subsection{Evolution of the Semantic Contract and Commitment Construction}
+The design evolves along two separate versioning dimensions: the semantic contract (K-v1 to K-v2) and the commitment construction (v2 to v3). The semantic contract specifies which records are admissible, how their business values are interpreted, and which distinctions must be preserved. The commitment construction specifies how canonical record bytes and manifest identities are cryptographically bound into leaves and Merkle roots. The historical K-v1 contract relied on a minimal manifest with partly implicit null/absent and alias rules, an insufficient specification for cross-implementation agreement. The historical v2 construction identified constructions by a 4-byte label, a narrow 32-bit identity space. The normative K-v2 contract makes admission and interpretation rules explicit, while v3 identifies the construction by a full SHA-256 manifest digest. Historical v2 leaves are retained unchanged and are not recomputed under the v3 encoding; the K-v2/v3 configuration is the target of the normative regression evaluation. The normative contract, field-semantics table, error taxonomy, and currency registry are bound by cryptographic digests, with the normative contract taking precedence over prior drafts. Table~\ref{tab:contract} summarizes the effective rules.
+\begin{table*}[!t]
+\caption{K-v2 Effective Payment Rules}\label{tab:contract}
+\centering\small
+\begin{tabularx}{\textwidth}{@{}p{2.2cm} L L@{}}\toprule
+Field  & Admission and Transformation  & Business Identity / Output\\midrule
+Event ID  & ASCII letters, digits, underscore, hyphen; 1--256 characters; no normalization  & Exact identifier, \texttt{eid}\\
+Timestamp  & Integer epoch-ms or specified ISO-style timestamp with seconds and offset; exact arithmetic; floor sub-ms; reject invalid calendars, leap seconds, and unsupported ranges  & UTC millisecond class, \texttt{t}\\
+Amount  & Decimal string or permitted raw decimal/integer token; no exponent or grouping; exact half-up quantization; negative amounts (including negative zero) prohibited  & Quantized payable minor units, \texttt{minor}\\
+Currency / scale  & Exact uppercase code; USD/EUR: 2, VND: 0; scale integer must match registry; alias \texttt{cur}  & Currency and implicit fixed scale, \texttt{cur}\\
+Beneficiary  & Required text; NFC under Unicode 15.0.0; no trimming or case folding; reject empty, invalid Unicode, and C0/C1 controls; alias \texttt{beneficiary}  & NFC text, \texttt{bc}\\
+Obligation reference  & Optional printable ASCII string (1--256); exact identity; null and absent map to null  & \texttt{ref}\\
+Parser / schema  & Strict UTF-8 JSON; duplicate keys rejected as malformed; closed field inventory; validate all supplied aliases before selection  & No commitment on malformed, prohibited, or underspecified input\\bottomrule
+\end{tabularx}
+\end{table*}
+\subsection{Exact Numeric and Temporal Interpretation}
+For a nonnegative decimal lexeme $x$ and registry scale $\sigma$, exact half-up quantization defines the business amount in minor units:
+\begin{equation}
+q_\sigma(x)=\left\lfloor 10^\sigma x+\tfrac12\right\rfloor,
+\label{eq:amount}
+\end{equation}
+computed with exact decimal/integer arithmetic rather than binary64 floating point. The unsigned grammar permits up to 16 integer digits and 6 fractional digits (at most 23 characters, bounded by a non-tight 24-character token limit) with no leading zeros, positive sign, or exponent; values exceeding $2^{53}-1$ minor units are prohibited, for the injectivity reason established in Lemma~\ref{lem:inj}. Under USD ($\sigma=2$), \texttt{2.675} quantizes to 268 and \texttt{2.674999} to 267. Quantization is an intentional policy component of business identity; currency conversion is excluded.
+Timestamp strings follow a custom grammar---distinct from full RFC 3339---requiring a proleptic Gregorian date (years 0001--9999), seconds, optional 1--6 fractional digits, and a supported offset (hours 00--23; minutes 00, 15, 30, or 45). Missing timezones trigger abstention when the remaining syntax is admissible, and numeric strings are not accepted as integer epoch tokens. Instants are converted by exact arithmetic floored toward $-\infty$ into epoch milliseconds within $[-(2^{53}-1),2^{53}-1]$. Because local boundary dates can map outside a host library's UTC calendar range, implementations must perform calendar-to-epoch conversion explicitly (Section~\ref{sec:corrective}).
+\subsection{Admission, Diagnostics, and Eligible Representation}
+Precedence follows \emph{malformed} $\succ$ \emph{prohibited} $\succ$ \emph{underspecified}, with deterministic reason ordering inside each category. Strict parsing preserves raw numeric lexemes and rejects duplicate object keys before silent overwrites can occur. Normatively, \emph{every} supplied alias must satisfy its field rules prior to normalized comparison and selection; agreement after normalization never excuses a malformed original. This rule is one point at which contract admission imposes requirements beyond structural schema validation, a difference examined in Section~\ref{sec:comparator}. Admitted records are represented by a fixed six-field JSON object with keys \texttt{eid}, \texttt{t}, \texttt{minor}, \texttt{cur}, \texttt{bc}, and \texttt{ref}, as specified in Table~\ref{tab:contract}. The corresponding values are obtained through typed interpretation and mapped to the eligible JSON domain before JCS serialization. Non-admitted records emit neither canonical bytes nor leaves.
+
+\subsection{Semantic and Construction Identity}
+Given the semantic manifest $M_s$ (containing SHA-256 digests of the normative artifacts) and construction manifest $M_c$,
+\begin{equation}
+\pid=\Hsh(\JCS(M_s)),\qquad \cdig=\Hsh(\JCS(M_c)).\label{eq:ids}
+\end{equation}
+
+ The semantic and construction manifests, together with their associated specifications, are provided in the research artifact (see Data Availability). An optional implementation-provenance digest may track software builds without altering the commitment construction.
+The two constructions differ in leaf domain and in the width and provenance of the construction identifier. Historical v2 leaves use prefix \texttt{0x0002} with a 32-byte semantic digest and a 4-byte construction label. The v3 construction uses a distinct leaf domain and carries both identifiers at full digest width, binding them into every admitted leaf as
+\begin{equation}
+\ell_i=\Hsh(\texttt{0x0003}\Vert\pid\Vert\cdig\Vert F_j(d_i)),\label{eq:leaf}
+\end{equation}
+and for a leaf sequence $L$ of length $n$,
+\begin{equation}
+R(L)=\begin{cases}
+\Hsh(\texttt{0x0200}),&n=0,\\
+\ell_1,&n=1,\\
+\Hsh(\texttt{0x01}\Vert R(L_{1:k})\Vert R(L_{k+1:n})),&n>1,
+\end{cases}\label{eq:tree}
+\end{equation}
+where $k$ is the largest power of two strictly less than $n$ (inclusive indexing). Hexadecimal constants denote literal bytes, $\Vert$ denotes byte concatenation, and SHA-256 digests are represented as raw 32-byte values in the hashed preimages. The upgrade concerns domain separation and identifier width, not the hash primitive.
+
+The v3 construction adopts the recursive-split structure of RFC 9162~\cite{rfc9162} while modifying the leaf and empty-tree domains and binding both manifest identities into each leaf preimage. These changes make v3 byte-incompatible with Certificate Transparency tooling; construction-specific known-answer vectors are therefore included in the research artifact. The design retains the established SHA-256 primitive and makes no comparative security claim against RFC 9162.
+
+The empty-root domain \texttt{0x0200} is context-neutral. Consequently, bare-root identity binding holds only for nonempty trees (Proposition~\ref{prop:comp}). For empty commitments, the tuple $(\pid,\cdig,0,R(\emptyset))$ specifies the profile and construction context, while the authenticated checkpoint additionally binds the batch and publisher context. A context-bound empty root would remove this ambiguity but constitutes a different commitment construction. Historical v2 leaves retain their original encoding.
+
+\subsection{Batch Completeness and Stage Traces}
+Admitted records enter the tree in supplied order, preserving duplicates; rejected and abstained records are excluded and tracked separately. Given required IDs $Q$ and supplied IDs $S$ with multiplicities $m_Q,m_S$, a batch with an expected-membership descriptor fails closed (emitting no root) if
+\begin{equation}
+\exists x:\ m_S(x)<m_Q(x).\label{eq:missing}
+\end{equation}
+This enforces required-membership completeness rather than exact inventory equality, permitting extra supplied records while treating supplied-but-invalid records as admission-accounting events rather than absence. External completeness claims require $Q$ to originate from an independently trusted inventory, since off-tree counts are not authenticated by $R(L)$.
+Fig.~\ref{fig:stages} defines eight trace stages: admission (L0), typed object (L1), eligible JSON (L2), canonical bytes (L3), profile/construction IDs (L4), record-ID/leaf multiset (L5), batch membership/order/accounting (L6), and commitment root (L7). The earliest unequal comparable stage is a diagnostic indicator; no-effect perturbations or insufficient evidence remain unresolved. L5 compares an order-insensitive multiset of record-ID/leaf-digest pairs, isolating ordering checks to L6---a separation introduced after the corrective analysis of Section~\ref{sec:stage}.  The external occurrence identifier in that pairing is a diagnostic label and is not independently included in the leaf preimage of Eq.~\eqref{eq:leaf}. It is distinct from the business event identifier (\texttt{eid}), which is included in the canonical record bytes and therefore bound into the leaf.
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[x=1cm,y=.85cm]
+\foreach \i/\lab in {0/{Admission and reason},1/{Typed business object},2/{Eligible JSON},3/{Canonical bytes},4/{Profile and construction IDs},5/{Record-ID / leaf multiset},6/{Membership, order, accounting},7/{Commitment root}}{
+\node[bcjbox,text width=4.65cm,minimum height=5.8mm,inner sep=2pt,anchor=west] (l\i) at (0,-\i) {\lab};
+\node[bcjlabel,anchor=east,text=bcjblue,font=\footnotesize\bfseries] at (-.13,-\i) {L\i};}
+\foreach \i/\j in {0/1,1/2,2/3,3/4,4/5,5/6,6/7}{\draw[bcjarrow] (l\i.south)--(l\j.north);}
+\draw[decorate,decoration={brace,amplitude=3pt},draw=bcjgray] (5.1,.25)--(5.1,-2.25);
+\node[bcjlabel,anchor=west,text width=1.15cm] at (5.2,-1) {Meaning};
+\draw[decorate,decoration={brace,amplitude=3pt},draw=bcjgray] (5.1,-2.75)--(5.1,-4.25);
+\node[bcjlabel,anchor=west,text width=1.15cm] at (5.2,-3.5) {Bytes / IDs};
+\draw[decorate,decoration={brace,amplitude=3pt},draw=bcjgray] (5.1,-4.75)--(5.1,-7.25);
+\node[bcjlabel,anchor=west,text width=1.15cm] at (5.2,-6) {Binding};
+\end{tikzpicture}
+\def\xfigwd{0pt}
+\caption{Eight-stage trace-comparison taxonomy. L5 compares an order-insensitive multiset with multiplicity, isolating ordering to L6. The first unequal comparable stage is diagnostic; no-effect perturbations remain unresolved.}
+\label{fig:stages}
+\end{figure}
+\subsection{Execution Guards and Their Observation Boundaries}\label{sec:guards}
+The execution architecture decouples the shared typed engine from two optional release guards. Release is conjunctive: an artifact is released only if every enabled guard passes.
+\begin{itemize}
+\item \textbf{Identity guard (PID):} recomputes $\JCS$/SHA-256 digests of the active semantic and construction manifests against provisioned expectations. It does not re-hash referenced normative artifacts and does not attest the loaded binary.
+\item \textbf{Regression guard (CI):} executes finite frozen raw-record vectors against the active engine, verifying admission outcomes and canonical-byte digests. It stops at canonical bytes and observes neither leaf preimages nor tree topology.
+\end{itemize}
+Let $\Obs(G)$ denote the set of trace stages whose values guard $G$ actually reads, over its finite vector set $V_G$.
+\begin{prop}[Observability bound]\label{prop:obs}
+A deterministic guard $G$ can distinguish a faulty execution from the corresponding fault-free execution only if the fault alters at least one value read by $G$ on some vector in $V_G$. In particular, if the fault-free execution passes $G$, then every observation-invariant faulty execution also passes it, irrespective of the cryptographic strength of the underlying primitives. For the evaluated guards, $\Obs(\mathrm{PID})=\{\mathrm{L4}\}$ restricted to manifest digests, and $\Obs(\mathrm{CI})\subseteq\{\mathrm{L0},\mathrm{L3}\}$ restricted to $V_{\mathrm{CI}}$.
+\end{prop}
+\begin{proof}
+A guard is a deterministic predicate over its read values. If two executions present identical read values on every vector, the predicate evaluates identically and returns the same decision; a decision difference therefore requires an observed difference. When the fault-free execution passes, an observation-invariant faulty execution inherits that passing decision. The stated projections follow from the guard definitions above.
+\end{proof}
+ Two consequences follow from Proposition~\ref{prop:obs}. First, faults whose effects are confined to leaf-preimage encoding, tree topology, or batch accounting (L5--L7) leave the observations of both guards unchanged. When the corresponding fault-free execution passes the guards, such faults also pass them. This provides a structural explanation for the residual adverse releases in Section~\ref{sec:guardres}, rather than a prediction of their frequency. Additional CI vectors may expose faults affecting L0 or L3 but cannot detect faults that remain observation-invariant across the expanded vector set.  Second, changes to referenced normative artifacts that leave the manifests unchanged are outside the PID guard's observation boundary. CI may detect their effects if admission outcomes or canonical-byte digests change on the evaluated vectors. This additional fault class is identified analytically and was not experimentally evaluated. Extending guard observability to downstream commitment stages and verifying the referenced normative artifacts remain future work.
+\subsection{Authenticated Reference Verification}
+Neither guard authenticates a supplied root. Let $e$ be an evidence envelope, $z$ a signed checkpoint, $\Theta$ an independently provisioned trust context, and $\eta$ trusted sequence state. With $\Struct(e)$ verifying supported construction, leaf mapping, inclusion proof, index, tree size, and supplied root:
+\begin{align}
+\VS(e)&=\Struct(e),\\
+\VA(e,z,\Theta,\eta)&=\Struct(e)\land \operatorname{SigValid}(z,\Theta)\nonumber\\
+&\quad\land\operatorname{Authorized}(z,\Theta)\nonumber\\
+&\quad\land\operatorname{Consistent}(e,z,\Theta)\nonumber\\
+&\quad\land\operatorname{Fresh}(z,\Theta,\eta).
+\end{align}
+By Proposition~\ref{prop:sep}, $\VA\Rightarrow\VS$ and the converse fails for unauthorized but structurally valid roots.
+
+ As shown in Fig.~\ref{fig:trust}, the checkpoint payload binds the publisher and checkpoint identifiers, semantic and construction identities $(\pid,\cdig)$, commitment root, batch identifier, tree size, and sequence number. The signature is generated using Ed25519~\cite{rfc8032} over a domain-separated JCS representation of the payload. The precise signing format is specified in the research artifact. The signature-validity predicate verifies the checkpoint signature, the authorization predicate checks the provisioned trust constraints, and the consistency predicate checks the agreement between the evidence envelope and the authenticated reference. Trust context $\Theta$ is provisioned independently of $e$ and restricts accepted publishers, keys, profiles, constructions, batches, and checkpoints. The freshness predicate enforces the provisioned sequence floor and verifier-local rollback protection, rather than wall-clock freshness. Equal-sequence replay is permitted only for an identical checkpoint ID and digest. State $\eta$ advances only upon acceptance of a checkpoint with a higher sequence number. Rejected checkpoints and accepted identical replays leave the state unchanged, and missing state is not silently initialized. These rules provide the verifier-local guarantees described in Remark~\ref{rem:consistency}.
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[bcjbox,text width=2.5cm] (e) at (0,0) {Evidence envelope $e$\\record, proof, root};
+\node[bcjbox,text width=2.5cm] (z) at (3.7,0) {Signed checkpoint $z$\\bound context};
+\node[bcjbox,text width=2.5cm] (str) at (0,-1.3) {Shared structural\\predicate $\Struct(e)$};
+\node[bcjtrust,text width=2.5cm] (t) at (3.7,-1.3) {Provisioned context $\Theta$\\and sequence state $\eta$};
+\node[bcjbox,text width=2.5cm] (v1) at (0,-2.7) {\VS{} decision\\supplied-root validity};
+\node[bcjtrust,text width=2.5cm] (v2) at (3.7,-2.7) {\VA{} decision\\authorization checks};
+\node[bcjtrust,text width=2.5cm] (state) at (3.7,-4.05) {State advance only on\\higher-sequence\\acceptance};
+\draw[bcjarrow] (e)--(str); \draw[bcjarrow] (str)--(v1);
+\draw[bcjarrow] (str.east)--++(.38,0)|-(v2.west);
+\draw[bcjarrow] (z.east)--++(.3,0)|-(v2.east);
+\draw[bcjcontrol] (t)--(v2); \draw[bcjarrow] (v2)--node[right,bcjlabel]{accept}(state);
+\end{tikzpicture}
+\def\xfigwd{0pt}
+\caption{Shared structural predicate $\Struct(e)$ and the added \VA{} reference-authorization boundary. Context $\Theta$ and state $\eta$ are provisioned independently of $e$; rejected envelopes and accepted identical replays never advance $\eta$. Sequence monotonicity is verifier-local (Remark~\ref{rem:consistency}).}
+\label{fig:trust}
+\end{figure}
+\section{Experimental Methodology}\label{sec:method}
+\subsection{Evidence Classes and Independence Structure}\label{sec:classes}
+Because the study mixes historical execution, post-exposure correction, and archival recomputation, each cohort is assigned an evidence class that fixes the type of claim it licenses:
+\begin{itemize}
+\item \textbf{W (witness):} a retained input/output pair establishing that a failure mechanism is realizable. Validity is existential and does not depend on corpus representativeness.
+\item \textbf{R (regression):} conformance to the frozen contract on a frozen finite corpus. Establishes absence of regression on that corpus; does not establish blind or independently adjudicated correctness.
+\item \textbf{C (capability):} relative behavior of matched configurations on a fixed fixture set. Establishes an architectural capability difference; does not estimate production rates.
+\item \textbf{A (agreement):} cross-implementation comparison. Establishes agreement or divergence; agreement alone is not normative correctness.
+\end{itemize}
+Orthogonally, each cohort is marked by its \emph{implementation independence}. The record transformation path is genuinely dual-implementation; the guard and authorization ablations run two typed backends under \emph{shared Python orchestration and authorization logic}. Table~\ref{tab:classes} makes this explicit so that no count is read as independent cross-language replication of the assurance logic.
+\begin{table}[!t]
+\caption{Evidence Class and Implementation Independence per Cohort}\label{tab:classes}
+\centering\small
+\begin{tabularx}{\columnwidth}{@{}p{2.35cm} L c@{}}\toprule
+Cohort  & Implementation independence  & Class\\midrule
+Record suites E1--E3A  & Two separately coded transforms  & R, A\\
+Failure counterexamples  & Two transforms; retained witnesses  & W\\
+Batch and membership  & Two separately coded transforms  & R\\
+Reference KAT recomputation  & Independent recomputation of frozen vectors  & R\\
+Guard ablation  & Shared Python guards/orchestration; two backends  & C\\
+Authorization ablation  & Shared Python authorization; two backends  & C\\
+Conventional comparator  & Separately configured conventional pipeline  & A, R\\bottomrule
+\end{tabularx}
+\end{table}
+\subsection{Design and Evidence Scope}
+The primary registry records 3,212 heterogeneous observations across six obligations: 1,576 record, 800 guard, 160 authorization, 630 comparator, 36 batch, and 10 membership observations. These totals count \emph{evaluation obligations}, not independent inputs: the guard total is 100 matched units $\times$ 4 arms $\times$ 2 backends over 142 distinct raw inputs, and the authorization total is 40 units $\times$ 2 contracts $\times$ 2 backends. Twenty originally planned engine-level known-answer-test (KAT) observations are excluded from the primary registry and are not counted as evidence; independent reference KAT recomputation is reported separately. Because the cohorts represent distinct obligations across historical and corrective phases rather than independent statistical samples, results are reported as exact descriptive counts without pooled inferential statistics. Table~\ref{tab:scope} summarizes the design.
+\begin{table*}[!t]
+\caption{Evaluation Design and Scope of Inference}\label{tab:scope}
+\centering\small
+\begin{tabularx}{\textwidth}{@{}p{3cm} L L@{}}\toprule
+Study & Design & Evidence Scope\\midrule
+Representation audit & Contract- and construction-sensitive fixtures & Contract-relative diagnosis\\
+Semantic and batch evaluation & Labelled Python/Go records, batch fixtures, trace perturbations & Contract-relative, finite comparisons\\
+Guard ablation & 100 matched units, four configurations & Historical path; shared orchestration; release/block decisions\\
+Reference authorization & 40 matched units, two verification contracts & Historical path; shared authorization logic\\
+Conventional comparator & 630 equivalence-corpus records & Reference agreement; supplementary boundary comparison\\
+Corrective evaluation & Archived executable, reported rebuild, repaired record/batch replay & Post-exposure regression\\bottomrule
+\end{tabularx}
+\end{table*}
+\subsection{Implementations and Corpora}
+The record transformation path is separately coded in Python (3.12.9) and Go (1.23.12) on Linux/amd64 without cross-calling each other's semantic transforms. Python employs strict JSON parsing with preserved numeric tokens and duplicate-key rejection, decimal arithmetic, epoch-millisecond conversion, Unicode NFC, and \texttt{rfc8785} 0.1.3~\cite{pyrfc8785}. Go implements an independent parser and transform with exact integer/arbitrary-precision arithmetic, \texttt{golang.org/x/text} v0.19.0~\cite{goxtext}, and \texttt{github.com/gowebpki/jcs} v1.0.1~\cite{gowebpkijcs}. Both implementations were developed by the same team in procedurally separated workspaces using shared development fixtures. The guard and authorization experiments share Python orchestration and authorization logic even on the Go-backed path; accordingly, cross-path equality in those cohorts is reported as a determinism and wiring check, never as independent replication. Because the rule-derived evaluator shares the authored contract and some early labels co-evolved with defect fixes, the locked suites constitute regression evidence (class R) rather than an independently adjudicated blind benchmark.
+Four record corpora exercise parsing, schema, alias, monetary, temporal, and Unicode rules:
+\begin{itemize}
+\item \textbf{Equivalence corpus (E1):} 330 units (630 reconstructed occurrences; 600 admissible), comprising 150 equivalent pairs, 150 distinct pairs (30 each across timestamps, amounts, Unicode, optional fields, and aliases), and 30 underspecified singles.
+\item \textbf{Boundary suite (E2):} 31 cases and 12 registered pair relationships, including an admission-difference control.
+\item \textbf{Adversarial (E3) and corrective-boundary (E3A) suites:} 71 and 21 targeted regression cases.
+\end{itemize}
+The batch suite comprises 18 descriptors: 10 tree sizes (1, 2, 3, 4, 5, 7, 8, 16, 31, 32), an empty tree, a duplicate-record batch, two same-multiset permutations, a supplied-invalid batch, a mixed-admission batch, and two single-factor identity changes. Five dedicated membership controls evaluate completeness, multiplicity, and admission accounting. Stage attribution applies and restores in-memory Python perturbations to inspect the earliest differing trace stage. No timing, throughput, or memory measurement is included in this design, and none is reported.
+\subsection{Normative Reconciliation and Corrective Scope}\label{sec:correctivemethod}
+Archival reconciliation joins retained inputs and outputs by suite and occurrence ID against the frozen normative oracle without re-executing the transformation engines. Checks jointly verify admission and reason labels, expected typed and eligible objects (where supplied), canonical bytes or digests, and non-admitted commitment absence. For E1, E3, and E3A, oracle-derived leaves are independently recomputed from expected canonical bytes via Eq.~\eqref{eq:leaf}; E2 supplies expected canonical digests rather than byte strings, and boundary suites omit separate typed-object expectations. Pair relationships are recomputed directly from retained representations.
+Driven by historical source--binary discrepancies and alias/temporal defects, the corrective record scope covers the four corrected suites (753 occurrences per path) plus 13 temporal cases, 18 alias occurrences (17 distinct raw inputs), and 4 supplemental alias occurrences selected post-exposure. Batch and membership fixtures are audited separately; guard and authorization ablations were \emph{not} re-executed on the repaired engines, so their conclusions attach to the historical processing path only.
+\subsection{Admission-Aware Metrics}
+Let $U^+$ and $L^+$ denote unique admissible inputs and admissible occurrences. Coverage is
+\begin{align}
+C_U&=\frac{\sum_{d\in U^+}\mathbf{1}[F(d)\ne\bot]}{|U^+|}, &
+C_L&=\frac{\sum_{d\in L^+}\mathbf{1}[F(d)\ne\bot]}{|L^+|}.
+\end{align}
+For labelled equivalent ($P_E$) and distinct ($P_D$) admissible pairs, let $\alpha(d,d')=\mathbf{1}[F(d)\ne\bot\land F(d')\ne\bot]$. Preservation rates require both legs admitted:
+\begin{align}
+\Pres_E&=\frac{\sum_{P_E} \alpha(d,d')\mathbf{1}[F(d)=F(d')]}{|P_E|}, \\
+\Pres_D&=\frac{\sum_{P_D} \alpha(d,d')\mathbf{1}[F(d)\ne F(d')]}{|P_D|}.
+\end{align}
+We further track admission, reason, and joint correctness, unsafe admission (accepting inputs outside $D_K^+$), false rejection, false non-admission, and correct abstention against their respective cohorts (N/A for empty denominators). Cross-implementation agreement is tracked separately from oracle conformance. Degenerate controls show why these metrics must be read jointly: a reject-all baseline scores zero on coverage and pair metrics, whereas an accept-all constant-output baseline achieves full $C_U$, $C_L$, and $\Pres_E$ but fails $\Pres_D$ completely and unsafely admits all 30 underspecified E1 records. No single metric in this family is a correctness certificate.
+\subsection{Matched Guard Ablation}
+ Four arms evaluate the historical K-v2/v3 processing configuration under shared Python guard logic: baseline A1 (no guards), A1+PID, A1+CI, and A2 (both). The configurations are evaluated with Python and Go transformation backends. Four fault families- semantic-profile mismatch, construction mismatch, semantic transformation regression, and hidden encoding/batch regression- each contribute 15 adverse and 10 benign units (100 units; 84 record and 16 batch units spanning 142 distinct raw inputs). Replication across four arms and two backends yields 800 primary observations under shared guard logic. Recorded checks confirm zero exact raw-input overlap with development and CI fixtures; template-level overlap remains uncharacterized.
+Let $f_u$ indicate an adverse unit, $r_{ua}$ artifact release, and $e_{ua}$ execution failure. Release/block decision correctness is
+\begin{equation}
+D_{ua}=\mathbf{1}\!\left[\neg e_{ua}\land \bigl((f_u\land\neg r_{ua})\lor(\neg f_u\land r_{ua})\bigr)\right].\label{eq:decision}
+\end{equation}
+The historical unified objective additionally required a benign canonical-digest match $m_{ua}$:
+\begin{equation}
+C_{ua}=\mathbf{1}\!\left[\neg e_{ua}\land \bigl((f_u\land\neg r_{ua})\lor(\neg f_u\land r_{ua}\land m_{ua})\bigr)\right].\label{eq:safe}
+\end{equation}
+Because retained batch observations lack a batch-level canonical digest, Eq.~\eqref{eq:safe} is only partially identified; we therefore report Eq.~\eqref{eq:decision} together with a separate archival integrity check verifying canonical digests on benign record units and ordered leaves/roots on benign batch units. Any adverse release is unsafe, and runtime errors receive no prevention credit.
+\subsection{Authenticated Reference Ablation}
+The reference study evaluates \VS{} versus \VA{} on 40 matched units sharing the historical semantic and structural engine (80 observations per backend; 160 total). The cohort comprises 11 authorized controls (10 ordinary, 1 exact replay) and 29 adverse fixtures: 6 coordinated substitutions (amount, time, beneficiary, membership, multiplicity, or order), 4 unauthorized semantic IDs, 4 unauthorized construction IDs, 4 structurally invalid roots/proofs, 4 signer violations, 4 missing-reference cases, and 3 invalid sequence/replay cases. Synthetic deterministic keys and logically separated provisioning support a capability ablation without modeling operational key custody.
+Under the common authorization objective, authorized units require ACCEPT and adverse units require REJECT without execution failure; structural compliance of \VS{} is assessed separately against its own contract.  A separate checker shares the frozen semantic adapter and cryptographic libraries. The retained authorization decisions are evaluated against the frozen expected outcomes, with sequence-state reconciliation covering 39 applicable units per backend and excluding the missing-state fixture.
+\section{Results}\label{sec:results}
+\subsection{RQ1: Representation and Construction Sensitivity}
+The motivating example of Section~\ref{sec:intro} shows that JCS conformance alone cannot establish business equivalence. Under K-v2, a conforming typed transformation satisfying the conditions of Lemma~\ref{lem:inj} preserves business equivalence and distinction in the canonical bytes. The v3 construction binds these bytes and both manifest identities into each leaf preimage. Across all 18 retained batch fixtures per path (36 total), reconstruction verifies 18/18 roots, confirming that single-factor changes to $\pid$ or $\cdig$ and same-multiset reorderings alter nonempty roots, while the empty root remains context-neutral by design. Historical recurrence reconstruction is excluded as a quantitative result because initial-root provenance is incomplete.
+\subsection{RQ2: Common-Mode and Pre-Commitment Failure Witnesses}\label{sec:corrective}
+We lead with the existential evidence, whose validity does not depend on corpus representativeness. Initial runs surfaced defects in alias admission, scale validation, and Unicode handling. Two witnesses establish different limits: the first shows that cross-implementation agreement is an insufficient correctness oracle, while the second shows that information loss before hashing can produce a commitment indistinguishable from that of a valid record.
+\emph{Shared multiplicity loss (common-mode).} Both implementations initially checked required batch membership as sets rather than multisets. When required IDs $[A,A,B]$ or $[A,A,A,B]$ were tested against supplied IDs $[A,B]$, both paths agreed on a valid two-leaf batch. Enforcing multiplicity deficits via Eq.~\eqref{eq:missing} resolved both failures while preserving all three leaves in the complete repeated-ID control. The defect is a shared policy defect that remains undetected when correctness is assessed solely through agreement between the two affected implementations.
+\emph{Pre-commitment replacement-character collision (cross-path divergence).} Pairing a valid literal \texttt{U+FFFD} in \texttt{beneficiary\_code} with an escaped unpaired high surrogate (\verb|\ud800|) in \texttt{beneficiary} caused unsafe admission in Go: internal decoding mapped the malformed surrogate to \texttt{U+FFFD}, making both fields appear equal and emitting the exact canonical bytes and leaf of a valid literal-only record. Python rejected the input but initially assigned the lower-priority alias-conflict reason. The two paths therefore \emph{disagreed} on admission, so a cross-implementation comparison could have surfaced this case; what escaped detection inside Go was the agreement of two \emph{internal} field representations after decoding, which is precisely the alias-after-normalization hazard forbidden by the contract. Post-repair outputs reject both the collision and reversed-field controls as malformed while accepting the valid literal; the final source adds a beneficiary-surrogate check, with event-ID surrogates retaining their field-specific diagnostic. Because the collapse occurs \emph{before} hashing, no downstream cryptographic mechanism operating solely on the collapsed representation can recover the lost distinction.
+The historical audit also uncovered a behavioral discrepancy between a bundled Go executable and the reported final source, alongside a residual wrong-type alias admission after source rebuild. In Python, the pre-repair timestamp \texttt{0001-01-01T00:00:00+00:15} triggered a host-calendar overflow although its epoch millisecond lies within contract bounds; replacing library conversion with integer arithmetic briefly introduced a malformed-clock regression before explicit clock-component validation was restored. These witnesses motivate the executable-conformance boundary of Table~\ref{tab:lessons}.
+\subsection{RQ2: Frozen-Corpus Regression Conformance}
+Table~\ref{tab:regression} summarizes archival reconciliation across the four corrected record suites (class R). On E1, both Python and Go match 630/630 joint admission/reason outcomes and 600/600 expected typed objects, eligible JSON values, canonical bytes, canonical digests, and oracle-derived leaves. All 150 equivalent and 150 distinct pairs succeed (30/30 per family), and all 30 underspecified occurrences produce no commitment. Both paths likewise match all applicable expectations across E2 (31/31; 12/12 registered pair relationships), E3 (71/71), and E3A (21/21), with zero unsafe admissions, false rejections, or false non-admissions. These counts establish that the repaired engines do not regress on the frozen corpus under the frozen contract; they do not establish correctness on unseen inputs, and they are not a blind benchmark.
+\begin{table*}[!t]
+\caption{Normative Reconciliation of Corrected Record Suites (Each Cell Applies Separately to Python and Go)}\label{tab:regression}
+\centering\small
+\begin{tabularx}{\textwidth}{@{}lrrrr L@{}}\toprule
+Suite  & Joint Decision  & Valid Coverage  & Canonical Output$^a$  & Unsafe Admission  & Additional Observation\\midrule
+Equivalence (E1)  & 630/630  & 600/600  & 600/600  & 0/30  & 150/150 equivalent; 150/150 distinct\\
+Boundary (E2)  & 31/31  & 20/20  & 20/20  & 0/11  & 12/12 registered relationships\\
+Adversarial (E3)  & 71/71  & 26/26  & 26/26  & 0/45  & Adversarial regression\\
+Corrective boundary (E3A)  & 21/21  & 4/4  & 4/4  & 0/17  & Corrective regression\\bottomrule
+\end{tabularx}
+\par\smallskip\footnotesize $^a$ Exact expected bytes in E1, E3, and E3A; expected canonical digests and eligible objects in all  suites. Observed-byte leaf checks match all admitted records; oracle-derived leaf checks apply where expected bytes are specified. False rejection and false non-admission are zero  across valid denominators.
+\end{table*}
+Across the full retained record scope (1,576 observations; 788 per path comprising 662 admitted and 126 non-admitted occurrences), all 1,324 canonical-digest checks and 1,324 independently reconstructed leaf checks match. Within the post-exposure corrective subset (already included in the 788 occurrences per path), Python and Go agree jointly on admission, reason, canonical digest, and leaf digest across 13/13 temporal, 18/18 alias (17 distinct inputs), and 4/4 supplemental alias occurrences.
+\subsection{RQ3: Commitment Reconstruction and Completeness}
+Archival recomputation of recovered Python and Go outputs matches all 18 batch descriptors per path, verifying 262/262 ordered leaf occurrences, 228/228 internal nodes, and 36/36 roots in total (Table~\ref{tab:batch}); the separate corrective replay yields identical counts. Independent reference recomputation further verifies 10/10 KAT vectors, 28/28 leaves, 19/19 internal nodes, and 10/10 roots. All five membership controls match per path (10/10 total). Because required membership is evaluated on declared versus supplied multiplicity before excluding non-admitted records, genuine absence fails closed (\texttt{BATCH_FAILED}, null root), repeated-ID controls retain duplicate leaves, and the \texttt{missing}-named fixture (which supplies a rejected record) excludes the invalid record and emits a valid two-leaf root. These results instantiate the forward direction of Proposition~\ref{prop:comp} on finite fixtures; they do not extend to tree sizes beyond those exercised.
+\begin{table}[!t]
+\caption{Recovered Batch Reconstruction Evidence (Primary Scope)}\label{tab:batch}
+\centering\small
+\begin{tabular}{@{}lrr@{}}\toprule
+Observation & Python & Go\\midrule
+Batch status & 18/18 & 18/18\\
+Leaf occurrences & 131/131 & 131/131\\
+Internal-node occurrences & 114/114 & 114/114\\
+Root outcomes & 18/18 & 18/18\\bottomrule
+\end{tabular}
+\end{table}
+\subsection{Stage Attribution}\label{sec:stage}
+Historical Python perturbation logs record 10 observable divergences and 9/11 expected-stage matches: a serializer substitution produced no byte difference (unresolved), and a batch reordering triggered at L5 because the initial comparator was order-sensitive. Two subsequent corrective diagnostics achieved 2/2 expected-stage attribution after introducing an actual L3 divergence and separating L5 multiset comparison from L6 ordering. The first case produced no observable divergence, whereas the second exposed a limitation of the original stage comparator. The sample is small and Python-only; we therefore present the eight-stage taxonomy as an analytically defined diagnostic instrument with preliminary attribution evidence, not as a validated localization method with established precision or recall.
+\subsection{RQ3: Incremental Execution Assurance}\label{sec:guardres}
+The guard ablation is reported as archived evidence: its measurement is reconciled
+from the retained execution records rather than re-executed in the reproduction
+package. Table~\ref{tab:guards} and Fig.~\ref{fig:outcomes}(a) present matched release/block decision outcomes on the historical processing path (identical per backend under shared guard logic, with zero runtime errors). Combining identity and regression guards (A2) lifts decision correctness from 45/100 to 85/100 and lowers unsafe adverse releases from 55/60 to 15/60, while releasing 40/40 benign controls across all arms.
+\begin{table}[!t]
+\caption{Matched Release/Block Decision Outcomes (Per Backend)}\label{tab:guards}
+\centering\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+Arm  & Correct/100  & Unsafe/60  & Released/40\\midrule
+A1  & 45  & 55  & 40\\
+A1+PID  & 75  & 25  & 40\\
+A1+CI  & 55  & 45  & 40\\
+A2  & 85  & 15  & 40\\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[!t]
+\caption{Release/Block Decision Correctness by Fault Family (25 Units per Arm and Backend)}\label{tab:guardgroups}
+\centering\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Family  & A1  & +PID  & +CI  & A2\\midrule
+Profile  & 10  & 25  & 10  & 25\\
+Construction  & 10  & 25  & 10  & 25\\
+Transformation  & 15  & 15  & 25  & 25\\
+Encoding/batch  & 10  & 10  & 10  & 10\\bottomrule
+\end{tabular}
+\end{table}
+
+The family-level results in Table~\ref{tab:guardgroups} show complementary coverage. Relative to A1, the PID-only configuration prevents 30 additional adverse releases across the profile and construction families, whereas the CI-only configuration prevents 10 additional adverse releases in the transformation family. In the latter family, A1 already achieves 15/25 correct decisions, comprising 10 benign releases and five adverse non-releases without runtime failures. With CI enabled, all 15 adverse transformation units are withheld. Decision counts alone do not identify the upstream checks responsible for the five non-releases observed under A1.
+
+All 15 adverse encoding/batch units remain unblocked under A2, accounting for the residual 15/60 adverse releases. This outcome is consistent with Proposition~\ref{prop:obs}: faults that leave manifest identities, admission outcomes, and canonical-byte digests unchanged are indistinguishable to the evaluated guards. The observed decision correctness of 85/100 is specific to the matched fixture set, whereas the observation-invariance condition is general under the proposition's assumptions. Additional vectors cannot detect faults that remain observation-invariant; addressing such faults requires extending guard observability to L5--L7. Incomplete detector-negative denominators preclude a pooled detector-level confusion matrix.
+
+Archival integrity verification confirms expected canonical digests for all 34 benign record units and expected ordered leaves/roots for all 6 benign batch units per arm and backend; because the 6 batch controls lack a batch-level canonical digest, the literal joint objective of Eq.~\eqref{eq:safe} remains bounded. A separate corrective commitment reconciliation---retaining 196 non-targeted matches from the earlier replay and substituting 40 targeted outputs from the later replay---matches 236/236 reference leaf, active identity, and singleton root/leaf checks.
+\begin{figure*}[!t]
+\centering
+\begin{tikzpicture}[x=.069cm,y=.55cm,font=\footnotesize]
+\node[font=\small\bfseries,anchor=west] at (0,5.65) {(a) Guard ablation: release/block decisions (100 units per arm)};
+\foreach \y/\lab/\correct/\unsafe in {4/A1/45/55,3/{A1+PID}/75/25,2/{A1+CI}/55/45,1/A2/85/15}{
+\node[anchor=east] at (-2,\y) {\lab};
+\fill[bcjteal!85] (0,\y-.28) rectangle (\correct,\y+.28);
+\fill[bcjrust!65] (\correct,\y-.28) rectangle (100,\y+.28);
+\node[white] at ({\correct/2},\y) {\correct};
+\node[white] at ({(100+\correct)/2},\y) {\unsafe};}
+\draw[bcjgray] (0,.42)--(100,.42);
+\foreach \x in {0,25,50,75,100}{\draw[bcjgray] (\x,.42)--(\x,.25);\node[anchor=north,font=\scriptsize] at (\x,.2) {\x};}
+\node[anchor=west,font=\scriptsize] at (0,-.65) {All arms release 40/40 benign controls.};
+\node[anchor=west,font=\scriptsize] at (0,-1.12) {A2 leaves 15/60 adverse releases unblocked (Prop.~\ref{prop:obs}).};
+\begin{scope}[shift={(128,0)}]
+\node[font=\small\bfseries,anchor=west] at (0,5.65) {(b) Reference authorization (40 units per arm)};
+\foreach \y/\lab/\correct in {4/VS/37.5,2.8/VA/100}{
+\node[anchor=east] at (-2,\y) {\lab};
+\fill[bcjteal!85] (0,\y-.28) rectangle (\correct,\y+.28);
+\fill[bcjrust!65] (\correct,\y-.28) rectangle (100,\y+.28);}
+\node[white] at (18.75,4) {15};\node[white] at (68.75,4) {25};\node[white] at (50,2.8) {40};
+\draw[bcjgray] (0,2.12)--(100,2.12);
+\foreach \x/\t in {0/0,25/10,50/20,75/30,100/40}{\draw[bcjgray] (\x,2.12)--(\x,1.95);\node[anchor=north,font=\scriptsize] at (\x,1.9) {\t};}
+\node[anchor=west,font=\scriptsize] at (0,1) {Both arms accept 11/11 authorized controls.};
+\node[anchor=west,font=\scriptsize] at (0,.53) {Unauthorized valid fixtures: \VS{} 25/25; \VA{} 0/25.};
+\fill[bcjteal!85] (0,-.35) rectangle (5,-.05);\node[anchor=west,font=\scriptsize] at (7,-.2) {Correct};
+\fill[bcjrust!65] (45,-.35) rectangle (50,-.05);\node[anchor=west,font=\scriptsize] at (52,-.2) {Incorrect};
+\end{scope}
+\end{tikzpicture}
+\def\xfigwd{0pt}
+\caption{Matched decision outcomes per backend under shared assurance logic. Panel (a) reports release/block decision correctness (Eq.~\ref{eq:decision}); incorrect outcomes are unsafe adverse releases (denominator 60). Panel (b) reports common-objective authorization correctness; \VS{} satisfies its own structural contract on all 40 units despite accepting 25 unauthorized fixtures. Panels use distinct objectives and denominators.}
+\label{fig:outcomes}
+\end{figure*}
+\subsection{RQ3: Authenticated Reference Assurance}
+Table~\ref{tab:trust} and Fig.~\ref{fig:outcomes}(b) contrast \VS{} with \VA{} per backend. Both arms accept 11/11 authorized controls and reject 4/4 structurally invalid fixtures. \VS{} satisfies its own structural contract on all 40 units yet accepts all 25 structurally valid unauthorized fixtures, including all 6 coordinated substitutions. \VA{} rejects all 25, lifting common-objective correctness from 15/40 to 40/40 (a +62.5 percentage-point descriptive gain; 15 jointly correct, 25 \VA-only correct, 0 \VS-only correct, 0 jointly incorrect).
+By Proposition~\ref{prop:sep}, adding authenticated reference constraints cannot expand the acceptance set of the shared structural predicate. The observed improvement shows that these constraints reject the evaluated unauthorized fixtures without rejecting authorized controls. No execution failures occurred. All 78 applicable \VA{} state-transition checks match their expected outcomes (39/39 per backend), and the missing-state fixture is rejected without state creation. Agreement in all 400 cross-path field checks demonstrates consistency under shared Python authorization logic rather than independent cross-language validation. Reason-category comparisons use historical evaluator labels because the corrective state oracle does not independently reconstruct reason codes.
+\begin{table}[!t]
+\caption{Historical Trusted-Reference Evaluation (Per Backend)}\label{tab:trust}
+\centering\small
+\begin{tabularx}{\columnwidth}{@{}Lrr@{}}\toprule
+Outcome & \VS & \VA\\midrule
+Common-objective correctness & 15/40 & 40/40\\
+Authorized acceptance & 11/11 & 11/11\\
+Structurally invalid rejection & 4/4 & 4/4\\
+Structurally valid unauthorized acceptance & 25/25 & 0/25\\
+Coordinated substitution acceptance & 6/6 & 0/6\\
+False rejection of authorized controls & 0/11 & 0/11\\bottomrule
+\end{tabularx}
+\end{table}
+\subsection{Comparison with a Strong Conventional Pipeline}\label{sec:comparator}
+ A conventional pipeline combining JSON Schema validation, strict parsing, typed normalization, and JCS can satisfy O1--O5 if it correctly enforces the specified contract and produces the same canonical bytes on admissible inputs. When the manifest identities, ordered canonical-byte sequence, and tree construction also coincide, it produces the same commitment root by Proposition~\ref{prop:comp}. Empirically, an executed conventional typed comparator matches 630/630 E1 admission labels, 630/630 reason codes, and 600/600 canonical byte outputs, but agrees on only 139/158 admission decisions and 134/158 reason codes over the supplementary boundary scope---that is, 19 admission and 24 reason disagreements.
+
+The boundary disagreements are consistent with differences in admission-policy enforcement. Although both configurations target the same normalization and construction rules, structural schema validation alone does not specify the contract's complete alias-validation procedure or diagnostic precedence. Differences in how boundary inputs reach or traverse the transformation may also contribute. The 19 admission and 24 reason disagreements are separate measurements over the same 158 occurrences; they are not additive failure counts. Their individual causes and normative correctness remain to be adjudicated.
+
+Agreement on the measured equivalence-corpus outputs shows that the contribution does not depend on a new serialization algorithm or superior encoding. Instead, the comparison motivates explicit contract enforcement and stage-resolved diagnostics, particularly for boundary cases where structural validation and semantic admission may diverge.
+
+\section{Discussion}\label{sec:discussion}
+\subsection{Assurance Boundaries and Design Implications}
+The findings map realized failure mechanisms to five assurance boundaries (Table~\ref{tab:lessons}). Pre-commitment collapse cannot be remedied by stronger hashes; shared multiplicity loss shows that cross-language agreement can mask common-mode policy defects; manifest digests identify contracts without proving binary conformance; upstream regression guards cannot catch faults outside their observation projection; and structural proof verification cannot substitute for separately provisioned reference authorization. Effective pipeline engineering therefore requires binding both semantic and construction policies, retaining occurrence-level inventory evidence, extending guard observability to downstream commitment stages, and authenticating checkpoint selection via out-of-band trust---while recognizing that none of these steps establishes append-only consistency across verifiers (Remark~\ref{rem:consistency}).
+\begin{table*}[!t]
+\caption{Observed Failure Mechanisms and Corresponding Assurance Boundaries}\label{tab:lessons}
+\centering\small
+\begin{tabularx}{\textwidth}{@{}p{3.15cm} L L@{}}\toprule
+Boundary & Observed Evidence & Design Implication\\midrule
+Semantic admission & Malformed alias collapses before hashing; temporal overflow and clock regression & Validate every supplied representation under an explicit contract before encoding\\
+Construction and membership & Construction-sensitive roots; shared loss of required multiplicity & Bind construction identity and verify required occurrence counts and order\\
+Executable conformance & Historical executable/source discrepancy; residual alias defect after rebuild & Test distributed binaries directly and audit contract coverage independently\\
+Execution release & Combined guards leave 15/60 adverse releases unblocked; these faults lie outside $\Obs(G)$ & Observe leaf, node, and root behavior beyond admission and canonical bytes\\
+Reference authorization & Structural verifier accepts 25 internally valid unauthorized fixtures & Provision trusted reference and sequence constraints outside evidence envelopes\\bottomrule
+\end{tabularx}
+\end{table*}
+\subsection{Claim Boundary Summary}
+Table~\ref{tab:claims} summarizes the scope of the analytical and empirical findings and identifies the properties that remain outside the evaluated assurance framework.
+\begin{table}[!t]
+\caption{What the Evidence Establishes and What It Does Not}\label{tab:claims}
+\centering\small
+\begin{tabularx}{\columnwidth}{@{}L L@{}}\toprule
+Establishes & Does not establish\\midrule
+Realizability of five failure mechanisms (class W) & Their prevalence or production frequency\\
+Non-regression on the frozen K-v2 corpus (class R) & Correctness on unseen inputs or blind benchmarking\\
+Guard and authorization capability gaps (class C) & Independent cross-language assurance implementations\\
+Comparator agreement on E1 and measured boundary disagreement counts & Per-case causal attribution or normative adjudication of the 19 admission and 24 reason disagreements\\
+Analytical observability bound on release guards & Detection of artifact drift under unchanged manifests\\
+Contract-relative reconstruction on $\le 32$-leaf batches & Latency, throughput, memory, or larger-tree behavior\\
+Authenticated, non-rollback checkpoint selection & Append-only consistency or equivocation detection\\bottomrule
+\end{tabularx}
+\end{table}
+
+
+\section{Threats to Validity}
+
+\emph{Construct validity.}
+Monetary quantization and millisecond flooring reflect the semantics of the evaluated payment profile rather than universal accounting rules. Release/block decision correctness in Eq.~\eqref{eq:decision} measures a different property from representation and batch integrity. The unified objective in Eq.~\eqref{eq:safe} is only partially identified because batch-level canonical digests were not retained. Additional semantic profiles and an explicit batch-level integrity objective would broaden the construct coverage.
+
+\emph{Internal validity.}
+The contract, implementations, and evaluators were developed within the same research effort with AI assistance, leaving the possibility of common-mode specification and implementation defects. Corrective suites and co-evolved oracle labels provide regression evidence rather than independent validation. Exact-input separation does not exclude template-level overlap. The guard and authorization ablations share Python components across backends and were not repeated on the repaired engines. Their results therefore characterize the evaluated historical configurations. Held-out corpora, independent oracle adjudication, and native second-language assurance implementations would strengthen internal validity.
+
+\emph{External and statistical validity.}
+The evaluation uses finite, purposively selected fixtures under one restricted semantic profile and bounded batch sizes. The reported counts are descriptive and do not estimate production failure rates or correctness on unseen inputs. The analytical observability result is independent of the selected fixtures under its stated assumptions, whereas the measured guard outcomes remain corpus-dependent. Property-based testing~\cite{quickcheck,hypothesis}, mutation-based corpora, additional profiles, and larger batches would extend empirical coverage.
+
+\emph{Security and reproducibility.}
+The evaluated guarantees depend on standard cryptographic assumptions, uncompromised signing keys, trusted inventories, and independently provisioned sequence state. Empty roots are context-neutral, and sequence monotonicity is verifier-local. Publisher compromise, wall-clock freshness, and cross-verifier equivocation remain outside the evaluated scope. Archival reconciliation verifies retained evidence without re-executing the semantic engines. Historical source--binary discrepancies, incomplete build lineage, the unavailable uninterrupted orchestration log, and excluded engine-level KAT observations limit end-to-end reproducibility. Reproducible builds, executable attestation, extended artifact verification, consistency proofs, and independent replication remain priorities for future work.
+
+
+\section{Conclusion}\label{sec:conclusion}
+
+Deterministic serialization establishes neither business equivalence nor reference authorization. This study develops a contract-relative assurance framework that separates semantic admission and interpretation, canonical representation, commitment construction, execution conformance, and authenticated reference verification. The failure witnesses demonstrate that cross-implementation agreement can conceal shared policy defects and that cryptographic processing cannot recover distinctions lost in the representation supplied to it.
+
+Frozen-corpus reconciliation and batch recomputation support conformance of the corrected implementations on the evaluated fixtures under the K-v2/v3 specifications. The matched historical ablations demonstrate complementary guard capabilities and the additional protection provided by authenticated references. The observability analysis explains why faults that preserve the guarded observations remain undetected. Agreement with the conventional typed comparator on the measured E1 outputs further locates the contribution in assurance architecture and diagnostics rather than serialization.
+
+Future work will extend guard observability to downstream commitment stages and referenced normative artifacts, adjudicate comparator boundary disagreements, and evaluate additional profiles using held-out and generative corpora. Native second-language assurance implementations, append-only consistency mechanisms, and measurements of computational cost and scalability would further extend the evaluated framework.
+
+\section*{Data Availability}
+\label{sec:data_availability}
+The reproducibility artifact and evaluation scripts are openly available online.\footnote{\url{https://github.com/tuanle-max/beyond-canonical-json}} The supplementary material contains the frozen corpora, the two
+implementations, the expected outputs, the per-table reconciliation reports, and a
+verification script that recomputes every count reported here.
+
+\section*{Acknowledgment}
+This work was supported by Hanoi Open University under Project MHN2026-CT01-03. The author thanks the project members - Dr. Nguyen Cong Du, Ms. Vu Thi Phuong Hoa, Ms. Do Phuong Nhung, and Ms. Do Ba Thi Kim Ngan - for their valuable support and insightful comments.
+
+The author used AI-assisted tools, including ChatGPT and Google Gemini, to support software development, test specification, artifact review, manuscript preparation, and figure generation. The author established the research design and evaluation protocols, reviewed the reported findings against the research specifications and retained evidence, and takes full responsibility for the scientific content and conclusions.
+
+\begin{thebibliography}{99}
+\bibitem{rfc9162} B. Laurie, E. Messeri, and R. Stradling, ``Certificate Transparency Version 2.0,'' RFC 9162, Dec. 2021, doi: 10.17487/RFC9162.
+\bibitem{crosby} S. A. Crosby and D. S. Wallach, ``Efficient data structures for tamper-evident logging,'' in \emph{Proc. 18th USENIX Secur. Symp.}, 2009, pp. 317--334.
+\bibitem{rfc8785} A. Rundgren, B. Jordan, and S. Erdtman, ``JSON Canonicalization Scheme (JCS),'' RFC 8785, Jun. 2020, doi: 10.17487/RFC8785.
+\bibitem{drtea} M. T. Le, D. T. Pham, and G. Nguyen-Hoai, ``Omission-aware dual-rail triple-entry accounting for regulated off-chain payments: A K--12 educational finance evaluation,'' \emph{IEEE Access}, vol. 14, pp. 145926--145938, 2026, doi: 10.1109/ACCESS.2026.3735838.
+\bibitem{coniks} M. S. Melara, A. Blankstein, J. Bonneau, E. W. Felten, and M. J. Freedman, ``CONIKS: Bringing key transparency to end users,'' in \emph{Proc. 24th USENIX Security Symp.}, 2015, pp. 383--398.
+\bibitem{malvai2023parakeet} H. Malvai, L. Kokoris-Kogias, A. Sonnino, E. Ghosh, E. Ozt\"urk, K. Lewi, and S. Lawlor, ``Parakeet: Practical key transparency for end-to-end encrypted messaging,'' in \emph{Proc. NDSS Symp.}, 2023, doi: 10.14722/ndss.2023.24545.
+\bibitem{grigg} I. Grigg, ``Triple entry accounting,'' \emph{J. Risk Financial Manag.}, vol. 17, no. 2, Art. no. 76, 2024, doi: 10.3390/jrfm17020076.
+\bibitem{xsd11} W3C, ``W3C XML Schema Definition Language (XSD) 1.1 Part 2: Datatypes,'' W3C Recommendation, Apr. 2012. [Online]. Available: \url{https://www.w3.org/TR/2012/REC-xmlschema11-2-20120405/}
+\bibitem{rdf11} W3C, ``RDF 1.1 Concepts and Abstract Syntax,'' W3C Recommendation, Feb. 2014. [Online]. Available: \url{https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/}
+\bibitem{rfc8259} T. Bray, ``The JavaScript Object Notation (JSON) Data Interchange Format,'' RFC 8259, Dec. 2017, doi: 10.17487/RFC8259.
+\bibitem{rfc7493} T. Bray, ``The I-JSON Message Format,'' RFC 7493, Mar. 2015, doi: 10.17487/RFC7493.
+\bibitem{ecma} Ecma International, ``ECMAScript 2024 language specification,'' ECMA-262, 15th ed., 2024. [Online]. Available: \url{https://tc39.es/ecma262/2024/}
+\bibitem{rfc8949} C. Bormann and P. Hoffman, ``Concise Binary Object Representation (CBOR),'' RFC 8949, Dec. 2020, doi: 10.17487/RFC8949.
+\bibitem{attouche2024json} L. Attouche \emph{et al.}, ``Validation of modern JSON schema: Formalization and complexity,'' \emph{Proc. ACM Program. Lang.}, vol. 8, no. POPL, Art. no. 49, Jan. 2024, doi: 10.1145/3632891.
+\bibitem{uax15} Unicode Consortium, ``Unicode normalization forms,'' Unicode Standard Annex \#15, rev. 53, 2022. [Online]. Available: \url{https://www.unicode.org/reports/tr15/tr15-53.html}
+\bibitem{iso8601} International Organization for Standardization, \emph{Date and time---Representations for information interchange---Part 1: Basic rules}, ISO 8601-1:2019, 2019.
+\bibitem{rfc3339} G. Klyne and C. Newman, ``Date and Time on the Internet: Timestamps,'' RFC 3339, Jul. 2002, doi: 10.17487/RFC3339.
+\bibitem{sharma2024rfc9557} U. Sharma and C. Bormann, ``Date and time on the Internet: Timestamps with additional information,'' RFC 9557, Apr. 2024, doi: 10.17487/RFC9557.
+\bibitem{vcdi} W3C, ``Verifiable Credential Data Integrity 1.0,'' W3C Recommendation, 2025. [Online]. Available: \url{https://www.w3.org/TR/2025/REC-vc-data-integrity-20250515/}
+\bibitem{rdcanon} W3C, ``RDF Dataset Canonicalization,'' W3C Recommendation, 2024. [Online]. Available: \url{https://www.w3.org/TR/2024/REC-rdf-canon-20240521/}
+\bibitem{tuf} The Update Framework, ``The Update Framework Specification,'' ver. 1.0.37. [Online]. Available: \url{https://theupdateframework.github.io/specification/v1.0.37/}
+\bibitem{intoto} S. Torres-Arias, H. Afzali, T. K. Kuppusamy, R. Curtmola, and J. Cappos, ``in-toto: Providing farm-to-table guarantees for bits and bytes,'' in \emph{Proc. 28th USENIX Security Symp.}, 2019, pp. 1393--1410.
+\bibitem{openssf2023slsa} Open Source Security Foundation, ``SLSA specification v1.0,'' 2023. [Online]. Available: \url{https://slsa.dev/spec/v1.0/}
+
+\bibitem{benedetti2025packaging} G. Benedetti \emph{et al.}, ``An empirical study on reproducible packaging in open-source ecosystems,'' in \emph{Proc. 47th IEEE/ACM Int. Conf. Software Engineering (ICSE)}, 2025, doi: 10.1109/ICSE55347.2025.00136.
+\bibitem{zhu2023datasets} H.-N. Zhu and C. Rubio-Gonz\'alez, ``On the reproducibility of software defect datasets,'' in \emph{Proc. 45th IEEE/ACM Int. Conf. Software Engineering (ICSE)}, 2023, pp. 2324--2335, doi: 10.1109/ICSE48619.2023.00195.
+\bibitem{mckeeman} W. M. McKeeman, ``Differential testing for software,'' \emph{Digit. Tech. J.}, vol. 10, no. 1, pp. 100--107, 1998.
+\bibitem{chenmetamorphic} T. Y. Chen, F. C. Kuo, H. Liu, P. L. Poon, D. Towey, T. H. Tse, and Z. Q. Zhou, ``Metamorphic testing: A review of challenges and opportunities,'' \emph{ACM Comput. Surv.}, vol. 51, no. 1, Art. no. 4, 2018, doi: 10.1145/3143561.
+\bibitem{moeller2024json} J. M\"oller, F. Wei\ss berg, L. Pirch, T. Eisenhofer, and K. Rieck, ``Cross-language differential testing of JSON parsers,'' in \emph{Proc. 19th ACM Asia Conf. Computer and Communications Security (ASIA CCS)}, 2024, pp. 1117--1127, doi: 10.1145/3634737.3657003.
+\bibitem{rfc7515} M. Jones, J. Bradley, and N. Sakimura, ``JSON Web Signature (JWS),'' RFC 7515, May 2015, doi: 10.17487/RFC7515.
+\bibitem{rfc9421} A. Backman, J. Richer, and M. Sporny, ``HTTP Message Signatures,'' RFC 9421, Feb. 2024, doi: 10.17487/RFC9421.
+\bibitem{trillian} A. Eijdenberg, B. Laurie, and A. Cutter, ``Verifiable data structures,'' Google Research, Nov. 2015. [Online]. Available: \url{https://github.com/google/trillian/blob/master/docs/papers/VerifiableDataStructures.pdf}
+\bibitem{sigstore} Z. Newman, J. S. Meyers, and S. Torres-Arias, ``Sigstore: Software signing for everybody,'' in \emph{Proc. ACM SIGSAC Conf. Comput. Commun. Secur. (CCS)}, 2022, doi: 10.1145/3548606.3560596.
+\bibitem{qldb} Amazon Web Services, ``Now available---Amazon Quantum Ledger Database (QLDB),'' AWS News Blog, Sep. 2019. [Online]. Available: \url{https://aws.amazon.com/blogs/aws/now-available-amazon-quantum-ledger-database-qldb/}
+\bibitem{quickcheck} K. Claessen and J. Hughes, ``QuickCheck: A lightweight tool for random testing of Haskell programs,'' in \emph{Proc. 5th ACM SIGPLAN Int. Conf. Functional Program. (ICFP)}, 2000, pp. 268--279, doi: 10.1145/351240.351266.
+\bibitem{hypothesis} D. R. MacIver, Z. Hatfield-Dodds, and Many Other Contributors, ``Hypothesis: A new approach to property-based testing,'' \emph{J. Open Source Softw.}, vol. 4, no. 43, Art. no. 1891, 2019, doi: 10.21105/joss.01891.
+\bibitem{rfc8032} S. Josefsson and I. Liusvaara, ``Edwards-Curve Digital Signature Algorithm (EdDSA),'' RFC 8032, Jan. 2017, doi: 10.17487/RFC8032.
+\bibitem{pyrfc8785} \emph{rfc8785}, Python package, ver. 0.1.3. [Online]. Available: \url{https://pypi.org/project/rfc8785/0.1.3/}
+\bibitem{goxtext} \emph{golang.org/x/text}, Go text-processing module, ver. 0.19.0. [Online]. Available: \url{https://pkg.go.dev/golang.org/x/text@v0.19.0}
+\bibitem{gowebpkijcs} \emph{gowebpki/jcs}, Go JSON canonicalization library, ver. 1.0.1. [Online]. Available: \url{https://github.com/gowebpki/jcs/tree/v1.0.1}
+
+\end{thebibliography}
+
+\begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{author1.png}}]{Minh Tuan Le} received the B.S. degree in measurement and automation control from Hanoi University of Science and Technology, Hanoi, Vietnam, in 2000, the M.S. degree in imaging media from KIST, Seoul, South Korea, in 2004, and the Ph.D. degree in software engineering from Sejong University, Seoul, in 2007. From 2007 to 2009, he held industry positions with SK Telecom and Feelingk Company Ltd., in Seoul, South Korea. From 2009 to 2011, he was a Postdoctoral Researcher with the Politecnico di Torino and ISMB, Turin, Italy. From 2011 to 2024, he held various leadership and technical roles in the technology industry with Nokia Indochina, Microsoft Vietnam, Vincom Retail, TMS Group, and Media.Monks Vietnam. He is currently both an entrepreneur and a lecturer with the Faculty of Electrical and Electronics Engineering, Hanoi Open University. His research interests include Web3, artificial intelligence, and the application of blockchain technologies across diverse industries. Dr. Le was a recipient of the Best Paper Award at the SCF International Conference on Blockchain in 2026.
+\end{IEEEbiography}
+\EOD
+\end{document}

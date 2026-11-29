@@ -1,0 +1,6 @@
+label_type,generator,frozen_before_p01,independent_of_implementation,notes
+expected_partition,jcommon.case kind (equivalent/non_equivalent -> D_K+, ambiguous -> D_K?),true,false,derived from jcommon case builders
+expected_business_object_id,jcommon.beta (sha256 of business tuple),false,false,computed at P01 run time from jcommon
+pair_relationship,frozen in j01_cases.json (pair structure),true,false,embedded by jcommon.build_j01_cases
+actual_admission,jcommon.typed (None vs dict),false,false,computed at P01 run time from jcommon
+canonical_bytes,jcommon.canonical(typed),false,false,computed at P01 run time from jcommon

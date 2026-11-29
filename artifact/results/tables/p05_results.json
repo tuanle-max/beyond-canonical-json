@@ -1,0 +1,70 @@
+{
+  "companion_archive": "BCJ_V24_R2E_R1B_SCIENTIFIC_CONSOLIDATION_REVIEW.zip",
+  "companion_sha256": "68d83ba9c37242a448e93246809c569081c176d7ae3632fb53290772d275d01a",
+  "nested_archives_verified": {
+    "BCJ_V24_R2B_P05_PYTHON_REPAIRED_REVIEW.zip": {
+      "sha256": "44f8536315b37dfd66455984aacebf9f836cf82d97c01537299c700853a234e4",
+      "match": true
+    },
+    "BCJ_V24_R2D_D2_GO_BACKED_P05_FINAL_REVIEW.zip": {
+      "sha256": "c3629b752f2bb21206ab14bc19b9e39daa1aa2be9f34d9f68dc985e65b931e77",
+      "match": true
+    }
+  },
+  "population_counts": {
+    "python_observations": 80,
+    "go_observations": 80,
+    "v1_units": 40,
+    "v2_units": 40
+  },
+  "authorization_metrics": {
+    "python": {
+      "v1_common_objective": {
+        "applicable": 40,
+        "passed": 15,
+        "failed": 25,
+        "value": 0.375
+      },
+      "v2_common_objective": {
+        "applicable": 40,
+        "passed": 40,
+        "failed": 0,
+        "value": 1.0
+      },
+      "v1_structural_contract": {
+        "applicable": 40,
+        "passed": 40,
+        "failed": 0,
+        "value": 1.0
+      }
+    },
+    "go": {
+      "v1_common_objective": {
+        "applicable": 40,
+        "passed": 15,
+        "failed": 25,
+        "value": 0.375
+      },
+      "v2_common_objective": {
+        "applicable": 40,
+        "passed": 40,
+        "failed": 0,
+        "value": 1.0
+      },
+      "v1_structural_contract": {
+        "applicable": 40,
+        "passed": 40,
+        "failed": 0,
+        "value": 1.0
+      }
+    }
+  },
+  "state_validation": {
+    "applicable_states": 39,
+    "not_applicable_states": 1,
+    "checkpoint_verification": "PASSED",
+    "replay_idempotency": "PASSED"
+  },
+  "checker_sha256": "a36a90793c7c10e22e181fc86baf6ca48194fcaa082bd24b058917ce3268ab41",
+  "overall_status": "VERIFIED"
+}

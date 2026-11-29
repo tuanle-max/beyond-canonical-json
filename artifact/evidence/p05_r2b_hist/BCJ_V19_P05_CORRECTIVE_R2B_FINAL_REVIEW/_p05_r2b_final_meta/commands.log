@@ -1,0 +1,4 @@
+# P05-R2B-FINAL
+python p05_r2b/p05_r2b_state_reaudit.py -> CG06 PASS
+python p05_r2b/p05_r2b_finalize.py -> QA 24/24; lock f5eb6b589d06268d; 80 obs; V1 15 V2 40; effect 0.625; compare diffs 0
+python p05_r2b/make_final_package.py -> final archive

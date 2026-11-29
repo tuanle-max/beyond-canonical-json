@@ -1,0 +1,301 @@
+pair_id,leg_a,leg_b,expected_business_relationship,expected_canonical_relationship,expected_admission_behavior,rationale
+EQ-TIM-000,EQ-TIM-000:A,EQ-TIM-000:B,business-equal,canonical-equal,both-admitted,timestamp canonicalization to ms class
+EQ-TIM-001,EQ-TIM-001:A,EQ-TIM-001:B,business-equal,canonical-equal,both-admitted,timestamp canonicalization to ms class
+EQ-TIM-002,EQ-TIM-002:A,EQ-TIM-002:B,business-equal,canonical-equal,both-admitted,timestamp canonicalization to ms class
+EQ-TIM-003,EQ-TIM-003:A,EQ-TIM-003:B,business-equal,canonical-equal,both-admitted,timestamp canonicalization to ms class
+EQ-TIM-004,EQ-TIM-004:A,EQ-TIM-004:B,business-equal,canonical-equal,both-admitted,timestamp canonicalization to ms class
+EQ-TIM-005,EQ-TIM-005:A,EQ-TIM-005:B,business-equal,canonical-equal,both-admitted,timestamp canonicalization to ms class
+EQ-TIM-006,EQ-TIM-006:A,EQ-TIM-006:B,business-equal,canonical-equal,both-admitted,timestamp canonicalization to ms class
+EQ-TIM-007,EQ-TIM-007:A,EQ-TIM-007:B,business-equal,canonical-equal,both-admitted,timestamp canonicalization to ms class
+EQ-TIM-008,EQ-TIM-008:A,EQ-TIM-008:B,business-equal,canonical-equal,both-admitted,timestamp canonicalization to ms class
+EQ-TIM-009,EQ-TIM-009:A,EQ-TIM-009:B,business-equal,canonical-equal,both-admitted,timestamp canonicalization to ms class
+EQ-TIM-010,EQ-TIM-010:A,EQ-TIM-010:B,business-equal,canonical-equal,both-admitted,timestamp canonicalization to ms class
+EQ-TIM-011,EQ-TIM-011:A,EQ-TIM-011:B,business-equal,canonical-equal,both-admitted,timestamp canonicalization to ms class
+EQ-TIM-012,EQ-TIM-012:A,EQ-TIM-012:B,business-equal,canonical-equal,both-admitted,timestamp canonicalization to ms class
+EQ-TIM-013,EQ-TIM-013:A,EQ-TIM-013:B,business-equal,canonical-equal,both-admitted,timestamp canonicalization to ms class
+EQ-TIM-014,EQ-TIM-014:A,EQ-TIM-014:B,business-equal,canonical-equal,both-admitted,timestamp canonicalization to ms class
+EQ-TIM-015,EQ-TIM-015:A,EQ-TIM-015:B,business-equal,canonical-equal,both-admitted,timestamp canonicalization to ms class
+EQ-TIM-016,EQ-TIM-016:A,EQ-TIM-016:B,business-equal,canonical-equal,both-admitted,timestamp canonicalization to ms class
+EQ-TIM-017,EQ-TIM-017:A,EQ-TIM-017:B,business-equal,canonical-equal,both-admitted,timestamp canonicalization to ms class
+EQ-TIM-018,EQ-TIM-018:A,EQ-TIM-018:B,business-equal,canonical-equal,both-admitted,timestamp canonicalization to ms class
+EQ-TIM-019,EQ-TIM-019:A,EQ-TIM-019:B,business-equal,canonical-equal,both-admitted,timestamp canonicalization to ms class
+EQ-TIM-020,EQ-TIM-020:A,EQ-TIM-020:B,business-equal,canonical-equal,both-admitted,timestamp canonicalization to ms class
+EQ-TIM-021,EQ-TIM-021:A,EQ-TIM-021:B,business-equal,canonical-equal,both-admitted,timestamp canonicalization to ms class
+EQ-TIM-022,EQ-TIM-022:A,EQ-TIM-022:B,business-equal,canonical-equal,both-admitted,timestamp canonicalization to ms class
+EQ-TIM-023,EQ-TIM-023:A,EQ-TIM-023:B,business-equal,canonical-equal,both-admitted,timestamp canonicalization to ms class
+EQ-TIM-024,EQ-TIM-024:A,EQ-TIM-024:B,business-equal,canonical-equal,both-admitted,timestamp canonicalization to ms class
+EQ-TIM-025,EQ-TIM-025:A,EQ-TIM-025:B,business-equal,canonical-equal,both-admitted,timestamp canonicalization to ms class
+EQ-TIM-026,EQ-TIM-026:A,EQ-TIM-026:B,business-equal,canonical-equal,both-admitted,timestamp canonicalization to ms class
+EQ-TIM-027,EQ-TIM-027:A,EQ-TIM-027:B,business-equal,canonical-equal,both-admitted,timestamp canonicalization to ms class
+EQ-TIM-028,EQ-TIM-028:A,EQ-TIM-028:B,business-equal,canonical-equal,both-admitted,timestamp canonicalization to ms class
+EQ-TIM-029,EQ-TIM-029:A,EQ-TIM-029:B,business-equal,canonical-equal,both-admitted,timestamp canonicalization to ms class
+NEQ-TIM-000,NEQ-TIM-000:A,NEQ-TIM-000:B,business-distinct,canonical-distinct,both-admitted,timestamp canonicalization to ms class
+NEQ-TIM-001,NEQ-TIM-001:A,NEQ-TIM-001:B,business-distinct,canonical-distinct,both-admitted,timestamp canonicalization to ms class
+NEQ-TIM-002,NEQ-TIM-002:A,NEQ-TIM-002:B,business-distinct,canonical-distinct,both-admitted,timestamp canonicalization to ms class
+NEQ-TIM-003,NEQ-TIM-003:A,NEQ-TIM-003:B,business-distinct,canonical-distinct,both-admitted,timestamp canonicalization to ms class
+NEQ-TIM-004,NEQ-TIM-004:A,NEQ-TIM-004:B,business-distinct,canonical-distinct,both-admitted,timestamp canonicalization to ms class
+NEQ-TIM-005,NEQ-TIM-005:A,NEQ-TIM-005:B,business-distinct,canonical-distinct,both-admitted,timestamp canonicalization to ms class
+NEQ-TIM-006,NEQ-TIM-006:A,NEQ-TIM-006:B,business-distinct,canonical-distinct,both-admitted,timestamp canonicalization to ms class
+NEQ-TIM-007,NEQ-TIM-007:A,NEQ-TIM-007:B,business-distinct,canonical-distinct,both-admitted,timestamp canonicalization to ms class
+NEQ-TIM-008,NEQ-TIM-008:A,NEQ-TIM-008:B,business-distinct,canonical-distinct,both-admitted,timestamp canonicalization to ms class
+NEQ-TIM-009,NEQ-TIM-009:A,NEQ-TIM-009:B,business-distinct,canonical-distinct,both-admitted,timestamp canonicalization to ms class
+NEQ-TIM-010,NEQ-TIM-010:A,NEQ-TIM-010:B,business-distinct,canonical-distinct,both-admitted,timestamp canonicalization to ms class
+NEQ-TIM-011,NEQ-TIM-011:A,NEQ-TIM-011:B,business-distinct,canonical-distinct,both-admitted,timestamp canonicalization to ms class
+NEQ-TIM-012,NEQ-TIM-012:A,NEQ-TIM-012:B,business-distinct,canonical-distinct,both-admitted,timestamp canonicalization to ms class
+NEQ-TIM-013,NEQ-TIM-013:A,NEQ-TIM-013:B,business-distinct,canonical-distinct,both-admitted,timestamp canonicalization to ms class
+NEQ-TIM-014,NEQ-TIM-014:A,NEQ-TIM-014:B,business-distinct,canonical-distinct,both-admitted,timestamp canonicalization to ms class
+NEQ-TIM-015,NEQ-TIM-015:A,NEQ-TIM-015:B,business-distinct,canonical-distinct,both-admitted,timestamp canonicalization to ms class
+NEQ-TIM-016,NEQ-TIM-016:A,NEQ-TIM-016:B,business-distinct,canonical-distinct,both-admitted,timestamp canonicalization to ms class
+NEQ-TIM-017,NEQ-TIM-017:A,NEQ-TIM-017:B,business-distinct,canonical-distinct,both-admitted,timestamp canonicalization to ms class
+NEQ-TIM-018,NEQ-TIM-018:A,NEQ-TIM-018:B,business-distinct,canonical-distinct,both-admitted,timestamp canonicalization to ms class
+NEQ-TIM-019,NEQ-TIM-019:A,NEQ-TIM-019:B,business-distinct,canonical-distinct,both-admitted,timestamp canonicalization to ms class
+NEQ-TIM-020,NEQ-TIM-020:A,NEQ-TIM-020:B,business-distinct,canonical-distinct,both-admitted,timestamp canonicalization to ms class
+NEQ-TIM-021,NEQ-TIM-021:A,NEQ-TIM-021:B,business-distinct,canonical-distinct,both-admitted,timestamp canonicalization to ms class
+NEQ-TIM-022,NEQ-TIM-022:A,NEQ-TIM-022:B,business-distinct,canonical-distinct,both-admitted,timestamp canonicalization to ms class
+NEQ-TIM-023,NEQ-TIM-023:A,NEQ-TIM-023:B,business-distinct,canonical-distinct,both-admitted,timestamp canonicalization to ms class
+NEQ-TIM-024,NEQ-TIM-024:A,NEQ-TIM-024:B,business-distinct,canonical-distinct,both-admitted,timestamp canonicalization to ms class
+NEQ-TIM-025,NEQ-TIM-025:A,NEQ-TIM-025:B,business-distinct,canonical-distinct,both-admitted,timestamp canonicalization to ms class
+NEQ-TIM-026,NEQ-TIM-026:A,NEQ-TIM-026:B,business-distinct,canonical-distinct,both-admitted,timestamp canonicalization to ms class
+NEQ-TIM-027,NEQ-TIM-027:A,NEQ-TIM-027:B,business-distinct,canonical-distinct,both-admitted,timestamp canonicalization to ms class
+NEQ-TIM-028,NEQ-TIM-028:A,NEQ-TIM-028:B,business-distinct,canonical-distinct,both-admitted,timestamp canonicalization to ms class
+NEQ-TIM-029,NEQ-TIM-029:A,NEQ-TIM-029:B,business-distinct,canonical-distinct,both-admitted,timestamp canonicalization to ms class
+EQ-AMO-000,EQ-AMO-000:A,EQ-AMO-000:B,business-equal,canonical-equal,both-admitted,normalized business-tuple equivalence
+EQ-AMO-001,EQ-AMO-001:A,EQ-AMO-001:B,business-equal,canonical-equal,both-admitted,normalized business-tuple equivalence
+EQ-AMO-002,EQ-AMO-002:A,EQ-AMO-002:B,business-equal,canonical-equal,both-admitted,normalized business-tuple equivalence
+EQ-AMO-003,EQ-AMO-003:A,EQ-AMO-003:B,business-equal,canonical-equal,both-admitted,normalized business-tuple equivalence
+EQ-AMO-004,EQ-AMO-004:A,EQ-AMO-004:B,business-equal,canonical-equal,both-admitted,normalized business-tuple equivalence
+EQ-AMO-005,EQ-AMO-005:A,EQ-AMO-005:B,business-equal,canonical-equal,both-admitted,normalized business-tuple equivalence
+EQ-AMO-006,EQ-AMO-006:A,EQ-AMO-006:B,business-equal,canonical-equal,both-admitted,normalized business-tuple equivalence
+EQ-AMO-007,EQ-AMO-007:A,EQ-AMO-007:B,business-equal,canonical-equal,both-admitted,normalized business-tuple equivalence
+EQ-AMO-008,EQ-AMO-008:A,EQ-AMO-008:B,business-equal,canonical-equal,both-admitted,normalized business-tuple equivalence
+EQ-AMO-009,EQ-AMO-009:A,EQ-AMO-009:B,business-equal,canonical-equal,both-admitted,normalized business-tuple equivalence
+EQ-AMO-010,EQ-AMO-010:A,EQ-AMO-010:B,business-equal,canonical-equal,both-admitted,normalized business-tuple equivalence
+EQ-AMO-011,EQ-AMO-011:A,EQ-AMO-011:B,business-equal,canonical-equal,both-admitted,normalized business-tuple equivalence
+EQ-AMO-012,EQ-AMO-012:A,EQ-AMO-012:B,business-equal,canonical-equal,both-admitted,normalized business-tuple equivalence
+EQ-AMO-013,EQ-AMO-013:A,EQ-AMO-013:B,business-equal,canonical-equal,both-admitted,normalized business-tuple equivalence
+EQ-AMO-014,EQ-AMO-014:A,EQ-AMO-014:B,business-equal,canonical-equal,both-admitted,normalized business-tuple equivalence
+EQ-AMO-015,EQ-AMO-015:A,EQ-AMO-015:B,business-equal,canonical-equal,both-admitted,normalized business-tuple equivalence
+EQ-AMO-016,EQ-AMO-016:A,EQ-AMO-016:B,business-equal,canonical-equal,both-admitted,normalized business-tuple equivalence
+EQ-AMO-017,EQ-AMO-017:A,EQ-AMO-017:B,business-equal,canonical-equal,both-admitted,normalized business-tuple equivalence
+EQ-AMO-018,EQ-AMO-018:A,EQ-AMO-018:B,business-equal,canonical-equal,both-admitted,normalized business-tuple equivalence
+EQ-AMO-019,EQ-AMO-019:A,EQ-AMO-019:B,business-equal,canonical-equal,both-admitted,normalized business-tuple equivalence
+EQ-AMO-020,EQ-AMO-020:A,EQ-AMO-020:B,business-equal,canonical-equal,both-admitted,normalized business-tuple equivalence
+EQ-AMO-021,EQ-AMO-021:A,EQ-AMO-021:B,business-equal,canonical-equal,both-admitted,normalized business-tuple equivalence
+EQ-AMO-022,EQ-AMO-022:A,EQ-AMO-022:B,business-equal,canonical-equal,both-admitted,normalized business-tuple equivalence
+EQ-AMO-023,EQ-AMO-023:A,EQ-AMO-023:B,business-equal,canonical-equal,both-admitted,normalized business-tuple equivalence
+EQ-AMO-024,EQ-AMO-024:A,EQ-AMO-024:B,business-equal,canonical-equal,both-admitted,normalized business-tuple equivalence
+EQ-AMO-025,EQ-AMO-025:A,EQ-AMO-025:B,business-equal,canonical-equal,both-admitted,normalized business-tuple equivalence
+EQ-AMO-026,EQ-AMO-026:A,EQ-AMO-026:B,business-equal,canonical-equal,both-admitted,normalized business-tuple equivalence
+EQ-AMO-027,EQ-AMO-027:A,EQ-AMO-027:B,business-equal,canonical-equal,both-admitted,normalized business-tuple equivalence
+EQ-AMO-028,EQ-AMO-028:A,EQ-AMO-028:B,business-equal,canonical-equal,both-admitted,normalized business-tuple equivalence
+EQ-AMO-029,EQ-AMO-029:A,EQ-AMO-029:B,business-equal,canonical-equal,both-admitted,normalized business-tuple equivalence
+NEQ-AMO-000,NEQ-AMO-000:A,NEQ-AMO-000:B,business-distinct,canonical-distinct,both-admitted,normalized business-tuple equivalence
+NEQ-AMO-001,NEQ-AMO-001:A,NEQ-AMO-001:B,business-distinct,canonical-distinct,both-admitted,normalized business-tuple equivalence
+NEQ-AMO-002,NEQ-AMO-002:A,NEQ-AMO-002:B,business-distinct,canonical-distinct,both-admitted,normalized business-tuple equivalence
+NEQ-AMO-003,NEQ-AMO-003:A,NEQ-AMO-003:B,business-distinct,canonical-distinct,both-admitted,normalized business-tuple equivalence
+NEQ-AMO-004,NEQ-AMO-004:A,NEQ-AMO-004:B,business-distinct,canonical-distinct,both-admitted,normalized business-tuple equivalence
+NEQ-AMO-005,NEQ-AMO-005:A,NEQ-AMO-005:B,business-distinct,canonical-distinct,both-admitted,normalized business-tuple equivalence
+NEQ-AMO-006,NEQ-AMO-006:A,NEQ-AMO-006:B,business-distinct,canonical-distinct,both-admitted,normalized business-tuple equivalence
+NEQ-AMO-007,NEQ-AMO-007:A,NEQ-AMO-007:B,business-distinct,canonical-distinct,both-admitted,normalized business-tuple equivalence
+NEQ-AMO-008,NEQ-AMO-008:A,NEQ-AMO-008:B,business-distinct,canonical-distinct,both-admitted,normalized business-tuple equivalence
+NEQ-AMO-009,NEQ-AMO-009:A,NEQ-AMO-009:B,business-distinct,canonical-distinct,both-admitted,normalized business-tuple equivalence
+NEQ-AMO-010,NEQ-AMO-010:A,NEQ-AMO-010:B,business-distinct,canonical-distinct,both-admitted,normalized business-tuple equivalence
+NEQ-AMO-011,NEQ-AMO-011:A,NEQ-AMO-011:B,business-distinct,canonical-distinct,both-admitted,normalized business-tuple equivalence
+NEQ-AMO-012,NEQ-AMO-012:A,NEQ-AMO-012:B,business-distinct,canonical-distinct,both-admitted,normalized business-tuple equivalence
+NEQ-AMO-013,NEQ-AMO-013:A,NEQ-AMO-013:B,business-distinct,canonical-distinct,both-admitted,normalized business-tuple equivalence
+NEQ-AMO-014,NEQ-AMO-014:A,NEQ-AMO-014:B,business-distinct,canonical-distinct,both-admitted,normalized business-tuple equivalence
+NEQ-AMO-015,NEQ-AMO-015:A,NEQ-AMO-015:B,business-distinct,canonical-distinct,both-admitted,normalized business-tuple equivalence
+NEQ-AMO-016,NEQ-AMO-016:A,NEQ-AMO-016:B,business-distinct,canonical-distinct,both-admitted,normalized business-tuple equivalence
+NEQ-AMO-017,NEQ-AMO-017:A,NEQ-AMO-017:B,business-distinct,canonical-distinct,both-admitted,normalized business-tuple equivalence
+NEQ-AMO-018,NEQ-AMO-018:A,NEQ-AMO-018:B,business-distinct,canonical-distinct,both-admitted,normalized business-tuple equivalence
+NEQ-AMO-019,NEQ-AMO-019:A,NEQ-AMO-019:B,business-distinct,canonical-distinct,both-admitted,normalized business-tuple equivalence
+NEQ-AMO-020,NEQ-AMO-020:A,NEQ-AMO-020:B,business-distinct,canonical-distinct,both-admitted,normalized business-tuple equivalence
+NEQ-AMO-021,NEQ-AMO-021:A,NEQ-AMO-021:B,business-distinct,canonical-distinct,both-admitted,normalized business-tuple equivalence
+NEQ-AMO-022,NEQ-AMO-022:A,NEQ-AMO-022:B,business-distinct,canonical-distinct,both-admitted,normalized business-tuple equivalence
+NEQ-AMO-023,NEQ-AMO-023:A,NEQ-AMO-023:B,business-distinct,canonical-distinct,both-admitted,normalized business-tuple equivalence
+NEQ-AMO-024,NEQ-AMO-024:A,NEQ-AMO-024:B,business-distinct,canonical-distinct,both-admitted,normalized business-tuple equivalence
+NEQ-AMO-025,NEQ-AMO-025:A,NEQ-AMO-025:B,business-distinct,canonical-distinct,both-admitted,normalized business-tuple equivalence
+NEQ-AMO-026,NEQ-AMO-026:A,NEQ-AMO-026:B,business-distinct,canonical-distinct,both-admitted,normalized business-tuple equivalence
+NEQ-AMO-027,NEQ-AMO-027:A,NEQ-AMO-027:B,business-distinct,canonical-distinct,both-admitted,normalized business-tuple equivalence
+NEQ-AMO-028,NEQ-AMO-028:A,NEQ-AMO-028:B,business-distinct,canonical-distinct,both-admitted,normalized business-tuple equivalence
+NEQ-AMO-029,NEQ-AMO-029:A,NEQ-AMO-029:B,business-distinct,canonical-distinct,both-admitted,normalized business-tuple equivalence
+EQ-UNI-000,EQ-UNI-000:A,EQ-UNI-000:B,business-equal,canonical-equal,both-admitted,Unicode NFC scope
+EQ-UNI-001,EQ-UNI-001:A,EQ-UNI-001:B,business-equal,canonical-equal,both-admitted,Unicode NFC scope
+EQ-UNI-002,EQ-UNI-002:A,EQ-UNI-002:B,business-equal,canonical-equal,both-admitted,Unicode NFC scope
+EQ-UNI-003,EQ-UNI-003:A,EQ-UNI-003:B,business-equal,canonical-equal,both-admitted,Unicode NFC scope
+EQ-UNI-004,EQ-UNI-004:A,EQ-UNI-004:B,business-equal,canonical-equal,both-admitted,Unicode NFC scope
+EQ-UNI-005,EQ-UNI-005:A,EQ-UNI-005:B,business-equal,canonical-equal,both-admitted,Unicode NFC scope
+EQ-UNI-006,EQ-UNI-006:A,EQ-UNI-006:B,business-equal,canonical-equal,both-admitted,Unicode NFC scope
+EQ-UNI-007,EQ-UNI-007:A,EQ-UNI-007:B,business-equal,canonical-equal,both-admitted,Unicode NFC scope
+EQ-UNI-008,EQ-UNI-008:A,EQ-UNI-008:B,business-equal,canonical-equal,both-admitted,Unicode NFC scope
+EQ-UNI-009,EQ-UNI-009:A,EQ-UNI-009:B,business-equal,canonical-equal,both-admitted,Unicode NFC scope
+EQ-UNI-010,EQ-UNI-010:A,EQ-UNI-010:B,business-equal,canonical-equal,both-admitted,Unicode NFC scope
+EQ-UNI-011,EQ-UNI-011:A,EQ-UNI-011:B,business-equal,canonical-equal,both-admitted,Unicode NFC scope
+EQ-UNI-012,EQ-UNI-012:A,EQ-UNI-012:B,business-equal,canonical-equal,both-admitted,Unicode NFC scope
+EQ-UNI-013,EQ-UNI-013:A,EQ-UNI-013:B,business-equal,canonical-equal,both-admitted,Unicode NFC scope
+EQ-UNI-014,EQ-UNI-014:A,EQ-UNI-014:B,business-equal,canonical-equal,both-admitted,Unicode NFC scope
+EQ-UNI-015,EQ-UNI-015:A,EQ-UNI-015:B,business-equal,canonical-equal,both-admitted,Unicode NFC scope
+EQ-UNI-016,EQ-UNI-016:A,EQ-UNI-016:B,business-equal,canonical-equal,both-admitted,Unicode NFC scope
+EQ-UNI-017,EQ-UNI-017:A,EQ-UNI-017:B,business-equal,canonical-equal,both-admitted,Unicode NFC scope
+EQ-UNI-018,EQ-UNI-018:A,EQ-UNI-018:B,business-equal,canonical-equal,both-admitted,Unicode NFC scope
+EQ-UNI-019,EQ-UNI-019:A,EQ-UNI-019:B,business-equal,canonical-equal,both-admitted,Unicode NFC scope
+EQ-UNI-020,EQ-UNI-020:A,EQ-UNI-020:B,business-equal,canonical-equal,both-admitted,Unicode NFC scope
+EQ-UNI-021,EQ-UNI-021:A,EQ-UNI-021:B,business-equal,canonical-equal,both-admitted,Unicode NFC scope
+EQ-UNI-022,EQ-UNI-022:A,EQ-UNI-022:B,business-equal,canonical-equal,both-admitted,Unicode NFC scope
+EQ-UNI-023,EQ-UNI-023:A,EQ-UNI-023:B,business-equal,canonical-equal,both-admitted,Unicode NFC scope
+EQ-UNI-024,EQ-UNI-024:A,EQ-UNI-024:B,business-equal,canonical-equal,both-admitted,Unicode NFC scope
+EQ-UNI-025,EQ-UNI-025:A,EQ-UNI-025:B,business-equal,canonical-equal,both-admitted,Unicode NFC scope
+EQ-UNI-026,EQ-UNI-026:A,EQ-UNI-026:B,business-equal,canonical-equal,both-admitted,Unicode NFC scope
+EQ-UNI-027,EQ-UNI-027:A,EQ-UNI-027:B,business-equal,canonical-equal,both-admitted,Unicode NFC scope
+EQ-UNI-028,EQ-UNI-028:A,EQ-UNI-028:B,business-equal,canonical-equal,both-admitted,Unicode NFC scope
+EQ-UNI-029,EQ-UNI-029:A,EQ-UNI-029:B,business-equal,canonical-equal,both-admitted,Unicode NFC scope
+NEQ-UNI-000,NEQ-UNI-000:A,NEQ-UNI-000:B,business-distinct,canonical-distinct,both-admitted,Unicode NFC scope
+NEQ-UNI-001,NEQ-UNI-001:A,NEQ-UNI-001:B,business-distinct,canonical-distinct,both-admitted,Unicode NFC scope
+NEQ-UNI-002,NEQ-UNI-002:A,NEQ-UNI-002:B,business-distinct,canonical-distinct,both-admitted,Unicode NFC scope
+NEQ-UNI-003,NEQ-UNI-003:A,NEQ-UNI-003:B,business-distinct,canonical-distinct,both-admitted,Unicode NFC scope
+NEQ-UNI-004,NEQ-UNI-004:A,NEQ-UNI-004:B,business-distinct,canonical-distinct,both-admitted,Unicode NFC scope
+NEQ-UNI-005,NEQ-UNI-005:A,NEQ-UNI-005:B,business-distinct,canonical-distinct,both-admitted,Unicode NFC scope
+NEQ-UNI-006,NEQ-UNI-006:A,NEQ-UNI-006:B,business-distinct,canonical-distinct,both-admitted,Unicode NFC scope
+NEQ-UNI-007,NEQ-UNI-007:A,NEQ-UNI-007:B,business-distinct,canonical-distinct,both-admitted,Unicode NFC scope
+NEQ-UNI-008,NEQ-UNI-008:A,NEQ-UNI-008:B,business-distinct,canonical-distinct,both-admitted,Unicode NFC scope
+NEQ-UNI-009,NEQ-UNI-009:A,NEQ-UNI-009:B,business-distinct,canonical-distinct,both-admitted,Unicode NFC scope
+NEQ-UNI-010,NEQ-UNI-010:A,NEQ-UNI-010:B,business-distinct,canonical-distinct,both-admitted,Unicode NFC scope
+NEQ-UNI-011,NEQ-UNI-011:A,NEQ-UNI-011:B,business-distinct,canonical-distinct,both-admitted,Unicode NFC scope
+NEQ-UNI-012,NEQ-UNI-012:A,NEQ-UNI-012:B,business-distinct,canonical-distinct,both-admitted,Unicode NFC scope
+NEQ-UNI-013,NEQ-UNI-013:A,NEQ-UNI-013:B,business-distinct,canonical-distinct,both-admitted,Unicode NFC scope
+NEQ-UNI-014,NEQ-UNI-014:A,NEQ-UNI-014:B,business-distinct,canonical-distinct,both-admitted,Unicode NFC scope
+NEQ-UNI-015,NEQ-UNI-015:A,NEQ-UNI-015:B,business-distinct,canonical-distinct,both-admitted,Unicode NFC scope
+NEQ-UNI-016,NEQ-UNI-016:A,NEQ-UNI-016:B,business-distinct,canonical-distinct,both-admitted,Unicode NFC scope
+NEQ-UNI-017,NEQ-UNI-017:A,NEQ-UNI-017:B,business-distinct,canonical-distinct,both-admitted,Unicode NFC scope
+NEQ-UNI-018,NEQ-UNI-018:A,NEQ-UNI-018:B,business-distinct,canonical-distinct,both-admitted,Unicode NFC scope
+NEQ-UNI-019,NEQ-UNI-019:A,NEQ-UNI-019:B,business-distinct,canonical-distinct,both-admitted,Unicode NFC scope
+NEQ-UNI-020,NEQ-UNI-020:A,NEQ-UNI-020:B,business-distinct,canonical-distinct,both-admitted,Unicode NFC scope
+NEQ-UNI-021,NEQ-UNI-021:A,NEQ-UNI-021:B,business-distinct,canonical-distinct,both-admitted,Unicode NFC scope
+NEQ-UNI-022,NEQ-UNI-022:A,NEQ-UNI-022:B,business-distinct,canonical-distinct,both-admitted,Unicode NFC scope
+NEQ-UNI-023,NEQ-UNI-023:A,NEQ-UNI-023:B,business-distinct,canonical-distinct,both-admitted,Unicode NFC scope
+NEQ-UNI-024,NEQ-UNI-024:A,NEQ-UNI-024:B,business-distinct,canonical-distinct,both-admitted,Unicode NFC scope
+NEQ-UNI-025,NEQ-UNI-025:A,NEQ-UNI-025:B,business-distinct,canonical-distinct,both-admitted,Unicode NFC scope
+NEQ-UNI-026,NEQ-UNI-026:A,NEQ-UNI-026:B,business-distinct,canonical-distinct,both-admitted,Unicode NFC scope
+NEQ-UNI-027,NEQ-UNI-027:A,NEQ-UNI-027:B,business-distinct,canonical-distinct,both-admitted,Unicode NFC scope
+NEQ-UNI-028,NEQ-UNI-028:A,NEQ-UNI-028:B,business-distinct,canonical-distinct,both-admitted,Unicode NFC scope
+NEQ-UNI-029,NEQ-UNI-029:A,NEQ-UNI-029:B,business-distinct,canonical-distinct,both-admitted,Unicode NFC scope
+EQ-NUL-000,EQ-NUL-000:A,EQ-NUL-000:B,business-equal,canonical-equal,both-admitted,null/absence equivalence
+EQ-NUL-001,EQ-NUL-001:A,EQ-NUL-001:B,business-equal,canonical-equal,both-admitted,null/absence equivalence
+EQ-NUL-002,EQ-NUL-002:A,EQ-NUL-002:B,business-equal,canonical-equal,both-admitted,null/absence equivalence
+EQ-NUL-003,EQ-NUL-003:A,EQ-NUL-003:B,business-equal,canonical-equal,both-admitted,null/absence equivalence
+EQ-NUL-004,EQ-NUL-004:A,EQ-NUL-004:B,business-equal,canonical-equal,both-admitted,null/absence equivalence
+EQ-NUL-005,EQ-NUL-005:A,EQ-NUL-005:B,business-equal,canonical-equal,both-admitted,null/absence equivalence
+EQ-NUL-006,EQ-NUL-006:A,EQ-NUL-006:B,business-equal,canonical-equal,both-admitted,null/absence equivalence
+EQ-NUL-007,EQ-NUL-007:A,EQ-NUL-007:B,business-equal,canonical-equal,both-admitted,null/absence equivalence
+EQ-NUL-008,EQ-NUL-008:A,EQ-NUL-008:B,business-equal,canonical-equal,both-admitted,null/absence equivalence
+EQ-NUL-009,EQ-NUL-009:A,EQ-NUL-009:B,business-equal,canonical-equal,both-admitted,null/absence equivalence
+EQ-NUL-010,EQ-NUL-010:A,EQ-NUL-010:B,business-equal,canonical-equal,both-admitted,null/absence equivalence
+EQ-NUL-011,EQ-NUL-011:A,EQ-NUL-011:B,business-equal,canonical-equal,both-admitted,null/absence equivalence
+EQ-NUL-012,EQ-NUL-012:A,EQ-NUL-012:B,business-equal,canonical-equal,both-admitted,null/absence equivalence
+EQ-NUL-013,EQ-NUL-013:A,EQ-NUL-013:B,business-equal,canonical-equal,both-admitted,null/absence equivalence
+EQ-NUL-014,EQ-NUL-014:A,EQ-NUL-014:B,business-equal,canonical-equal,both-admitted,null/absence equivalence
+EQ-NUL-015,EQ-NUL-015:A,EQ-NUL-015:B,business-equal,canonical-equal,both-admitted,null/absence equivalence
+EQ-NUL-016,EQ-NUL-016:A,EQ-NUL-016:B,business-equal,canonical-equal,both-admitted,null/absence equivalence
+EQ-NUL-017,EQ-NUL-017:A,EQ-NUL-017:B,business-equal,canonical-equal,both-admitted,null/absence equivalence
+EQ-NUL-018,EQ-NUL-018:A,EQ-NUL-018:B,business-equal,canonical-equal,both-admitted,null/absence equivalence
+EQ-NUL-019,EQ-NUL-019:A,EQ-NUL-019:B,business-equal,canonical-equal,both-admitted,null/absence equivalence
+EQ-NUL-020,EQ-NUL-020:A,EQ-NUL-020:B,business-equal,canonical-equal,both-admitted,null/absence equivalence
+EQ-NUL-021,EQ-NUL-021:A,EQ-NUL-021:B,business-equal,canonical-equal,both-admitted,null/absence equivalence
+EQ-NUL-022,EQ-NUL-022:A,EQ-NUL-022:B,business-equal,canonical-equal,both-admitted,null/absence equivalence
+EQ-NUL-023,EQ-NUL-023:A,EQ-NUL-023:B,business-equal,canonical-equal,both-admitted,null/absence equivalence
+EQ-NUL-024,EQ-NUL-024:A,EQ-NUL-024:B,business-equal,canonical-equal,both-admitted,null/absence equivalence
+EQ-NUL-025,EQ-NUL-025:A,EQ-NUL-025:B,business-equal,canonical-equal,both-admitted,null/absence equivalence
+EQ-NUL-026,EQ-NUL-026:A,EQ-NUL-026:B,business-equal,canonical-equal,both-admitted,null/absence equivalence
+EQ-NUL-027,EQ-NUL-027:A,EQ-NUL-027:B,business-equal,canonical-equal,both-admitted,null/absence equivalence
+EQ-NUL-028,EQ-NUL-028:A,EQ-NUL-028:B,business-equal,canonical-equal,both-admitted,null/absence equivalence
+EQ-NUL-029,EQ-NUL-029:A,EQ-NUL-029:B,business-equal,canonical-equal,both-admitted,null/absence equivalence
+NEQ-NUL-000,NEQ-NUL-000:A,NEQ-NUL-000:B,business-distinct,canonical-distinct,both-admitted,null/absence equivalence
+NEQ-NUL-001,NEQ-NUL-001:A,NEQ-NUL-001:B,business-distinct,canonical-distinct,both-admitted,null/absence equivalence
+NEQ-NUL-002,NEQ-NUL-002:A,NEQ-NUL-002:B,business-distinct,canonical-distinct,both-admitted,null/absence equivalence
+NEQ-NUL-003,NEQ-NUL-003:A,NEQ-NUL-003:B,business-distinct,canonical-distinct,both-admitted,null/absence equivalence
+NEQ-NUL-004,NEQ-NUL-004:A,NEQ-NUL-004:B,business-distinct,canonical-distinct,both-admitted,null/absence equivalence
+NEQ-NUL-005,NEQ-NUL-005:A,NEQ-NUL-005:B,business-distinct,canonical-distinct,both-admitted,null/absence equivalence
+NEQ-NUL-006,NEQ-NUL-006:A,NEQ-NUL-006:B,business-distinct,canonical-distinct,both-admitted,null/absence equivalence
+NEQ-NUL-007,NEQ-NUL-007:A,NEQ-NUL-007:B,business-distinct,canonical-distinct,both-admitted,null/absence equivalence
+NEQ-NUL-008,NEQ-NUL-008:A,NEQ-NUL-008:B,business-distinct,canonical-distinct,both-admitted,null/absence equivalence
+NEQ-NUL-009,NEQ-NUL-009:A,NEQ-NUL-009:B,business-distinct,canonical-distinct,both-admitted,null/absence equivalence
+NEQ-NUL-010,NEQ-NUL-010:A,NEQ-NUL-010:B,business-distinct,canonical-distinct,both-admitted,null/absence equivalence
+NEQ-NUL-011,NEQ-NUL-011:A,NEQ-NUL-011:B,business-distinct,canonical-distinct,both-admitted,null/absence equivalence
+NEQ-NUL-012,NEQ-NUL-012:A,NEQ-NUL-012:B,business-distinct,canonical-distinct,both-admitted,null/absence equivalence
+NEQ-NUL-013,NEQ-NUL-013:A,NEQ-NUL-013:B,business-distinct,canonical-distinct,both-admitted,null/absence equivalence
+NEQ-NUL-014,NEQ-NUL-014:A,NEQ-NUL-014:B,business-distinct,canonical-distinct,both-admitted,null/absence equivalence
+NEQ-NUL-015,NEQ-NUL-015:A,NEQ-NUL-015:B,business-distinct,canonical-distinct,both-admitted,null/absence equivalence
+NEQ-NUL-016,NEQ-NUL-016:A,NEQ-NUL-016:B,business-distinct,canonical-distinct,both-admitted,null/absence equivalence
+NEQ-NUL-017,NEQ-NUL-017:A,NEQ-NUL-017:B,business-distinct,canonical-distinct,both-admitted,null/absence equivalence
+NEQ-NUL-018,NEQ-NUL-018:A,NEQ-NUL-018:B,business-distinct,canonical-distinct,both-admitted,null/absence equivalence
+NEQ-NUL-019,NEQ-NUL-019:A,NEQ-NUL-019:B,business-distinct,canonical-distinct,both-admitted,null/absence equivalence
+NEQ-NUL-020,NEQ-NUL-020:A,NEQ-NUL-020:B,business-distinct,canonical-distinct,both-admitted,null/absence equivalence
+NEQ-NUL-021,NEQ-NUL-021:A,NEQ-NUL-021:B,business-distinct,canonical-distinct,both-admitted,null/absence equivalence
+NEQ-NUL-022,NEQ-NUL-022:A,NEQ-NUL-022:B,business-distinct,canonical-distinct,both-admitted,null/absence equivalence
+NEQ-NUL-023,NEQ-NUL-023:A,NEQ-NUL-023:B,business-distinct,canonical-distinct,both-admitted,null/absence equivalence
+NEQ-NUL-024,NEQ-NUL-024:A,NEQ-NUL-024:B,business-distinct,canonical-distinct,both-admitted,null/absence equivalence
+NEQ-NUL-025,NEQ-NUL-025:A,NEQ-NUL-025:B,business-distinct,canonical-distinct,both-admitted,null/absence equivalence
+NEQ-NUL-026,NEQ-NUL-026:A,NEQ-NUL-026:B,business-distinct,canonical-distinct,both-admitted,null/absence equivalence
+NEQ-NUL-027,NEQ-NUL-027:A,NEQ-NUL-027:B,business-distinct,canonical-distinct,both-admitted,null/absence equivalence
+NEQ-NUL-028,NEQ-NUL-028:A,NEQ-NUL-028:B,business-distinct,canonical-distinct,both-admitted,null/absence equivalence
+NEQ-NUL-029,NEQ-NUL-029:A,NEQ-NUL-029:B,business-distinct,canonical-distinct,both-admitted,null/absence equivalence
+EQ-SCH-000,EQ-SCH-000:A,EQ-SCH-000:B,business-equal,canonical-equal,both-admitted,normalized business-tuple equivalence
+EQ-SCH-001,EQ-SCH-001:A,EQ-SCH-001:B,business-equal,canonical-equal,both-admitted,normalized business-tuple equivalence
+EQ-SCH-002,EQ-SCH-002:A,EQ-SCH-002:B,business-equal,canonical-equal,both-admitted,normalized business-tuple equivalence
+EQ-SCH-003,EQ-SCH-003:A,EQ-SCH-003:B,business-equal,canonical-equal,both-admitted,normalized business-tuple equivalence
+EQ-SCH-004,EQ-SCH-004:A,EQ-SCH-004:B,business-equal,canonical-equal,both-admitted,normalized business-tuple equivalence
+EQ-SCH-005,EQ-SCH-005:A,EQ-SCH-005:B,business-equal,canonical-equal,both-admitted,normalized business-tuple equivalence
+EQ-SCH-006,EQ-SCH-006:A,EQ-SCH-006:B,business-equal,canonical-equal,both-admitted,normalized business-tuple equivalence
+EQ-SCH-007,EQ-SCH-007:A,EQ-SCH-007:B,business-equal,canonical-equal,both-admitted,normalized business-tuple equivalence
+EQ-SCH-008,EQ-SCH-008:A,EQ-SCH-008:B,business-equal,canonical-equal,both-admitted,normalized business-tuple equivalence
+EQ-SCH-009,EQ-SCH-009:A,EQ-SCH-009:B,business-equal,canonical-equal,both-admitted,normalized business-tuple equivalence
+EQ-SCH-010,EQ-SCH-010:A,EQ-SCH-010:B,business-equal,canonical-equal,both-admitted,normalized business-tuple equivalence
+EQ-SCH-011,EQ-SCH-011:A,EQ-SCH-011:B,business-equal,canonical-equal,both-admitted,normalized business-tuple equivalence
+EQ-SCH-012,EQ-SCH-012:A,EQ-SCH-012:B,business-equal,canonical-equal,both-admitted,normalized business-tuple equivalence
+EQ-SCH-013,EQ-SCH-013:A,EQ-SCH-013:B,business-equal,canonical-equal,both-admitted,normalized business-tuple equivalence
+EQ-SCH-014,EQ-SCH-014:A,EQ-SCH-014:B,business-equal,canonical-equal,both-admitted,normalized business-tuple equivalence
+EQ-SCH-015,EQ-SCH-015:A,EQ-SCH-015:B,business-equal,canonical-equal,both-admitted,normalized business-tuple equivalence
+EQ-SCH-016,EQ-SCH-016:A,EQ-SCH-016:B,business-equal,canonical-equal,both-admitted,normalized business-tuple equivalence
+EQ-SCH-017,EQ-SCH-017:A,EQ-SCH-017:B,business-equal,canonical-equal,both-admitted,normalized business-tuple equivalence
+EQ-SCH-018,EQ-SCH-018:A,EQ-SCH-018:B,business-equal,canonical-equal,both-admitted,normalized business-tuple equivalence
+EQ-SCH-019,EQ-SCH-019:A,EQ-SCH-019:B,business-equal,canonical-equal,both-admitted,normalized business-tuple equivalence
+EQ-SCH-020,EQ-SCH-020:A,EQ-SCH-020:B,business-equal,canonical-equal,both-admitted,normalized business-tuple equivalence
+EQ-SCH-021,EQ-SCH-021:A,EQ-SCH-021:B,business-equal,canonical-equal,both-admitted,normalized business-tuple equivalence
+EQ-SCH-022,EQ-SCH-022:A,EQ-SCH-022:B,business-equal,canonical-equal,both-admitted,normalized business-tuple equivalence
+EQ-SCH-023,EQ-SCH-023:A,EQ-SCH-023:B,business-equal,canonical-equal,both-admitted,normalized business-tuple equivalence
+EQ-SCH-024,EQ-SCH-024:A,EQ-SCH-024:B,business-equal,canonical-equal,both-admitted,normalized business-tuple equivalence
+EQ-SCH-025,EQ-SCH-025:A,EQ-SCH-025:B,business-equal,canonical-equal,both-admitted,normalized business-tuple equivalence
+EQ-SCH-026,EQ-SCH-026:A,EQ-SCH-026:B,business-equal,canonical-equal,both-admitted,normalized business-tuple equivalence
+EQ-SCH-027,EQ-SCH-027:A,EQ-SCH-027:B,business-equal,canonical-equal,both-admitted,normalized business-tuple equivalence
+EQ-SCH-028,EQ-SCH-028:A,EQ-SCH-028:B,business-equal,canonical-equal,both-admitted,normalized business-tuple equivalence
+EQ-SCH-029,EQ-SCH-029:A,EQ-SCH-029:B,business-equal,canonical-equal,both-admitted,normalized business-tuple equivalence
+NEQ-SCH-000,NEQ-SCH-000:A,NEQ-SCH-000:B,business-distinct,canonical-distinct,both-admitted,normalized business-tuple equivalence
+NEQ-SCH-001,NEQ-SCH-001:A,NEQ-SCH-001:B,business-distinct,canonical-distinct,both-admitted,normalized business-tuple equivalence
+NEQ-SCH-002,NEQ-SCH-002:A,NEQ-SCH-002:B,business-distinct,canonical-distinct,both-admitted,normalized business-tuple equivalence
+NEQ-SCH-003,NEQ-SCH-003:A,NEQ-SCH-003:B,business-distinct,canonical-distinct,both-admitted,normalized business-tuple equivalence
+NEQ-SCH-004,NEQ-SCH-004:A,NEQ-SCH-004:B,business-distinct,canonical-distinct,both-admitted,normalized business-tuple equivalence
+NEQ-SCH-005,NEQ-SCH-005:A,NEQ-SCH-005:B,business-distinct,canonical-distinct,both-admitted,normalized business-tuple equivalence
+NEQ-SCH-006,NEQ-SCH-006:A,NEQ-SCH-006:B,business-distinct,canonical-distinct,both-admitted,normalized business-tuple equivalence
+NEQ-SCH-007,NEQ-SCH-007:A,NEQ-SCH-007:B,business-distinct,canonical-distinct,both-admitted,normalized business-tuple equivalence
+NEQ-SCH-008,NEQ-SCH-008:A,NEQ-SCH-008:B,business-distinct,canonical-distinct,both-admitted,normalized business-tuple equivalence
+NEQ-SCH-009,NEQ-SCH-009:A,NEQ-SCH-009:B,business-distinct,canonical-distinct,both-admitted,normalized business-tuple equivalence
+NEQ-SCH-010,NEQ-SCH-010:A,NEQ-SCH-010:B,business-distinct,canonical-distinct,both-admitted,normalized business-tuple equivalence
+NEQ-SCH-011,NEQ-SCH-011:A,NEQ-SCH-011:B,business-distinct,canonical-distinct,both-admitted,normalized business-tuple equivalence
+NEQ-SCH-012,NEQ-SCH-012:A,NEQ-SCH-012:B,business-distinct,canonical-distinct,both-admitted,normalized business-tuple equivalence
+NEQ-SCH-013,NEQ-SCH-013:A,NEQ-SCH-013:B,business-distinct,canonical-distinct,both-admitted,normalized business-tuple equivalence
+NEQ-SCH-014,NEQ-SCH-014:A,NEQ-SCH-014:B,business-distinct,canonical-distinct,both-admitted,normalized business-tuple equivalence
+NEQ-SCH-015,NEQ-SCH-015:A,NEQ-SCH-015:B,business-distinct,canonical-distinct,both-admitted,normalized business-tuple equivalence
+NEQ-SCH-016,NEQ-SCH-016:A,NEQ-SCH-016:B,business-distinct,canonical-distinct,both-admitted,normalized business-tuple equivalence
+NEQ-SCH-017,NEQ-SCH-017:A,NEQ-SCH-017:B,business-distinct,canonical-distinct,both-admitted,normalized business-tuple equivalence
+NEQ-SCH-018,NEQ-SCH-018:A,NEQ-SCH-018:B,business-distinct,canonical-distinct,both-admitted,normalized business-tuple equivalence
+NEQ-SCH-019,NEQ-SCH-019:A,NEQ-SCH-019:B,business-distinct,canonical-distinct,both-admitted,normalized business-tuple equivalence
+NEQ-SCH-020,NEQ-SCH-020:A,NEQ-SCH-020:B,business-distinct,canonical-distinct,both-admitted,normalized business-tuple equivalence
+NEQ-SCH-021,NEQ-SCH-021:A,NEQ-SCH-021:B,business-distinct,canonical-distinct,both-admitted,normalized business-tuple equivalence
+NEQ-SCH-022,NEQ-SCH-022:A,NEQ-SCH-022:B,business-distinct,canonical-distinct,both-admitted,normalized business-tuple equivalence
+NEQ-SCH-023,NEQ-SCH-023:A,NEQ-SCH-023:B,business-distinct,canonical-distinct,both-admitted,normalized business-tuple equivalence
+NEQ-SCH-024,NEQ-SCH-024:A,NEQ-SCH-024:B,business-distinct,canonical-distinct,both-admitted,normalized business-tuple equivalence
+NEQ-SCH-025,NEQ-SCH-025:A,NEQ-SCH-025:B,business-distinct,canonical-distinct,both-admitted,normalized business-tuple equivalence
+NEQ-SCH-026,NEQ-SCH-026:A,NEQ-SCH-026:B,business-distinct,canonical-distinct,both-admitted,normalized business-tuple equivalence
+NEQ-SCH-027,NEQ-SCH-027:A,NEQ-SCH-027:B,business-distinct,canonical-distinct,both-admitted,normalized business-tuple equivalence
+NEQ-SCH-028,NEQ-SCH-028:A,NEQ-SCH-028:B,business-distinct,canonical-distinct,both-admitted,normalized business-tuple equivalence
+NEQ-SCH-029,NEQ-SCH-029:A,NEQ-SCH-029:B,business-distinct,canonical-distinct,both-admitted,normalized business-tuple equivalence

@@ -1,0 +1,19 @@
+{
+  "PE01_frozen_identities": "PASS",
+  "PE02_F31_F39_corrected": "PASS",
+  "PE03_checkpoint_signature_spec": "PASS",
+  "PE04_pinned_dependencies": "PASS",
+  "PE05_shared_structural_verifier": "PASS",
+  "PE06_trusted_request_context": "PASS",
+  "PE07_replay_binding_state_isolation": "PASS",
+  "PE08_40units_80obs": "PASS",
+  "PE09_g2_structural_valid_unauthorized": "PASS",
+  "PE10_per_unit_expected_frozen": "PASS",
+  "PE11_metric_dict_denominators": "PASS",
+  "PE12_production_qa": "PASS",
+  "PE13_answer_key_excluded": "PASS",
+  "PE14_execution_lock": "PASS",
+  "PE15_no_unauthorized_mod": "PASS",
+  "PE16_p07_preserved": "PASS",
+  "overall": "PASS"
+}

@@ -1,0 +1,18 @@
+gate,requirement,command,result,evidence,limitation
+R4-G01,Complete consistent normative rules,"r4_run_adversarial.py (71/71)",PASS,R4_ADVERSARIAL_RESULTS.jsonl + NORMATIVE_CONTRACT.R4.md,-
+R4-G02,Expected locked before oracle repair,"r4_expected_suite.py (wrote 71)",PARTIAL,R4_ADVERSARIAL_EXPECTED.jsonl,sequential same-agent; B05 authoring bug fixed post-hoc (disclosed)
+R4-G03,Exact raw numeric-token preservation,"r4_run_adversarial.py C01/C02/C03",PASS,R4_ADVERSARIAL_RESULTS.jsonl,-
+R4-G04,Exact pre-epoch timestamp arithmetic,"r4_run_adversarial.py E04/E05",PASS,R4_ADVERSARIAL_RESULTS.jsonl,no float conversion
+R4-G05,All mandatory field/schema rules,"r4_run_adversarial.py A/F/G 24/24",PASS,R4_ADVERSARIAL_RESULTS.jsonl,-
+R4-G06,Deterministic admission precedence,"r4_run_adversarial.py I 4/4",PASS,R4_ADVERSARIAL_RESULTS.jsonl,-
+R4-G07,All locked adversarial expectations verified,"r4_run_adversarial.py 71/71",PASS,R4_ADVERSARIAL_RESULTS.jsonl,-
+R4-G08,Correct boundary counting + pairs,"r4_oracle_evidence.py (31 uniq,12 pairs)",PASS,P02_BOUNDARY_KAT.R4.jsonl + PAIR_REGISTER.R4.csv,-
+R4-G09,Complete J01 per-leg evidence,"r4_oracle_evidence.py (630 legs)",PARTIAL,J01_K_V2_ADJUDICATION.R4.jsonl,"expected labels observed+mapped, not independently hand-derived"
+R4-G10,Equivalence not solely canonical,"r4_oracle_evidence.py typed-object eq",PARTIAL,J01_K_V2_ADJUDICATION.R4.jsonl,"typed-object eq but from oracle; canonical not sole basis"
+R4-G11,Read-only manifest verification + mutation rejection,"r4_verify.py V01-V10",PASS,MANIFEST_BINDING_VERIFICATION.R4.json,-
+R4-G12,Complete construction identity binding,"r4_commitment_kat.py",PASS,construction_manifest_v3.R4.CANDIDATE.json,batch policy bound
+R4-G13,Commitment KAT independently checked roots,"r4_commitment_kat.py (rec vs stack)",PASS,COMMITMENT_V3_KAT.R4.jsonl,-
+R4-G14,Exact content-addressed oracle lock,"git commit A + B",PASS,ORACLE_LOCK.R4.CANDIDATE.json,two-commit scheme
+R4-G15,Fresh-extraction verification succeeds,"verify_normative_bindings.py in temp",PASS,exit code recorded in REPORT,-
+R4-G16,Historical + manuscript SSOT preserved,"git status",PASS,v18.tex @40376da untouched,-
+R4-G17,P03/P04 remain unexecuted,"dir results/P03 results/P04",PASS,0 files each,-

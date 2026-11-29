@@ -1,0 +1,40 @@
+{
+  "schema": "drtea-payment",
+  "semantic_version": "2.0",
+  "normative_artifacts": {
+    "contract": {
+      "path": "NORMATIVE_CONTRACT.R4.md",
+      "sha256": "d567a420063214f5ab6650981ad470a44eefddfe6959e027a2c8515f3aaf1b8a"
+    },
+    "field_semantics": {
+      "path": "FIELD_SEMANTICS.csv",
+      "sha256": "1baec9524f5c93e36430ce2ae5af3a05d331b56aa7a9ef9ce770562c9a229c8a"
+    },
+    "error_taxonomy": {
+      "path": "ERROR_TAXONOMY.yaml",
+      "sha256": "474f8ebd28bbc9ba0ae58887014d7d04da4a88fc1a17001de3438fa1baeeb939"
+    },
+    "currency_scale_registry": {
+      "path": "SUPPORTED_CURRENCY_SCALE_REGISTRY.json",
+      "sha256": "d94c63cd2c8c20322780c52934b8c3f314b32b006e5fa24a3b227900d5d494dd"
+    }
+  },
+  "unicode": {
+    "normalization": "NFC",
+    "version": "UAX#15 Unicode 15.0.0",
+    "fields": [
+      "beneficiary_code"
+    ]
+  },
+  "safe_integer": {
+    "max": 9007199254740991,
+    "min": -9007199254740991
+  },
+  "admission_precedence": [
+    "REJECT_MALFORMED",
+    "REJECT_PROHIBITED",
+    "ABSTAIN_UNDERSPECIFIED",
+    "INTERNAL_ERROR",
+    "TIMEOUT"
+  ]
+}

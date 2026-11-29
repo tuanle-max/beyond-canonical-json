@@ -1,0 +1,12 @@
+{
+  "schema": "drtea-currency-scale",
+  "version": "1.0-DRAFT",
+  "currencies": {
+    "USD": 2,
+    "EUR": 2,
+    "VND": 0
+  },
+  "source": "currencies in historical J01 (USD, EUR) + KAT (VND)",
+  "rule": "input scale MUST equal registry; mismatch -> SCALE_MISMATCH; unknown currency -> UNSUPPORTED_CURRENCY",
+  "case": "uppercase ISO-4217 3-letter; compared after uppercasing"
+}

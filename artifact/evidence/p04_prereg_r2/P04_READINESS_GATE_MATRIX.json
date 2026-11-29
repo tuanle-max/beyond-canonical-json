@@ -1,0 +1,13 @@
+{
+  "G_docs_complete": "PASS",
+  "G_cardinality_100_60_40": "PASS",
+  "G_fairness_specified": "PASS",
+  "G_alarm_contract": "PASS",
+  "G_guard_lifecycle": "PASS",
+  "G_holdout_separation": "PASS",
+  "G_statistical_caveats": "PASS",
+  "G_perf_boundaries": "PASS",
+  "G_source_freeze_verified": "PASS",
+  "overall": "READY_FOR_EXPERIMENT_LEAD_REVIEW",
+  "measured_execution": "NOT_AUTHORIZED"
+}

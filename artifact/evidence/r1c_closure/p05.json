@@ -1,0 +1,61 @@
+{
+  "cross_field_matches": {
+    "decision": 80,
+    "final_state": 80,
+    "initial_state": 80,
+    "reason": 80,
+    "stage": 80
+  },
+  "cross_field_total": 400,
+  "go_invocations": 160,
+  "paths": {
+    "GO_BACKED": {
+      "V1": {
+        "common_correct": 15,
+        "contract_correct": 40,
+        "coordinated_substitution_accepts": 6,
+        "n": 40,
+        "reason_matches_evaluator": 40,
+        "state_applicable": 0,
+        "state_matches": 0
+      },
+      "V2": {
+        "common_correct": 40,
+        "contract_correct": 40,
+        "coordinated_substitution_accepts": 0,
+        "n": 40,
+        "reason_matches_evaluator": 40,
+        "state_applicable": 39,
+        "state_matches": 39
+      }
+    },
+    "PY": {
+      "V1": {
+        "common_correct": 15,
+        "contract_correct": 40,
+        "coordinated_substitution_accepts": 6,
+        "n": 40,
+        "reason_matches_evaluator": 40,
+        "state_applicable": 0,
+        "state_matches": 0
+      },
+      "V2": {
+        "common_correct": 40,
+        "contract_correct": 40,
+        "coordinated_substitution_accepts": 0,
+        "n": 40,
+        "reason_matches_evaluator": 40,
+        "state_applicable": 39,
+        "state_matches": 39
+      }
+    }
+  },
+  "population": 160,
+  "scope": "Archived decisions vs evaluator, states vs corrective oracle, five fields across paths; shared Python authorization; no engine replay",
+  "state_applicable": 78,
+  "state_excluded_units": [
+    "P05-G7-04"
+  ],
+  "state_matches": 78,
+  "status": "PASS"
+}

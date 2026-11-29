@@ -1,0 +1,274 @@
+{
+  "records": {
+    "E1": {
+      "expected": 630,
+      "compared": 630,
+      "mismatches": 0,
+      "samples": [],
+      "status": "PASS"
+    },
+    "E2": {
+      "expected": 31,
+      "compared": 31,
+      "mismatches": 0,
+      "samples": [],
+      "status": "PASS"
+    },
+    "E3": {
+      "expected": 71,
+      "compared": 71,
+      "mismatches": 0,
+      "samples": [],
+      "status": "PASS"
+    },
+    "E3A": {
+      "expected": 21,
+      "compared": 21,
+      "mismatches": 0,
+      "samples": [],
+      "status": "PASS"
+    },
+    "TEMPORAL": {
+      "expected": 13,
+      "compared": 13,
+      "mismatches": 0,
+      "samples": [],
+      "status": "PASS"
+    },
+    "R5": {
+      "expected": 18,
+      "compared": 18,
+      "mismatches": 0,
+      "samples": [],
+      "status": "PASS"
+    },
+    "R5A": {
+      "expected": 4,
+      "compared": 4,
+      "mismatches": 0,
+      "samples": [],
+      "status": "PASS"
+    }
+  },
+  "batches": {
+    "changed_cd": {
+      "go_status": "OK",
+      "root_match": true,
+      "leaves": 0,
+      "nodes": 1
+    },
+    "changed_pid": {
+      "go_status": "OK",
+      "root_match": true,
+      "leaves": 0,
+      "nodes": 1
+    },
+    "duplicate": {
+      "go_status": "OK",
+      "root_match": true,
+      "leaves": 0,
+      "nodes": 3
+    },
+    "empty": {
+      "go_status": "OK",
+      "root_match": true,
+      "leaves": 0,
+      "nodes": 0
+    },
+    "missing": {
+      "go_status": "OK",
+      "root_match": true,
+      "leaves": 0,
+      "nodes": 1
+    },
+    "mixed": {
+      "go_status": "OK",
+      "root_match": true,
+      "leaves": 0,
+      "nodes": 1
+    },
+    "reorder_a": {
+      "go_status": "OK",
+      "root_match": true,
+      "leaves": 0,
+      "nodes": 4
+    },
+    "reorder_b": {
+      "go_status": "OK",
+      "root_match": true,
+      "leaves": 0,
+      "nodes": 4
+    },
+    "size_1": {
+      "go_status": "OK",
+      "root_match": true,
+      "leaves": 0,
+      "nodes": 0
+    },
+    "size_16": {
+      "go_status": "OK",
+      "root_match": true,
+      "leaves": 0,
+      "nodes": 15
+    },
+    "size_2": {
+      "go_status": "OK",
+      "root_match": true,
+      "leaves": 0,
+      "nodes": 1
+    },
+    "size_3": {
+      "go_status": "OK",
+      "root_match": true,
+      "leaves": 0,
+      "nodes": 2
+    },
+    "size_31": {
+      "go_status": "OK",
+      "root_match": true,
+      "leaves": 0,
+      "nodes": 30
+    },
+    "size_32": {
+      "go_status": "OK",
+      "root_match": true,
+      "leaves": 0,
+      "nodes": 31
+    },
+    "size_4": {
+      "go_status": "OK",
+      "root_match": true,
+      "leaves": 0,
+      "nodes": 3
+    },
+    "size_5": {
+      "go_status": "OK",
+      "root_match": true,
+      "leaves": 0,
+      "nodes": 4
+    },
+    "size_7": {
+      "go_status": "OK",
+      "root_match": true,
+      "leaves": 0,
+      "nodes": 6
+    },
+    "size_8": {
+      "go_status": "OK",
+      "root_match": true,
+      "leaves": 0,
+      "nodes": 7
+    },
+    "_summary": {
+      "total": 18,
+      "root_match": 18
+    }
+  },
+  "membership": {
+    "r3b_complete": {
+      "go_status": "OK",
+      "match": true,
+      "diffs": {}
+    },
+    "r3b_duplicate_mult": {
+      "go_status": "OK",
+      "match": true,
+      "diffs": {}
+    },
+    "r3b_genuine_missing": {
+      "go_status": "BATCH_FAILED",
+      "match": true,
+      "diffs": {}
+    },
+    "r3b_supplied_abstained": {
+      "go_status": "OK",
+      "match": true,
+      "diffs": {}
+    },
+    "r3b_supplied_invalid": {
+      "go_status": "OK",
+      "match": true,
+      "diffs": {}
+    },
+    "_summary": {
+      "total": 5,
+      "match": 5
+    }
+  },
+  "kat_reference": {
+    "empty": {
+      "leaves": 0,
+      "root_recomputed": false,
+      "leaf_recompute": "NOT_APPLICABLE_NO_IDENTITIES",
+      "stack_root_matches": true,
+      "match": false
+    },
+    "single": {
+      "leaves": 1,
+      "root_recomputed": true,
+      "leaf_recompute": "NOT_APPLICABLE_NO_IDENTITIES",
+      "stack_root_matches": true,
+      "match": true
+    },
+    "two": {
+      "leaves": 2,
+      "root_recomputed": true,
+      "leaf_recompute": "NOT_APPLICABLE_NO_IDENTITIES",
+      "stack_root_matches": true,
+      "match": true
+    },
+    "three": {
+      "leaves": 3,
+      "root_recomputed": true,
+      "leaf_recompute": "NOT_APPLICABLE_NO_IDENTITIES",
+      "stack_root_matches": true,
+      "match": true
+    },
+    "five": {
+      "leaves": 5,
+      "root_recomputed": true,
+      "leaf_recompute": "NOT_APPLICABLE_NO_IDENTITIES",
+      "stack_root_matches": true,
+      "match": true
+    },
+    "duplicate": {
+      "leaves": 3,
+      "root_recomputed": true,
+      "leaf_recompute": "NOT_APPLICABLE_NO_IDENTITIES",
+      "stack_root_matches": true,
+      "match": true
+    },
+    "ordered_distinct": {
+      "leaves": 5,
+      "root_recomputed": true,
+      "leaf_recompute": "NOT_APPLICABLE_NO_IDENTITIES",
+      "stack_root_matches": true,
+      "match": true
+    },
+    "permutation_same_multiset": {
+      "leaves": 5,
+      "root_recomputed": true,
+      "leaf_recompute": "NOT_APPLICABLE_NO_IDENTITIES",
+      "stack_root_matches": true,
+      "match": true
+    },
+    "changed_pid": {
+      "leaves": 2,
+      "root_recomputed": true,
+      "leaf_recompute": "NOT_APPLICABLE_NO_IDENTITIES",
+      "stack_root_matches": true,
+      "match": true
+    },
+    "changed_construction": {
+      "leaves": 2,
+      "root_recomputed": true,
+      "leaf_recompute": "NOT_APPLICABLE_NO_IDENTITIES",
+      "stack_root_matches": true,
+      "match": true
+    },
+    "_summary": {
+      "vectors": 10,
+      "matched": 9
+    }
+  }
+}

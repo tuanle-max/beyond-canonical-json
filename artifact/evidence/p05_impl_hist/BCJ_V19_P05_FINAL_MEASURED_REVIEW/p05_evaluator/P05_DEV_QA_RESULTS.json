@@ -1,0 +1,54 @@
+{
+  "checks": [
+    {
+      "id": "Q08",
+      "name": "unauthorized same-signer checkpoint",
+      "pass": true,
+      "reason": "UNAUTHORIZED_CHECKPOINT"
+    },
+    {
+      "id": "Q15",
+      "name": "missing/duplicate observation detection",
+      "pass": true,
+      "reason": "dup=True missing=True"
+    },
+    {
+      "id": "Q16",
+      "name": "incompatible run identity rejected",
+      "pass": true,
+      "reason": "rejected run_id mismatch"
+    },
+    {
+      "id": "Q17",
+      "name": "answer-key fields excluded from verifier inputs",
+      "pass": true,
+      "reason": "ctx keys=['authorized_checkpoint_id', 'batch_id', 'construction_digest', 'publisher_id', 'semantic_profile_digest', 'tree_size', 'trusted_public_keys']"
+    },
+    {
+      "id": "Q18",
+      "name": "reject-all not rewarded (authorized accepted)",
+      "pass": true,
+      "reason": "ACCEPT"
+    },
+    {
+      "id": "Q19",
+      "name": "structural tamper re-detected",
+      "pass": true,
+      "reason": "LEAF_MISMATCH"
+    },
+    {
+      "id": "Q20",
+      "name": "malformed checkpoint schema/int/encoding rejected",
+      "pass": true,
+      "reason": "all rejected"
+    },
+    {
+      "id": "Q01-Q14",
+      "name": "corpus V1/V2 vs oracle (valid/invalid proof, coord subst, sig/key, profile/construction, missing-ref, replay/conflict/rollback/no-state-advance)",
+      "pass": true,
+      "reason": "mismatches=0/40"
+    }
+  ],
+  "passed": 8,
+  "total": 8
+}

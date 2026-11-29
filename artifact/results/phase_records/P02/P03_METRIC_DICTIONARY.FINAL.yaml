@@ -1,0 +1,6 @@
+# P03_METRIC_DICTIONARY.FINAL
+admission: [unique_valid_coverage, occurrence_valid_coverage, invalid_rejection, underspecified_abstention, unsafe_admission, false_rejection, internal_errors, timeouts]
+semantic: [equivalent_pair_success, distinct_pair_success, admission_agreement, reason_agreement, typed_object_agreement, eligible_json_agreement, canonical_byte_agreement]
+cross_impl: [conditional_agreement_jointly_admitted, unconditional_agreement_all_expected_admissible, leaf_agreement_matched, root_agreement_matched]
+batch: [expected_batches, successful_batches, accounting_correct, reorder_distinction, profile_change_distinction, construction_change_distinction]
+reporting: 'exact counts/denominators; N/A when denominator 0; no population error-rate claims from zero failures; agreement != correctness'

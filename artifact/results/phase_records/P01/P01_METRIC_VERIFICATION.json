@@ -1,0 +1,44 @@
+{
+  "M1_occurrence_weighted_coverage": [
+    600,
+    600
+  ],
+  "M1_unique_valid_input_coverage": [
+    600,
+    600
+  ],
+  "M2_equivalent_pair_success": [
+    150,
+    150
+  ],
+  "M3_distinct_pair_success": [
+    150,
+    150
+  ],
+  "M4_invalid_rejection": {
+    "den": 0,
+    "num": null,
+    "reason": "NO_D_K_MINUS_CASES",
+    "status": "NOT_EVALUATED"
+  },
+  "M5_underspecified_abstention": [
+    30,
+    30
+  ],
+  "M6_unsafe_admission": [
+    0,
+    30
+  ],
+  "M7_false_rejection": [
+    0,
+    600
+  ],
+  "execution_errors": 0,
+  "input_occurrences": 630,
+  "oracle_conflicts": 0,
+  "prohibited_or_malformed_inputs": 0,
+  "test_units": 330,
+  "underspecified_inputs": 30,
+  "unique_admissible_inputs": 600,
+  "unique_raw_inputs": 630
+}

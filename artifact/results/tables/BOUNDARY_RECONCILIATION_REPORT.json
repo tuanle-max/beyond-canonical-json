@@ -1,0 +1,32 @@
+{
+  "e2_boundary_suite": {
+    "total_cases": 31,
+    "valid": 20,
+    "malformed": 4,
+    "prohibited": 6,
+    "abstain": 1,
+    "admission_agreement": "31/31"
+  },
+  "e3_r4_adversarial_suite": {
+    "total_cases": 71,
+    "valid": 26,
+    "malformed": 27,
+    "prohibited": 14,
+    "abstain": 4,
+    "admission_agreement": "71/71"
+  },
+  "e3_r4a_corrective_suite": {
+    "total_cases": 21,
+    "valid": 4,
+    "malformed": 14,
+    "prohibited": 3,
+    "abstain": 0,
+    "admission_agreement": "21/21"
+  },
+  "comparator_supplementary_boundary": {
+    "total_cases": 158,
+    "admission_agreement": "139/158",
+    "reason_agreement": "134/158"
+  },
+  "status": "PASS"
+}

@@ -1,0 +1,18 @@
+{
+  "CG01_first_pass_unchanged": "PASS",
+  "CG02_corrected_verifier_frozen": "FAIL (F40 not implemented)",
+  "CG03_strict_validation_qa": "PENDING (F45)",
+  "CG04_independent_oracle_40": "PASS",
+  "CG05_disagreements_resolved": "PASS (0)",
+  "CG06_state_transition_oracle": "PASS (exact expected-vs-observed; 39/39 applicable, 1 N/A, 0 mismatch)",
+  "CG07_corrected_protocol_metrics": "PARTIAL (F46 retrospective)",
+  "CG08_prospective_execution_lock": "PENDING (F44)",
+  "CG09_dependencies_verified": "PASS",
+  "CG10_80_obs_plan": "PENDING (corrective run not executed)",
+  "CG11_answer_key_exclusion": "PASS (verifier input projection)",
+  "CG12_no_unauthorized_mod": "PASS",
+  "CG13_p07_12_obligations": "PASS (unchanged)",
+  "CG14_separate_output_paths": "PASS (p05_r2b/)",
+  "CG15_labeled_post_exposure": "PASS",
+  "overall": "PARTIAL (CG02,CG03,CG08,CG10 pending; corrective measured execution NOT authorized; P06 BLOCKED)"
+}

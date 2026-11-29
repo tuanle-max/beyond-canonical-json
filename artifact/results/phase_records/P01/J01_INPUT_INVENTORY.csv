@@ -1,0 +1,7 @@
+metric,value
+test_units,330
+input_occurrences,630
+unique_raw_inputs,630
+unique_admissible_inputs,600
+prohibited_or_malformed,0
+underspecified,30

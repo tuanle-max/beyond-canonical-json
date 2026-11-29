@@ -1,0 +1,18 @@
+{
+  "phase": "P02-R4",
+  "roles": {
+    "Q_scientific_qa": "authored R4_ADVERSARIAL_EXPECTED.jsonl + boundary expected decisions/rationales from NORMATIVE_CONTRACT.R4.md (no r4_oracle import)",
+    "O_oracle_repair": "authored r4_oracle.py; ran locked expectations; did not weaken expected values",
+    "V_verification": "recomputed digests/metrics; ran V01-V10; commitment KAT two paths; mutation QA"
+  },
+  "independence": {
+    "separate_agents": false,
+    "disclosure": "Q/O/V executed as isolated sequential passes by one agent (reduced independence); no external human/organizational independence claimed"
+  },
+  "spec_version": "NORMATIVE_CONTRACT.R4.md",
+  "libraries": ["rfc8785 (pinned)", "python decimal", "datetime", "unicodedata", "re", "json", "hashlib"],
+  "prohibited": ["r3_oracle.py in expected derivation", "P01 observed outputs as truth", "P03 A/B"],
+  "adjudicator": "r4_oracle.py (raw-bytes)",
+  "python_version": "runtime recorded in environment.json",
+  "unicode_runtime_version": "unicodedata.unidata_version recorded in environment.json"
+}

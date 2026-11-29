@@ -1,0 +1,10 @@
+{
+  "candidate_pid_sem_v2": "caa2f3e561edbac1f73ec2926bea8009cce176ba8b8c7f900ebc7e8de454b429",
+  "candidate_construction_digest": "d1e46eb5c6e0688b03c085ce5ed83ba134fffc6638a5fc0df8ed143b12aaf91d",
+  "note": "CANDIDATE only; not authoritative. pid changed because ERROR_TAXONOMY.yaml normative payload changed.",
+  "historical_preserved": {
+    "R3": "fe5bb956",
+    "R4": "71287e74",
+    "construction": "d1e46eb5"
+  }
+}

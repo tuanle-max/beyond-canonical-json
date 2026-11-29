@@ -1,0 +1,6 @@
+python experiments/v19/scripts/r4_expected_suite.py -> expected lock 71 cases
+python experiments/v19/scripts/r4_run_adversarial.py -> 71/71 pass
+python experiments/v19/scripts/r4_oracle_evidence.py -> boundary 31 cases 0 mismatch; j01 630 occ 150/150/30
+python experiments/v19/scripts/r4_verify.py -> V01-V10 all true; pid 71287e74
+python experiments/v19/scripts/r4_commitment_kat.py -> rec==stack; cd d1e46eb5
+python experiments/v19/scripts/r4_package.py -> package + fresh-extraction verify

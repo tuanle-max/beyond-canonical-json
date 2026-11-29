@@ -1,0 +1,163 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,tabularx,url,seqsplit,graphicx,xcolor}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcommand{\JCS}{\operatorname{JCS}}
+\newcommand{\Hsh}{\operatorname{SHA256}}
+\newcommand{\pid}{p}
+\newcommand{\cdig}{c}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\title{Supplementary Material: Beyond Canonical JSON\\\large Detailed Evaluation and Evidence Provenance}
+\author{Minh Tuan Le}
+\date{}
+\maketitle
+This supplement describes the payment-profile evaluation, additional normative archival reconciliation, and the distinction between primary and corrective evidence. All counts refer to retained observations or calculations; no new research-engine executions are reported. Section, table and equation
+numbers in this supplement refer to the main manuscript.
+\section{Contract, implementations and corpus}
+The retained E1 record outputs identify the semantic profile as \texttt{\seqsplit{caa2f3e561edbac1f73ec2926bea8009cce176ba8b8c7f900ebc7e8de454b429}} and the construction as \texttt{\seqsplit{d1e46eb5c6e0688b03c085ce5ed83ba134fffc6638a5fc0df8ed143b12aaf91d}}. These are the active identifiers for the reviewed record scope, not a claim that the intentional identity-change fixtures use these identifiers.
+The historical campaign (J01, J02, G2, and related observations) is distinct from the subsequent corrective phases. P00 reconciled manuscript and evidence identities. P01 reconstructed admission observations through a new legacy replay, not the unavailable original per-leg capture. The replay used the same legacy contract machinery for labels and transformation; it is simulator-level evidence. P01 ran before formal phase approval; the deviation and retrospective acceptance are recorded, and P01 is not described as prospectively preregistered. The source manuscript was subsequently fixed by digest. The historical scientific SSOT is preserved. The post-review program adds a separate corrective evidence register: diagnostics of the historical bundled executable and final source, a reported rebuild of the unmodified final Go source, targeted source repairs, and regression re-execution. Neither the historical observations nor their original implementation identities are replaced. No new confirmatory or blind benchmark is asserted.
+
+P02 made the application decisions explicit, added boundary and adversarial controls, and generated expected records. Expected outcomes are rule-derived and separately coded from the evaluated implementations; they remain dependent on the same authored contract and AI-assisted research process. Some early expected records and repairs were developed in the same revision. The later corrective and J01 expected sets were locked before P03 implementation evaluation. These facts preclude a claim of independently adjudicated business truth or pristine held-out evaluation. The historical J01 corpus remains unchanged in test membership; the 330 units (300 pairs and 30 singles) are preserved under K-v2. Its inputs are reconstructed from parsed source objects, not original transport bytes.
+The Python implementation uses JSON parsing with preserved numeric tokens and duplicate-key checks, decimal arithmetic, epoch-millisecond conversion, Unicode NFC and \texttt{rfc8785} 0.1.3~\cite{pyrfc8785}. The Go implementation uses a separately coded parser and transformation, exact integer/arbitrary-precision arithmetic, \texttt{golang.org/x/text} v0.19.0~\cite{goxtext} and \texttt{github.com/gowebpki/jcs} v1.0.1~\cite{gowebpkijcs}. Neither calls the other's semantic transform. Implementation development used procedurally separated workspaces and allowed development fixtures; the evaluator accessed the expected sets. This is implementation separation under the same research team and AI assistance, not independent authorship or an OS-enforced clean room.
+
+Executed runtimes were Python 3.12.9 with Unicode 15.0.0 and Go 1.23.12 on Linux/amd64 in a digest-pinned Docker image. We use the actual Go runtime record rather than the earlier Windows declaration. Each runtime was recorded as passing 95,370 NFC assertions over 19,074 listed records of Unicode 15.0.0's \texttt{NormalizationTest.txt}~\cite{unicode15test}, using the five prescribed listed-record NFC equalities. Additional unlisted obligations were not separately enumerated; full Unicode conformance is not claimed. This library check does not test field-specific admission policy. The post-review corrected implementation is identified separately in the retained build records. The corrective records report the same Go compiler and module versions and the pinned image; they do not establish an independently reproduced build or complete build-input provenance. The historical Unicode and runtime measurements are not new measurements of the repaired engine.
+
+\subsection{Corpora and Evaluation Units}
+E1 uses J01: 150 equivalent pairs and 150 distinct pairs, with 30 of each pair type in each of five families (timestamp/precision, amount/units, Unicode/identifiers, null/defaults, and aliases), plus 30 underspecified singles. Thus there are 330 units and 630 reconstructed occurrences, with 630 distinct recorded input digests, of which 600 are admissible. E2 comprises 31 boundary cases and a register of 12 pair relationships, including one admission-difference control. E3 comprises 71 adversarial and 21 corrective cases. These sets cover malformed JSON, schema, aliases, monetary and temporal boundaries, Unicode, and conflicting diagnostics. They are purposive and may overlap in templates or records; their counts must not be treated as independent samples of production inputs.
+
+E4 has 18 batch descriptors: ten sizes (1, 2, 3, 4, 5, 7, 8, 16, 31, 32), an empty tree, a duplicate case, two same-multiset permutations, a supplied-invalid case historically named \texttt{missing}, a mixed-admission case, and two single-factor identity changes. Separate controls test genuine missing membership and repeated required IDs. E4 expected roots are computed under the locked construction; known-answer checks compare recursive and frontier-based tree computations. The attribution experiment perturbs the Python pipeline in memory and restores its baseline; it is not a cross-language detector evaluation.
+
+\subsection{Semantic and construction identities}
+The full K-v2 normative contract and currency registry define admissible business objects. The semantic manifest binds normative artifact digests; the construction manifest defines the tree and commitment rules. Identifiers are SHA-256 of their JCS encodings. A manifest identity is not proof of executable conformance. With $p,c$ the two 32-byte identities and $B$ eligible canonical bytes, the leaf is $\Hsh(\texttt{0x0003}\Vert p\Vert c\Vert B)$. The internal node is $\Hsh(\texttt{0x01}\Vert L\Vert R)$; the empty root is $\Hsh(\texttt{0x0200})$, independent of context. A singleton root is its leaf; larger trees recursively split at the largest power of two smaller than their size. The authenticated context must include both identities and size, especially for an empty tree. The normative rules, including per-alias validation and exact arithmetic, are specified in the main article. All supplied occurrences contribute to membership counting; only admitted occurrences contribute leaves, in supplied order.
+
+\section{Evaluation populations and normative comparison}
+\begin{table}[!ht]
+\caption{Primary registry accounting (heterogeneous observations)}
+\centering
+\begin{tabular}{lr}\toprule
+Cohort & Count\\\midrule
+Records & 1576\\ Guard ablation & 800\\ Reference authorization & 160\\ Comparator E1 & 630\\ E4 batches & 36\\ Membership & 10\\\midrule Total & 3212\\\bottomrule
+\end{tabular}
+\end{table}
+The original 3,232-observation plan included 20 engine-level KAT observations, excluded from the current primary registry. Reference KAT computation is separate. No single uninterrupted execution or independent sampling is implied. Each record path contains 753 existing suite occurrences, 13 temporal, 18 alias occurrences (17 distinct inputs), and four supplemental alias occurrences: 788 in total, with 662 admitted and 126 non-admitted. The aggregate is 1,324 admitted and 252 non-admitted. Canonical digest and independently reconstructed observed-byte leaf comparisons each match 1,324/1,324. These checks do not themselves establish semantic correctness.
+
+
+
+\begin{table}[!t]
+\caption{Expected Admission Cohorts per Implementation}\label{tab:cohorts}
+\centering\small
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Suite & Valid & Malf. & Proh. & Abst. & Total\\\midrule
+E1 & 600 & 0 & 0 & 30 & 630\\
+E2 & 20 & 4 & 6 & 1 & 31\\
+E3-R4 & 26 & 27 & 14 & 4 & 71\\
+E3-R4a & 4 & 14 & 3 & 0 & 21\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Additional normative reconciliation}
+The later archival verification joins exact occurrence IDs, raw input bytes and the associated identities to frozen expected fields. It checks expected and observed decisions and reasons separately and jointly, verifies expected objects and canonical representations where available, and derives expected leaves from oracle-provided bytes. For E1 the expected business object, eligible object, canonical bytes, canonical digest, and oracle-derived leaf each match 600/600 per path; joint admission/reason matches 630/630. The two pair types each match 150/150, with 30 of each type in every family (AMO, NUL, SCH, TIM, UNI). All 30 underspecified inputs lack commitments. The three boundary suites match 31/31, 71/71 and 21/21 joint outcomes, and valid coverage is 20/20, 26/26 and 4/4, respectively. Expected eligible objects, canonical digests and observed-byte leaves agree on every applicable admitted case. E3 and E3A additionally support expected-byte and oracle-derived leaf comparisons; E2 supplies expected digest only. No separate expected typed-object field is supplied for these boundary suites. All non-admitted boundary cases (11, 45, 17 respectively) have no commitment, with zero unsafe admissions. E2 matches five equivalent, six distinct and one admission-difference relationship (12/12). All counts apply separately to Python and Go.
+
+\section{Guard ablation: objective and retained integrity evidence}
+The historical P04 experiment isolates the contribution of the guards with four configurations sharing the then-frozen Python K-v2 parser, transformation, JCS, v3 construction and membership validation: A1 (no additional guard), A1+PID (identity guard), A1+CI (finite regression guard), and A2 (both). Raw JCS is a historical diagnostic, not a measured competitor in this matched experiment. The 100 purposive units comprise four families of 25 units, each with 15 adverse fixtures and 10 benign controls. The families are semantic-profile mismatch, construction mismatch, semantic transformation regression, and hidden encoding/batch regression. Operators vary normative artifacts, versions, Unicode rules, leaf/empty-root/tree rules, rounding, scale and time, and hidden leaf/node/topology behavior. The design yields 400 unit-configuration observations. Post-hoc enumeration of the frozen measured corpus confirms 84 record-level units and 16 batch-level units, containing 143 raw-input occurrences and 142 distinct raw byte strings before replication across arms. These counts refer to different analysis units. Development, regression, historical, evaluation and timing fixtures are distinguished; the reported exact raw overlap with development and CI inputs was zero for the 142 distinct evaluation inputs, but canonical, historical and template exposure comparisons are incomplete. The corpus is not independently blinded.
+
+The two paths share Python guard logic; the 400 observations per path give 800 primary observations. The historical objective was
+\begin{equation}
+ C_{ua}=\mathbf{1}[\neg e_{ua}\land((f_u\land\neg r_{ua})\lor(\neg f_u\land r_{ua}\land m_{ua}))],
+\end{equation}
+where $m_{ua}$ is canonical-digest agreement. For the six benign batch units G4-B05 through G4-B10, both expected and observed canonical digests are absent. Treating null equality as a canonical-digest match is not justified. The decision-only indicator is
+\begin{equation}
+ D_{ua}=\mathbf{1}[\neg e_{ua}\land((f_u\land\neg r_{ua})\lor(\neg f_u\land r_{ua}))].
+\end{equation}
+For benign controls the later archival integrity analysis checks record canonical digests or batch ordered leaves and roots, according to unit type; it does not substitute batch checks into the historical equation. The following counts are identical for Python and Go-backed paths.
+\begin{table}[!ht]
+\caption{P04 decision and integrity outcomes per arm/path}
+\centering\small
+\begin{tabular}{lrrrrrr}\toprule
+Arm & $D/100$ & Unsafe/60 & Release/40 & Record/34 & Batch/6 & $C$ bounds/100\\\midrule
+A1 &45&55&40&34&6&39--45\\
+A1+PID&75&25&40&34&6&69--75\\
+A1+CI&55&45&40&34&6&49--55\\
+A2&85&15&40&34&6&79--85\\\bottomrule
+\end{tabular}
+\end{table}
+The last column gives identification bounds obtained by counting known correct cases and allowing all six unknowns to be incorrect or correct; these are not confidence intervals. There are zero recorded runtime failures. Applicable identity and CI alarm detections are 30/30 and 15/15 per applicable arm/path. The 15 residual downstream faults remain unblocked under A2. The original preliminary aggregation used admission rather than release; it is not the decision metric. No new timing or repaired-engine P04 measurements are claimed.
+
+\subsection{Separate corrective commitment reconciliation}
+Of the 236 released-record corrective keys, the R2 outputs match the reference for 196 and mismatch for 40; the R3 target set is those 40 keys. Replacing only these outputs produces 236/236 reference leaf, active PID/CD, singleton root and ordered singleton leaf matches. The 40 targeted R3 outputs also match the reference canonical digests and archived executable hash bindings. A historical summary reports canonical agreement as 0/40; the direct comparison supports 40/40. The historical report attributes the difference to the reference field name, a documentary explanation rather than an independently established causal experiment. This is not an uninterrupted campaign or fresh independent leaf construction. Corrective records are not counted in the primary 800 guard observations.
+
+\section{Reference authorization}
+The historical P05 experiment is a mechanistic capability ablation, not a state-of-the-art protocol benchmark: V1 and V2 share semantic and structural code on 40 purposively constructed units: 11 authorized controls and 29 adverse fixtures. The groups are ten ordinary authorized controls; six coordinated substitutions; four unauthorized declared semantic identifiers; four unauthorized declared construction identifiers; four structurally invalid root/proof controls; four signature/key/publisher violations; four missing-reference conditions; and four sequence/replay conditions including one authorized exact replay. Each unit is evaluated under both arms (80 primary observations). Declared-identifier substitutions retain the actual supported algorithm; they do not implement alternative contracts. The coordinated substitutions replace amount, time, beneficiary, membership, multiplicity or order while retaining the original authenticated checkpoint and supplying internally consistent alternative proof material. Synthetic deterministic signing keys are used for reproducibility, not to demonstrate secure key custody. The harness provisions context outside the supplied envelope logically; it does not establish OS-enforced isolation, operational key management, or protection against a compromised authorized publisher.
+
+The common objective requires an actual ACCEPT for authorized fixtures and an actual REJECT for adverse fixtures, in both cases without execution failure. V1's own structural contract is evaluated separately. We report paired outcomes, authorized acceptance, structurally invalid rejection, structurally valid unauthorized acceptance, and coordinated substitution acceptance. A separately coded decision checker reuses the frozen semantic adapter and cryptographic libraries but not the production verifier; it reconstructs leaves, traverses proofs and evaluates signatures, authorization and sequence rules. Exact reason categories are not independently reconstructed. A state re-audit compares expected and observed state values, excluding the missing-state control from the applicable transition denominator and checking its rejection and unchanged absent state separately.
+
+The historical account describes a subsequent replay of the same 40 units after input-validation hardening (80 corrective observations); it is not independently reverified here. These results pertain to the historical frozen adapter and verifier revisions, not to any later repaired semantic implementation. This is same-team post-exposure regression validation, not an independent sample. The two runs are compared by exact unit-arm identity, decision, reason and initial/final state. No new corpus is inferred from repetition.
+
+
+The checkpoint signing domain is ASCII \texttt{BCJ-V19-P05-CHECKPOINT} followed by the two bytes \texttt{0x00}, \texttt{0x01}, then JCS checkpoint bytes, as implemented in the historical P05 source and the Go-backed adapter. The primary comparison contains 80 observations per path (160 total). V1 meets its structural contract on 40/40 units per path, but obtains 15/40 on the stronger authorization objective; V2 obtains 40/40. Both accept 11/11 authorized controls and reject 4/4 structurally invalid fixtures. V1 accepts 25/25 structurally valid unauthorized cases, including 6/6 coordinated substitutions; V2 accepts none of these. The Go-backed path shares Python authorization logic. The corrective state oracle excludes P05-G7-04 (missing trusted state), leaving 39 applicable V2 state comparisons per path, 78/78 total. Decision, reason, stage, initial state and final state each match on 80/80 matched path keys (400/400 field comparisons); 160 archived Go invocations are recorded. Reason agreement with the historical evaluator is not an independently reconstructed diagnostic oracle. The separately reported historical 80-observation corrective replay is not counted here and is not independently verified in this closure.
+
+\section{Commitment reconstruction and diagnostic evidence}
+The primary E4 reconstruction matches 18/18 batch cases per path, including 131 ordered leaves, 114 internal nodes and 18 roots per path. The separate corrective replay has the same counts, with five membership controls per path in each scope. The five primary controls are complete (three eligible leaves), duplicate multiplicity (three eligible leaves), genuine missing membership (failed batch and null root), supplied abstained (one eligible leaf), and supplied invalid (one eligible leaf). Declared-versus-supplied multiplicity is checked before admission. The E4 case named \texttt{missing} is not the genuine-missing control: it excludes a rejected supplied record and yields a valid two-leaf commitment. The ten reference KAT vectors match 28 leaves, 19 internal nodes and ten roots by reference calculation only.
+
+\subsection{Stage Attribution: Observed Limits and Corrections}
+The archived historical report records that the initial 11 Python-only perturbations produced ten observable divergences and nine expected-stage matches (Table~\ref{tab:attr}). The canonicalization substitution had no effect on its chosen input because sorted compact JSON and JCS produced identical bytes. The pure reorder was first observed at L5 rather than expected L6 because the original L5 comparison included ordered leaves. Both cases are retained. Two targeted corrective diagnostics used insertion-order serialization to create an actual L3 difference and separated the record-ID/leaf-digest multiset at L5 from the ordered membership at L6. Both matched their expected stages. We report original 9/11 and corrective 2/2 separately, not a combined 11/11 success rate. These tests evaluate trace localization under controlled perturbations, not a deployed automatic alarm classifier.
+
+\begin{table}[!t]
+\caption{Original Attribution Observations}\label{tab:attr}
+\centering\small
+\begin{tabularx}{\columnwidth}{@{}Lll@{}}\toprule
+Perturbation & Expected & Observed\\\midrule
+Missing timezone & L0 & L0\\
+NFC disabled & L1 & L1\\
+Rounding changed & L1 & L1\\
+Timestamp changed & L1 & L1\\
+Eligible mapping & L2 & L2\\
+Canonical serializer & L3 & No effect\\
+Semantic identity & L4 & L4\\
+Construction identity & L4 & L4\\
+Leaf encoding & L5 & L5\\
+Batch order & L6 & L5\\
+Tree shape & L7 & L7\\\bottomrule
+\end{tabularx}
+\end{table}
+
+
+\section{Corrective chronology and evidence limitations}
+The historical evidence records malformed alias admissions, shared set-based membership loss and a surrogate-diagnostic error. A bundled executable differed from recorded corrected outputs; a reported rebuild reconciled the archived behavior but did not remove the source-level wrong-type alias defect. The exact historical build lineage is not established. Numerical claims for the original executable and rebuild are not asserted here because their original supporting reports were not located in the reviewed Gate 05A archive. This does not erase the reported earlier discrepancy or subsequent targeted repair. The corrected record results are post-exposure regressions rather than original first-pass success.
+
+\emph{Alias repair.} The R3 changes validate each supplied beneficiary and currency alias independently before normalized comparison and selection. The final R4 candidate retains these repairs. R5 evaluates canonical-only and alias-only controls, equivalent and conflicting aliases, NFC equivalence, malformed values, null handling, field-order changes and a multiple-violation case. Inspection of decoded inputs reveals that two differently named cases are byte-identical and that the purported unsupported-currency alias case uses the canonical field. Therefore R5 is reported as 18 occurrences, not 18 distinct inputs (17 distinct raw inputs). R5A explicitly supplies valid canonical USD with numeric, unsupported or lowercase \texttt{cur}, and numeric canonical currency with valid \texttt{cur}. All four receive \texttt{REJECT\_PROHIBITED/UNSUPPORTED\_CURRENCY} in both supplied implementations' outputs, without commitments. The archived corrective account reports agreement for these cases; this closure does not independently re-evaluate their complete normative oracle. These are finite regression results, not proof of completeness of the alias grammar.
+
+\emph{Temporal repair and regression.} R3 replaces the Python UTC calendar conversion with integer calendar arithmetic, resolving the lower-bound overflow. That change inadvertently removes clock-component validation: the function normalizes \texttt{2026-01-01T24:00:00Z} and \texttt{2026-01-01T00:60:00Z} to integer instants; malformed clocks without timezone can receive a missing-timezone diagnosis. R4 restores clock validation before conversion and in the no-timezone branch. The historical corrective account reports that its 13 temporal cases agree with the supplied expectations for both implementations, including malformed hours, minutes and seconds, the original lower-bound instant $-62135597700000$, the valid control $1767225600000$, epoch zero, pre-epoch fractional flooring to $-1$, calendar validity and valid missing-timezone abstention. The R3 failure and its repair illustrate why preserving the old corpus is necessary but insufficient for diagnosing the effects of a corrective change.
+
+The retained replay report records 788/788 Python record output comparisons across seven suites with no mismatch. This is historical documentary evidence, not a new execution. The later GO\_REPLAY report records matching counts across the same suites. A recorded local Go build attempt in RECORD\_REPLAY\_PY failed because no module file was found; the later Go replay evidence is distinct. These records do not establish a complete independent build chain. Legacy JCS/golden-vector, synthetic corpus, legacy admission replay, historical recurrence and timing headline results are omitted from the final numerical argument because they are nonessential or lack direct supporting evidence in the reviewed package. The original frozen manuscript remains unchanged.
+
+\section{Conventional comparator}
+The separately implemented typed comparator agrees with the reference on 630/630 E1 admission labels and 630/630 reason codes, and on 600/600 admitted canonical byte representations. Supplementary boundary agreement is 139/158 for admission and 134/158 for reasons. These are reference agreement measures, not independent ground-truth accuracy. This comparison does not establish superiority over conventional typed normalization.
+
+\section{Archival verification and artifact scope}
+The original evidence archive and the six recovered historical archives retain their frozen identities. The later core reconciliation reads raw records, not executable engines. Six locked oracle/pair members differ from their historical raw lock hashes but match exactly after CRLF-to-LF normalization in memory. Both raw and normalized hashes are recorded in the verification report; originals are preserved. The source of the newline transformation is not established. The primary registry is not a single unified rerun.
+
+The Experiment Lead's \path{BCJ_commitment_closure.py} accepts an evidence ZIP and output JSON path. Its expected archive SHA-256 is \texttt{\seqsplit{c2d612348a21b88fdec587a32c424836cf834e20c4e3a5112fa9ac28054347c8}}. With that exact archive available locally, run:
+\begin{verbatim}
+python BCJ_commitment_closure.py evidence.zip closure.json
+\end{verbatim}
+Here evidence.zip is a local filename for the exact archive, not a public asset claim. Compare the resulting JSON with \path{BCJ_commitment_closure.json}. The script checks ZIP integrity, reconstructs the fixture-specific expected ordered leaves, verifies node tuples and roots, and checks membership deficits. It does not implement a universal semantic oracle or execute the research engines. The exact member prefixes are:
+\begin{itemize}
+\item \path{evidence/V19_P03/results/P03/}: \path{e4_batch_<id>.json}, \path{r3b_<id>.json} inputs.
+\item \path{evidence/V24_R1/BCJ_V24_R1_CONSOLIDATED_EXECUTION_REVIEW/raw/}: \path{python/batch_*.json}, \path{python/mem_r3b_*.json}, \path{go/out_batch_*.json}, \path{go/out_r3b_*.json}.
+\item \path{evidence/V20_R5B/BCJ_V20_CORRECTIVE_R5B_FINAL_HANDOVER/}: \path{E4_PY_RAW.jsonl}, \path{E4_GO_RAW.jsonl}, \path{r3b_<id>.py.out}, \path{r3b_<id>.go.out}.
+\item \path{evidence/V19_P03/results/P02/COMMITMENT_V3_KAT.P03FINAL.jsonl}: reference vectors.
+\end{itemize}
+The registry separates these recomputations from archived and corrective engine execution. No complete clean-room reproduction or new experiment is asserted. The public identifiers in the earlier publication record are reported historical locators, not independently verified availability claims for this candidate. Institutional publication rights remain unconfirmed.
+
+
+The later archival verification modules additionally check record and comparator observations, P04/P05 recovered evidence and normative expected fields. The WP2 core report records actual P04 bounds and E1/E2/E3/E3A outcomes, with ten executed direct-function controls and one separate source-excerpt rejection control. Earlier R1A/R1B/WP1 functional confirmation comprises 126 accepted Linux/Windows outcomes; the 11 later controls were executed on Linux only. These are functional controls, not scientific trials. No new engine execution, clean-room reproduction, or public release is asserted. The version-specific publication identifier and rights/privacy clearance remain pending.
+
+\begin{thebibliography}{99}
+\bibitem{pyrfc8785} \emph{rfc8785}, Python package, ver. 0.1.3. [Online]. Available: \url{https://pypi.org/project/rfc8785/0.1.3/}
+\bibitem{goxtext} \emph{golang.org/x/text}, Go text-processing module, ver. 0.19.0. [Online]. Available: \url{https://pkg.go.dev/golang.org/x/text@v0.19.0}
+\bibitem{gowebpkijcs} \emph{gowebpki/jcs}, Go JSON canonicalization library, ver. 1.0.1. [Online]. Available: \url{https://github.com/gowebpki/jcs/tree/v1.0.1}
+\bibitem{unicode15test} Unicode Consortium, ``Unicode 15.0.0 normalization test data,'' 2022. [Online]. Available: \url{https://www.unicode.org/Public/15.0.0/ucd/NormalizationTest.txt}
+\end{thebibliography}
+\end{document}

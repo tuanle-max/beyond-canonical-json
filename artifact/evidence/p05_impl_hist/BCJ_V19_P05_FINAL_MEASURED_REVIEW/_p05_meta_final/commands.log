@@ -1,0 +1,6 @@
+# P05 R2A commands
+pip install cryptography -> 50.0.2
+python p05_evaluator/p05_corpus.py -> 40 units (11 authorized + 29 adverse)
+python p05_evaluator/p05_run.py -> 80 obs; V1 15/40, V2 40/40, effect 0.625
+python p05_evaluator/p05_qa.py -> 8/8
+python make_archive_p05_final.py -> archive

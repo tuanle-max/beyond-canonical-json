@@ -1,0 +1,91 @@
+{
+  "companion_archive": "BCJ_V24_R2E_R1B_SCIENTIFIC_CONSOLIDATION_REVIEW.zip",
+  "companion_sha256": "68d83ba9c37242a448e93246809c569081c176d7ae3632fb53290772d275d01a",
+  "nested_archives_verified": {
+    "BCJ_V24_R2A_R4_P04_FINAL_REPRODUCTION_REVIEW.zip": {
+      "sha256": "b2edec253575688e0695f4e518dd6b4d58a46c4b8dc3cc225e61e4260a01b29b",
+      "match": true
+    },
+    "BCJ_V24_R2D_D1_R1_GO_BACKED_P04_REVIEW.zip": {
+      "sha256": "f95e73010c4cb4b3f3c36a23e5f42a952a052c18957acf1997c8f26a7269bd96",
+      "match": true
+    },
+    "BCJ_V24_R2D_D1_R2_FINAL_CLOSURE_REVIEW.zip": {
+      "sha256": "8ee9ff2b82c79112ff5c079fa5a00fca64417b35025cf4b728a4b9008d82e95b",
+      "match": true
+    },
+    "BCJ_V24_R2D_D1_R3_FINAL_CLOSURE_REVIEW.zip": {
+      "sha256": "1ec41aa403b468a936b6048ffdcaef3746b4fd01f91901d2b3d0a0162441cc46",
+      "match": true
+    }
+  },
+  "population_counts": {
+    "python_observations": 400,
+    "go_observations": 400,
+    "adverse_units": 60,
+    "benign_units": 40
+  },
+  "arm_performance": {
+    "python": {
+      "A1": {
+        "correct": 45,
+        "adverse_prevention": 5,
+        "unsafe_release": 55,
+        "benign_preservation": 40
+      },
+      "A1+PID": {
+        "correct": 75,
+        "adverse_prevention": 35,
+        "unsafe_release": 25,
+        "benign_preservation": 40
+      },
+      "A1+CI": {
+        "correct": 55,
+        "adverse_prevention": 15,
+        "unsafe_release": 45,
+        "benign_preservation": 40
+      },
+      "A2": {
+        "correct": 85,
+        "adverse_prevention": 45,
+        "unsafe_release": 15,
+        "benign_preservation": 40
+      }
+    },
+    "go": {
+      "A1": {
+        "correct": 45,
+        "adverse_prevention": 5,
+        "unsafe_release": 55,
+        "benign_preservation": 40
+      },
+      "A1+PID": {
+        "correct": 75,
+        "adverse_prevention": 35,
+        "unsafe_release": 25,
+        "benign_preservation": 40
+      },
+      "A1+CI": {
+        "correct": 55,
+        "adverse_prevention": 15,
+        "unsafe_release": 45,
+        "benign_preservation": 40
+      },
+      "A2": {
+        "correct": 85,
+        "adverse_prevention": 45,
+        "unsafe_release": 15,
+        "benign_preservation": 40
+      }
+    }
+  },
+  "corrective_reconciliation": {
+    "d1_r1_observations": 400,
+    "d1_r2_valid_rows": 196,
+    "d1_r3_valid_rows": 40,
+    "reconciled_commitment_agreement": "236/236 (100%)",
+    "d1_r3_reporting_erratum_canonical_digest_agreement": "40/40 (100%)"
+  },
+  "checker_sha256": "d397eb11fbdf0c5e1587cf53474f5888551be01809a2d9d65d4de4c6a3e80d27",
+  "overall_status": "VERIFIED"
+}

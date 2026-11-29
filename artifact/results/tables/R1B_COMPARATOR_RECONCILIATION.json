@@ -1,0 +1,16 @@
+{
+  "primary_population": 630,
+  "E1_equivalence_results": {
+    "admission_agreement": "630/630",
+    "reason_agreement": "630/630",
+    "accepted_canonical_bytes": "600/600"
+  },
+  "supplementary_boundary_results": {
+    "population": 158,
+    "admission_agreement": "139/158",
+    "reason_agreement": "134/158",
+    "classification": "SUPPLEMENTARY_NOT_IN_PRIMARY_POPULATION"
+  },
+  "conclusion": "Conventional typed normalization can achieve E1 agreement; no universal superiority claimed.",
+  "verification_status": "PASS_ARCHIVAL_RECOMPUTATION"
+}

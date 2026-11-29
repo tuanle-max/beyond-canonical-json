@@ -1,0 +1,29 @@
+{"case_id": "R2-01", "rationale": "impossible date", "status": "DRAFT"}
+{"case_id": "R2-02", "rationale": "leap second D-02", "status": "DRAFT"}
+{"case_id": "R2-03", "rationale": "missing tz", "status": "DRAFT"}
+{"case_id": "R2-04", "rationale": "sub-ms same class", "status": "DRAFT"}
+{"case_id": "R2-05", "rationale": "sub-ms same ms class D-10", "status": "DRAFT"}
+{"case_id": "R2-06", "rationale": "rounds 267 R2-01", "status": "DRAFT"}
+{"case_id": "R2-07", "rationale": "rounds 268", "status": "DRAFT"}
+{"case_id": "R2-08", "rationale": "rounds 268", "status": "DRAFT"}
+{"case_id": "R2-09", "rationale": "rounds 1", "status": "DRAFT"}
+{"case_id": "R2-10", "rationale": "rounds 0", "status": "DRAFT"}
+{"case_id": "R2-11", "rationale": "decimal token exact D-09", "status": "DRAFT"}
+{"case_id": "R2-12", "rationale": "negative D-03", "status": "DRAFT"}
+{"case_id": "R2-13", "rationale": "non-finite", "status": "DRAFT"}
+{"case_id": "R2-14", "rationale": "overflow", "status": "DRAFT"}
+{"case_id": "R2-15", "rationale": "USD scale must be 2 D-11", "status": "DRAFT"}
+{"case_id": "R2-16", "rationale": "unsupported currency", "status": "DRAFT"}
+{"case_id": "R2-17", "rationale": "NFC", "status": "DRAFT"}
+{"case_id": "R2-18", "rationale": "NFD->NFC equal", "status": "DRAFT"}
+{"case_id": "R2-19", "rationale": "fullwidth A distinct compat", "status": "DRAFT"}
+{"case_id": "R2-20", "rationale": "unpaired surrogate", "status": "DRAFT"}
+{"case_id": "R2-21", "rationale": "null==absent D-06", "status": "DRAFT"}
+{"case_id": "R2-22", "rationale": "present ref", "status": "DRAFT"}
+{"case_id": "R2-23", "rationale": "missing currency", "status": "DRAFT"}
+{"case_id": "R2-24", "rationale": "equal alias", "status": "DRAFT"}
+{"case_id": "R2-25", "rationale": "conflict D-07", "status": "DRAFT"}
+{"case_id": "R2-26", "rationale": "duplicate keys D-08", "status": "DRAFT"}
+{"case_id": "R2-27", "rationale": "invalid UTF-8", "status": "DRAFT"}
+{"case_id": "R2-28", "rationale": "truncated JSON", "status": "DRAFT"}
+{"case_id": "R2-29", "rationale": "closed schema D-12", "status": "DRAFT"}

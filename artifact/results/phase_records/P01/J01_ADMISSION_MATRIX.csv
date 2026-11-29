@@ -1,0 +1,6 @@
+expected_partition,actual_admission,count
+D_K+,ACCEPT,600
+D_K+,ABSTAIN,0
+D_K?,ABSTAIN_UNDERSPECIFIED,30
+D_K?,ACCEPT,0
+D_K-,N/A,0

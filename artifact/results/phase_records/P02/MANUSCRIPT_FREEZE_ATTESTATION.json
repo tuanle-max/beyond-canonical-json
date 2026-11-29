@@ -1,0 +1,18 @@
+{
+  "artifact": "tex/v18.tex",
+  "approved_by": "Author Lead (BCJ-V19-P02-R2 directive)",
+  "digest_sha256": "68d8c56078d8342785d882301e0703f4116d6c71381de1518a5afe099a85abf7",
+  "digest_source": "identical for working-tree bytes and the git blob at the freeze commit (file is LF-only)",
+  "freeze_commit": "40376dad1f0cf9ed75838aad84695a1cbfd139f5",
+  "verified_from_git": true,
+  "verified_command": "git cat-file blob HEAD:tex/v18.tex -> sha256",
+  "file_bytes": 82567,
+  "line_endings": "LF",
+  "oi_01_status": "CLOSED",
+  "preserved_candidates": [
+    "tex/MANUSCRIPT_SSOT.tex @HEAD 4ca9853072436dafd90fc44e596ad24e5697e6afa85b04fbddd03603917e6056",
+    "tex/MANUSCRIPT_SSOT.tex @working 213f6e57... (approx +214 lines, preserved)",
+    "tex/manuscript.tex 7c29aeb355e296021899b393e416a12ca97f716794d3d9c0993015cf3a7e625c"
+  ],
+  "detached_attestation_sha256": "computed externally; see BCJ_V19_P02_R2_REVIEW.zip.sha256"
+}

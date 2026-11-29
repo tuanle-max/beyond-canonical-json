@@ -1,0 +1,12 @@
+{
+  "F40": "DONE (p05core_r2b.py strict hardening)",
+  "F41": "DONE (40/40, 0 disagree, accepted)",
+  "F42": "DONE (restricted G3/G4 terminology)",
+  "F43": "DONE (exact state reaudit)",
+  "F44": "DONE (prospective lock + corrective run)",
+  "F45": "DONE (24/24 QA)",
+  "F46": "DONE (consolidated R2B spec; retrospective label)",
+  "F47": "DONE (no private keys to verifier)",
+  "F48": "PARTIAL (adapter+deps bound; standalone extraction deferred to P07)",
+  "P06": "BLOCKED (historical evidence not located this invocation)"
+}

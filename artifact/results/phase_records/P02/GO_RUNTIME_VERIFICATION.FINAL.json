@@ -1,0 +1,11 @@
+{
+  "runtime": "go", "executed_in": "docker linux/amd64",
+  "image": "golang@sha256:167053a2bb901972bf2c1611f8f52c44d5fe7e762e5cab213708d82c421614db",
+  "go_version": "go1.23.12 linux/amd64",
+  "modules": ["golang.org/x/text v0.19.0", "github.com/gowebpki/jcs v1.0.1"],
+  "go_mod_verify": "all modules verified",
+  "norm_Version": "15.0.0",
+  "unicode_matches_normative": true,
+  "smoke": {"nfc_eacute_hex": "c3a9", "jcs": "{\"a\":2,\"b\":1}"},
+  "note": "Windows host blocked compile.exe; executed inside authorized Docker Linux container pinned by image digest."
+}

@@ -1,0 +1,32 @@
+{
+  "purpose": "P03 implementation-agent allowlist (Stage 1 inputs). Evaluator-only evidence excluded.",
+  "allowed": [
+    "NORMATIVE_CONTRACT.R4.md",
+    "FIELD_SEMANTICS.csv",
+    "ERROR_TAXONOMY.yaml",
+    "SUPPORTED_CURRENCY_SCALE_REGISTRY.json",
+    "semantic_manifest_v2.R4.CANDIDATE.json",
+    "COMMITMENT_V3_SPEC.R4.md",
+    "construction_manifest_v3.R4.CANDIDATE.json",
+    "PYTHON_REQUIREMENTS_LOCK.txt",
+    "go.mod",
+    "go.sum"
+  ],
+  "prohibited": [
+    "J01_SOURCE_CORPUS.json",
+    "J01_RECONSTRUCTED_INPUTS.jsonl",
+    "J01_INDEPENDENT_EXPECTED.R4A.jsonl",
+    "J01_INDEPENDENT_PAIR_REGISTER.R4A.csv",
+    "R4_ADVERSARIAL_EXPECTED.jsonl",
+    "R4A_CORRECTIVE_EXPECTED.jsonl",
+    "P02_BOUNDARY_KAT.R4.jsonl",
+    "COMMITMENT_V3_KAT.P03FINAL.jsonl",
+    "scripts/r3_oracle.py",
+    "scripts/r4_oracle.py",
+    "scripts/r4a_oracle.py",
+    "scripts/r4a_j01_independent.py",
+    "other implementation source",
+    "P04 held-out"
+  ],
+  "note": "Boundary KAT and commitment KAT are evaluator-only. No public development KAT is designated in this revision."
+}

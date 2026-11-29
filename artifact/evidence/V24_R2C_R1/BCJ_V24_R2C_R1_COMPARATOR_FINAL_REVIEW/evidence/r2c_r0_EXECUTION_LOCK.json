@@ -1,0 +1,44 @@
+{
+  "run_id": "BCJ-V24-R2C-CONVENTIONAL-COMPARATOR",
+  "created_utc": "2026-11-26T18:55:20Z",
+  "files": {
+    "comparator": "bdbafff1f073bda2ea63700631c682415ae568339402f8cb1cc947ef2e9bcbaa",
+    "schema_document": "bdbafff1f073bda2ea63700631c682415ae568339402f8cb1cc947ef2e9bcbaa",
+    "normalization_rules": "bb1261465a622f1349d3d47799ecb639f5858eeb26376da7f24cb006d79c76c0",
+    "dependencies": "09e47304f9b81ffffb291d33f8903b2ec54d00306ab48602d29fbd312f9c4e59",
+    "jcs_implementation": "rfc8785==0.1.3",
+    "commitment_implementation": "bdbafff1f073bda2ea63700631c682415ae568339402f8cb1cc947ef2e9bcbaa",
+    "corpus": "f8154681e4a2f1e65c7dd6d3477a357837856278939282a2e483b8353bb899e2",
+    "oracle": "63bb299495917f03bff717237924f1052fe267ef305ac31ff8039975bb32ef63",
+    "records": "4529c89cf118c1452b446eadc9ac048d7af199e14b3f041a401ad7abf400a478",
+    "driver": "9326b06f507fc6f858ae1b598ae18a34e0c46d025f986d642207220c8d6de019",
+    "independent_aggregation": "51ded2f60f11ce36e4ef6b72882b2affd45601668f12e79ccb3ddbca118810bf"
+  },
+  "identities": {
+    "pid_sem": "caa2f3e561edbac1f73ec2926bea8009cce176ba8b8c7f900ebc7e8de454b429",
+    "construction_digest": "d1e46eb5c6e0688b03c085ce5ed83ba134fffc6638a5fc0df8ed143b12aaf91d"
+  },
+  "loaded_module": {
+    "conv_engine": "<EXTERNAL_WORKSPACE_BCJ-P04-R3>\\experiments\\v24\\r2c\\conv_engine.py"
+  },
+  "runtime": {
+    "python": "3.12.9",
+    "unicode": "15.0.0",
+    "rfc8785": "0.1.3",
+    "jsonschema": "4.26.0",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "configuration": {
+    "occurrences": 630,
+    "units": 330,
+    "stages": [
+      "strict_parse",
+      "jsonschema_2020_12",
+      "procedural_normalization",
+      "rfc8785_jcs",
+      "sha256_leaf_ordered_multiset_root"
+    ],
+    "oracle_access": "driver/aggregation only, never comparator"
+  },
+  "lock_digest": "a961699c001c5b2fea389d432fdc4e3dfeb1abc89a51ddf0fca0551ffecbc739"
+}

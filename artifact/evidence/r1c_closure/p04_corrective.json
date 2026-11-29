@@ -1,0 +1,23 @@
+{
+  "checks": {
+    "active_ids": 236,
+    "leaf": 236,
+    "ordered_leaf": 236,
+    "singleton_root": 236
+  },
+  "historical_canonical_summary": [
+    0,
+    40
+  ],
+  "historical_explanation": "D1-R3 canonical comparison was reported 0/40 because the Python field is canonical_digest, not canonical_sha256; Lead corrected to 40/40; logged for R2E",
+  "historical_explanation_status": "DOCUMENTARY_ATTRIBUTION_NOT_INDEPENDENT_CAUSAL_TEST",
+  "population": 236,
+  "r2_mismatches": 40,
+  "r2_population": 236,
+  "r2_reference_matches": 196,
+  "r3_binary_bindings": 40,
+  "r3_direct_canonical_matches": 40,
+  "r3_population": 40,
+  "scope": "Reconciled archived R2 non-targeted + R3 targeted outputs, not one uninterrupted campaign, not a fresh binary execution or independent leaf construction",
+  "status": "PASS"
+}

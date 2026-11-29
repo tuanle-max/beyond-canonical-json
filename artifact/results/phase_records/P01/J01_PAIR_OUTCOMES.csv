@@ -1,0 +1,301 @@
+case_id,kind,fault_family,outcome
+EQ-TIM-000,equivalent,Timestamp/Precision,both_accepted_equal
+EQ-TIM-001,equivalent,Timestamp/Precision,both_accepted_equal
+EQ-TIM-002,equivalent,Timestamp/Precision,both_accepted_equal
+EQ-TIM-003,equivalent,Timestamp/Precision,both_accepted_equal
+EQ-TIM-004,equivalent,Timestamp/Precision,both_accepted_equal
+EQ-TIM-005,equivalent,Timestamp/Precision,both_accepted_equal
+EQ-TIM-006,equivalent,Timestamp/Precision,both_accepted_equal
+EQ-TIM-007,equivalent,Timestamp/Precision,both_accepted_equal
+EQ-TIM-008,equivalent,Timestamp/Precision,both_accepted_equal
+EQ-TIM-009,equivalent,Timestamp/Precision,both_accepted_equal
+EQ-TIM-010,equivalent,Timestamp/Precision,both_accepted_equal
+EQ-TIM-011,equivalent,Timestamp/Precision,both_accepted_equal
+EQ-TIM-012,equivalent,Timestamp/Precision,both_accepted_equal
+EQ-TIM-013,equivalent,Timestamp/Precision,both_accepted_equal
+EQ-TIM-014,equivalent,Timestamp/Precision,both_accepted_equal
+EQ-TIM-015,equivalent,Timestamp/Precision,both_accepted_equal
+EQ-TIM-016,equivalent,Timestamp/Precision,both_accepted_equal
+EQ-TIM-017,equivalent,Timestamp/Precision,both_accepted_equal
+EQ-TIM-018,equivalent,Timestamp/Precision,both_accepted_equal
+EQ-TIM-019,equivalent,Timestamp/Precision,both_accepted_equal
+EQ-TIM-020,equivalent,Timestamp/Precision,both_accepted_equal
+EQ-TIM-021,equivalent,Timestamp/Precision,both_accepted_equal
+EQ-TIM-022,equivalent,Timestamp/Precision,both_accepted_equal
+EQ-TIM-023,equivalent,Timestamp/Precision,both_accepted_equal
+EQ-TIM-024,equivalent,Timestamp/Precision,both_accepted_equal
+EQ-TIM-025,equivalent,Timestamp/Precision,both_accepted_equal
+EQ-TIM-026,equivalent,Timestamp/Precision,both_accepted_equal
+EQ-TIM-027,equivalent,Timestamp/Precision,both_accepted_equal
+EQ-TIM-028,equivalent,Timestamp/Precision,both_accepted_equal
+EQ-TIM-029,equivalent,Timestamp/Precision,both_accepted_equal
+NEQ-TIM-000,non_equivalent,Timestamp/Precision,both_accepted_unequal
+NEQ-TIM-001,non_equivalent,Timestamp/Precision,both_accepted_unequal
+NEQ-TIM-002,non_equivalent,Timestamp/Precision,both_accepted_unequal
+NEQ-TIM-003,non_equivalent,Timestamp/Precision,both_accepted_unequal
+NEQ-TIM-004,non_equivalent,Timestamp/Precision,both_accepted_unequal
+NEQ-TIM-005,non_equivalent,Timestamp/Precision,both_accepted_unequal
+NEQ-TIM-006,non_equivalent,Timestamp/Precision,both_accepted_unequal
+NEQ-TIM-007,non_equivalent,Timestamp/Precision,both_accepted_unequal
+NEQ-TIM-008,non_equivalent,Timestamp/Precision,both_accepted_unequal
+NEQ-TIM-009,non_equivalent,Timestamp/Precision,both_accepted_unequal
+NEQ-TIM-010,non_equivalent,Timestamp/Precision,both_accepted_unequal
+NEQ-TIM-011,non_equivalent,Timestamp/Precision,both_accepted_unequal
+NEQ-TIM-012,non_equivalent,Timestamp/Precision,both_accepted_unequal
+NEQ-TIM-013,non_equivalent,Timestamp/Precision,both_accepted_unequal
+NEQ-TIM-014,non_equivalent,Timestamp/Precision,both_accepted_unequal
+NEQ-TIM-015,non_equivalent,Timestamp/Precision,both_accepted_unequal
+NEQ-TIM-016,non_equivalent,Timestamp/Precision,both_accepted_unequal
+NEQ-TIM-017,non_equivalent,Timestamp/Precision,both_accepted_unequal
+NEQ-TIM-018,non_equivalent,Timestamp/Precision,both_accepted_unequal
+NEQ-TIM-019,non_equivalent,Timestamp/Precision,both_accepted_unequal
+NEQ-TIM-020,non_equivalent,Timestamp/Precision,both_accepted_unequal
+NEQ-TIM-021,non_equivalent,Timestamp/Precision,both_accepted_unequal
+NEQ-TIM-022,non_equivalent,Timestamp/Precision,both_accepted_unequal
+NEQ-TIM-023,non_equivalent,Timestamp/Precision,both_accepted_unequal
+NEQ-TIM-024,non_equivalent,Timestamp/Precision,both_accepted_unequal
+NEQ-TIM-025,non_equivalent,Timestamp/Precision,both_accepted_unequal
+NEQ-TIM-026,non_equivalent,Timestamp/Precision,both_accepted_unequal
+NEQ-TIM-027,non_equivalent,Timestamp/Precision,both_accepted_unequal
+NEQ-TIM-028,non_equivalent,Timestamp/Precision,both_accepted_unequal
+NEQ-TIM-029,non_equivalent,Timestamp/Precision,both_accepted_unequal
+EQ-AMO-000,equivalent,Amount/Units,both_accepted_equal
+EQ-AMO-001,equivalent,Amount/Units,both_accepted_equal
+EQ-AMO-002,equivalent,Amount/Units,both_accepted_equal
+EQ-AMO-003,equivalent,Amount/Units,both_accepted_equal
+EQ-AMO-004,equivalent,Amount/Units,both_accepted_equal
+EQ-AMO-005,equivalent,Amount/Units,both_accepted_equal
+EQ-AMO-006,equivalent,Amount/Units,both_accepted_equal
+EQ-AMO-007,equivalent,Amount/Units,both_accepted_equal
+EQ-AMO-008,equivalent,Amount/Units,both_accepted_equal
+EQ-AMO-009,equivalent,Amount/Units,both_accepted_equal
+EQ-AMO-010,equivalent,Amount/Units,both_accepted_equal
+EQ-AMO-011,equivalent,Amount/Units,both_accepted_equal
+EQ-AMO-012,equivalent,Amount/Units,both_accepted_equal
+EQ-AMO-013,equivalent,Amount/Units,both_accepted_equal
+EQ-AMO-014,equivalent,Amount/Units,both_accepted_equal
+EQ-AMO-015,equivalent,Amount/Units,both_accepted_equal
+EQ-AMO-016,equivalent,Amount/Units,both_accepted_equal
+EQ-AMO-017,equivalent,Amount/Units,both_accepted_equal
+EQ-AMO-018,equivalent,Amount/Units,both_accepted_equal
+EQ-AMO-019,equivalent,Amount/Units,both_accepted_equal
+EQ-AMO-020,equivalent,Amount/Units,both_accepted_equal
+EQ-AMO-021,equivalent,Amount/Units,both_accepted_equal
+EQ-AMO-022,equivalent,Amount/Units,both_accepted_equal
+EQ-AMO-023,equivalent,Amount/Units,both_accepted_equal
+EQ-AMO-024,equivalent,Amount/Units,both_accepted_equal
+EQ-AMO-025,equivalent,Amount/Units,both_accepted_equal
+EQ-AMO-026,equivalent,Amount/Units,both_accepted_equal
+EQ-AMO-027,equivalent,Amount/Units,both_accepted_equal
+EQ-AMO-028,equivalent,Amount/Units,both_accepted_equal
+EQ-AMO-029,equivalent,Amount/Units,both_accepted_equal
+NEQ-AMO-000,non_equivalent,Amount/Units,both_accepted_unequal
+NEQ-AMO-001,non_equivalent,Amount/Units,both_accepted_unequal
+NEQ-AMO-002,non_equivalent,Amount/Units,both_accepted_unequal
+NEQ-AMO-003,non_equivalent,Amount/Units,both_accepted_unequal
+NEQ-AMO-004,non_equivalent,Amount/Units,both_accepted_unequal
+NEQ-AMO-005,non_equivalent,Amount/Units,both_accepted_unequal
+NEQ-AMO-006,non_equivalent,Amount/Units,both_accepted_unequal
+NEQ-AMO-007,non_equivalent,Amount/Units,both_accepted_unequal
+NEQ-AMO-008,non_equivalent,Amount/Units,both_accepted_unequal
+NEQ-AMO-009,non_equivalent,Amount/Units,both_accepted_unequal
+NEQ-AMO-010,non_equivalent,Amount/Units,both_accepted_unequal
+NEQ-AMO-011,non_equivalent,Amount/Units,both_accepted_unequal
+NEQ-AMO-012,non_equivalent,Amount/Units,both_accepted_unequal
+NEQ-AMO-013,non_equivalent,Amount/Units,both_accepted_unequal
+NEQ-AMO-014,non_equivalent,Amount/Units,both_accepted_unequal
+NEQ-AMO-015,non_equivalent,Amount/Units,both_accepted_unequal
+NEQ-AMO-016,non_equivalent,Amount/Units,both_accepted_unequal
+NEQ-AMO-017,non_equivalent,Amount/Units,both_accepted_unequal
+NEQ-AMO-018,non_equivalent,Amount/Units,both_accepted_unequal
+NEQ-AMO-019,non_equivalent,Amount/Units,both_accepted_unequal
+NEQ-AMO-020,non_equivalent,Amount/Units,both_accepted_unequal
+NEQ-AMO-021,non_equivalent,Amount/Units,both_accepted_unequal
+NEQ-AMO-022,non_equivalent,Amount/Units,both_accepted_unequal
+NEQ-AMO-023,non_equivalent,Amount/Units,both_accepted_unequal
+NEQ-AMO-024,non_equivalent,Amount/Units,both_accepted_unequal
+NEQ-AMO-025,non_equivalent,Amount/Units,both_accepted_unequal
+NEQ-AMO-026,non_equivalent,Amount/Units,both_accepted_unequal
+NEQ-AMO-027,non_equivalent,Amount/Units,both_accepted_unequal
+NEQ-AMO-028,non_equivalent,Amount/Units,both_accepted_unequal
+NEQ-AMO-029,non_equivalent,Amount/Units,both_accepted_unequal
+EQ-UNI-000,equivalent,Unicode/IDs,both_accepted_equal
+EQ-UNI-001,equivalent,Unicode/IDs,both_accepted_equal
+EQ-UNI-002,equivalent,Unicode/IDs,both_accepted_equal
+EQ-UNI-003,equivalent,Unicode/IDs,both_accepted_equal
+EQ-UNI-004,equivalent,Unicode/IDs,both_accepted_equal
+EQ-UNI-005,equivalent,Unicode/IDs,both_accepted_equal
+EQ-UNI-006,equivalent,Unicode/IDs,both_accepted_equal
+EQ-UNI-007,equivalent,Unicode/IDs,both_accepted_equal
+EQ-UNI-008,equivalent,Unicode/IDs,both_accepted_equal
+EQ-UNI-009,equivalent,Unicode/IDs,both_accepted_equal
+EQ-UNI-010,equivalent,Unicode/IDs,both_accepted_equal
+EQ-UNI-011,equivalent,Unicode/IDs,both_accepted_equal
+EQ-UNI-012,equivalent,Unicode/IDs,both_accepted_equal
+EQ-UNI-013,equivalent,Unicode/IDs,both_accepted_equal
+EQ-UNI-014,equivalent,Unicode/IDs,both_accepted_equal
+EQ-UNI-015,equivalent,Unicode/IDs,both_accepted_equal
+EQ-UNI-016,equivalent,Unicode/IDs,both_accepted_equal
+EQ-UNI-017,equivalent,Unicode/IDs,both_accepted_equal
+EQ-UNI-018,equivalent,Unicode/IDs,both_accepted_equal
+EQ-UNI-019,equivalent,Unicode/IDs,both_accepted_equal
+EQ-UNI-020,equivalent,Unicode/IDs,both_accepted_equal
+EQ-UNI-021,equivalent,Unicode/IDs,both_accepted_equal
+EQ-UNI-022,equivalent,Unicode/IDs,both_accepted_equal
+EQ-UNI-023,equivalent,Unicode/IDs,both_accepted_equal
+EQ-UNI-024,equivalent,Unicode/IDs,both_accepted_equal
+EQ-UNI-025,equivalent,Unicode/IDs,both_accepted_equal
+EQ-UNI-026,equivalent,Unicode/IDs,both_accepted_equal
+EQ-UNI-027,equivalent,Unicode/IDs,both_accepted_equal
+EQ-UNI-028,equivalent,Unicode/IDs,both_accepted_equal
+EQ-UNI-029,equivalent,Unicode/IDs,both_accepted_equal
+NEQ-UNI-000,non_equivalent,Unicode/IDs,both_accepted_unequal
+NEQ-UNI-001,non_equivalent,Unicode/IDs,both_accepted_unequal
+NEQ-UNI-002,non_equivalent,Unicode/IDs,both_accepted_unequal
+NEQ-UNI-003,non_equivalent,Unicode/IDs,both_accepted_unequal
+NEQ-UNI-004,non_equivalent,Unicode/IDs,both_accepted_unequal
+NEQ-UNI-005,non_equivalent,Unicode/IDs,both_accepted_unequal
+NEQ-UNI-006,non_equivalent,Unicode/IDs,both_accepted_unequal
+NEQ-UNI-007,non_equivalent,Unicode/IDs,both_accepted_unequal
+NEQ-UNI-008,non_equivalent,Unicode/IDs,both_accepted_unequal
+NEQ-UNI-009,non_equivalent,Unicode/IDs,both_accepted_unequal
+NEQ-UNI-010,non_equivalent,Unicode/IDs,both_accepted_unequal
+NEQ-UNI-011,non_equivalent,Unicode/IDs,both_accepted_unequal
+NEQ-UNI-012,non_equivalent,Unicode/IDs,both_accepted_unequal
+NEQ-UNI-013,non_equivalent,Unicode/IDs,both_accepted_unequal
+NEQ-UNI-014,non_equivalent,Unicode/IDs,both_accepted_unequal
+NEQ-UNI-015,non_equivalent,Unicode/IDs,both_accepted_unequal
+NEQ-UNI-016,non_equivalent,Unicode/IDs,both_accepted_unequal
+NEQ-UNI-017,non_equivalent,Unicode/IDs,both_accepted_unequal
+NEQ-UNI-018,non_equivalent,Unicode/IDs,both_accepted_unequal
+NEQ-UNI-019,non_equivalent,Unicode/IDs,both_accepted_unequal
+NEQ-UNI-020,non_equivalent,Unicode/IDs,both_accepted_unequal
+NEQ-UNI-021,non_equivalent,Unicode/IDs,both_accepted_unequal
+NEQ-UNI-022,non_equivalent,Unicode/IDs,both_accepted_unequal
+NEQ-UNI-023,non_equivalent,Unicode/IDs,both_accepted_unequal
+NEQ-UNI-024,non_equivalent,Unicode/IDs,both_accepted_unequal
+NEQ-UNI-025,non_equivalent,Unicode/IDs,both_accepted_unequal
+NEQ-UNI-026,non_equivalent,Unicode/IDs,both_accepted_unequal
+NEQ-UNI-027,non_equivalent,Unicode/IDs,both_accepted_unequal
+NEQ-UNI-028,non_equivalent,Unicode/IDs,both_accepted_unequal
+NEQ-UNI-029,non_equivalent,Unicode/IDs,both_accepted_unequal
+EQ-NUL-000,equivalent,Null/Defaults,both_accepted_equal
+EQ-NUL-001,equivalent,Null/Defaults,both_accepted_equal
+EQ-NUL-002,equivalent,Null/Defaults,both_accepted_equal
+EQ-NUL-003,equivalent,Null/Defaults,both_accepted_equal
+EQ-NUL-004,equivalent,Null/Defaults,both_accepted_equal
+EQ-NUL-005,equivalent,Null/Defaults,both_accepted_equal
+EQ-NUL-006,equivalent,Null/Defaults,both_accepted_equal
+EQ-NUL-007,equivalent,Null/Defaults,both_accepted_equal
+EQ-NUL-008,equivalent,Null/Defaults,both_accepted_equal
+EQ-NUL-009,equivalent,Null/Defaults,both_accepted_equal
+EQ-NUL-010,equivalent,Null/Defaults,both_accepted_equal
+EQ-NUL-011,equivalent,Null/Defaults,both_accepted_equal
+EQ-NUL-012,equivalent,Null/Defaults,both_accepted_equal
+EQ-NUL-013,equivalent,Null/Defaults,both_accepted_equal
+EQ-NUL-014,equivalent,Null/Defaults,both_accepted_equal
+EQ-NUL-015,equivalent,Null/Defaults,both_accepted_equal
+EQ-NUL-016,equivalent,Null/Defaults,both_accepted_equal
+EQ-NUL-017,equivalent,Null/Defaults,both_accepted_equal
+EQ-NUL-018,equivalent,Null/Defaults,both_accepted_equal
+EQ-NUL-019,equivalent,Null/Defaults,both_accepted_equal
+EQ-NUL-020,equivalent,Null/Defaults,both_accepted_equal
+EQ-NUL-021,equivalent,Null/Defaults,both_accepted_equal
+EQ-NUL-022,equivalent,Null/Defaults,both_accepted_equal
+EQ-NUL-023,equivalent,Null/Defaults,both_accepted_equal
+EQ-NUL-024,equivalent,Null/Defaults,both_accepted_equal
+EQ-NUL-025,equivalent,Null/Defaults,both_accepted_equal
+EQ-NUL-026,equivalent,Null/Defaults,both_accepted_equal
+EQ-NUL-027,equivalent,Null/Defaults,both_accepted_equal
+EQ-NUL-028,equivalent,Null/Defaults,both_accepted_equal
+EQ-NUL-029,equivalent,Null/Defaults,both_accepted_equal
+NEQ-NUL-000,non_equivalent,Null/Defaults,both_accepted_unequal
+NEQ-NUL-001,non_equivalent,Null/Defaults,both_accepted_unequal
+NEQ-NUL-002,non_equivalent,Null/Defaults,both_accepted_unequal
+NEQ-NUL-003,non_equivalent,Null/Defaults,both_accepted_unequal
+NEQ-NUL-004,non_equivalent,Null/Defaults,both_accepted_unequal
+NEQ-NUL-005,non_equivalent,Null/Defaults,both_accepted_unequal
+NEQ-NUL-006,non_equivalent,Null/Defaults,both_accepted_unequal
+NEQ-NUL-007,non_equivalent,Null/Defaults,both_accepted_unequal
+NEQ-NUL-008,non_equivalent,Null/Defaults,both_accepted_unequal
+NEQ-NUL-009,non_equivalent,Null/Defaults,both_accepted_unequal
+NEQ-NUL-010,non_equivalent,Null/Defaults,both_accepted_unequal
+NEQ-NUL-011,non_equivalent,Null/Defaults,both_accepted_unequal
+NEQ-NUL-012,non_equivalent,Null/Defaults,both_accepted_unequal
+NEQ-NUL-013,non_equivalent,Null/Defaults,both_accepted_unequal
+NEQ-NUL-014,non_equivalent,Null/Defaults,both_accepted_unequal
+NEQ-NUL-015,non_equivalent,Null/Defaults,both_accepted_unequal
+NEQ-NUL-016,non_equivalent,Null/Defaults,both_accepted_unequal
+NEQ-NUL-017,non_equivalent,Null/Defaults,both_accepted_unequal
+NEQ-NUL-018,non_equivalent,Null/Defaults,both_accepted_unequal
+NEQ-NUL-019,non_equivalent,Null/Defaults,both_accepted_unequal
+NEQ-NUL-020,non_equivalent,Null/Defaults,both_accepted_unequal
+NEQ-NUL-021,non_equivalent,Null/Defaults,both_accepted_unequal
+NEQ-NUL-022,non_equivalent,Null/Defaults,both_accepted_unequal
+NEQ-NUL-023,non_equivalent,Null/Defaults,both_accepted_unequal
+NEQ-NUL-024,non_equivalent,Null/Defaults,both_accepted_unequal
+NEQ-NUL-025,non_equivalent,Null/Defaults,both_accepted_unequal
+NEQ-NUL-026,non_equivalent,Null/Defaults,both_accepted_unequal
+NEQ-NUL-027,non_equivalent,Null/Defaults,both_accepted_unequal
+NEQ-NUL-028,non_equivalent,Null/Defaults,both_accepted_unequal
+NEQ-NUL-029,non_equivalent,Null/Defaults,both_accepted_unequal
+EQ-SCH-000,equivalent,Schema Aliases,both_accepted_equal
+EQ-SCH-001,equivalent,Schema Aliases,both_accepted_equal
+EQ-SCH-002,equivalent,Schema Aliases,both_accepted_equal
+EQ-SCH-003,equivalent,Schema Aliases,both_accepted_equal
+EQ-SCH-004,equivalent,Schema Aliases,both_accepted_equal
+EQ-SCH-005,equivalent,Schema Aliases,both_accepted_equal
+EQ-SCH-006,equivalent,Schema Aliases,both_accepted_equal
+EQ-SCH-007,equivalent,Schema Aliases,both_accepted_equal
+EQ-SCH-008,equivalent,Schema Aliases,both_accepted_equal
+EQ-SCH-009,equivalent,Schema Aliases,both_accepted_equal
+EQ-SCH-010,equivalent,Schema Aliases,both_accepted_equal
+EQ-SCH-011,equivalent,Schema Aliases,both_accepted_equal
+EQ-SCH-012,equivalent,Schema Aliases,both_accepted_equal
+EQ-SCH-013,equivalent,Schema Aliases,both_accepted_equal
+EQ-SCH-014,equivalent,Schema Aliases,both_accepted_equal
+EQ-SCH-015,equivalent,Schema Aliases,both_accepted_equal
+EQ-SCH-016,equivalent,Schema Aliases,both_accepted_equal
+EQ-SCH-017,equivalent,Schema Aliases,both_accepted_equal
+EQ-SCH-018,equivalent,Schema Aliases,both_accepted_equal
+EQ-SCH-019,equivalent,Schema Aliases,both_accepted_equal
+EQ-SCH-020,equivalent,Schema Aliases,both_accepted_equal
+EQ-SCH-021,equivalent,Schema Aliases,both_accepted_equal
+EQ-SCH-022,equivalent,Schema Aliases,both_accepted_equal
+EQ-SCH-023,equivalent,Schema Aliases,both_accepted_equal
+EQ-SCH-024,equivalent,Schema Aliases,both_accepted_equal
+EQ-SCH-025,equivalent,Schema Aliases,both_accepted_equal
+EQ-SCH-026,equivalent,Schema Aliases,both_accepted_equal
+EQ-SCH-027,equivalent,Schema Aliases,both_accepted_equal
+EQ-SCH-028,equivalent,Schema Aliases,both_accepted_equal
+EQ-SCH-029,equivalent,Schema Aliases,both_accepted_equal
+NEQ-SCH-000,non_equivalent,Schema Aliases,both_accepted_unequal
+NEQ-SCH-001,non_equivalent,Schema Aliases,both_accepted_unequal
+NEQ-SCH-002,non_equivalent,Schema Aliases,both_accepted_unequal
+NEQ-SCH-003,non_equivalent,Schema Aliases,both_accepted_unequal
+NEQ-SCH-004,non_equivalent,Schema Aliases,both_accepted_unequal
+NEQ-SCH-005,non_equivalent,Schema Aliases,both_accepted_unequal
+NEQ-SCH-006,non_equivalent,Schema Aliases,both_accepted_unequal
+NEQ-SCH-007,non_equivalent,Schema Aliases,both_accepted_unequal
+NEQ-SCH-008,non_equivalent,Schema Aliases,both_accepted_unequal
+NEQ-SCH-009,non_equivalent,Schema Aliases,both_accepted_unequal
+NEQ-SCH-010,non_equivalent,Schema Aliases,both_accepted_unequal
+NEQ-SCH-011,non_equivalent,Schema Aliases,both_accepted_unequal
+NEQ-SCH-012,non_equivalent,Schema Aliases,both_accepted_unequal
+NEQ-SCH-013,non_equivalent,Schema Aliases,both_accepted_unequal
+NEQ-SCH-014,non_equivalent,Schema Aliases,both_accepted_unequal
+NEQ-SCH-015,non_equivalent,Schema Aliases,both_accepted_unequal
+NEQ-SCH-016,non_equivalent,Schema Aliases,both_accepted_unequal
+NEQ-SCH-017,non_equivalent,Schema Aliases,both_accepted_unequal
+NEQ-SCH-018,non_equivalent,Schema Aliases,both_accepted_unequal
+NEQ-SCH-019,non_equivalent,Schema Aliases,both_accepted_unequal
+NEQ-SCH-020,non_equivalent,Schema Aliases,both_accepted_unequal
+NEQ-SCH-021,non_equivalent,Schema Aliases,both_accepted_unequal
+NEQ-SCH-022,non_equivalent,Schema Aliases,both_accepted_unequal
+NEQ-SCH-023,non_equivalent,Schema Aliases,both_accepted_unequal
+NEQ-SCH-024,non_equivalent,Schema Aliases,both_accepted_unequal
+NEQ-SCH-025,non_equivalent,Schema Aliases,both_accepted_unequal
+NEQ-SCH-026,non_equivalent,Schema Aliases,both_accepted_unequal
+NEQ-SCH-027,non_equivalent,Schema Aliases,both_accepted_unequal
+NEQ-SCH-028,non_equivalent,Schema Aliases,both_accepted_unequal
+NEQ-SCH-029,non_equivalent,Schema Aliases,both_accepted_unequal

@@ -1,0 +1,10 @@
+{
+  "seed": "P05-R2A-SEED-42",
+  "synthetic_keys": true,
+  "structural_oracle": "independent mth/path/verify reconstruction",
+  "authorization_oracle": "independent Ed25519 verify + trusted-context/consistency/freshness",
+  "units": 40,
+  "authorized": 11,
+  "adverse": 29,
+  "note": "private signing keys not shipped; verifier receives only public envelopes + trusted contexts"
+}

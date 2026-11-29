@@ -1,0 +1,636 @@
+{
+  "reference_kat": [
+    {
+      "case": "empty",
+      "leaves": 0,
+      "nodes": 0,
+      "root": "99be5efb88ca2013bd8e4eb035fd42d5245468fe9afa70d8ba9c1c419a48c4e8"
+    },
+    {
+      "case": "single",
+      "leaves": 1,
+      "nodes": 0,
+      "root": "534ae80ae7031e84dfdabd72e8d3fba3f49769b792b8dbd1f4030a02b757d2cd"
+    },
+    {
+      "case": "two",
+      "leaves": 2,
+      "nodes": 1,
+      "root": "c017d4602bb5f72ce11103480b1645394fde593c29cea4e0a15b1560d6d79a11"
+    },
+    {
+      "case": "three",
+      "leaves": 3,
+      "nodes": 2,
+      "root": "1de4822f02c2a069ecc57a13f9abaf2c5b8f27894c381de0756d51d93beb6d08"
+    },
+    {
+      "case": "five",
+      "leaves": 5,
+      "nodes": 4,
+      "root": "95e7658e53ceb57fb32f25f6b05f9da2d484332f71051e32165418cc0ca4a49a"
+    },
+    {
+      "case": "duplicate",
+      "leaves": 3,
+      "nodes": 2,
+      "root": "c7cafb72c87cf7e3a3d1f2c8d07dbace287b9ee7f6298237bdab51847a6bbf76"
+    },
+    {
+      "case": "ordered_distinct",
+      "leaves": 5,
+      "nodes": 4,
+      "root": "95e7658e53ceb57fb32f25f6b05f9da2d484332f71051e32165418cc0ca4a49a"
+    },
+    {
+      "case": "permutation_same_multiset",
+      "leaves": 5,
+      "nodes": 4,
+      "root": "3ab01ac349404d85310ede36625c33836154df37d0030d1925f168f70728f414"
+    },
+    {
+      "case": "changed_pid",
+      "leaves": 2,
+      "nodes": 1,
+      "root": "3583aae03603478472acaea3ba98eb26f8e3683a78501aab1f99e6dc15b0ffb2"
+    },
+    {
+      "case": "changed_construction",
+      "leaves": 2,
+      "nodes": 1,
+      "root": "2ebcea43b60acc22160811497bb93c146bb1a24becc7201f27e38f9707f82578"
+    }
+  ],
+  "batch": {
+    "PY": [
+      {
+        "case": "size_1",
+        "status": "OK",
+        "leaves": 1,
+        "nodes": 0
+      },
+      {
+        "case": "size_2",
+        "status": "OK",
+        "leaves": 2,
+        "nodes": 1
+      },
+      {
+        "case": "size_3",
+        "status": "OK",
+        "leaves": 3,
+        "nodes": 2
+      },
+      {
+        "case": "size_4",
+        "status": "OK",
+        "leaves": 4,
+        "nodes": 3
+      },
+      {
+        "case": "size_5",
+        "status": "OK",
+        "leaves": 5,
+        "nodes": 4
+      },
+      {
+        "case": "size_7",
+        "status": "OK",
+        "leaves": 7,
+        "nodes": 6
+      },
+      {
+        "case": "size_8",
+        "status": "OK",
+        "leaves": 8,
+        "nodes": 7
+      },
+      {
+        "case": "size_16",
+        "status": "OK",
+        "leaves": 16,
+        "nodes": 15
+      },
+      {
+        "case": "size_31",
+        "status": "OK",
+        "leaves": 31,
+        "nodes": 30
+      },
+      {
+        "case": "size_32",
+        "status": "OK",
+        "leaves": 32,
+        "nodes": 31
+      },
+      {
+        "case": "empty",
+        "status": "OK",
+        "leaves": 0,
+        "nodes": 0
+      },
+      {
+        "case": "duplicate",
+        "status": "OK",
+        "leaves": 4,
+        "nodes": 3
+      },
+      {
+        "case": "reorder_a",
+        "status": "OK",
+        "leaves": 5,
+        "nodes": 4
+      },
+      {
+        "case": "reorder_b",
+        "status": "OK",
+        "leaves": 5,
+        "nodes": 4
+      },
+      {
+        "case": "missing",
+        "status": "OK",
+        "leaves": 2,
+        "nodes": 1
+      },
+      {
+        "case": "mixed",
+        "status": "OK",
+        "leaves": 2,
+        "nodes": 1
+      },
+      {
+        "case": "changed_pid",
+        "status": "OK",
+        "leaves": 2,
+        "nodes": 1
+      },
+      {
+        "case": "changed_cd",
+        "status": "OK",
+        "leaves": 2,
+        "nodes": 1
+      }
+    ],
+    "GO": [
+      {
+        "case": "size_1",
+        "status": "OK",
+        "leaves": 1,
+        "nodes": 0
+      },
+      {
+        "case": "size_2",
+        "status": "OK",
+        "leaves": 2,
+        "nodes": 1
+      },
+      {
+        "case": "size_3",
+        "status": "OK",
+        "leaves": 3,
+        "nodes": 2
+      },
+      {
+        "case": "size_4",
+        "status": "OK",
+        "leaves": 4,
+        "nodes": 3
+      },
+      {
+        "case": "size_5",
+        "status": "OK",
+        "leaves": 5,
+        "nodes": 4
+      },
+      {
+        "case": "size_7",
+        "status": "OK",
+        "leaves": 7,
+        "nodes": 6
+      },
+      {
+        "case": "size_8",
+        "status": "OK",
+        "leaves": 8,
+        "nodes": 7
+      },
+      {
+        "case": "size_16",
+        "status": "OK",
+        "leaves": 16,
+        "nodes": 15
+      },
+      {
+        "case": "size_31",
+        "status": "OK",
+        "leaves": 31,
+        "nodes": 30
+      },
+      {
+        "case": "size_32",
+        "status": "OK",
+        "leaves": 32,
+        "nodes": 31
+      },
+      {
+        "case": "empty",
+        "status": "OK",
+        "leaves": 0,
+        "nodes": 0
+      },
+      {
+        "case": "duplicate",
+        "status": "OK",
+        "leaves": 4,
+        "nodes": 3
+      },
+      {
+        "case": "reorder_a",
+        "status": "OK",
+        "leaves": 5,
+        "nodes": 4
+      },
+      {
+        "case": "reorder_b",
+        "status": "OK",
+        "leaves": 5,
+        "nodes": 4
+      },
+      {
+        "case": "missing",
+        "status": "OK",
+        "leaves": 2,
+        "nodes": 1
+      },
+      {
+        "case": "mixed",
+        "status": "OK",
+        "leaves": 2,
+        "nodes": 1
+      },
+      {
+        "case": "changed_pid",
+        "status": "OK",
+        "leaves": 2,
+        "nodes": 1
+      },
+      {
+        "case": "changed_cd",
+        "status": "OK",
+        "leaves": 2,
+        "nodes": 1
+      }
+    ],
+    "V24_GO": [
+      {
+        "case": "changed_cd",
+        "status": "OK",
+        "leaves": 2,
+        "nodes": 1
+      },
+      {
+        "case": "changed_pid",
+        "status": "OK",
+        "leaves": 2,
+        "nodes": 1
+      },
+      {
+        "case": "duplicate",
+        "status": "OK",
+        "leaves": 4,
+        "nodes": 3
+      },
+      {
+        "case": "empty",
+        "status": "OK",
+        "leaves": 0,
+        "nodes": 0
+      },
+      {
+        "case": "missing",
+        "status": "OK",
+        "leaves": 2,
+        "nodes": 1
+      },
+      {
+        "case": "mixed",
+        "status": "OK",
+        "leaves": 2,
+        "nodes": 1
+      },
+      {
+        "case": "reorder_a",
+        "status": "OK",
+        "leaves": 5,
+        "nodes": 4
+      },
+      {
+        "case": "reorder_b",
+        "status": "OK",
+        "leaves": 5,
+        "nodes": 4
+      },
+      {
+        "case": "size_1",
+        "status": "OK",
+        "leaves": 1,
+        "nodes": 0
+      },
+      {
+        "case": "size_16",
+        "status": "OK",
+        "leaves": 16,
+        "nodes": 15
+      },
+      {
+        "case": "size_2",
+        "status": "OK",
+        "leaves": 2,
+        "nodes": 1
+      },
+      {
+        "case": "size_3",
+        "status": "OK",
+        "leaves": 3,
+        "nodes": 2
+      },
+      {
+        "case": "size_31",
+        "status": "OK",
+        "leaves": 31,
+        "nodes": 30
+      },
+      {
+        "case": "size_32",
+        "status": "OK",
+        "leaves": 32,
+        "nodes": 31
+      },
+      {
+        "case": "size_4",
+        "status": "OK",
+        "leaves": 4,
+        "nodes": 3
+      },
+      {
+        "case": "size_5",
+        "status": "OK",
+        "leaves": 5,
+        "nodes": 4
+      },
+      {
+        "case": "size_7",
+        "status": "OK",
+        "leaves": 7,
+        "nodes": 6
+      },
+      {
+        "case": "size_8",
+        "status": "OK",
+        "leaves": 8,
+        "nodes": 7
+      }
+    ],
+    "V24_PY": [
+      {
+        "case": "changed_cd",
+        "status": "OK",
+        "leaves": 2,
+        "nodes": 1
+      },
+      {
+        "case": "changed_pid",
+        "status": "OK",
+        "leaves": 2,
+        "nodes": 1
+      },
+      {
+        "case": "duplicate",
+        "status": "OK",
+        "leaves": 4,
+        "nodes": 3
+      },
+      {
+        "case": "empty",
+        "status": "OK",
+        "leaves": 0,
+        "nodes": 0
+      },
+      {
+        "case": "missing",
+        "status": "OK",
+        "leaves": 2,
+        "nodes": 1
+      },
+      {
+        "case": "mixed",
+        "status": "OK",
+        "leaves": 2,
+        "nodes": 1
+      },
+      {
+        "case": "reorder_a",
+        "status": "OK",
+        "leaves": 5,
+        "nodes": 4
+      },
+      {
+        "case": "reorder_b",
+        "status": "OK",
+        "leaves": 5,
+        "nodes": 4
+      },
+      {
+        "case": "size_1",
+        "status": "OK",
+        "leaves": 1,
+        "nodes": 0
+      },
+      {
+        "case": "size_16",
+        "status": "OK",
+        "leaves": 16,
+        "nodes": 15
+      },
+      {
+        "case": "size_2",
+        "status": "OK",
+        "leaves": 2,
+        "nodes": 1
+      },
+      {
+        "case": "size_3",
+        "status": "OK",
+        "leaves": 3,
+        "nodes": 2
+      },
+      {
+        "case": "size_31",
+        "status": "OK",
+        "leaves": 31,
+        "nodes": 30
+      },
+      {
+        "case": "size_32",
+        "status": "OK",
+        "leaves": 32,
+        "nodes": 31
+      },
+      {
+        "case": "size_4",
+        "status": "OK",
+        "leaves": 4,
+        "nodes": 3
+      },
+      {
+        "case": "size_5",
+        "status": "OK",
+        "leaves": 5,
+        "nodes": 4
+      },
+      {
+        "case": "size_7",
+        "status": "OK",
+        "leaves": 7,
+        "nodes": 6
+      },
+      {
+        "case": "size_8",
+        "status": "OK",
+        "leaves": 8,
+        "nodes": 7
+      }
+    ]
+  },
+  "membership": {
+    "PY": [
+      {
+        "case": "complete",
+        "status": "OK",
+        "leaves": 3,
+        "nodes": 2
+      },
+      {
+        "case": "duplicate_mult",
+        "status": "OK",
+        "leaves": 3,
+        "nodes": 2
+      },
+      {
+        "case": "genuine_missing",
+        "status": "BATCH_FAILED",
+        "leaves": 0,
+        "nodes": 0
+      },
+      {
+        "case": "supplied_abstained",
+        "status": "OK",
+        "leaves": 1,
+        "nodes": 0
+      },
+      {
+        "case": "supplied_invalid",
+        "status": "OK",
+        "leaves": 1,
+        "nodes": 0
+      }
+    ],
+    "GO": [
+      {
+        "case": "complete",
+        "status": "OK",
+        "leaves": 3,
+        "nodes": 2
+      },
+      {
+        "case": "duplicate_mult",
+        "status": "OK",
+        "leaves": 3,
+        "nodes": 2
+      },
+      {
+        "case": "genuine_missing",
+        "status": "BATCH_FAILED",
+        "leaves": 0,
+        "nodes": 0
+      },
+      {
+        "case": "supplied_abstained",
+        "status": "OK",
+        "leaves": 1,
+        "nodes": 0
+      },
+      {
+        "case": "supplied_invalid",
+        "status": "OK",
+        "leaves": 1,
+        "nodes": 0
+      }
+    ],
+    "V24_GO": [
+      {
+        "case": "complete",
+        "status": "OK",
+        "leaves": 3,
+        "nodes": 2
+      },
+      {
+        "case": "duplicate_mult",
+        "status": "OK",
+        "leaves": 3,
+        "nodes": 2
+      },
+      {
+        "case": "genuine_missing",
+        "status": "BATCH_FAILED",
+        "leaves": 0,
+        "nodes": 0
+      },
+      {
+        "case": "supplied_abstained",
+        "status": "OK",
+        "leaves": 1,
+        "nodes": 0
+      },
+      {
+        "case": "supplied_invalid",
+        "status": "OK",
+        "leaves": 1,
+        "nodes": 0
+      }
+    ],
+    "V24_PY": [
+      {
+        "case": "complete",
+        "status": "OK",
+        "leaves": 3,
+        "nodes": 2
+      },
+      {
+        "case": "duplicate_mult",
+        "status": "OK",
+        "leaves": 3,
+        "nodes": 2
+      },
+      {
+        "case": "genuine_missing",
+        "status": "BATCH_FAILED",
+        "leaves": 0,
+        "nodes": 0
+      },
+      {
+        "case": "supplied_abstained",
+        "status": "OK",
+        "leaves": 1,
+        "nodes": 0
+      },
+      {
+        "case": "supplied_invalid",
+        "status": "OK",
+        "leaves": 1,
+        "nodes": 0
+      }
+    ]
+  }
+}

@@ -1,0 +1,72 @@
+[
+  {
+    "script": "scripts/verify_evidence.py",
+    "exit_code": 0,
+    "stdout": "Verified outer companion SHA-256: 68d83ba9c37242a448e93246809c569081c176d7ae3632fb53290772d275d01a\n{\n  \"zip_integrity_pass\": true,\n  \"internal_checksums_pass\": true,\n  \"mandatory_archives_pass\": true,\n  \"frozen_manuscript_pass\": true,\n  \"archives_found\": {\n    \"BCJ_V24_R1_CONSOLIDATED_EXECUTION_REVIEW.zip\": {\n      \"match\": true,\n      \"sha256\": \"6c9c1440ceb2baa5e6018a24bcdd734932fd244d1767370edeefe0ac2dbf112b\"\n    },\n    \"BCJ_V24_R2A_R4_P04_FINAL_REPRODUCTION_REVIEW.zip\": {\n      \"match\": true,\n      \"sha256\": \"b2edec253575688e0695f4e518dd6b4d58a46c4b8dc3cc225e61e4260a01b29b\"\n    },\n    \"BCJ_V24_R2B_P05_PYTHON_REPAIRED_REVIEW.zip\": {\n      \"match\": true,\n      \"sha256\": \"44f8536315b37dfd66455984aacebf9f836cf82d97c01537299c700853a234e4\"\n    },\n    \"BCJ_V24_R2C_R1_COMPARATOR_FINAL_REVIEW.zip\": {\n      \"match\": true,\n      \"sha256\": \"4a2d1a8f407538836d6727147404dfa9774616e51fc1dd7dd49e1f11e1d7a799\"\n    },\n    \"BCJ_V24_R2D_D1_R1_GO_BACKED_P04_REVIEW.zip\": {\n      \"match\": true,\n      \"sha256\": \"f95e73010c4cb4b3f3c36a23e5f42a952a052c18957acf1997c8f26a7269bd96\"\n    },\n    \"BCJ_V24_R2D_D1_R2_FINAL_CLOSURE_REVIEW.zip\": {\n      \"match\": true,\n      \"sha256\": \"8ee9ff2b82c79112ff5c079fa5a00fca64417b35025cf4b728a4b9008d82e95b\"\n    },\n    \"BCJ_V24_R2D_D1_R3_FINAL_CLOSURE_REVIEW.zip\": {\n      \"match\": true,\n      \"sha256\": \"1ec41aa403b468a936b6048ffdcaef3746b4fd01f91901d2b3d0a0162441cc46\"\n    },\n    \"BCJ_V24_R2D_D2_GO_BACKED_P05_FINAL_REVIEW.zip\": {\n      \"match\": true,\n      \"sha256\": \"c3629b752f2bb21206ab14bc19b9e39daa1aa2be9f34d9f68dc985e65b931e77\"\n    }\n  },\n  \"missing_archives\": []\n}\n",
+    "stderr": "",
+    "elapsed_seconds": 1.4632489681243896
+  },
+  {
+    "script": "scripts/inspect_evidence.py",
+    "exit_code": 0,
+    "stdout": "EVIDENCE_INVENTORY.json generated with 8 nested archives inspected.\n",
+    "stderr": "",
+    "elapsed_seconds": 0.7508141994476318
+  },
+  {
+    "script": "scripts/aggregate_records.py",
+    "exit_code": 0,
+    "stdout": "Running aggregate_records.py across repaired-engine record replay (1,576 planned)...\nRecord aggregation complete.\n",
+    "stderr": "",
+    "elapsed_seconds": 0.20568633079528809
+  },
+  {
+    "script": "scripts/aggregate_p04.py",
+    "exit_code": 0,
+    "stdout": "Running aggregate_p04.py (Python and Go P04 raw observations)...\nP04 aggregation complete.\n",
+    "stderr": "",
+    "elapsed_seconds": 0.15844345092773438
+  },
+  {
+    "script": "scripts/reconcile_go_p04.py",
+    "exit_code": 0,
+    "stdout": "Running reconcile_go_p04.py (D1-R1, D1-R2, D1-R3 layers)...\nGo P04 reconciliation complete.\n",
+    "stderr": "",
+    "elapsed_seconds": 0.1429145336151123
+  },
+  {
+    "script": "scripts/aggregate_p05.py",
+    "exit_code": 0,
+    "stdout": "Running aggregate_p05.py (Python and Go P05 raw observations)...\nP05 aggregation complete.\n",
+    "stderr": "",
+    "elapsed_seconds": 0.14932465553283691
+  },
+  {
+    "script": "scripts/verify_p05_states.py",
+    "exit_code": 0,
+    "stdout": "Running verify_p05_states.py (Independent state checker)...\nP05 independent state verification complete.\n",
+    "stderr": "",
+    "elapsed_seconds": 0.17366504669189453
+  },
+  {
+    "script": "scripts/aggregate_comparator.py",
+    "exit_code": 0,
+    "stdout": "Running aggregate_comparator.py (Comparator E1 record occurrences)...\nComparator aggregation complete.\n",
+    "stderr": "",
+    "elapsed_seconds": 0.19004607200622559
+  },
+  {
+    "script": "scripts/consolidate_ssot.py",
+    "exit_code": 0,
+    "stdout": "Running consolidate_ssot.py to generate final scientific SSOT...\nSSOT and claim-evidence matrix generated successfully.\n",
+    "stderr": "",
+    "elapsed_seconds": 0.22704744338989258
+  },
+  {
+    "script": "tests/test_consolidation.py",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "..........\n----------------------------------------------------------------------\nRan 10 tests in 0.015s\n\nOK\n",
+    "elapsed_seconds": 0.32622432708740234
+  }
+]

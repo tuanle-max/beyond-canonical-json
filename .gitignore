@@ -5,9 +5,63 @@ tex/build/
 target/
 __pycache__/
 *.pyc
+*.pyo
+.pytest_cache/
 raw/*
 !raw/.gitkeep
 logs/*
 !logs/.gitkeep
 derived/*
 !derived/.gitkeep
+
+# ---------------------------------------------------------------------------
+# Public-artifact hygiene
+# ---------------------------------------------------------------------------
+# Scratch / regenerated output
+runs/
+qa/logs/
+_inventory/
+_patches/
+_artifact_src/
+reviewer_out/
+temp_extraction/
+*.log.bak
+test.json
+patch.err
+execution.log
+negative_tests.log
+
+# ...but the published artifact ships frozen evidence logs, and artifact/MANIFEST.sha256
+# records their digests, so they must be committed.
+!artifact/evidence/**/execution.log
+
+# Compiled binaries and build output never shipped
+artifact/engines/go/boo
+artifact/engines/python/__pycache__/
+*.exe
+*.dll
+*.so
+*.a
+
+# LaTeX intermediates
+*.aux
+*.toc
+*.out
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.bbl
+*.blg
+
+# OS noise
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# ---------------------------------------------------------------------------
+# Archived / superseded material (kept locally, never published)
+# See _archive/README.md for the full inventory and rationale.
+# ---------------------------------------------------------------------------
+/_archive/
+_*.out
+artifact/reviewer_out/

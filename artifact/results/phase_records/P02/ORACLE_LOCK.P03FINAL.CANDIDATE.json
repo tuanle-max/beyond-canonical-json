@@ -1,0 +1,52 @@
+{
+  "candidate": true,
+  "not_frozen": true,
+  "source_commit": "b4769d521c63f75991692e277736633cb38f6935",
+  "chronology": {
+    "corrective_expected_lock": "6457fc12",
+    "j01_independent_lock": "45cb5498",
+    "r4a_evidence_commit_A": "b05da57",
+    "r4a_attestation": "68d7e5d",
+    "p03preflight_commit_A": "b4769d521c63f75991692e277736633cb38f6935",
+    "note": "R4 same-commit expected/repair limitation preserved; P03 locks are prospective."
+  },
+  "candidate_pid_sem_v2": "caa2f3e561edbac1f73ec2926bea8009cce176ba8b8c7f900ebc7e8de454b429",
+  "candidate_construction_digest": "d1e46eb5c6e0688b03c085ce5ed83ba134fffc6638a5fc0df8ed143b12aaf91d",
+  "artifacts": {
+    "NORMATIVE_CONTRACT.R4.md": "d567a420063214f5ab6650981ad470a44eefddfe6959e027a2c8515f3aaf1b8a",
+    "FIELD_SEMANTICS.csv": "1baec9524f5c93e36430ce2ae5af3a05d331b56aa7a9ef9ce770562c9a229c8a",
+    "ERROR_TAXONOMY.yaml": "474f8ebd28bbc9ba0ae58887014d7d04da4a88fc1a17001de3438fa1baeeb939",
+    "SUPPORTED_CURRENCY_SCALE_REGISTRY.json": "d94c63cd2c8c20322780c52934b8c3f314b32b006e5fa24a3b227900d5d494dd",
+    "semantic_manifest_v2.R4.CANDIDATE.json": "0cddb828c695b584ba966a78a7925bb2dbc77da9d53d56ade2d753d0ad5a4684",
+    "COMMITMENT_V3_SPEC.R4.md": "628fdb52fe052f82393d7f52c82985bf0ffb0d66de8c40693d50212e785e5e9a",
+    "construction_manifest_v3.R4.CANDIDATE.json": "0e137bd8cbeb6cdab1aa41c7940e32febc853d5346566287c4590683b64d8092",
+    "J01_SOURCE_CORPUS.json": "f8154681e4a2f1e65c7dd6d3477a357837856278939282a2e483b8353bb899e2",
+    "J01_RECONSTRUCTED_INPUTS.jsonl": "e65d7310e2439966bc79628518d6ca72dbc3ab5af0dc3499cb1acdc83be706af",
+    "J01_INDEPENDENT_EXPECTED.R4A.jsonl": "63bb299495917f03bff717237924f1052fe267ef305ac31ff8039975bb32ef63",
+    "J01_INDEPENDENT_PAIR_REGISTER.R4A.csv": "2428393a328938945452477c9c4051fc0831546d8b64ffa6910f678a3fa9d977",
+    "R4A_CORRECTIVE_EXPECTED.jsonl": "4fb890d34080a761391e8d3cbe9841bb1d9340194589e8599991bc381d0c1151",
+    "R4_ADVERSARIAL_EXPECTED.jsonl": "1a3cb66373602b05b2a44e51be928adf60e2561a8fe463a340d543137b30434b",
+    "P02_BOUNDARY_KAT.R4.jsonl": "d771428b8ced1220d375fe8d4ef3bf982084e17d019af146f64adc701aacec8c",
+    "P02_BOUNDARY_PAIR_REGISTER.R4.csv": "bef73908fa4eb51635ae2aae710e1a2d854de0a00e9831ee01ce57ee1e69a256",
+    "COMMITMENT_V3_KAT.P03FINAL.jsonl": "8e6d2d9738812bac1a9d4b1657c1df946237241352cbef6c10e78bb90d3e51de",
+    "ORACLE_PROVENANCE.R4.json": "135f62b4725c89e9bb4fdb819cfca52b2f7a3be944a921de46670d71bf73559a",
+    "PYTHON_REQUIREMENTS_LOCK.txt": "0702758691760fb99604cf9056e98c4a9bdfcdd1cda9c351188484cbb8d3c916",
+    "GO_DEPENDENCY_LOCK.md": "9eae53ce11a21fced1e2be1f22bbfe69703a5717c947c140970c6fd70aee6b82",
+    "UNICODE_RUNTIME_VERIFICATION.json": "dd811067739bb34b08d7a7338e6c6f18b8d81c31eb31eca88408ebece24e6785",
+    "UNICODE_CONFORMANCE_RESULTS.json": "1c3a98b9e0dd53d1735561a28b4cce066895454de3fa769cf6e28603cd955b99",
+    "verify_preflight_package.py": "1601987a6a2931f7685d61423535c70508a769acb8efed1dd324e0da3ab51cc7"
+  },
+  "scripts": {
+    "r4_oracle.py": "e738345289c311a786f16ffe99e94972f93f7c2adca40aaa9cbc555157666854",
+    "r4a_oracle.py": "855d3fcc7cf83ab250781f2744b8e3247abd19b14447119e5f944bf6074e3219",
+    "r4a_j01_independent.py": "7cf7f26b02d1b6d28de0a25e4296a481fc613e7402ebcc746d1cdf87c287b8f5",
+    "r4_commitment_kat.py": "71576c75951067fb0f7e24184f49cc41b55775c8d7236c4581b077b443abd829",
+    "p03_preflight.py": "3ecf7fadf16f0773de137d568533810be309c2938f6eb5a53e6443b49ec4dde2"
+  },
+  "dependencies": {
+    "python": "3.12.9",
+    "rfc8785": "0.1.3",
+    "unicodedata": "15.0.0",
+    "go": "go1.27.3"
+  }
+}

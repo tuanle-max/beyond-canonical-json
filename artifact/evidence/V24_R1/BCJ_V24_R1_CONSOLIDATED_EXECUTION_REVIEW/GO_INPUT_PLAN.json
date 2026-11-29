@@ -1,0 +1,38 @@
+{
+  "records": {
+    "E1": 630,
+    "E2": 31,
+    "E3": 71,
+    "E3A": 21,
+    "TEMPORAL": 13,
+    "R5": 18,
+    "R5A": 4
+  },
+  "batches": {
+    "changed_cd": "results/P03/e4_batch_changed_cd.json",
+    "changed_pid": "results/P03/e4_batch_changed_pid.json",
+    "duplicate": "results/P03/e4_batch_duplicate.json",
+    "empty": "results/P03/e4_batch_empty.json",
+    "missing": "results/P03/e4_batch_missing.json",
+    "mixed": "results/P03/e4_batch_mixed.json",
+    "reorder_a": "results/P03/e4_batch_reorder_a.json",
+    "reorder_b": "results/P03/e4_batch_reorder_b.json",
+    "size_1": "results/P03/e4_batch_size_1.json",
+    "size_16": "results/P03/e4_batch_size_16.json",
+    "size_2": "results/P03/e4_batch_size_2.json",
+    "size_3": "results/P03/e4_batch_size_3.json",
+    "size_31": "results/P03/e4_batch_size_31.json",
+    "size_32": "results/P03/e4_batch_size_32.json",
+    "size_4": "results/P03/e4_batch_size_4.json",
+    "size_5": "results/P03/e4_batch_size_5.json",
+    "size_7": "results/P03/e4_batch_size_7.json",
+    "size_8": "results/P03/e4_batch_size_8.json"
+  },
+  "membership": {
+    "r3b_complete.json": "results/P03/r3b_complete.json",
+    "r3b_duplicate_mult.json": "results/P03/r3b_duplicate_mult.json",
+    "r3b_genuine_missing.json": "results/P03/r3b_genuine_missing.json",
+    "r3b_supplied_abstained.json": "results/P03/r3b_supplied_abstained.json",
+    "r3b_supplied_invalid.json": "results/P03/r3b_supplied_invalid.json"
+  }
+}

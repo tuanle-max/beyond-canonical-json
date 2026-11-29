@@ -1,0 +1,18 @@
+{
+  "CG01": "PASS",
+  "CG02": "PASS (hardened verifier frozen)",
+  "CG03": "PASS (24/24 QA)",
+  "CG04": "PASS (independent oracle 40/40)",
+  "CG05": "PASS (0 disagreements)",
+  "CG06": "PASS (exact state 39/39 +1 N/A)",
+  "CG07": "PASS (corrected spec+metrics)",
+  "CG08": "PASS (lock f5eb6b589d06268d)",
+  "CG09": "PASS (deps bound)",
+  "CG10": "PASS (80-key plan frozen)",
+  "CG11": "PASS (QA24 answer-key exclusion executed)",
+  "CG12": "PASS",
+  "CG13": "PASS (12 obligations unchanged)",
+  "CG14": "PASS (separate p05_r2b paths)",
+  "CG15": "PASS (POST_EXPOSURE_REGRESSION_VALIDATION)",
+  "overall": "PASS"
+}

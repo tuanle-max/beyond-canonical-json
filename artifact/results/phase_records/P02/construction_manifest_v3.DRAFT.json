@@ -1,0 +1,17 @@
+{
+  "schema": "drtea-commitment-v3",
+  "version": "3.0-DRAFT",
+  "sha256": "leaf = SHA256(0x00||0x03||pid_sem_v2[32]||construction_digest[32]||canonical_record_bytes)",
+  "internal_node": "SHA256(0x01||left[32]||right[32])",
+  "domain_sep": {"leaf": "0x0003", "internal": "0x01", "root": "0x02"},
+  "field_widths": {"pid_sem_v2": 32, "construction_digest": 32},
+  "ordering": "frozen ordered batch descriptor",
+  "empty_tree": "SHA256(0x02||0x00)",
+  "odd_leaf": "candidate: RFC-9162 promote; freeze exact rule before P03",
+  "single_leaf": "root = leaf_v3",
+  "duplicate_records": "preserved position-bound, not deduplicated",
+  "ancillary_inputs": "none beyond leaf prefix + ordering",
+  "length_encoding": "not required (fixed-width prefix; JCS self-delimiting)",
+  "frozen_v2_unchanged": true,
+  "note": "candidate only; not validated; not frozen; do not execute in P02-R2"
+}

@@ -1,0 +1,13 @@
+{
+  "target_population": 160,
+  "description": "160 primary observations (40 matched units x 2 arms x 2 execution paths)",
+  "results_per_path": {
+    "V1_common_authorization_objective": "15/40",
+    "V2_common_authorization_objective": "40/40",
+    "V1_structural_contract_objective": "40/40",
+    "V2_state_transition_checks": "78/78 (across both paths)",
+    "cross_engine_field_checks": "400/400"
+  },
+  "architectural_limitation": "Go-backed path shares Python authorization logic; not an independent native Go authorization engine.",
+  "verification_status": "PASS_DOCUMENTARY_RECONCILIATION"
+}

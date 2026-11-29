@@ -1,0 +1,88 @@
+{
+  "vectors": 10,
+  "mapped": 10,
+  "unmapped": [],
+  "engine": {
+    "python_adj_rc": 0,
+    "python_canonical_match": [
+      28,
+      28
+    ],
+    "python_roots": {
+      "total": 10,
+      "match": 10
+    }
+  },
+  "python_root_detail": [
+    {
+      "case": "empty",
+      "rc": 0,
+      "root": "99be5efb88ca2013bd8e4eb035fd42d5245468fe9afa70d8ba9c1c419a48c4e8",
+      "expected": "99be5efb88ca2013bd8e4eb035fd42d5245468fe9afa70d8ba9c1c419a48c4e8",
+      "match": true
+    },
+    {
+      "case": "single",
+      "rc": 0,
+      "root": "534ae80ae7031e84dfdabd72e8d3fba3f49769b792b8dbd1f4030a02b757d2cd",
+      "expected": "534ae80ae7031e84dfdabd72e8d3fba3f49769b792b8dbd1f4030a02b757d2cd",
+      "match": true
+    },
+    {
+      "case": "two",
+      "rc": 0,
+      "root": "c017d4602bb5f72ce11103480b1645394fde593c29cea4e0a15b1560d6d79a11",
+      "expected": "c017d4602bb5f72ce11103480b1645394fde593c29cea4e0a15b1560d6d79a11",
+      "match": true
+    },
+    {
+      "case": "three",
+      "rc": 0,
+      "root": "1de4822f02c2a069ecc57a13f9abaf2c5b8f27894c381de0756d51d93beb6d08",
+      "expected": "1de4822f02c2a069ecc57a13f9abaf2c5b8f27894c381de0756d51d93beb6d08",
+      "match": true
+    },
+    {
+      "case": "five",
+      "rc": 0,
+      "root": "95e7658e53ceb57fb32f25f6b05f9da2d484332f71051e32165418cc0ca4a49a",
+      "expected": "95e7658e53ceb57fb32f25f6b05f9da2d484332f71051e32165418cc0ca4a49a",
+      "match": true
+    },
+    {
+      "case": "duplicate",
+      "rc": 0,
+      "root": "c7cafb72c87cf7e3a3d1f2c8d07dbace287b9ee7f6298237bdab51847a6bbf76",
+      "expected": "c7cafb72c87cf7e3a3d1f2c8d07dbace287b9ee7f6298237bdab51847a6bbf76",
+      "match": true
+    },
+    {
+      "case": "ordered_distinct",
+      "rc": 0,
+      "root": "95e7658e53ceb57fb32f25f6b05f9da2d484332f71051e32165418cc0ca4a49a",
+      "expected": "95e7658e53ceb57fb32f25f6b05f9da2d484332f71051e32165418cc0ca4a49a",
+      "match": true
+    },
+    {
+      "case": "permutation_same_multiset",
+      "rc": 0,
+      "root": "3ab01ac349404d85310ede36625c33836154df37d0030d1925f168f70728f414",
+      "expected": "3ab01ac349404d85310ede36625c33836154df37d0030d1925f168f70728f414",
+      "match": true
+    },
+    {
+      "case": "changed_pid",
+      "rc": 0,
+      "root": "3583aae03603478472acaea3ba98eb26f8e3683a78501aab1f99e6dc15b0ffb2",
+      "expected": "3583aae03603478472acaea3ba98eb26f8e3683a78501aab1f99e6dc15b0ffb2",
+      "match": true
+    },
+    {
+      "case": "changed_construction",
+      "rc": 0,
+      "root": "2ebcea43b60acc22160811497bb93c146bb1a24becc7201f27e38f9707f82578",
+      "expected": "2ebcea43b60acc22160811497bb93c146bb1a24becc7201f27e38f9707f82578",
+      "match": true
+    }
+  ]
+}

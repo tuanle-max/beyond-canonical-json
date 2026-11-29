@@ -1,0 +1,158 @@
+{
+  "run_id": "BCJ-V24-R1-2026-11-26",
+  "records": {
+    "python": "788/788",
+    "go": "788/788"
+  },
+  "e4": {
+    "python": {
+      "total": 18,
+      "match": 18,
+      "leaves": 131,
+      "nodes": 114
+    },
+    "go": {
+      "total": 18,
+      "root_match": 18
+    }
+  },
+  "membership": {
+    "python": {
+      "total": 5,
+      "match": 5
+    },
+    "go": {
+      "total": 5,
+      "match": 5
+    }
+  },
+  "kat_reference": {
+    "vectors": 10,
+    "failures": 0
+  },
+  "kat_engine": {
+    "python": {
+      "canonical": [
+        28,
+        28
+      ],
+      "roots": {
+        "total": 10,
+        "match": 10
+      }
+    },
+    "go": {
+      "canonical_match": [
+        28,
+        28
+      ],
+      "roots_total": 10,
+      "roots_match": 10,
+      "detail": [
+        {
+          "case": "changed_construction",
+          "match": true
+        },
+        {
+          "case": "changed_pid",
+          "match": true
+        },
+        {
+          "case": "duplicate",
+          "match": true
+        },
+        {
+          "case": "empty",
+          "match": true
+        },
+        {
+          "case": "five",
+          "match": true
+        },
+        {
+          "case": "ordered_distinct",
+          "match": true
+        },
+        {
+          "case": "permutation_same_multiset",
+          "match": true
+        },
+        {
+          "case": "single",
+          "match": true
+        },
+        {
+          "case": "three",
+          "match": true
+        },
+        {
+          "case": "two",
+          "match": true
+        }
+      ]
+    },
+    "mapped": 10
+  },
+  "build": {
+    "archived_r4_linux": {
+      "sha256": "849a03582e99ebbfdf78833b3ee9ef0d2e6cbc1c76e5cef971e62bf484d17f3f",
+      "size": 3721961,
+      "go_version_m": "<EXTERNAL_WORKSPACE_BCJ-P04-R3>\\experiments\\v24\\inputs\\boo_r4_archived: go1.23.12\n\tpath\tboo\n\tmod\tboo\t(devel)\t\n\tdep\tgithub.com/gowebpki/jcs\tv1.0.1\th1:Qjzg8EOkrOTuWP7DqQ1FbYtcpEbeTzUoTN9bptp8FOU=\n\tdep\tgolang.org/x/text\tv0.19.0\th1:kTxAhCbGbxhK0IwgSKiMO5awPoDQ0RpfiVYBfK860YM=\n\tbuild\t-buildmode=exe\n\tbuild\t-compiler=gc\n\tbuild\tCGO_ENABLED=1\n\tbuild\tCGO_CFLAGS=\n\tbuild\tCGO_CPPFLAGS=\n\tbuild\tCGO_CXXFLAGS=\n\tbuild\tCGO_LDFLAGS=\n\tbuild\tGOARCH=amd64\n\tbuild\tGOOS=linux\n\tbuild\tGOAMD64=v1",
+      "source": "R4 archive member boo_r4_linux_amd64",
+      "note": "historical artifact; source revision not established"
+    },
+    "windows_rebuild": {
+      "sha256": "39efbabc5ed2df12fe274edfbc17e9c95623445112688af7030c056a84cb8d99",
+      "size": 3868160,
+      "go_version_m": "<EXTERNAL_WORKSPACE_BCJ-P04-R3>\\experiments\\v24\\inputs\\go\\boo_v24.exe: go1.23.12\n\tpath\tbcjv24\n\tmod\tbcjv24\t(devel)\t\n\tdep\tgithub.com/gowebpki/jcs\tv1.0.1\th1:Qjzg8EOkrOTuWP7DqQ1FbYtcpEbeTzUoTN9bptp8FOU=\n\tdep\tgolang.org/x/text\tv0.19.0\th1:kTxAhCbGbxhK0IwgSKiMO5awPoDQ0RpfiVYBfK860YM=\n\tbuild\t-buildmode=exe\n\tbuild\t-compiler=gc\n\tbuild\tCGO_ENABLED=0\n\tbuild\tGOARCH=amd64\n\tbuild\tGOOS=windows\n\tbuild\tGOAMD64=v1",
+      "execution": "BLOCKED by host Application Control policy",
+      "command": "go build -o boo_v24.exe . (GOTOOLCHAIN=local, go1.27.3 windows/amd64)"
+    },
+    "linux_container_rebuild": {
+      "sha256": "e82eac856da941495dd416d57e4ce4622e9c3cdb5bfcfb85f0425e469e4b12ce",
+      "size": 3721929,
+      "go_version_m": "<EXTERNAL_WORKSPACE_BCJ-P04-R3>\\experiments\\v24\\inputs\\go\\boo_v24_linux: go1.23.12\n\tpath\tbcjv24\n\tmod\tbcjv24\t(devel)\t\n\tdep\tgithub.com/gowebpki/jcs\tv1.0.1\th1:Qjzg8EOkrOTuWP7DqQ1FbYtcpEbeTzUoTN9bptp8FOU=\n\tdep\tgolang.org/x/text\tv0.19.0\th1:kTxAhCbGbxhK0IwgSKiMO5awPoDQ0RpfiVYBfK860YM=\n\tbuild\t-buildmode=exe\n\tbuild\t-compiler=gc\n\tbuild\tCGO_ENABLED=1\n\tbuild\tCGO_CFLAGS=\n\tbuild\tCGO_CPPFLAGS=\n\tbuild\tCGO_CXXFLAGS=\n\tbuild\tCGO_LDFLAGS=\n\tbuild\tGOARCH=amd64\n\tbuild\tGOOS=linux\n\tbuild\tGOAMD64=v1",
+      "image": "golang:1.23.12 (pulled digest sha256:60deed95d3888cc5e4d9ff8a10c54e5edc008c6ae3fba6187be6fb592e19e8c0)",
+      "local_image_digest_1_23_bookworm": "sha256:167053a2bb901972bf2c1611f8f52c44d5fe7e762e5cab213708d82c421614db",
+      "command": "docker run --rm -v ...:/w -w /w/inputs/go golang:1.23.12 sh -c 'go build -o boo_v24_linux .'",
+      "env": {
+        "CGO_ENABLED": "0 (default in official golang image)"
+      },
+      "host": "Windows-11-10.0.26300-SP0"
+    },
+    "python_source": {
+      "sha256": "d9788bf5ce7b51095773e17574c8a8338f70c169f8608cc623c7055188ff1afe",
+      "size": 14381
+    },
+    "go_source": {
+      "sha256": "affaad1a9fe4aa378e0e017b8b32d46f8f2c3486088cb11d4807a1b0fc2b0dfd",
+      "size": 22613
+    },
+    "go_mod": {
+      "sha256": "ea407b2f4e5348eef5a2291c23d481f45bb3100c60ae58565a2b76313f05caa3",
+      "size": 95
+    },
+    "go_sum": {
+      "sha256": "032e0f617230ba8f8c653195a2420ee6e6254aa2ce1671c568aec1d76f0bd03d",
+      "size": 1243
+    }
+  },
+  "gates": {
+    "task1": "PASS",
+    "task2_py": "PASS",
+    "task2_go": "PASS",
+    "task3": "PASS",
+    "task4": "PASS",
+    "task5": "NOT_EXECUTED",
+    "task6": "NOT_EXECUTED",
+    "task7": "NOT_EXECUTED",
+    "task8": "NOT_EXECUTED",
+    "task9": "PARTIAL",
+    "task10": "PARTIAL",
+    "task11": "PASS"
+  },
+  "notes": [
+    "Historical counts remain historical-only.",
+    "Repaired-engine guard and authorization ablations were not executed; no new numbers asserted."
+  ]
+}

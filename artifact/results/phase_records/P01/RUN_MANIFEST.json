@@ -1,0 +1,10 @@
+{
+  "phase": "P01",
+  "run_id": "P01-R1",
+  "git_commit": "78e54d16a2d5c758c37043d6347f82eeb7311070",
+  "seed": null,
+  "start_utc": "2026-11-24T02:40:59.362190+00:00",
+  "exit_status": 0,
+  "generated_by": "experiments/v19/scripts/p01_admission.py",
+  "evidence_kind": "NEW_LEGACY_REPLAY"
+}

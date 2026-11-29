@@ -1,0 +1,13 @@
+{
+  "primary_e1_population": 630,
+  "admitted_records": 600,
+  "non_admitted_records": 30,
+  "equivalent_pairs": "150/150 (30 of each per family)",
+  "distinct_pairs": "150/150 (30 of each per family)",
+  "underspecified_singles": "30/30 correct abstention (no leaf)",
+  "admission_agreement": "630/630",
+  "reason_agreement": "630/630",
+  "canonical_byte_agreement": "600/600",
+  "leaf_digest_agreement": "600/600",
+  "status": "PASS"
+}

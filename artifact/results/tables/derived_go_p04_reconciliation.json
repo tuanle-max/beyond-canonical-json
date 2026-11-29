@@ -1,0 +1,8 @@
+{
+  "d1_r1_observations": 400,
+  "d1_r2_record_commitments": 236,
+  "d1_r3_behavioral_observations": 40,
+  "reconciled_agreement": "236/236 (100% using canonical_digest)",
+  "d1_r3_canonical_field_correction": "Verified 40/40 canonical byte and digest agreement",
+  "status": "VERIFIED"
+}

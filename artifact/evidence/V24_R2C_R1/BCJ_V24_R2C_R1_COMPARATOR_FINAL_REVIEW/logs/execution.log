@@ -1,0 +1,114 @@
+{"preflight_errors": [], "occurrences": 788, "suites": {"E1": 630, "E2": 31, "E3": 71, "E3A_R4a": 21, "TEMPORAL": 13, "R5": 18, "R5A": 4}, "comparator_sha256": "f4fc33854bbb5027de30c455cfe862648a9c36db44f9987aaff6e5dcba41f59b", "diff_sha256": "0bb8de5a8630d8d852fd1d05cfdb316271ad27eeb69adae2eb1054d288f35534"}
+{
+ "kat_root_matches": {
+  "changed_construction": true,
+  "changed_pid": true,
+  "duplicate": true,
+  "empty": true,
+  "five": true,
+  "ordered_distinct": true,
+  "permutation_same_multiset": true,
+  "single": true,
+  "three": true,
+  "two": true
+ },
+ "empty_root_normative": {
+  "changed_construction": false,
+  "changed_pid": false,
+  "duplicate": false,
+  "empty": true,
+  "five": false,
+  "ordered_distinct": false,
+  "permutation_same_multiset": false,
+  "single": false,
+  "three": false,
+  "two": false
+ }
+}
+{"lock": "74578f2c10f84ce763145fade6048f08a3e87b5404f3c2e0a5c694c0b0863773"}
+{"observations": 788, "runtime_errors": 0, "elapsed_s": 0.55}
+{
+ "suites": {
+  "E1": {
+   "n": 630,
+   "ref_adm": [
+    630,
+    630
+   ],
+   "ref_can": 600
+  },
+  "E2": {
+   "n": 31,
+   "ref_adm": [
+    25,
+    31
+   ],
+   "ref_can": 14
+  },
+  "E3": {
+   "n": 71,
+   "ref_adm": [
+    69,
+    71
+   ],
+   "ref_can": 24
+  },
+  "E3A_R4a": {
+   "n": 21,
+   "ref_adm": [
+    17,
+    21
+   ],
+   "ref_can": 4
+  },
+  "TEMPORAL": {
+   "n": 13,
+   "ref_adm": [
+    11,
+    13
+   ],
+   "ref_can": 6
+  },
+  "R5": {
+   "n": 18,
+   "ref_adm": [
+    15,
+    18
+   ],
+   "ref_can": 5
+  },
+  "R5A": {
+   "n": 4,
+   "ref_adm": [
+    2,
+    4
+   ],
+   "ref_can": 0
+  }
+ },
+ "disagreements": 19,
+ "pair": {
+  "units": 330,
+  "equivalent_pairs": [
+   150,
+   150
+  ],
+  "equivalent_pairs_canonical_equal": [
+   150,
+   150
+  ],
+  "distinct_pairs": [
+   150,
+   150
+  ],
+  "unsafe_semantic_collapse": [
+   0,
+   150
+  ],
+  "ambiguous_units": 30,
+  "ambiguous_abstained": 30
+ },
+ "canon_ok": 655,
+ "leaf_ok": 655
+}
+EXIT=0

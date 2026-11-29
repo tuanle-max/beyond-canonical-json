@@ -1,0 +1,11 @@
+{
+  "candidate": true,
+  "not_frozen": true,
+  "contract_pid_candidate": "fe5bb956dfefa947f69b1bc7062d6abda7bb711c7ba5cc07a44bc35c47413a46",
+  "corpus_sha256": "f8154681e4a2f1e65c7dd6d3477a357837856278939282a2e483b8353bb899e2",
+  "expected_labels_file": "J01_K_V2_ADJUDICATION.jsonl (digest recorded in results/P02/SHA256SUMS)",
+  "boundary_kat_file": "P02_BOUNDARY_KAT.R3.jsonl",
+  "rules": {"equivalent": [150, 150], "distinct": [150, 150], "ambiguous": [30, 30]},
+  "git_commit": "recorded in the commit that adds this file",
+  "note": "Detached candidate lock; authoritative freeze requires Experiment Lead approval."
+}

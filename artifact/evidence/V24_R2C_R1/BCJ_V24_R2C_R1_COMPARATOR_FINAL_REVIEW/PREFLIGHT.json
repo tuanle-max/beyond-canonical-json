@@ -1,0 +1,19 @@
+{
+  "errors": [],
+  "ok": true,
+  "info": {
+    "preflight_errors": [],
+    "occurrences": 788,
+    "suites": {
+      "E1": 630,
+      "E2": 31,
+      "E3": 71,
+      "E3A_R4a": 21,
+      "TEMPORAL": 13,
+      "R5": 18,
+      "R5A": 4
+    },
+    "comparator_sha256": "f4fc33854bbb5027de30c455cfe862648a9c36db44f9987aaff6e5dcba41f59b",
+    "diff_sha256": "0bb8de5a8630d8d852fd1d05cfdb316271ad27eeb69adae2eb1054d288f35534"
+  }
+}

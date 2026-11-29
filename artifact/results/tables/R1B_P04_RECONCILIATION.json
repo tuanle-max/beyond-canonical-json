@@ -1,0 +1,33 @@
+{
+  "target_population": 800,
+  "description": "800 primary observations (100 matched units x 4 configurations x 2 execution paths)",
+  "matched_unit_results_per_path": {
+    "A1_baseline": {
+      "correct": 45,
+      "total": 100,
+      "unsafe_release": 55,
+      "benign_preserved": 40
+    },
+    "A1_plus_PID": {
+      "correct": 75,
+      "total": 100,
+      "unsafe_release": 25,
+      "benign_preserved": 40
+    },
+    "A1_plus_CI": {
+      "correct": 55,
+      "total": 100,
+      "unsafe_release": 45,
+      "benign_preserved": 40
+    },
+    "A2_full_guards": {
+      "correct": 85,
+      "total": 100,
+      "unsafe_release": 15,
+      "benign_preserved": 40
+    }
+  },
+  "residual_adverse_release_A2": "15/60",
+  "separate_corrective_commitment_reconciliation": "236/236",
+  "verification_status": "PASS_DOCUMENTARY_RECONCILIATION"
+}

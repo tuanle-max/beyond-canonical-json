@@ -1,0 +1,14 @@
+task,status,evidence,blocker_or_note
+1 raw evidence + provenance,PASS,3 build records, raw python/go outputs,Windows exe blocked by host policy
+2 E4 Python,PASS,18/18, 131 leaves, 114 nodes,leaf_count read from schema
+2 E4 Go aggregation,PASS,18/18 roots, leaves recomputed,prior zero-leaf report was a bug
+2 membership,PASS,Python 5/5, Go 5/5,
+3 KAT reference,PASS,10/10, empty root sha256(0200),prior NOT_APPLICABLE defect fixed
+4 KAT engine,PASS,Py 28/28 canon + 10/10 roots; Go 28/28 + 10/10,inverse mapping documented
+5 guard Python,NOT_EXECUTED,no adapter,harness port required
+6 guard Go,NOT_EXECUTED,no adapter,same
+7 authorization,NOT_EXECUTED,no adapter,same
+8 comparator,NOT_EXECUTED,no pinned validator,implementation required
+9 single command,PARTIAL,Dockerfile + run_all.sh,not run end-to-end
+10 artifacts/rights,PARTIAL,hashes retained,rights PENDING; template unavailable
+11 package,PASS,this archive,

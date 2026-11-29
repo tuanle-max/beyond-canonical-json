@@ -1,0 +1,17 @@
+{
+  "candidate": true,
+  "frozen": false,
+  "protocol_frozen": false,
+  "measured_execution_authorized": false,
+  "identifiers": {
+    "pid_sem_v2": "caa2f3e561edbac1f73ec2926bea8009cce176ba8b8c7f900ebc7e8de454b429",
+    "construction_digest": "d1e46eb5c6e0688b03c085ce5ed83ba134fffc6638a5fc0df8ed143b12aaf91d"
+  },
+  "sources": {
+    "python_sha256": "2b6924010d528f39c05ac1f5d332ecee814e2d6a09fa3e38425daa97d119355f",
+    "go_sha256": "493102b2265996b734f2d67931ed07547d69026af09d0ea0dbe9f1a98467a5fa",
+    "python_commit": "8bcad291 initial / frozen P03 final",
+    "go_commit": "f34220d7 initial / frozen P03 final"
+  },
+  "note": "Preregistration candidate; measured execution gated. P07 F01-F05 remain OPEN (not resolved here)."
+}

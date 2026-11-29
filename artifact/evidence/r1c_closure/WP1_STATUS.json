@@ -1,0 +1,38 @@
+{
+  "archives": "6/6_PASS",
+  "clean_room_reproduction": "NOT_EXECUTED",
+  "environment": {
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "python": "3.13.5"
+  },
+  "final_publication_packaging": "BLOCKED",
+  "fresh_engine_execution": "NOT_EXECUTED",
+  "full_manuscript_claim_coverage": "NOT_ESTABLISHED",
+  "historical_checksums": "349/349_PASS",
+  "new_primary_experiments": 0,
+  "p04_corrective": "236/236_PASS",
+  "p04_primary_population": 800,
+  "p05_cross_fields": "400/400_PASS",
+  "p05_primary_population": 160,
+  "p05_state": "78/78_PASS",
+  "prior_payload_hashes": "22/22_PASS",
+  "privacy_clearance": "PENDING",
+  "project": "BCJ-V25-R1C-DIRECT-FIX-WP1",
+  "publication_allowlist": "REJECTED_PRIOR_VERSION",
+  "publication_authorization": "PENDING",
+  "qa": {
+    "direct_negative": 20,
+    "negative_cli": 2,
+    "passed": 26,
+    "positive_cli": 4,
+    "total": 26
+  },
+  "r1c_final_acceptance": "HOLD",
+  "registry_overlay_claims": 11,
+  "registry_regeneration": "BYTE_IDENTICAL",
+  "registry_source_rows": 60,
+  "registry_unique_archive_members": 21,
+  "rights_clearance": "PENDING",
+  "status": "PASS_LINUX_SUPPORTED_SCOPE",
+  "windows_execution": "PENDING"
+}

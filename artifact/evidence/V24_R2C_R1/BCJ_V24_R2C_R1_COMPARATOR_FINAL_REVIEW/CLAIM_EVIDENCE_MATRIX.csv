@@ -1,0 +1,8 @@
+claim,evidence,status,limitation
+Corrected comparator satisfies the frozen contract on E1,admission 630/630 reason 630/630 canonical 600/600 typed 600/600,measured,normative oracle available for E1 only
+E1 pair-level reproduction,"equiv 150/150, distinct 150/150, collapse 0/150, abstain 30/30",measured,330 units; occurrence counts not used as denominators
+Supplementary suites compared with repaired-engine reference only,158 occurrences across 6 suites; disagreements 19,measured,no frozen normative oracle files exist for E2/E3/E3A(R4a)/TEMPORAL/R5/R5A; equivalence to the reference is not oracle equivalence
+Commitment KATs reproduce reference roots,"10/10 root matches, 10/10 leaf matches",measured,comparator commitment path only; membership enforcement not claimed
+Profile-bound leaf commitment is implemented by the comparator,leaf = SHA256(0x00 0x03 || PID || CD || canon),measured,"digest calculation capability, not profile governance"
+No superiority claim for guard or authorization mechanisms,not measured in R2C/R2C-R1,policy,architectural distinction only
+Not clean-room / not third-party,same-team implementation,policy,exposure documented

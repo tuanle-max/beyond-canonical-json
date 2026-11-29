@@ -1,0 +1,3 @@
+# P05 prereg R1 commands
+python make_p05.py -> matrix/metrics/traceability/ssot/gates/status/env + archive
+# froze P04 admin commit bc0845b4a99c17e1ee94893320ed93f452fab206; P04 archive 2900ffb2bca0ac91ad33d6661bcbd457976f19256b1266ca7a9e6e3f457e204b

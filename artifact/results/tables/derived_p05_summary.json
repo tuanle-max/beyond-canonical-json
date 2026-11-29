@@ -1,0 +1,20 @@
+{
+  "population": 40,
+  "observations": 80,
+  "v1_common_objective": {
+    "numerator": 15,
+    "denominator": 40,
+    "value": 0.375
+  },
+  "v2_common_objective": {
+    "numerator": 40,
+    "denominator": 40,
+    "value": 1.0
+  },
+  "v1_own_structural_contract": {
+    "numerator": 40,
+    "denominator": 40,
+    "value": 1.0
+  },
+  "status": "VERIFIED"
+}
